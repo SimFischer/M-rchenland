@@ -93,3 +93,4 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 .wischt .flach { touch-action: none; } .beweise.nachlese p { font-size: 17px; line-height: 1.3; margin: 0 0 5px; } .beweise.nachlese + .meldung, .nachlese ~ .meldung { margin-top: 6px; } .geschichte p.bleibt { font-size: 18px; line-height: 1.35; margin: 0 0 8px; } .geschichte p.alltag { font-size: 19px; line-height: 1.4; color: #6b533b; }
 
 .start p.neuefassung { margin: 0; color: #3a2415; text-shadow: none; padding: 8px 18px; border-radius: 14px; font-size: 18px; }
+.start .fach { display: flex; flex-direction: column; align-items: center; gap: 8px; } .start .fach > .klein { font-size: 16px; min-height: 44px; padding: 6px 16px; }
