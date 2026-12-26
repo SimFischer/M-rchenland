@@ -92,13 +92,14 @@ igel:
     - "Ick bün all hier! Papa sagt, ich darf nicht weiter hinein. Geh erst zu Rotkäppchen, es braucht dich."
   waldendeFertig:
     - "Ick bün all hier! Die Stämme sind weg, der Weg ist frei."
+    - "Hast du die leuchtenden Pilze gesehen? Neben dem alten Baum mit dem Gesicht beginnt ein versteckter Pfad."
     - "Riechst du den Lebkuchen? Geh durch das Tor. Aber iss nichts, was wie ein Haus aussieht!"
   knusperwald:
     - "Ick bün all hier! Hier ist immer Abend, und verlaufen haben sich schon viele."
     - "Auf der Lichtung stehen zwei Geschwister. Sie erzählen seit Stunden dieselbe Geschichte, und jeder Satz fängt gleich an."
   knusperwaldFertig:
     - "Prima gemacht! Der Kieselweg leuchtet wieder."
-    - "Hast du dich schon im Knusperhaus umgesehen? Und am Teich wohnt eine Ente, die das Ende des Märchens kennt."
+    - "Hast du dich schon im Knusperhaus umgesehen? Und die Ente am Teich kennt ein Märchen über ihre Urahnin."
   knusperende:
     - "Ick bün all hier! Mama sagt, ich darf nicht weiter hinein. Hilf erst den beiden Geschwistern auf der Lichtung."
   knusperendeFertig:
@@ -186,6 +187,10 @@ entdeckungen:
   pilzkreis: { wer: Pilzkreis, text: "Diese Pilze wachsen im Kreis. Früher glaubten die Leute, hier hätten nachts Feen getanzt." }
   kruemel: { wer: Brotkrumen, text: "Jemand hat eine Spur aus Brot gestreut. Leider haben die Vögel schon die Hälfte aufgepickt." }
   kruemelFertig: { wer: Brotkrumen, text: "Die Spur aus Brot führt durch das Tor nach Osten. Jemand wollte unbedingt den Rückweg wiederfinden." }
+  altbaum: { wer: Alter Baum, text: "Hohoho, das kitzelt! Seit fünfhundert Jahren stehe ich hier und höre den Märchen zu. Hinter dem Bogen aus Wurzeln tanzen die Feen." }
+  altbaumGrau: { wer: Alter Baum, text: "Chrrr … Der alte Baum schläft tief und fest. Ohne Farben träumt er nicht einmal." }
+  pilzhaus: { wer: Pilzhaus, text: "Hinter dem Fenster brennt Licht, und auf der Schwelle stehen winzige Schuhe. Ein Schild sagt: „Bitte leise klopfen, wir tanzen bis zum Morgen.“" }
+  bach: { wer: Waldbach, text: "Plitsch, platsch! Der Bach kommt aus den Bergen und will zum Brunnen im Tal. Auf dem Weg hat er schon vieles mitgenommen und wieder liegen lassen." }
   # Am Knusperhaus
   knusperschild: { wer: Wegweiser, text: "Auf dem oberen Brett steht: „Zum Haus des Holzhackers, der Nase nach“. Auf dem unteren steht: „Nicht anknabbern!“" }
   feuerstelle: { wer: Feuerstelle, text: "Hier brannte ein großes Feuer. Die Eltern sagten, sie gingen nur Holz schlagen. Die Kinder warteten bis zum Abend." }
@@ -195,7 +200,8 @@ entdeckungen:
   stuempfe: { wer: Baumstümpfe, text: "In das Holz sind drei Zeichen geritzt: eine Uhr, ein Pfeil und ein lachendes Gesicht. Wann, wo und wie?" }
   knuspertuer: { wer: Schokoladentür, text: "Drinnen schlurft jemand auf und ab und murmelt vor sich hin. Hier gehst du lieber nicht allein hinein." }
   ente: { wer: Weiße Ente, text: "Schnatter! Ich habe zwei Kinder im Wald gesehen. Ihnen fehlen die richtigen Anfänge, damit ihre Geschichte weitergeht." }
-  enteFertig: { wer: Weiße Ente, text: "Auf dem Heimweg kommen Hänsel und Gretel an ein großes Wasser. Gretel sagt: „Wir sind zu schwer für dich, trag uns einzeln.“ So klug sind nicht alle Kinder!" }
+  nachtbaum: { wer: Alter Baum, text: "Uaah … Ich bewache den Weg bei Tag und bei Nacht. Hinter den drei Baumstümpfen steht mein Bruder, der ist hohl, aber sehr gemütlich!" }
+  hohlbaum: { wer: Hohler Baum, text: "Ein Lager aus Laub und ein Mantel aus vielerlei Pelz! Hier hat sich einmal eine Königstochter versteckt, weil niemand sie erkennen sollte." }
   # Im Knusperhaus innen
   backofen: { wer: Backofen, text: "Ich bin eigentlich ein ganz normaler Backofen. In mir sollten Brote liegen und sonst nichts." }
   kaefig: { wer: Käfig, text: "Durch dieses Gitter streckte Hänsel einen Knochen statt seines Fingers. So hielt die Hexe ihn vier Wochen lang für mager." }

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 export const u = {
   uZeit: { value: 0 },
   uKam: { value: new THREE.Matrix4() },
+  uBlick: { value: new THREE.Vector3() }, // Punkt, den die Kamera ansieht
   uWellen: { value: [new THREE.Vector3(0, 0, -50), new THREE.Vector3(0, 0, -50), new THREE.Vector3(0, 0, -50)] }, // x, z, Radius
   uRand: { value: 0 },
   uPapier: { value: 0 },
@@ -37,10 +38,15 @@ const SCHLUSS = `
   }
   gl_FragColor.rgb += vec3(1., .74, .26) * saum * uRand;
 }`;
-export interface MalOpt { immerBunt?: boolean; wind?: number; rand?: number }
+const LUECKE = `
+{ vec3 k = uKam[3].xyz, r = uBlick - k; float l = length(r); vec3 d = r / max(l, .01), q = vWelt - k; float a = dot(q, d);
+  float s = a > -.5 && a < l - .8 ? 1. - smoothstep(.55, 1.3, length(q - d * a)) : 0.; s = max(s, 1. - smoothstep(.8, 1.7, length(q)));
+  if (s > .02 && fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(.06711056, .00583715)))) < s * .88) discard; }
+`;
+export interface MalOpt { immerBunt?: boolean; wind?: number; rand?: number; /** Zwischen Kamera und Figur fast unsichtbar, zum Beispiel Bäume. */ durchsicht?: boolean }
 export function malen<T extends THREE.Material>(m: T, o: MalOpt = {}): T {
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, { uZeit: u.uZeit, uKam: u.uKam, uWellen: u.uWellen, uRand: u.uRand, uPapier: u.uPapier, uWind: u.uWind });
+    Object.assign(s.uniforms, { uZeit: u.uZeit, uKam: u.uKam, uBlick: u.uBlick, uWellen: u.uWellen, uRand: u.uRand, uPapier: u.uPapier, uWind: u.uWind });
     s.vertexShader = s.vertexShader
       .replace('#include <common>', '#include <common>\nuniform mat4 uKam; uniform float uZeit; uniform float uWind; varying vec3 vWelt;')
       .replace('#include <project_vertex>', (o.wind ? `
@@ -56,8 +62,9 @@ export function malen<T extends THREE.Material>(m: T, o: MalOpt = {}): T {
     s.fragmentShader = s.fragmentShader
       .replace('#include <common>', (o.immerBunt ? '#define IMMER_BUNT\n' : '') + '#include <common>\n' + KOPF)
       .replace('#include <fog_fragment>', SCHLUSS);
+    if (o.durchsicht) s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform mat4 uKam; uniform vec3 uBlick;').replace('#include <clipping_planes_fragment>', LUECKE + '#include <clipping_planes_fragment>');
   };
-  m.customProgramCacheKey = () => `mal${o.immerBunt ? 1 : 0}|${o.wind ?? 0}`;
+  m.customProgramCacheKey = () => `mal${o.immerBunt ? 1 : 0}|${o.wind ?? 0}|${o.durchsicht ? 1 : 0}`;
   return m;
 }
 export const farbMat = (o: MalOpt = {}, p: THREE.MeshLambertMaterialParameters = {}) => malen(new THREE.MeshLambertMaterial({ vertexColors: true, ...p }), o);

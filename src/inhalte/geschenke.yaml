@@ -20,6 +20,7 @@ stuecke:
   - { id: federkrone, art: hut, name: Krone des Zaunkönigs, zeichen: "🐦", braucht: "seite:9", wie: "Beantworte die Fragen der Eule." }
   - { id: filzhut, art: hut, name: Hänsels Filzhut, zeichen: "🎩", braucht: knusperhaus, wie: "Rette das Knusperhaus." }
   - { id: perlenkrone, art: hut, name: Krone aus Perlen, zeichen: "🦪", braucht: "seite:10", wie: "Hilf Gretel im Knusperhaus." }
+  - { id: erdbeerkranz, art: hut, name: Kranz aus Erdbeeren, zeichen: "🍓", braucht: "seite:11", wie: "Beantworte die Fragen der Ente am Teich." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
@@ -28,6 +29,8 @@ stuecke:
   - { id: wald, art: kleid, name: Waldkleider der Geschwister, zeichen: "🌲", braucht: knusperhaus, wie: "Rette das Knusperhaus." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
+  - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
+  - { id: laterne, art: licht, name: Glühwürmchenlaterne, zeichen: "🏮", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
   - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes auf der Wiese." }
   - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
   - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
@@ -106,4 +109,12 @@ schenken:
     titel: "Ein Geschenk der Eule"
     text: "Schuhu! Auf dieser Krone sitzt der kleinste König der Welt: ein geschnitzter Zaunkönig. Möchtest du sie aufsetzen?"
     wahl: [federkrone]
+  ente:
+    titel: "Ein Geschenk der Ente"
+    text: "Die Erdbeeren in diesem Kranz bleiben immer frisch, sogar mitten im Winter. Möchtest du ihn aufsetzen?"
+    wahl: [erdbeerkranz]
+  waldfee:
+    titel: "Ein Geschenk der Waldfee"
+    text: "In dieser Laterne wohnen Glühwürmchen. Sie begleiten dich durch das ganze Märchenland. Möchtest du sie gleich mitnehmen?"
+    wahl: [laterne]
   spaeter: "Später"

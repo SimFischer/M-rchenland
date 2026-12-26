@@ -569,3 +569,79 @@ tiere:
       titel: "Märchen, die etwas erklären"
       text: "Manche Märchen erzählen, warum etwas so ist, wie es ist: warum Eulen nachts fliegen oder woher der Zaunkönig seinen Namen hat. Wahr ist das nicht, aber schön ausgedacht."
     dank: "Schuhu, du hast wirklich beide Augen offen gehalten! Aus den schönsten Federn meiner Freunde habe ich etwas für dich gebunden."
+  ente:
+    wer: Ente
+    knopf: "🦆 Mit der Ente sprechen"
+    seite: 11
+    titel: "Die drei Männlein im Walde"
+    gruss:
+      - "Schnatter! Hänsel und Gretel sind gut zu Hause angekommen. Ich habe sie übers Wasser getragen, einen nach dem anderen."
+      - "In meiner Familie kennt man sich mit Rettungen aus. Meine Urahnin war nämlich eine verzauberte Königin."
+    angebot: "Die Ente erzählt dir, wie es dazu kam. Danach stellt sie dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Ein Mädchen lebte bei seiner Stiefmutter und deren Tochter."
+          - "Weil es freundlich und schön war, wurde die Stiefmutter von Tag zu Tag neidischer."
+          - "Mitten im Winter gab sie ihm ein Kleid aus Papier und befahl: „Geh in den Wald und bring mir Erdbeeren!“"
+          - "„Aber es liegt doch Schnee“, sagte das Mädchen, doch es musste gehorchen."
+        - - "Im Wald stand ein Häuschen, aus dem drei kleine Männer schauten."
+          - "Das Mädchen grüßte höflich und durfte sich am Ofen wärmen."
+          - "Als die Männlein um etwas zu essen baten, teilte es sein einziges Stück Brot mit ihnen."
+          - "Dann nahm es einen Besen und kehrte für sie den Schnee hinter dem Haus weg."
+      - - - "Unter dem Schnee leuchteten lauter reife Erdbeeren."
+          - "Während das Mädchen pflückte, beschlossen die Männlein, es zu beschenken."
+          - "Es sollte jeden Tag schöner werden, bei jedem Wort sollte ihm ein Goldstück aus dem Mund fallen, und ein König sollte es heiraten."
+        - - "Das wollte die Stiefschwester auch haben."
+          - "In einem warmen Pelz stapfte sie zu dem Häuschen, grüßte nicht und aß ihren Kuchen allein."
+          - "„Kehrt doch selber!“, rief sie, als die Männlein ihr den Besen gaben."
+          - "Von diesem Tag an sprang ihr bei jedem Wort eine Kröte aus dem Mund."
+      - - - "Bald kam wirklich ein König vorbei und nahm das freundliche Mädchen als seine Frau mit ins Schloss."
+          - "Aber die Stiefmutter folgte ihnen und stieß die junge Königin heimlich in den Fluss."
+          - "Im Wasser verwandelte sich die Königin in eine weiße Ente."
+          - "Nun legte sich die Stiefschwester in ihr Bett, zog die Decke bis zur Nase und sprach kein einziges Wort."
+        - - "Drei Nächte lang schwamm die Ente zum Schloss und rief nach dem König."
+          - "In der dritten Nacht schwang er sein Schwert dreimal über ihr, und da stand seine Frau wieder vor ihm."
+          - "Die beiden Betrügerinnen aber mussten das Land für immer verlassen."
+    fragen:
+      - frage: "Warum verlangte die Stiefmutter ausgerechnet Erdbeeren?"
+        stelle: "Zu welcher Jahreszeit schickt sie das Mädchen los, und was hat es an?"
+        richtig: "Sie stellte dem Mädchen absichtlich eine unlösbare Aufgabe."
+        falsch:
+          - { form: "Sie hatte großen Appetit auf Erdbeeren.", grund: "Erdbeeren wachsen im Winter nicht, das wusste auch die Stiefmutter. Achte außerdem auf das Kleid." }
+          - { form: "Sie kannte die Erdbeeren hinter dem Häuschen.", grund: "Davon steht nichts im Text. Erst das Mädchen entdeckt sie unter dem Schnee." }
+        lob: "Genau. Im Winter gibt es keine Erdbeeren, und das Kleid aus Papier zeigt, wie böse der Plan war."
+        nochmal:
+          frage: "Was verrät das Kleid aus Papier über die Stiefmutter?"
+          stelle: "Was erfährst du im zweiten Satz über ihre Gefühle?"
+          richtig: "Es war ihr gleichgültig, ob das Mädchen im Schnee fror."
+          falsch:
+            - { form: "Sie konnte besonders gut basteln.", grund: "Darum geht es nicht. Überlege, wie warm Papier mitten im Winter ist." }
+            - { form: "Sie besaß selbst keine warmen Kleider.", grund: "Ihre eigene Tochter geht später in einem warmen Pelz in den Wald." }
+          lob: "Richtig. Aus Neid schickte sie das Mädchen fast ohne Schutz in die Kälte."
+      - frage: "Warum sprach die Stiefschwester im Bett der Königin kein einziges Wort?"
+        stelle: "Welche Folgen hatte ihr Benehmen im Häuschen? Lies den letzten Satz der zweiten Seite."
+        richtig: "Eine Kröte wäre ihr aus dem Mund gesprungen und hätte sie verraten."
+        falsch:
+          - { form: "Sie schämte sich für den Betrug.", grund: "Von Reue steht nichts im Text. Überlege, was seit dem Besuch im Häuschen geschieht, wenn sie spricht." }
+          - { form: "Sie hatte im Schnee ihre Stimme verloren.", grund: "Im Häuschen ruft sie sogar sehr frech. Überlege, was seitdem bei jedem Wort geschieht." }
+        lob: "Sehr gut erschlossen! Das steht nicht wörtlich da, aber die Kröten hätten alles verraten."
+        nochmal:
+          frage: "Woran hätte der König seine echte Frau sofort erkannt, wenn sie gesprochen hätte?"
+          stelle: "Welche drei Geschenke der Männlein nennt die zweite Seite?"
+          richtig: "Bei jedem Wort fiel ihr ein Goldstück aus dem Mund."
+          falsch:
+            - { form: "Sie erzählte immer von Erdbeeren.", grund: "Davon steht nichts im Text. Suche nach den Geschenken der Männlein." }
+            - { form: "Sie konnte wie eine Ente schnattern.", grund: "Eine Ente wurde sie erst im Fluss. Gemeint ist ein Geschenk, das sie vorher bekam." }
+          lob: "Richtig. Darum durfte die falsche Königin auf keinen Fall den Mund aufmachen."
+      - frage: "Tippe einen Satz an, der belegt: Das Mädchen war großzügig, obwohl es selbst fast nichts hatte."
+        belegSeite: 1
+        richtig: [7]
+        lob: "Das ist ein guter Beleg. Das Wort „einziges“ zeigt, wie wenig es selbst besaß."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Die Stiefschwester war unhöflich und dachte nur an sich."
+          belegSeite: 2
+          richtig: [5, 6]
+          lob: "Richtig. Sie grüßt nicht, teilt nicht und hilft nicht."
+    goldseite:
+      titel: "Die Probe im Märchen"
+      text: "Im Märchen wird oft geprüft, wie jemand mit Fremden umgeht. Wer grüßt, teilt und hilft, wird beschenkt. Wer unhöflich ist, bekommt das Gegenteil: Kröten statt Gold."
+    dank: "Schnatter, du liest wirklich genau! Dafür bekommst du einen Kranz aus Erdbeeren, wie sie hinter dem Häuschen wuchsen."

@@ -1,7 +1,7 @@
 // Was Gegenden vom Spiel brauchen, und was jede Gegend mitbringt.
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
-import { schild, weg } from '../ui/ui';
+import { schild, sprich, weg } from '../ui/ui';
 import { igel } from '../welt/figuren';
 import type { Gegend, Ziel } from '../welt/gegend';
 import type { Welt } from '../welt/welt';
@@ -17,7 +17,7 @@ export interface Leitung {
   /** Kleine Entdeckung: ein paar Sätze am Wegrand. */
   entdeckung(zeilen: () => any): () => void;
   /** Ein Tier erzählt sein Märchen, danach gibt es Fragen und ein Geschenk. */
-  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>;
+  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>; waldfee(o: Erzaehlort): Promise<void>;
   igel(ort: string): Promise<void>; reisen(gegend: string, eingang: string): void; tauben: { besuch(): Promise<void>; ende(): void; anmelden(g: Gegend): void };
 }
 export interface Bauplan {
@@ -36,5 +36,7 @@ export function igelAufstellen(g: Gegend, l: Leitung, posten: [string, number, n
     g.proBild.push(() => { const d = f.position.distanceTo(w.spieler.position); if (d > 26) gerufen = false; if (!gerufen && d < 10 && w.steuerbar && !l.beschaeftigt()) { gerufen = true; f.jubel = 1.4; const s = schild('Ick bün all hier!', 'ruf', () => w.bildschirm(f.position.clone().add(new THREE.Vector3(0, 1.75, 0)))); setTimeout(() => weg(s), 3200); } });
   }
 }
+/** Ein alter Baum mit Gesicht: Beim Ansprechen fährt die Kamera vor ihn. */
+export function baumZiel(g: Gegend, l: Leitung, id: string, o: THREE.Vector2, blick: number, zeile: () => any) { const w = l.w, s = Math.sin(blick), c = Math.cos(blick), y = g.hoehe(o.x, o.y); zielBauer(g, l)(id, o.x + s * 1.4, o.y + c * 1.4, '🌳 Den alten Baum ansehen', 3, 1.4, 2, () => l.erleben(async () => { w.steuerbar = false; w.halt(); await w.kameraFahrt(new THREE.Vector3(o.x + s * 5.4 + c * .9, y + 2.1, o.y + c * 5.4 - s * .9), new THREE.Vector3(o.x + s * 1.9, y + 2.1, o.y + c * 1.9), 1.1); await sprich(zeile(), 'Aha!'); })); }
 /** Das eigene Pferd zum Aufsteigen antippen. */
 export function pferdZiel(g: Gegend, l: Leitung) { const w = l.w, ort = new THREE.Vector3(); g.ziele.push({ id: 'pferd', text: () => pferdZeichen() + ' Aufsteigen', radius: 1.5, naehe: 2.7, pos: () => ort.copy(w.reiten.pferd?.position ?? ort).setY((w.reiten.pferd?.position.y ?? -99) + 1.2), aktiv: () => !l.beschaeftigt() && w.reiten.da && !w.reiten.sitzt && !w.reiten.rennt, aktion: () => w.reiten.aufsteigen() }); }

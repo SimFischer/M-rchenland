@@ -5,7 +5,7 @@ import { codeErzeugen, codeLesen } from './code';
 export interface StationInfo { id: string; nummer: number; an: boolean; gebaut: boolean; titel: string; maerchen: string; thema: string }
 export const STATIONEN: StationInfo[] = reihenfolge.stationen;
 export const VERTIEFUNGEN: boolean = reihenfolge.vertiefungen;
-export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string; pferd?: string; sattel?: string; zaum?: string }
+export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string; licht?: string; pferd?: string; sattel?: string; zaum?: string }
 export interface Stand { figur: Aussehen; fertig: string[]; teil: Record<string, number>; stelle: Record<string, number>; sterne: string[]; seiten: number[]; kammern: number; ueben: Record<string, number>; gesehen: string[] }
 export interface Einstellungen { ruhig: boolean; knueppel: boolean; bildrate: boolean; qualitaet: 'auto' | 'niedrig' | 'mittel' | 'hoch' }
 export const PLAETZE = [{ zeichen: '👑', name: 'Krone' }, { zeichen: '🐸', name: 'Frosch' }, { zeichen: '⭐', name: 'Stern' }];

@@ -1,0 +1,158 @@
+# Die Waldsuche: Der Fluch hat sieben Dinge aus ihren Märchen gerissen. Das Kind findet sie in beiden Waldteilen
+# und ordnet sie bei der Fee dem richtigen Märchen zu. Belohnung: die Glühwürmchenlaterne und eine goldene Seite.
+# seite: Nummer der goldenen Seite, steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird.
+# dinge > gegend/x/z: Fundort in der 3D-Welt. fund: Text beim Aufheben. wo: Hinweis der Fee, wenn das Ding noch fehlt.
+# dinge > text: Rätseltext. nochmal: zweiter Rätseltext, der nur kommt, wenn der erste falsch gelöst wurde.
+# Die Begründungen unter „falsch“ müssen zu beiden Rätseltexten passen.
+seite: 12
+wer: Waldfee
+knopf: "🧚 Mit der Waldfee sprechen"
+aufheben: "✨ Fundstück ansehen"
+einstecken: "Einstecken"
+gefunden: "Du hast {n} von 7 verlorenen Dingen gefunden."
+gefundenErstes: "Irgendwo im Tiefen Wald vermisst jemand dieses Ding. Folge den leuchtenden Pilzen!"
+gefundenAlle: "Das war das letzte Ding! Bring alle sieben zur Waldfee auf der Lichtung im Tiefen Wald."
+gruss:
+  - "Willkommen auf der Feenlichtung! Hierher findet nur, wer die Augen offen hält."
+  - "Der Fluch hat sieben Dinge aus ihren Märchen gerissen. Sie liegen verstreut im Tiefen Wald und im Abendwald am Knusperhaus."
+  - "Bring sie mir, dann schicken wir sie zurück. Achte auf das goldene Glitzern!"
+zwischenstand: "Du hast {n} von 7 Dingen gefunden. Hier ist ein Hinweis: {wo}"
+alleDa:
+  - "Du hast alle sieben gefunden! Nun müssen sie in ihre Märchen zurück."
+  - "Jedes Ding erzählt dir etwas. Höre genau hin, denn manche Märchen ähneln sich."
+flach:   # ohne 3D-Welt: Die Dinge sind schon da.
+  - "Willkommen auf der Feenlichtung! Der Fluch hat sieben Dinge aus ihren Märchen gerissen."
+  - "Ich habe sie alle wiedergefunden. Hilf mir, sie zurückzuschicken! Manche Märchen ähneln sich, also höre genau hin."
+grau: "Ohne Farben tanzen die Feen nicht. Rette zuerst den Waldweg."
+auftrag: "In welches Märchen gehört dieses Ding?"
+stand: "Ding {n} von 7"
+standNochmal: "Noch ein Hinweis zu diesem Ding"
+hilfe:
+  - "{tipp}"
+  - "Suche das Merkmal, das nur in einem einzigen Märchen vorkommt. Beispiel: Ein sprechender Frosch und eine goldene Kugel gehören zum Froschkönig."
+  - "Richtig ist „{richtig}“. {lob}"
+dinge:
+  - id: spule
+    name: Die Spule
+    zeichen: "🧵"
+    gegend: wald
+    x: -14.4
+    z: 11.6
+    fund: "Eine alte Spule, nass bis auf den letzten Faden. Sie sieht aus, als wäre sie in einen Brunnen gefallen."
+    wo: "Etwas Nasses liegt in der Nähe des Baches."
+    text: "Ein fleißiges Mädchen ließ mich in den Brunnen fallen und sprang mir nach. Unten lag eine grüne Wiese. Wenn dort die Betten geschüttelt wurden, schneite es auf der Welt."
+    nochmal: "Als das fleißige Mädchen heimkehrte, regnete es am Tor Gold. Auf die faule Schwester regnete später nur Pech."
+    tipp: "Wer schüttelt im Märchen die Betten aus und belohnt fleißige Menschen?"
+    richtig: Frau Holle
+    falsch:
+      - { form: Dornröschen, grund: "Dornröschen sticht sich an einer Spindel und schläft hundert Jahre. Niemand springt dort in einen Brunnen oder wird für Fleiß belohnt." }
+      - { form: Rumpelstilzchen, grund: "In „Rumpelstilzchen“ wird zwar gesponnen, aber Stroh zu Gold. Ein Brunnen und zwei ungleiche Schwestern kommen nicht vor." }
+      - { form: Der Froschkönig, grund: "Dort fällt eine goldene Kugel in den Brunnen. Fleiß und Faulheit spielen keine Rolle." }
+    lob: "Bei Frau Holle wird Fleiß mit Gold belohnt und Faulheit mit Pech bestraft."
+  - id: apfel
+    name: Der Apfel
+    zeichen: "🍎"
+    gegend: wald
+    x: 21.4
+    z: -9.6
+    fund: "Ein Apfel, auf einer Seite weiß, auf der anderen rot. Etwas sagt dir, dass du lieber nicht hineinbeißen solltest."
+    wo: "Etwas Rot-Weißes liegt hinter Großmutters Haus."
+    text: "Eine Königin hat mich hergestellt. Nur meine rote Hälfte war vergiftet. In die weiße biss sie selbst, damit niemand Verdacht schöpfte."
+    nochmal: "Vor mir versuchte es die Königin schon mit einem Schnürriemen und einem Kamm. Zweimal kamen die Retter gerade noch rechtzeitig aus dem Bergwerk heim."
+    tipp: "Welche Königin will unbedingt die Schönste sein?"
+    richtig: Schneewittchen
+    falsch:
+      - { form: Frau Holle, grund: "Auch bei Frau Holle gibt es Äpfel. Sie sind aber reif und gesund, und eine böse Königin kommt nicht vor." }
+      - { form: Der goldene Vogel, grund: "Dort stiehlt ein Vogel goldene Äpfel. Eine Königin mit Gift gibt es darin nicht." }
+      - { form: Hänsel und Gretel, grund: "Dort lockt eine Hexe die Kinder mit Lebkuchen an. Eine Königin kommt nicht vor." }
+    lob: "Schneewittchens Stiefmutter verkleidet sich dreimal, um das Mädchen zu überlisten."
+  - id: feder
+    name: Die goldene Feder
+    zeichen: "🪶"
+    gegend: wald
+    x: -14.8
+    z: -20.2
+    fund: "Eine Feder aus reinem Gold. Sie klebt ein bisschen an deinen Fingern. Merkwürdig!"
+    wo: "Etwas Goldenes liegt dort, wo der Wald am hellsten ist."
+    text: "Drei Schwestern wollten mich ausrupfen und blieben an meinem Vogel kleben. Wer ihnen helfen wollte, blieb auch hängen. So zog ein junger Mann eine ganze Menschenkette hinter sich her."
+    nochmal: "Eine Königstochter war so ernst, dass niemand sie zum Lachen bringen konnte. Dann stolperten sieben Leute hintereinander an ihr vorbei. Da lachte sie laut los."
+    tipp: "Bei welchem Vogel bleiben alle hängen, die ihn anfassen?"
+    richtig: Die goldene Gans
+    falsch:
+      - { form: Der goldene Vogel, grund: "Auch dort gibt es eine goldene Feder. Aber niemand bleibt an dem Vogel kleben, und niemand soll zum Lachen gebracht werden." }
+      - { form: Frau Holle, grund: "Dort fliegen weiße Federn aus den Betten und werden zu Schnee. Von einer lustigen Menschenkette wird nichts erzählt." }
+      - { form: Der Zaunkönig, grund: "Dort versteckt sich ein kleiner Vogel im Gefieder des Adlers. Menschen kommen in diesem Märchen nicht vor." }
+    lob: "An der goldenen Gans hingen am Ende sieben Leute. Darüber lachte sogar die ernste Königstochter."
+  - id: schuh
+    name: Der goldene Schuh
+    zeichen: "👠"
+    gegend: wald
+    x: 5.6
+    z: 27.4
+    fund: "Ein kleiner goldener Schuh. An der Sohle klebt noch ein Rest Pech."
+    wo: "Etwas zum Anziehen liegt ganz nah bei mir, hinter den Pilzhäusern."
+    text: "Ich blieb auf einer Treppe kleben, die jemand mit Pech bestrichen hatte. Am nächsten Tag wollten mich zwei Schwestern anziehen. Aber ich passte nur einer dritten."
+    nochmal: "Meine Besitzerin musste Linsen aus der Asche lesen. Zum Glück halfen ihr zwei Täubchen und viele andere Vögel."
+    tipp: "Welche Figur trägt die Asche schon im Namen?"
+    richtig: Aschenputtel
+    falsch:
+      - { form: Die zertanzten Schuhe, grund: "Dort sind jeden Morgen zwölf Paar Schuhe durchgetanzt. Niemand muss dort in der Asche arbeiten oder einen Schuh anprobieren." }
+      - { form: Der gestiefelte Kater, grund: "Der Kater trägt seine eigenen Stiefel und hilft damit einem Müllerssohn. Eine Schuhprobe und Täubchen gibt es nicht." }
+      - { form: Die Wichtelmänner, grund: "Dort nähen zwei kleine Männer nachts Schuhe für einen armen Schuster. Schwestern kommen darin nicht vor." }
+    lob: "Der Königssohn ließ die Treppe mit Pech bestreichen, damit Aschenputtel ihm nicht wieder entwischte."
+  - id: taler
+    name: Die Taler
+    zeichen: "🪙"
+    gegend: knusperwald
+    x: -8.4
+    z: 20.8
+    fund: "Blanke Taler liegen im Moos. Sie sind noch warm, als wären sie eben erst vom Himmel gefallen."
+    wo: "Etwas Rundes glänzt neben dem Haus des Holzhackers."
+    text: "Ein Mädchen hatte alles verschenkt, sogar sein Hemd. Es stand allein im dunklen Wald und blickte zum Himmel. Genau da begann ich zu fallen."
+    nochmal: "Zuerst gab das Mädchen sein Brot her, dann die Mütze, dann das Kleid. Als es gar nichts mehr hatte, wurde es reich belohnt."
+    tipp: "Was funkelt nachts am Himmel, und was könnte daraus werden?"
+    richtig: Die Sterntaler
+    falsch:
+      - { form: Hans im Glück, grund: "Auch Hans hat am Ende nichts mehr. Er verschenkt aber nichts, sondern tauscht, und reich wird er nicht." }
+      - { form: Rumpelstilzchen, grund: "Dort entsteht Gold beim Spinnen. Verschenkt wird nichts, denn das Männchen verlangt immer einen Lohn." }
+      - { form: Die drei Männlein im Walde, grund: "Dort teilt ein Mädchen sein Brot, behält aber sein Kleid. Das Gold fällt ihm später aus dem Mund." }
+    lob: "Die Sterne fallen als Taler vom Himmel, weil das Mädchen alles mit anderen geteilt hat."
+  - id: topf
+    name: Das Töpfchen
+    zeichen: "🍲"
+    gegend: knusperwald
+    x: 20.6
+    z: 10.6
+    fund: "Ein leeres Töpfchen steht im Gras. Am Rand klebt noch etwas süße Hirse."
+    wo: "Etwas zum Kochen steht am Ufer des Teiches."
+    text: "Wer das richtige Wort kannte, dem kochte ich sein Essen. Doch einmal wusste jemand nicht, wie man mich wieder anhält. Da musste sich eine ganze Stadt durch die Straßen essen."
+    nochmal: "Eine alte Frau schenkte mich im Wald einem armen Mädchen. Von da an musste es nie wieder hungern, denn ich kochte ganz von allein."
+    tipp: "Was kocht man aus Hirse, wenn es süß schmecken soll?"
+    richtig: Der süße Brei
+    falsch:
+      - { form: Tischlein deck dich, grund: "Dort deckt sich ein Tisch auf Befehl von selbst. Er gehört einem Tischler und kocht nicht." }
+      - { form: Hänsel und Gretel, grund: "Dort haben die Kinder auch Hunger. Satt werden sie aber an einem Haus aus Brot und Kuchen." }
+      - { form: Frau Holle, grund: "Dort ruft das Brot im Backofen um Hilfe. Ein Topf, der von selbst kocht, kommt nicht vor." }
+    lob: "Das Töpfchen kochte so lange süßen Brei, bis das Mädchen das richtige Wort sagte."
+  - id: nuss
+    name: Die Nussschale
+    zeichen: "🌰"
+    gegend: knusperwald
+    x: -2.1
+    z: -17.5
+    fund: "Eine Nussschale mit drei winzig gefalteten Kleidern. Eins ist golden, eins silbern, und eins glitzert wie der Nachthimmel."
+    wo: "Etwas Winziges liegt nicht auf, sondern in einem Baum. Er steht hinter den drei Baumstümpfen."
+    text: "In mir steckten drei Kleider: eins wie die Sonne, eins wie der Mond, eins wie die Sterne. Die Königstochter, die mich trug, versteckte sich unter einem Mantel. Er war aus tausend Stücken Pelz genäht."
+    nochmal: "Die Königstochter schlief in einem hohlen Baum und arbeitete dann in der Schlossküche. Ihr Gesicht war voller Ruß, darum erkannte sie niemand. Man nannte sie nach ihrem Mantel."
+    tipp: "Der Name klingt nach etwas Rauem, das aus allerlei Stücken besteht."
+    richtig: Allerleirauh
+    falsch:
+      - { form: Aschenputtel, grund: "Auch Aschenputtel arbeitet in der Küche und bekommt prächtige Kleider. Einen Pelzmantel trägt es aber nie, und eine Königstochter ist es auch nicht." }
+      - { form: Die Sterntaler, grund: "Dort verschenkt ein armes Mädchen seine Kleider. Eine Königstochter mit einem Mantel kommt nicht vor." }
+      - { form: Schneewittchen, grund: "Schneewittchen ist auch eine Königstochter. Es versteckt sich aber bei den sieben Zwergen und trägt keinen Pelzmantel." }
+    lob: "„Allerleirauh“ bedeutet so viel wie „vielerlei Pelz“. Der Name beschreibt den Mantel."
+goldseite:
+  titel: "Kleine Dinge, große Wirkung"
+  text: "Im Märchen verändert oft ein einziges Ding ein ganzes Leben: ein Schuh, ein Apfel, ein Taler. Gib auch in deinem eigenen Märchen einem Gegenstand eine wichtige Aufgabe."
+dank: "Alle sieben sind wieder zu Hause! Die Glühwürmchen wollen dich von nun an begleiten."
+nochmalFrage: "Alle Dinge sind wieder in ihren Märchen. Möchtest du die Rätsel noch einmal lösen?"

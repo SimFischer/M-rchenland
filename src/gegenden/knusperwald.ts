@@ -9,7 +9,10 @@ import { Gegend } from '../welt/gegend';
 import { KNUSPERWEG, KW, knusperGelaende, knusperHoehe, knusperwaldBauen, type Knusperwald } from '../welt/knusperwald';
 import { u } from '../welt/material';
 import { ente } from '../welt/waldfiguren';
-import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
+import { TIERMAERCHEN } from '../begegnungen/tiermaerchen';
+import { fundstuecke } from './waldfunde';
+import { waldtiere } from './waldtiere';
+import { baumZiel, igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
 
 async function bauen() {
   const t = await knusperwaldBauen(import.meta.env.BASE_URL), g = new Gegend('knusperwald'), p = g.physik, b = knusperGelaende(); g.gruppe = t.gruppe; g.hoehe = knusperHoehe; g.weg = KNUSPERWEG; g.gruppe.userData.wald = t; const h = knusperHoehe;
@@ -32,6 +35,9 @@ function beleben(g: Gegend, l: Leitung) {
   const zu = l.entdeckung(() => E.knuspertuer); ziel('hexenhaus', KW.haus.x, KW.haus.y + 2.5, () => bunt() ? '🚪 Ins Knusperhaus gehen' : '🚪 An der Schokoladentür lauschen', 2.2, 1.1, 1.1, () => bunt() ? l.reisen('hexenhaus', 'tuer') : zu());
   for (const [id, o, text, r, y, n] of [['knusperschild', KW.schild, '🪧 Wegweiser lesen', 1, 1.5, 2.4], ['feuerstelle', KW.feuer, '🔥 Feuerstelle untersuchen', 1, .3, 2.6], ['holzhaus', new THREE.Vector2(KW.heim.x + 2.2, KW.heim.y - 1.6), '🏡 Ans Fenster klopfen', 1.6, 1.2, 2.6], ['lutscher', new THREE.Vector2(KW.haus.x + 4.6, KW.haus.y + 3), '🍭 Lutscherbeet ansehen', 1.2, 1.4, 3.8], ['zaun', new THREE.Vector2(KW.haus.x - 4, KW.haus.y + 4.8), '🍪 Lebkuchenzaun ansehen', 1.3, .7, 2.4], ['stuempfe', KW.stuempfe, '🪵 Baumstümpfe ansehen', 1.2, .7, 2.8]] as [string, THREE.Vector2, string, number, number, number][]) ziel(id, o.x, o.y, text, n, r, y, l.entdeckung(() => E[id]));
   // Die weiße Ente zieht ihre Kreise auf dem Teich.
-  const q = g.figur(ente(), KW.teich.x, KW.teich.y, 0, knusperHoehe(KW.teich.x + 2.7, KW.teich.y) - .16, false), y = q.position.y; let a = 0; g.proBild.push(dt => { if (l.beschaeftigt()) return; a += dt * .22; q.position.set(KW.teich.x + Math.cos(a) * 1.3, y, KW.teich.y + Math.sin(a) * 1.1); q.rotation.y = -a; }); const schnabel = new THREE.Vector3(), ruft = l.entdeckung(() => bunt() ? E.enteFertig : E.ente); g.ziele.push({ id: 'ente', text: '🦆 Mit der Ente sprechen', radius: 1.3, naehe: 4.4, pos: () => schnabel.copy(q.position).setY(y + .6), aktiv: () => !l.beschaeftigt(), aktion: ruft }); void kw; g.physik.fertig();
+  const q = g.figur(ente(), KW.teich.x, KW.teich.y, 0, knusperHoehe(KW.teich.x + 2.7, KW.teich.y) - .16, false), y = q.position.y; let a = 0; g.proBild.push(dt => { if (l.beschaeftigt()) return; a += dt * .22; q.position.set(KW.teich.x + Math.cos(a) * 1.3, y, KW.teich.y + Math.sin(a) * 1.1); q.rotation.y = -a; }); const schnabel = new THREE.Vector3(), ruft = l.entdeckung(() => E.ente), sicht = async (panel: boolean) => { w.steuerbar = false; w.halt(); w.versatzZiel = panel ? .47 : 0; const s = q.position; q.rotation.y = -2.3; await w.kameraFahrt(new THREE.Vector3(s.x - 2.9, y + 1.5, s.z - 1.6), new THREE.Vector3(s.x, y + .5, s.z), 1.1); }; g.ziele.push({ id: 'ente', text: TIERMAERCHEN.ente.knopf, radius: 1.3, naehe: 4.4, pos: () => schnabel.copy(q.position).setY(y + .6), aktiv: () => !l.beschaeftigt(), aktion: () => bunt() ? l.erleben(() => l.tier('ente', { sicht, freut: () => { q.jubel = 1.5; w.funkeln(schnabel.clone(), 24, 1.6); } })) : ruft() });
+  // Der hohle Baum, der alte Baum, Waldtiere und die verlorenen Dinge
+  ziel('hohlbaum', KW.hohl.x + .55, KW.hohl.y - .3, '🌳 Im hohlen Baum umsehen', 1.5, .7, 1.3, l.entdeckung(() => E.hohlbaum)); baumZiel(g, l, 'nachtbaum', KW.nachtbaum, .55, () => E.nachtbaum);
+  waldtiere(g, l, [[-12, 9], [-5, 10], [5, 11], [13, 5], [-4, -12]], bunt); g.proBild.push(() => kw.zauber(bunt())); fundstuecke(g, l); g.physik.fertig();
 }
 export const knusperwald: Bauplan = { bauen, beleben };
