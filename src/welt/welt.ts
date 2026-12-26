@@ -25,7 +25,7 @@ export class Welt {
   private versatz = 0; versatzZiel = 0; private sicht = innerWidth;
   /** Linker Rand der Fläche, die das Bild rechts verdeckt. Dahinter wird nichts gezeichnet. */
   verdecktAb: () => number = () => innerWidth; private anker = new Map<HTMLElement, () => THREE.Vector3 | null>();
-  knueppel = { x: 0, y: 0 }; private stufe = 3; private messZeit = 0; private bilder = 0; private ruhigBis = 4; private wechsel = 0;
+  knueppel = { x: 0, y: 0 }; /** Rechter Joystick: dreht die Kamera. */ umsehen = { x: 0, y: 0 }; private umgesehen = 0; private stufe = 3; private messZeit = 0; private bilder = 0; private ruhigBis = 4; private wechsel = 0;
   private marke: THREE.Mesh; private faden: THREE.Points; private funken: THREE.Points; private funkenDaten: { v: THREE.Vector3; l: number }[] = []; private funkenN = 0;
   private uhr = new THREE.Timer(); sonne = new THREE.DirectionalLight('#ffd9a0', 2.9); private himmelslicht = new THREE.HemisphereLight('#dbe8ff', '#c4a66c', 2.15); naechstes: Ziel | null = null; beiNaehe: (z: Ziel | null) => void = () => {};
 
@@ -89,7 +89,7 @@ export class Welt {
   halt() { this.laufWeg = []; this.suche = null; this.marke.visible = false; this.spieler.tempo = 0; }
 
   private laufen(dt: number) {
-    const s = this.spieler, p = s.position, g = this.gegend; if (!this.darf) return; let rx = 0, rz = 0, rollt = false; const reitet = this.reiten.sitzt, k = this.knueppel, knueppel = Math.hypot(k.x, k.y) > .15;
+    const s = this.spieler, p = s.position, g = this.gegend; const u = this.umsehen; this.umgesehen -= dt; if (this.steuerbar && Math.hypot(u.x, u.y) > .12) { this.winkel -= u.x * 2.3 * dt; this.neigung = THREE.MathUtils.clamp(this.neigung + u.y * .9 * dt, .1, .95); this.umgesehen = 1.5; } if (!this.darf) return; let rx = 0, rz = 0, rollt = false; const reitet = this.reiten.sitzt, k = this.knueppel, knueppel = Math.hypot(k.x, k.y) > .15;
     if (this.suche) this.weitersuchen(); if (knueppel) { if (this.unterwegs) this.halt(); this.wartendesZiel = null; const c = Math.cos(this.winkel), n = Math.sin(this.winkel); rx = k.x * c + k.y * n; rz = -k.x * n + k.y * c; }
     else if (this.reiten.sitzt && !this.unterwegs && this.reiten.rollt) { rollt = true; rx = Math.sin(s.rotation.y); rz = Math.cos(s.rotation.y); }
     else while (this.laufWeg.length) {
@@ -103,7 +103,7 @@ export class Welt {
     // Kein Vorankommen: höchstens dreimal neu suchen, dann stehen bleiben statt gegen die Wand zu laufen.
     if (weit > .001 && Math.hypot(p.x - ax, p.z - az) < weit * .25) { if (rollt) this.reiten.anhalten(); this.stecken += dt; if (this.stecken > .35 && this.laufWeg.length) { const z = this.laufWeg[this.laufWeg.length - 1], w = this.wartendesZiel; if (this.versuche > 2) this.halt(); else { const n = this.versuche + 1; this.geheZu(z.x, z.z, z.y); this.wartendesZiel = w; this.versuche = n; } } else if (this.stecken > .35) s.tempo = 0; } else this.stecken = 0;
     const ziel = Math.atan2(rx, rz); let d = ziel - s.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); s.rotation.y += d * Math.min(1, dt * (reitet ? 6 : 9));
-    let kd = ziel + Math.PI - this.winkel; kd = Math.atan2(Math.sin(kd), Math.cos(kd)); if (Math.abs(kd) < 2.3) this.winkel += kd * dt * .75;
+    let kd = ziel + Math.PI - this.winkel; kd = Math.atan2(Math.sin(kd), Math.cos(kd)); if (Math.abs(kd) < 2.3 && this.umgesehen <= 0) this.winkel += kd * dt * .75;
   }
   private kameraFolgeziel(aus: THREE.Vector3) { const p = this.spieler.position, g = this.gegend, r = g.kamera.abstand * (1 + this.reiten.hoch * .3), h = Math.cos(this.neigung) * r; aus.set(p.x + Math.sin(this.winkel) * h, p.y + 1.5 + this.reiten.hoch * .8 + Math.sin(this.neigung) * r, p.z + Math.cos(this.winkel) * h); if (!g.innen) aus.y = Math.max(aus.y, g.hoehe(aus.x, aus.z) + .7);
     else { // Ist hinter der Figur eine Wand, steigt die Kamera, statt ihr in den Nacken zu rücken.

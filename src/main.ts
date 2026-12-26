@@ -18,19 +18,27 @@ import { u } from './welt/material';
 import { physikLaden } from './welt/physik';
 import { Welt } from './welt/welt';
 
-const ohne3D = new URLSearchParams(location.search).has('flach'), leinwand = document.getElementById('bild') as HTMLCanvasElement; let welt: Welt | null = null, flach: Flach | undefined, tauben: Tauben, beschaeftigt = false, leiste: HTMLElement, nah: HTMLElement | null = null, bildrate: HTMLElement | null = null, stick: HTMLElement | null = null;
+const ohne3D = new URLSearchParams(location.search).has('flach'), leinwand = document.getElementById('bild') as HTMLCanvasElement; let welt: Welt | null = null, flach: Flach | undefined, tauben: Tauben, beschaeftigt = false, leiste: HTMLElement, nah: HTMLElement | null = null, bildrate: HTMLElement | null = null, sticks: HTMLElement[] = [];
+/** Ein Joystick für den Daumen. Schreibt seine Auslenkung (-1 bis 1) nach wert. */
+function joystick(seite: string, name: string, wert: { x: number; y: number }) {
+  const s = el('div', `stick ${seite}`, `<i></i><small>${name}</small>`, wurzel), i = s.firstElementChild as HTMLElement; let id = -1; s.setAttribute('aria-hidden', 'true');
+  const b = (e: PointerEvent) => { const r = s.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.max(1, Math.hypot(x, y)); x /= l; y /= l; wert.x = x; wert.y = y; i.style.transform = `translate(${x * 46}px,${y * 46}px)`; };
+  const aus = (e: PointerEvent) => { if (e.pointerId !== id) return; id = -1; wert.x = wert.y = 0; i.style.transform = ''; };
+  s.addEventListener('pointerdown', e => { if (id !== -1) return; id = e.pointerId; s.setPointerCapture(id); b(e); }); s.addEventListener('pointermove', e => { if (e.pointerId === id) b(e); });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) s.addEventListener(n, aus); return s;
+}
 el('div', 'drehen', 'Drehe dein iPad ins Querformat.<br>Dann passt das ganze Märchenland aufs Bild.', wurzel); const laden = el('div', 'laden', 'Das Märchenbuch wird<br>aus dem Regal geholt …', wurzel);
 
 function anwenden() {
   document.body.classList.toggle('ruhig', einstellungen.ruhig); welt?.qualitaet(einstellungen.qualitaet); if (!einstellungen.bildrate) { bildrate?.remove(); bildrate = null; } else bildrate ??= el('div', 'fps', '', wurzel);
-  if (!einstellungen.knueppel) { stick?.remove(); stick = null; } else if (!stick && welt) { stick = el('div', 'stick', '<i></i>', wurzel); const i = stick.firstElementChild as HTMLElement; let id = -1; const b = (e: PointerEvent) => { const r = stick!.getBoundingClientRect(); let x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1; const l = Math.max(1, Math.hypot(x, y)); x /= l; y /= l; welt!.knueppel.x = x; welt!.knueppel.y = y; i.style.transform = `translate(${x * 42}px,${y * 42}px)`; }; stick.addEventListener('pointerdown', e => { id = e.pointerId; stick!.setPointerCapture(id); b(e); }); stick.addEventListener('pointermove', e => { if (e.pointerId === id) b(e); }); const aus = () => { id = -1; welt!.knueppel.x = welt!.knueppel.y = 0; i.style.transform = ''; }; stick.addEventListener('pointerup', aus); stick.addEventListener('pointercancel', aus); }
+  if (!einstellungen.knueppel) { sticks.forEach(s => s.remove()); sticks = []; } else if (!sticks.length && welt) sticks = [joystick('links', 'Laufen', welt.knueppel), joystick('rechts', 'Umsehen', welt.umsehen)];
 }
 setInterval(() => { if (bildrate && welt) { const i = welt.info(); bildrate.textContent = `${i.fps} Bilder/s · Stufe ${i.stufe} · ${i.aufrufe} Aufrufe · ${Math.round(i.dreiecke / 1000)}k Dreiecke`; } }, 500);
 
 /** Führt ein Erlebnis aus. Währenddessen kann man nicht laufen, aber jederzeit eine Pause machen. */
 async function erleben(f: () => Promise<void>, danach: () => void) {
-  if (beschaeftigt) return; beschaeftigt = true; neuerAblauf(); nah && weg(nah); nah = null; leiste.replaceChildren(); knopf('⏸', 'rund', () => { allesAbbrechen(); }, leiste).setAttribute('aria-label', 'Pause, zurück in die Welt'); stick && (stick.style.display = 'none');
-  try { await f(); } catch (e) { if (!(e instanceof Abbruch)) throw e; } finally { neuerAblauf(); setzeBeimSprechen(() => {}); document.querySelectorAll('.aufgabe,.blase').forEach(x => x.remove()); danach(); beschaeftigt = false; leisteBauen(); stick && (stick.style.display = ''); if (welt) welt.naechstes = null; }
+  if (beschaeftigt) return; beschaeftigt = true; neuerAblauf(); nah && weg(nah); nah = null; leiste.replaceChildren(); knopf('⏸', 'rund', () => { allesAbbrechen(); }, leiste).setAttribute('aria-label', 'Pause, zurück in die Welt'); sticks.forEach(s => (s.style.display = 'none')); if (welt) welt.knueppel.x = welt.knueppel.y = welt.umsehen.x = welt.umsehen.y = 0;
+  try { await f(); } catch (e) { if (!(e instanceof Abbruch)) throw e; } finally { neuerAblauf(); setzeBeimSprechen(() => {}); document.querySelectorAll('.aufgabe,.blase').forEach(x => x.remove()); danach(); beschaeftigt = false; leisteBauen(); sticks.forEach(s => (s.style.display = '')); if (welt) welt.naechstes = null; }
 }
 function leisteBauen() { leiste.replaceChildren(); const b = knopf('📖', 'rund', () => menue(), leiste); b.setAttribute('aria-label', 'Buch öffnen'); b.dataset.buch = ''; const w = welt, r = w?.reiten; if (r?.da && w!.gegend && !w!.gegend.innen) { const p = knopf(r.sitzt ? '👣' : pferdZeichen(), 'rund', () => { if (!beschaeftigt && !wechselt) r.knopf(); }, leiste); p.setAttribute('aria-label', r.sitzt ? 'Absteigen' : 'Reittier rufen'); p.dataset.pferd = r.sitzt ? 'ab' : 'auf'; } }
 /** Stellt das Pferd bereit, sobald es freigeschaltet ist. */
