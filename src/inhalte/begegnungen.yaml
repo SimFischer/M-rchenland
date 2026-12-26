@@ -9,14 +9,29 @@ igel:
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
   brunnenFertig:
     - "Prima gemacht! Sieh dir an, wie bunt es ist."
-    - "Auf der Wiese steht jetzt ein Pferd für dich. Tippe es an, dann steigst du auf. Mit dem Knopf 🐴 oben rufst du es zu dir."
-    - "Hinter der Brücke steht eine Mühle. Dort gurren Aschenputtels Tauben. Sie haben etwas für dich."
+    - "Auf der Wiese steht ein Pferd, das niemandem vertraut. Sprich mit ihm! Vielleicht werdet ihr Freunde."
+    - "Hinter der Brücke steht eine Mühle. Dort gibt es viel zu entdecken. Auch andere Tiere im Tal kennen Märchen. Wer sie findet, wird belohnt."
   muehle:
-    - "Ick bün all hier! Die Tauben sitzen vor der Mühle."
-    - "Bei ihnen kannst du eine goldene Buchseite gewinnen. Das ist freiwillig."
+    - "Ick bün all hier! Neben dem Weg sitzen Aschenputtels Tauben. Bei ihnen kannst du eine goldene Buchseite gewinnen."
+    - "Und die Tür der Mühle steht offen! Geh hinein. Drinnen sucht jemand seine Stiefel."
   tor:
+    - "Ick bün all hier! Hinter diesem Tor liegt der Ziegenhof."
+    - "Dort hat der Fluch ein ganzes Märchen durcheinandergeworfen. Die Geißenmutter wartet schon auf dich."
+  torFertig:
+    - "Ick bün all hier! Den Ziegenhof hast du schon gerettet."
+    - "Geh ruhig noch einmal hindurch. Die Geißlein toben dort auf der Wiese."
+  hof:
+    - "Ick bün all hier! Schneller als du, wie immer."
+    - "Sieben Geißlein haben sich hier versteckt. Geh zur Geißenmutter, sie steht mitten auf dem Hof."
+  hofFertig:
+    - "Prima gemacht! Schau, wie die Geißlein toben."
+    - "Im Geißenhaus steht ein berühmter Uhrenkasten. Klopf doch einmal an die Tür."
+  wald:
+    - "Ick bün all hier! Dieses Tor führt in den Tiefen Wald."
+    - "Es öffnet sich noch nicht. Rette zuerst den Ziegenhof."
+  waldFertig:
     - "Ick bün all hier! Aber weiter geht es heute nicht."
-    - "Hinter diesem Tor liegt der Ziegenhof. Er wird gerade noch gemalt."
+    - "Hinter diesem Tor liegt der Tiefe Wald. Er wird gerade noch gemalt."
     - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
@@ -26,44 +41,49 @@ igel:
   hase:
     - "Da rennt der Hase! Er will mich immer noch einholen. Der Arme."
 
+# Ruf aus der Mühle, wenn man sich der Tür nähert
+muehlenruf: "Miau! Wo sind nur meine Stiefel?"
+# Nur auf der gemalten 2D-Karte, solange der Brunnen nicht gerettet ist
+tiereGrau: "Alles ist so grau. Rette erst den Brunnen, dann fällt mir mein Märchen wieder ein."
+
 tauben:
   seite: 1   # Nummer der goldenen Seite (1 bis 12), steckt im Speichercode
   vorher:
     - "Gurr! Komm wieder, wenn der Brunnen gerettet ist. Dann haben wir Farbe und Futter für dich."
   einleitung:
     - "Gurr, gurr! Wir sind Aschenputtels Tauben. Wir sortieren alles, auch Verben."
-    - "Verben, die ihren Vokal verändern, kommen ins Töpfchen. Verben mit -te kommen ins Kröpfchen. Hilfst du uns?"
-  auftrag: "Töpfchen oder Kröpfchen?"
+    - "Ändert ein Verb im Präteritum seinen Stammvokal, kommt es ins Töpfchen. Behält es ihn, kommt es ins Kröpfchen. Hilfst du uns?"
+  auftrag: "Bilde im Kopf das Präteritum. Töpfchen oder Kröpfchen?"
   eimer:
-    vokal: "Töpfchen: verändert den Vokal"
-    te: "Kröpfchen: bekommt nur -te"
+    vokal: "Töpfchen: ändert den Stammvokal"
+    te: "Kröpfchen: behält den Stammvokal"
   hilfe:
-    - "Sprich dir beide Formen leise vor. Klingt der Vokal gleich oder anders?"
-    - "rufen → rief: Der Vokal ist anders. machen → machte: Der Vokal ist gleich."
-    - "„{verb}“ gehört hierher: {eimer}."
+    - "Bilde einen Satz mit „Gestern“. Klingt der Stammvokal gleich oder anders?"
+    - "rufen → rief: Der Stammvokal ist anders. machen → machte: Der Stammvokal ist gleich."
+    - "Das Präteritum von „{verb}“ heißt „{form}“. Es gehört hierher: {eimer}."
   verben:
     - [finden, fand, vokal, "Aus i wird a."]
-    - [tanzen, tanzte, te, "Das a bleibt. Nur -te kommt dazu."]
+    - [tanzen, tanzte, te, "Das a bleibt in beiden Formen gleich."]
     - [schlafen, schlief, vokal, "Aus a wird ie."]
-    - [weinen, weinte, te, "Das ei bleibt. Nur -te kommt dazu."]
+    - [weinen, weinte, te, "Das ei bleibt in beiden Formen gleich."]
     - [helfen, half, vokal, "Aus e wird a."]
-    - [fragen, fragte, te, "Das a bleibt. Nur -te kommt dazu."]
+    - [fragen, fragte, te, "Das a bleibt in beiden Formen gleich."]
   raetselAngebot: "Gurr! Und nun ein Rätsel für eine goldene Buchseite. Möchtest du?"
   raetsel:
-    frage: "Ich verändere meinen Vokal und bekomme trotzdem -te. Welches Verb bin ich?"
-    richtig: "bringen → brachte"
+    frage: "Im Präteritum ändere ich meinen Stammvokal und bekomme trotzdem die Endung -te. Welches Verb bin ich?"
+    richtig: "bringen"
     falsch:
-      - { form: "singen → sang", grund: "„sang“ verändert den Vokal, hat aber kein -te." }
-      - { form: "lachen → lachte", grund: "„lachte“ hat -te, aber das a bleibt gleich." }
-      - { form: "gehen → ging", grund: "„ging“ verändert den Vokal, hat aber kein -te." }
+      - { form: "singen", grund: "singen → sang: Der Stammvokal ändert sich, aber es gibt kein -te." }
+      - { form: "lachen", grund: "lachen → lachte: Es gibt ein -te, aber das a bleibt gleich." }
+      - { form: "gehen", grund: "gehen → ging: Der Stammvokal ändert sich, aber es gibt kein -te." }
     hilfe:
-      - "Prüfe zwei Dinge: Ist der Vokal neu? Steht am Ende -te?"
+      - "Bilde von jedem Verb das Präteritum. Prüfe dann zwei Dinge: Ist der Stammvokal neu? Steht am Ende -te?"
       - "Beides muss stimmen. Ein anderes Beispiel ist: denken → dachte."
-      - "Richtig ist „bringen → brachte“: Aus i wird a, und am Ende steht -te."
+      - "Richtig ist „bringen“: bringen → brachte. Aus i wird a, und am Ende steht -te."
   lob: "Gurr, richtig! Du bekommst eine goldene Buchseite."
   goldseite:
     titel: "Die Verkleidungskünstler"
-    text: "Wenige Verben verändern den Vokal und bekommen trotzdem -te: bringen → brachte, denken → dachte, kennen → kannte."
+    text: "Wenige Verben ändern den Stammvokal und bekommen trotzdem -te: bringen → brachte, denken → dachte, kennen → kannte."
   abschied: "Gurr! Bis bald. Folge dem Lichtfaden bis zum Tor."
 
 # Kleine Entdeckungen am Wegrand (Position in der Welt nur mit Vorsicht ändern)
@@ -74,11 +94,16 @@ entdeckungen:
   linde: { wer: Die alte Linde, text: "In den Zweigen liegt ein Nest. Drei Eier sind darin. Drei ist eine Märchenzahl!" }
   schafe: { wer: Schafe, text: "Mäh! Wir grasten, wir schliefen, wir blökten. Das war ein schöner Tag." }
   muehle: { wer: Mühle, text: "Die Tür ist verschlossen. Drinnen hört man leise: klipp, klapp, klipp, klapp." }
-  # Tiere auf den Talwiesen
-  esel: { wer: Esel, text: "Iah! Ein Müller starb und hinterließ drei Söhne. Der zweite Sohn bekam mich, der jüngste bekam nur den Kater." }
-  kuh: { wer: Kuh, text: "Muh! Hans gab sein Pferd her und bekam dafür mich. Dann tauschte er mich gegen ein Schwein. Er war trotzdem glücklich!" }
-  reh: { wer: Reh, text: "Ich war einmal ein Junge. Dann trank ich aus einer verzauberten Quelle und wurde ein Reh. Mein Schwesterchen blieb immer bei mir." }
-  fuchs: { wer: Fuchs, text: "Ich gab einem Königssohn guten Rat, aber er hörte nicht auf mich. Da geriet er in große Not. Am Ende half ich ihm trotzdem." }
+  # Tiere auf den Talwiesen: Ihre Märchen stehen in tiermaerchen.yaml
+  torZu: { wer: Altes Tor, text: "Knarr! Ich öffne mich erst, wenn am Brunnen die Farben zurück sind." }
+  # Auf dem Ziegenhof und im Geißenhaus
+  haustuer: { wer: Geißenhaus, text: "Hier macht niemand auf. Die Geißlein haben gelernt, vorsichtig zu sein." }
+  huhn: { wer: Huhn, text: "Gack! Ein Geißlein wollte sich bei mir verstecken. Aber es kitzelte mich so, dass ich laut gackerte." }
+  hofbrunnen: { wer: Hofbrunnen, text: "Tief unten blubbert es. Die Geißlein sagen: Das ist der Wolf, der sich ärgert." }
+  heu: { wer: Heuwagen, text: "Es duftet nach Sommer. Im Heu liegt ein roter Knopf, den ein Geißlein verloren hat." }
+  uhrenkasten: { wer: Uhrenkasten, text: "Tick, tack! In mir saß das jüngste Geißlein und hielt den Atem an. Der Wolf suchte überall, nur bei mir nicht." }
+  schuesseln: { wer: Tisch, text: "Auf mir stehen sieben Schüsseln, für jedes Geißlein eine. Die Mutter zählt sie jeden Abend zweimal." }
+  fensterbrett: { wer: Fensterbrett, text: "Siehst du den weißen Abdruck? Hier legte der Wolf seine Pfote hin. Das Mehl darauf hatte er vom Müller." }
   # In der Mühle
   mahlstein: { wer: Mahlstein, text: "Klipp, klapp! Früher trieb der Bach das Rad an, und ich mahlte das Korn. Jetzt drehe ich mich endlich wieder." }
   kornsack: { wer: Kornsack, text: "In mir steckte Korn für hundert Brote. Dann kam der Fluch, und alle vergaßen das Backen." }

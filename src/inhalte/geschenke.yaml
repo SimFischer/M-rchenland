@@ -1,26 +1,39 @@
 # Kleidertruhe der Spielfigur.
-# art: hut, kleid oder pferd. aussehen: Kennung in welt/figuren.ts (nicht ändern).
-# braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1).
+# art: hut, kleid, pferd (Reittier), sattel oder zaum (nur für Pferde). aussehen: Kennung in welt/figuren.ts (nicht ändern).
+# braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1). Mit + gelten zwei Bedingungen zugleich.
 # Nur solche Bedingungen verwenden: Sie stecken im Zauberspruch und gelten deshalb auf jedem iPad.
 frage: "Wer bist du in diesem Märchen?"
 hinweis: "Du kannst das später im Buch unter „Truhe“ ändern."
 maedchen: Mädchen
 junge: Junge
-truhe: "Zum Dank schenken dir die Märchenfiguren Kleider, Hüte und Pferde. Tippe an, was dir gefällt."
+truhe: "Zum Dank schenken dir die Märchenfiguren Kleider, Hüte und Reittiere. Tippe an, was dir gefällt."
 stuecke:
   - { id: ohne, art: hut, name: Ohne Hut, zeichen: "–", braucht: start }
   - { id: strohhut, art: hut, name: Strohhut, zeichen: "👒", braucht: start }
   - { id: diadem, art: hut, name: Goldenes Diadem, zeichen: "💎", braucht: brunnen, wie: "Rette den Brunnen." }
   - { id: krone, art: hut, name: Krone des Froschkönigs, zeichen: "👑", braucht: brunnen, wie: "Rette den Brunnen." }
   - { id: federhut, art: hut, name: Federhut, zeichen: "🪶", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: hoerner, art: hut, name: Geißleinmütze, zeichen: "🐐", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
+  - { id: glueck, art: hut, name: Glückshut, zeichen: "🍀", braucht: "seite:6", wie: "Beantworte die Fragen der Kuh." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
+  - { id: kater, art: kleid, name: Rock und Stiefel des Katers, zeichen: "👢", braucht: "seite:5", wie: "Hilf dem Kater in der Mühle." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
-  # Pferde stehen auf den Talwiesen. Aussehen (Fell, Sattel, Horn): welt/tiere.ts
-  - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: brunnen, wie: "Rette den Brunnen." }
-  - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
-  - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: ziegenhof, wie: "Rette den Ziegenhof. Dieser Ort wird noch gemalt." }
+  # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
+  - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes auf der Wiese." }
+  - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
+  - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
   - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  - { id: fuchs, art: pferd, name: Riesenfuchs, zeichen: "🦊", braucht: "seite:3", wie: "Beantworte die Fragen des Fuchses." }
+  - { id: hirsch, art: pferd, name: Hirsch, zeichen: "🦌", braucht: "seite:4", wie: "Beantworte die Fragen des Rehs." }
+  - { id: esel, art: pferd, name: Esel, zeichen: "🫏", braucht: "seite:7", wie: "Beantworte die Fragen des Esels." }
+  - { id: rot, art: sattel, name: Roter Sattel, zeichen: "🔴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
+  - { id: blau, art: sattel, name: Samtsattel des Grafen, zeichen: "🔵", braucht: "seite:2+seite:5", wie: "Gewinne das Pferd und hilf dem Kater in der Mühle." }
+  - { id: gold, art: sattel, name: Königssattel, zeichen: "🟡", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  - { id: leder, art: zaum, name: Zaumzeug aus Leder, zeichen: "🟤", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
+  - { id: gloecke, art: zaum, name: Zaumzeug mit Glöckchen, zeichen: "🔔", braucht: "seite:2+ziegenhof", wie: "Gewinne das Pferd und rette den Ziegenhof." }
+  - { id: goldzaum, art: zaum, name: Goldenes Zaumzeug, zeichen: "✨", braucht: "seite:2+seite:6", wie: "Beantworte die Fragen des Pferdes und der Kuh." }
 schenken:
   brunnen:
     titel: "Ein Geschenk vom Froschkönig"
@@ -30,4 +43,37 @@ schenken:
     titel: "Ein Geschenk der Tauben"
     text: "Gurr! Du hast unser Rätsel gelöst. Aus unseren Federn haben wir etwas für dich gemacht. Was möchtest du tragen?"
     wahl: [federhut, umhang]
-  spaeter: "Später anziehen"
+  ziegenhof:
+    titel: "Ein Geschenk der Geißenmutter"
+    text: "Mäh! Aus meiner Wolle habe ich etwas für dich gestrickt. Für ein Pferd liegt Zaumzeug mit Glöckchen in deiner Truhe. Was möchtest du tragen?"
+    wahl: [hoerner, wolle]
+  # nur3D: Dieses Geschenk erscheint nur, wenn man durch die 3D-Welt läuft.
+  pferd:
+    nur3D: true
+    titel: "Dein eigenes Pferd"
+    text: "Tippe das Pferd an, dann steigst du auf. Mit dem Knopf 🐴 oben links rufst du es zu dir. Für andere Tiere, Sättel und Zaumzeug schau in deine Truhe."
+    wahl: [braun]
+  fuchs:
+    nur3D: true
+    titel: "Ein Geschenk vom Fuchs"
+    text: "Heute Nacht bin ich gewachsen, damit ich dich tragen kann. Du findest mich ab jetzt in deiner Truhe. Möchtest du gleich auf mir reiten?"
+    wahl: [fuchs]
+  reh:
+    nur3D: true
+    titel: "Ein Geschenk vom Reh"
+    text: "Der Hirsch trägt ein goldenes Band um den Hals, genau wie das Reh im Märchen. Möchtest du gleich auf ihm reiten?"
+    wahl: [hirsch]
+  esel:
+    nur3D: true
+    titel: "Ein Geschenk vom Esel"
+    text: "Der Esel trägt dich gern durchs ganze Märchenland. Möchtest du gleich auf ihm reiten?"
+    wahl: [esel]
+  kater:
+    titel: "Ein Geschenk des Katers"
+    text: "Hier sind ein Rock und ein Paar Stiefel, wie der Kater sie trägt. Für dein Pferd liegt ein Samtsattel in der Truhe. Möchtest du dich umziehen?"
+    wahl: [kater]
+  kuh:
+    titel: "Ein Geschenk von Hans"
+    text: "Dieser Hut hat Hans immer Glück gebracht. Für dein Pferd liegt goldenes Zaumzeug in der Truhe. Möchtest du den Hut aufsetzen?"
+    wahl: [glueck]
+  spaeter: "Später"

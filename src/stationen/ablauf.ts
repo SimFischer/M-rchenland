@@ -24,7 +24,7 @@ export async function spielen(s: Station) {
 }
 export async function zusatz(s: Station, fragen = true) {
   const z = s.inhalt.zusatz; if (!z || fragen && await waehlen('Goldene Zusatzaufgabe', z.angebot, [['ja', 'Ja, gern!'], ['nein', 'Nein, danke']]) !== 'ja') return; const b = buehnen.get(s.id)!; setzeBeimSprechen(w => b.redet(w));
-  await schrittSpielen(s, { art: 'fehlertext', inhalt: 'zusatz' }, true); merken.stern(s.id); await b.ansicht('erzaehlen', false); await sprich(z.lob);
+  await schrittSpielen(s, { art: z.art ?? 'fehlertext', inhalt: 'zusatz', ansicht: z.ansicht }, true); merken.stern(s.id); await b.ansicht('erzaehlen', false); await sprich(z.lob);
 }
 /** Der ganze Besuch: beim ersten Mal mit Belohnungen, danach mit Auswahl. */
 export async function besuchen(s: Station) {

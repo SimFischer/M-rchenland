@@ -3,7 +3,9 @@ import begegnungen from './inhalte/begegnungen.yaml';
 import { Tauben } from './begegnungen/tauben';
 import { Einstieg } from './buch/einstieg';
 import { buchOeffnen, codeEingeben, codeZeigen } from './buch/menue';
-import { anziehen, figurFragen, meinPferd, schenken, truheVerbinden } from './buch/truhe';
+import { stiefelSuchen } from './begegnungen/kater';
+import { tierErzaehlt, TIERMAERCHEN, type Erzaehlort } from './begegnungen/tiermaerchen';
+import { anziehen, figurFragen, meinPferd, pferdZeichen, schenken, truheVerbinden } from './buch/truhe';
 import { GEGENDEN } from './gegenden';
 import type { Leitung } from './gegenden/leitung';
 import { beiAenderung, einstellungen, istFertig, merken, platzLesen, PLAETZE, platzWaehlen, sichern, spiel, STATIONEN } from './kern/spielstand';
@@ -30,7 +32,7 @@ async function erleben(f: () => Promise<void>, danach: () => void) {
   if (beschaeftigt) return; beschaeftigt = true; neuerAblauf(); nah && weg(nah); nah = null; leiste.replaceChildren(); knopf('⏸', 'rund', () => { allesAbbrechen(); }, leiste).setAttribute('aria-label', 'Pause, zurück in die Welt'); stick && (stick.style.display = 'none');
   try { await f(); } catch (e) { if (!(e instanceof Abbruch)) throw e; } finally { neuerAblauf(); setzeBeimSprechen(() => {}); document.querySelectorAll('.aufgabe,.blase').forEach(x => x.remove()); danach(); beschaeftigt = false; leisteBauen(); stick && (stick.style.display = ''); if (welt) welt.naechstes = null; }
 }
-function leisteBauen() { leiste.replaceChildren(); const b = knopf('📖', 'rund', () => menue(), leiste); b.setAttribute('aria-label', 'Buch öffnen'); b.dataset.buch = ''; const w = welt, r = w?.reiten; if (r?.da && w!.gegend && !w!.gegend.innen) { const p = knopf(r.sitzt ? '👣' : '🐴', 'rund', () => { if (!beschaeftigt && !wechselt) r.knopf(); }, leiste); p.setAttribute('aria-label', r.sitzt ? 'Absteigen' : 'Pferd rufen'); p.dataset.pferd = r.sitzt ? 'ab' : 'auf'; } }
+function leisteBauen() { leiste.replaceChildren(); const b = knopf('📖', 'rund', () => menue(), leiste); b.setAttribute('aria-label', 'Buch öffnen'); b.dataset.buch = ''; const w = welt, r = w?.reiten; if (r?.da && w!.gegend && !w!.gegend.innen) { const p = knopf(r.sitzt ? '👣' : pferdZeichen(), 'rund', () => { if (!beschaeftigt && !wechselt) r.knopf(); }, leiste); p.setAttribute('aria-label', r.sitzt ? 'Absteigen' : 'Reittier rufen'); p.dataset.pferd = r.sitzt ? 'ab' : 'auf'; } }
 /** Stellt das Pferd bereit, sobald es freigeschaltet ist. */
 function pferdBereit(eingang = 'weide') { const w = welt; if (!w?.gegend) return; const p = meinPferd(), neu = !w.reiten.da; w.reiten.bringen(p ?? 'braun', !!p); if (p && !w.gegend.innen && !w.reiten.sitzt && (neu || eingang !== 'weide')) { const e = w.gegend.eingaenge[eingang] ?? w.gegend.eingaenge.weide; w.reiten.hinstellen(e.x + (eingang === 'weide' ? 0 : 2.5), e.z + (eingang === 'weide' ? 0 : 2.5), e.blick); } }
 function menue(reiter = 0) { if (beschaeftigt || wechselt) return; if (welt) { welt.steuerbar = false; welt.halt(); welt.bildAn = false; } nah && (nah.style.display = 'none'); buchOeffnen({ stationen: BAUTEN, reisen: id => { const s = BAUTEN.find(s => s.id === id); if (s && welt) void reisen(s.gegend, id); }, neuLaden: () => { sessionStorage.setItem('maerchen.weiter', String(spiel.platz)); location.reload(); }, anwenden }, () => { if (welt) { welt.bildAn = true; welt.steuerbar = true; } nah && (nah.style.display = ''); }, reiter); }
@@ -46,16 +48,16 @@ async function ortLaden(gegend: string, eingang: string) {
   const w = welt!, plan = GEGENDEN[gegend]; await w.betreten(plan.bauen); plan.beleben(w.gegend, leitung()); const e = w.gegend.eingaenge[eingang]; w.setzen(e.x, e.z, e.blick, e.y); if (!w.gegend.innen) pferdBereit(eingang === 'brunnen' ? 'weide' : eingang); if (eingang === 'brunnen' && w.reiten.da) { const v = w.gegend.eingaenge.weide; w.reiten.hinstellen(v.x, v.z, v.blick); } leisteBauen(); w.kamera.updateMatrixWorld(); u.uKam.value.copy(w.kamera.matrixWorld); await w.r.compileAsync(w.szene, w.kamera); w.schattenBacken();
 }
 const leitung = (): Leitung => ({
-  w: welt!, beschaeftigt: () => beschaeftigt || wechselt, erleben: (f, danach = frei) => { const p = welt!.reiten; p.pause(); void erleben(f, () => { danach(); p.weiter(); }); }, reisen: (g, e) => { void reisen(g, e); }, igel: igelSpricht,
+  w: welt!, beschaeftigt: () => beschaeftigt || wechselt, erleben: (f, danach = frei) => { const p = welt!.reiten; p.pause(); void erleben(f, () => { danach(); p.weiter(); }); }, reisen: (g, e) => { void reisen(g, e); }, igel: igelSpricht, tier: tierBesuch, kater: async o => { await stiefelSuchen(o); await tierBesuch('kater', o); },
   entdeckung: z => () => { void erleben(async () => { welt!.steuerbar = false; welt!.halt(); await sprich(z(), 'Aha!'); }, frei); },
   tauben: { besuch: () => taubenBesuch(), ende: () => tauben.ende(), anmelden: g => { tauben = new Tauben(welt, g); } },
 });
 
 async function taubenBesuch() { const vorher = spiel.stand.seiten.length; await tauben.treffen(istFertig('brunnen')); if (spiel.stand.seiten.length > vorher) await schenken('tauben'); }
-async function igelSpricht(ort: string) { const t = begegnungen.igel, l: string[] = ort === 'brunnen' && istFertig('brunnen') ? t.brunnenFertig : t[ort]; await sprich(l.map(text => ({ wer: 'Igel', text }))); if (ort === 'tor') await codeZeigen(); }
+async function tierBesuch(id: string, o: Erzaehlort) { if (await tierErzaehlt(id, o)) await schenken(id); }
+async function igelSpricht(ort: string) { const t = begegnungen.igel, l: string[] = ort === 'brunnen' && istFertig('brunnen') ? t.brunnenFertig : (t[ort + 'Fertig'] && istFertig('ziegenhof')) ? t[ort + 'Fertig'] : t[ort]; await sprich(l.map(text => ({ wer: 'Igel', text }))); if (ort === 'wald' && istFertig('ziegenhof')) await codeZeigen(); }
 
 function weltVerbinden(w: Welt) {
-  if (istFertig('brunnen')) void w.farbwelle(0, 1, 5, 78, true);
   w.verdecktAb = () => document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth;
   w.reiten.beiWechsel = () => { if (!beschaeftigt) leisteBauen(); }; beiAenderung(() => { if (!w.reiten.da && meinPferd()) { pferdBereit(); if (!beschaeftigt) leisteBauen(); } });
   w.beiNaehe = z => { weg(nah); nah?.remove(); nah = null; if (z && !beschaeftigt && !wechselt) { nah = knopf(typeof z.text === 'function' ? z.text() : z.text, 'haupt naehe', () => z.aktion(), wurzel); nah.dataset.ziel = z.id; } };
@@ -83,7 +85,7 @@ async function start() {
     r.setAnimationLoop(null); einstieg?.aufraeumen(); einstieg = null; r.shadowMap.autoUpdate = false; u.uPapier.value = 1; const e = w.gegend.eingaenge[bunt ? 'brunnen' : 'start']; w.setzen(e.x, e.z, e.blick); w.groesse(); const k = w.kamera.position.clone(), z = w.spieler.position.clone().add(new THREE.Vector3(0, 1.35, 0)); w.proBild.push(() => schilderSetzen()); w.kamera.updateMatrixWorld(); u.uKam.value.copy(w.kamera.matrixWorld); w.schattenBacken(); w.starten();
     w.steuerbar = false; if (!direkt) { w.kamera.position.set(z.x - 6, z.y + 26, z.z + 26); } s.style.opacity = '0'; setTimeout(() => s.remove(), 900); await Promise.all([w.kameraFahrt(k, z, direkt ? .1 : 4.5), w.verlauf(einstellungen.ruhig ? .3 : 3.8, t => { u.uPapier.value = 1 - t; })]); w.kameraFolgen(); w.steuerbar = true;
   } else {
-    flach = new Flach([...BAUTEN.map(s => ({ id: s.id, ...s.karte, tun: () => void erleben(() => besuchen(s), () => stationEnde(s)) })), { id: 'tauben', text: '🕊️ Tauben an der Mühle', x: .8, y: .56, tun: () => void erleben(() => { flach!.eng(true); return taubenBesuch(); }, () => flach!.eng(false)) }, { id: 'igel', text: '🦔 Igel', x: .55, y: .88, tun: () => void erleben(async () => { flach!.eng(true); await igelSpricht(istFertig('brunnen') ? 'tor' : 'brunnen'); }, () => flach!.eng(false)) }]);
+    flach = new Flach([...BAUTEN.map(s => ({ id: s.id, ...s.karte, tun: () => void erleben(() => s.id === 'ziegenhof' && !istFertig('brunnen') ? sprich(begegnungen.entdeckungen.torZu) : besuchen(s), () => stationEnde(s)) })), { id: 'tauben', text: '🕊️ Tauben an der Mühle', x: .8, y: .56, tun: () => void erleben(() => { flach!.eng(true); return taubenBesuch(); }, () => flach!.eng(false)) }, ...([['pferd', '🐴 Pferd', .4, .74], ['fuchs', '🦊 Fuchs', .66, .66], ['reh', '🦌 Reh', .09, .62], ['esel', '🫏 Esel', .93, .66], ['kuh', '🐄 Kuh', .1, .88], ['kater', '🐈 Kater in der Mühle', .84, .44]] as const).map(([id, text, x, y]) => ({ id, text, x, y, tun: () => void erleben(() => { flach!.eng(true); if (istFertig('brunnen') && id === 'kater') return stiefelSuchen(null).then(() => tierBesuch(id, { sicht: async () => {}, freut() {} })); return istFertig('brunnen') ? tierBesuch(id, { sicht: async () => {}, freut() {} }) : sprich({ wer: TIERMAERCHEN[id].wer, text: begegnungen.tiereGrau }); }, () => flach!.eng(false)) })), { id: 'igel', text: '🦔 Igel', x: .55, y: .88, tun: () => void erleben(async () => { flach!.eng(true); await igelSpricht(istFertig('ziegenhof') ? 'wald' : istFertig('brunnen') ? 'tor' : 'brunnen'); }, () => flach!.eng(false)) }]);
     for (const s of BAUTEN) buehneAnmelden(s.id, new FlachBuehne(flach, s.id)); tauben = new Tauben(null); const f = () => { schilderSetzen(); requestAnimationFrame(f); }; f();
   }
   if (import.meta.env.DEV || new URLSearchParams(location.search).has('pruefung')) Object.assign(window, { w: welt, THREE, spiel, menue, reisen, merken, BAUTEN, spielen, erleben, buehneAnmelden, FlachBuehne, flach });

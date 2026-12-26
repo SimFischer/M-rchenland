@@ -1,6 +1,8 @@
 // Das Innere der Mühle: zwei Stockwerke, Treppe, Mahlwerk. Vorlage für alle Innenräume.
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
+import { katerAufstellen } from '../begegnungen/kater';
+import { TIERMAERCHEN } from '../begegnungen/tiermaerchen';
 import { bauen, drehform, kasten, kugel, ring, walze, type Teil } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
 import { farbMat } from '../welt/material';
@@ -71,6 +73,7 @@ async function bauenMuehle() {
 function beleben(g: Gegend, l: Leitung) {
   const ziel = zielBauer(g, l), E = begegnungen.entdeckungen;
   ziel('hinaus', 0, 3.7, '🚪 Hinausgehen', 1.5, 1.1, 1.2, () => l.reisen('tal', 'muehle'), undefined, 0); ziel('mahlstein', 2.3, -1.6, '⚙️ Dem Mahlstein zuhören', 2.3, 1.2, 1, l.entdeckung(() => E.mahlstein), undefined, 0);
+  const k = katerAufstellen(l.w, g); ziel('kater', .75, -.75, TIERMAERCHEN.kater.knopf, 2.4, .9, .7, () => l.erleben(() => l.kater(k), () => { k.bereit(); l.w.spieler.visible = true; l.w.kameraFolgen(); l.w.steuerbar = true; }), undefined, 0);
   ziel('kornsack', 3.6, .8, '🌾 Kornsack ansehen', 1.7, .8, .5, l.entdeckung(() => E.kornsack), undefined, 0); ziel('altesBuch', 0, -3.3, '📕 Im alten Buch lesen', 1.8, .9, .9, l.entdeckung(() => E.altesBuch), undefined, H);
 }
 export const muehle: Bauplan = { bauen: bauenMuehle, beleben };

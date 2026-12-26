@@ -32,18 +32,55 @@ const SATTEL = (decke: string, saum: string): Anbau[] => {
     { g: kugel(1, 16, 10), f: leder, f2: dunkel, p: [0, 3.5, .06], s: [.36, .13, .56] }, { g: kugel(1, 12, 8), f: leder, p: [0, 3.66, -.42], s: [.3, .16, .1], r: [-.3, 0, 0] }, { g: kugel(1, 10, 8), f: leder, p: [0, 3.66, .55], s: [.13, .15, .1] },
     ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(1, 10, 8), f: leder, f2: dunkel, p: [s * .62, 3.05, .1], s: [.06, .42, .3] }, { g: walze(.02, .02, .5, 5), f: dunkel, p: [s * .74, 2.98, .36], r: [-.25, 0, 0] }, { g: ring(.12, .03, Math.PI * 2, 14), f: '#c9a24a', p: [s * .74, 2.66, .45], r: [0, Math.PI / 2, 0] }])] }];
 };
+/** Zaumzeug: Nasenriemen, Stirnriemen, Backenriemen und Zügel bis zum Sattel. */
+const ZAUM = (riemen: string, schmuck: string, glocken = false): Anbau[] => {
+  const kopf: P3 = [0, 4.3, 2.7], q = .74; return [
+    { an: kopf, teile: [{ g: ring(1, .075, Math.PI * 2, 22), f: riemen, p: [0, 4.02, 3.02], r: [q, 0, 0], s: [.31, .45, .7] }, { g: ring(1, .065, Math.PI * 2, 22), f: riemen, p: [0, 4.36, 2.6], r: [q, 0, 0], s: [.4, .56, .7] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: straehne([[s * .39, 4.42, 2.6, .032], [s * .37, 4.2, 2.82, .032], [s * .32, 4.0, 3.02, .032]]), f: riemen }, { g: kugel(.065, 10, 8), f: schmuck, p: [s * .4, 4.42, 2.6] }, { g: ring(.075, .022, Math.PI * 2, 14), f: schmuck, p: [s * .335, 3.94, 3.0], r: [0, Math.PI / 2, 0] }]), { g: kugel(.07, 10, 8), f: schmuck, p: [0, 4.79, 2.99] }] },
+    ...[-1, 1].map((s): Anbau => ({ an: null, teile: [{ g: straehne([[s * .34, 3.92, 2.98, .026], [s * .46, 3.72, 2.4, .026], [s * .5, 3.66, 1.8, .026], [s * .42, 3.72, 1.15, .026], [s * .14, 3.86, .6, .026]]), f: riemen }] })),
+    ...(glocken ? [{ an: [0, 3.0, 1.75] as P3, teile: [{ g: ring(1, .075, Math.PI * 2, 24), f: riemen, p: [0, 3.35, 1.5] as P3, r: [.75, 0, 0] as P3, s: [.52, .86, .8] as P3 }, ...[-2, -1, 0, 1, 2].map((i): Teil => ({ g: kugel(.1, 10, 8), f: schmuck, f2: '#a8762a', p: [Math.sin(i * .42) * .5, 3.35 - Math.cos(i * .42) * .66, 1.5 + Math.cos(i * .42) * .66] }))] }] : [])];
+};
+/** Decke und Kissen für Reittiere ohne Sattel. y = Höhe des Rückens. */
+const POLSTER = (y: number, breit: number, decke: string, saum: string, z0 = 0): Anbau => ({ an: [0, y, .1 + z0], teile: [{ g: new THREE.CylinderGeometry(1, 1, 1.05, 14, 1, true, Math.PI * .5, Math.PI).rotateX(-Math.PI / 2), f: decke, p: [0, y - .56, .08 + z0], s: [breit, .64, 1] }, ...[-.46, .62].map((z): Teil => ({ g: new THREE.CylinderGeometry(1, 1, .09, 14, 1, true, Math.PI * .5, Math.PI).rotateX(-Math.PI / 2), f: saum, p: [0, y - .56, z + z0], s: [breit * 1.03, .66, 1] })), { g: kugel(1, 16, 10), f: decke, f2: saum, p: [0, y + .07, .08 + z0], s: [breit * .62, .11, .46] }, ...[-1, 1].map((s): Teil => ({ g: kugel(.07, 8, 6), f: saum, p: [s * breit * .62, y + .08, .08 + z0] }))] });
 const HORN: Anbau[] = [{ an: [0, 4.45, 2.75], teile: [{ g: kegel(.125, 1.2, 12), f: '#fffaf0', f2: '#f3d98c', p: [0, 4.98, 3.13], r: [.62, 0, 0] }] },
   { an: [0, 4.45, 2.75], ohneKontur: true, teile: Array.from({ length: 7 }, (_, i): Teil => { const h = .1 + i * .145; return { g: ring(.125 * (1 - h / 1.2) + .004, .013, Math.PI * 2, 14), f: '#cf952f', p: [0, 4.98 + (h - .6) * .814, 3.13 + (h - .6) * .581], r: [Math.PI / 2 + .62, .2, 0] }; }) }];
 
+/** Hörner, Bart, Halsband und Glocke machen aus dem Rehmodell eine Ziege. */
+const ZIEGE = (band: string, alt: boolean, bart: string): Anbau[] => {
+  const h = alt ? 1 : .42, stirn: P3 = [0, 4.1, 2], hals: P3 = [0, 3.25, 1.6];
+  return [...[-1, 1].map((s): Anbau => ({ an: stirn, teile: [{ g: straehne([[s * .12, 4.08, 2.06, .1], [s * (.12 + .08 * h), 4.08 + .5 * h, 2.0, .085], [s * (.12 + .15 * h), 4.08 + .85 * h, 2.06 - .42 * h, .055], [s * (.12 + .2 * h), 4.08 + .8 * h, 2.06 - .85 * h, .012]]), f: '#8f7c66', f2: '#c9b797' }] })),
+    ...(alt ? [{ an: [0, 3.75, 2.5] as P3, teile: [{ g: straehne([[0, 3.76, 2.44, .1], [0, 3.55, 2.47, .1], [0, 3.3, 2.44, .07], [0, 3.05, 2.36, .012]]), f: bart }] }] : []),
+    { an: hals, teile: [{ g: ring(.36, .075, Math.PI * 2, 20), f: band, p: [0, 3.28, 1.62], r: [Math.PI / 2 + .75, 0, 0], s: [.95, 1.1, 1] }, { g: kugel(.13, 12, 10), f: '#e4b64c', f2: '#a8762a', p: [0, 2.94, 1.98] }] }];
+};
+const ziegenFell = (haupt: string, dunkel: string, hell: string, band: string, alt = false) => ({ farben: { Main: haupt, Main_Dark: dunkel, Main_Light: hell, Hooves: '#5b4a3c', Eye_Lighter: '#c98f2c' }, anbau: ZIEGE(band, alt, hell) });
+/** Halsbänder der sieben Geißlein, damit man sie unterscheiden kann. */
+export const BAENDER = ['#c8443c', '#e08a2e', '#e4c23c', '#5f9a48', '#3f7fb0', '#7d5a9c', '#e58aa5'];
+
 /** Felle des Reitpferds. Reihenfolge der Farben: siehe Namen der Farbflächen im Modell. */
 export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anbau[] }> = {
-  braun: { farben: { Main: '#9a5a2e', Main_Dark: '#6f3f22', Main_Light: '#c08450', Hair: '#2c211d', Muzzle: '#3c2820', Hooves: '#5b4a3c' }, anbau: [...LOCKEN('#3a2a23', '#241a17'), ...SATTEL('#b5473c', '#e4b64c')] },
-  schwarz: { farben: { Main: '#34323c', Main_Dark: '#24232b', Main_Light: '#46434f', Hair: '#16151b', Muzzle: '#201e25', Hooves: '#5a5560' }, anbau: [...LOCKEN('#211f29', '#121117'), ...SATTEL('#3b5fa3', '#dfe3ea')] },
-  schimmel: { farben: { Main: '#efeae0', Main_Dark: '#cfc7bd', Main_Light: '#fbf8f2', Hair: '#c9bfae', Muzzle: '#b59d90', Hooves: '#7d6f60' }, anbau: [...LOCKEN('#ddd3c2', '#bfb3a0'), ...SATTEL('#4f7d4a', '#e4b64c')] },
-  einhorn: { farben: { Main: '#fbf9ff', Main_Dark: '#dcd6ea', Main_Light: '#ffffff', Hair: '#e2bd6a', Muzzle: '#dcb9bd', Hooves: '#d9ab45' }, anbau: [...LOCKEN('#f0d288', '#d6a94e'), ...SATTEL('#7d5a9c', '#f0d288'), ...HORN] },
+  braun: { farben: { Main: '#9a5a2e', Main_Dark: '#6f3f22', Main_Light: '#c08450', Hair: '#2c211d', Muzzle: '#3c2820', Hooves: '#5b4a3c' }, anbau: [...LOCKEN('#3a2a23', '#241a17')] },
+  schwarz: { farben: { Main: '#34323c', Main_Dark: '#24232b', Main_Light: '#46434f', Hair: '#16151b', Muzzle: '#201e25', Hooves: '#5a5560' }, anbau: [...LOCKEN('#211f29', '#121117')] },
+  schimmel: { farben: { Main: '#efeae0', Main_Dark: '#cfc7bd', Main_Light: '#fbf8f2', Hair: '#c9bfae', Muzzle: '#b59d90', Hooves: '#7d6f60' }, anbau: [...LOCKEN('#ddd3c2', '#bfb3a0')] },
+  einhorn: { farben: { Main: '#fbf9ff', Main_Dark: '#dcd6ea', Main_Light: '#ffffff', Hair: '#e2bd6a', Muzzle: '#dcb9bd', Hooves: '#d9ab45' }, anbau: [...LOCKEN('#f0d288', '#d6a94e'), ...HORN] },
+  fuchs: { farben: {}, anbau: [POLSTER(2.36, .5, '#355c7d', '#e4b64c')] },
+  esel: { farben: {}, anbau: [POLSTER(2.88, .65, '#5f7d4a', '#e4b64c')] },
+  hirsch: { farben: {}, anbau: [POLSTER(3.2, .7, '#7a2f38', '#e4b64c', -.35), { an: [0, 3.1, 1.7], teile: [{ g: ring(1, .11, Math.PI * 2, 22), f: '#f0c65a', f2: '#b98526', p: [0, 3.2, 1.72], r: [.75, 0, 0], s: [.5, .62, .6] }] }] },
+  geissenmutter: ziegenFell('#b9ada0', '#6d5f55', '#ddd3c6', '#a83f38', true),
+  ...Object.fromEntries(BAENDER.map((b, i) => ['geisslein' + i, ziegenFell(['#b9b2a8', '#a08062', '#bdb5aa', '#8d735c', '#b8a990', '#948c86', '#c0bab2'][i], '#77685c', '#dbd4ca', b)])),
+  grau: { farben: { Main: '#4c4a4e', Main_Light: '#8d877f', Nose: '#1d1a1c', Eyes_Black: '#d8a62c' }, anbau: [] },
 };
-const TIERART: Record<string, { mass: number; farben?: Record<string, string>; schatten: number; hoehe: number }> = {
-  pferd: { mass: .47, schatten: .82, hoehe: 2.3 }, esel: { mass: .37, schatten: .55, hoehe: 1.5 }, kuh: { mass: .36, schatten: .8, hoehe: 1.7 }, reh: { mass: .3, schatten: .45, hoehe: 1.4 }, hirsch: { mass: .38, schatten: .6, hoehe: 2.2 }, fuchs: { mass: .28, schatten: .36, hoehe: .9 },
+/** Ausrüstung für Pferde. Kennungen wie in inhalte/geschenke.yaml. */
+const SAETTEL: Record<string, Anbau[]> = { rot: SATTEL('#b5473c', '#e4b64c'), blau: SATTEL('#3b5fa3', '#dfe3ea'), gold: SATTEL('#e4b64c', '#fff3c4') };
+const ZAEUME: Record<string, Anbau[]> = { leder: ZAUM('#6a3d20', '#c9a24a'), gloecke: ZAUM('#a8332f', '#f0c65a', true), goldzaum: ZAUM('#e0b040', '#c8443c') };
+/** Fell mit Ausrüstung, zum Beispiel „braun+rot+leder“. */
+const fellDaten = (k: string) => { const [f, s, z] = k.split('+'), e = FELLE[f]; return e && { farben: e.farben, anbau: [...e.anbau, ...(SAETTEL[s] ?? []), ...(ZAEUME[z] ?? [])] }; };
+/** Tiere, die einen tragen. sitz = Höhe der Sitzfläche und knochen = Höhe des Rückenknochens im Modell, vorn und hint = Stellung der Beine. */
+export const REITTIER: Record<string, { art: string; mass: number; sitz: number; knochen: number; vorn: number; hint: number; rueck: number; zurueck?: number }> = {
+  pferd: { art: 'pferd', mass: .47, sitz: 3.56, knochen: 2.75, vorn: 1.4, hint: -1.8, rueck: -.46 }, hirsch: { art: 'hirsch', mass: .52, sitz: 3.18, knochen: 2.38, vorn: 1.19, hint: -1.51, rueck: -.42, zurueck: .35 }, esel: { art: 'esel', mass: .55, sitz: 2.84, knochen: 2.2, vorn: 1.1, hint: -1.47, rueck: -.42 }, fuchs: { art: 'fuchs', mass: .68, sitz: 2.36, knochen: 1.86, vorn: 1.19, hint: -.89, rueck: -.5 },
+};
+export const reittier = (fell: string) => REITTIER[fell] ?? REITTIER.pferd;
+const TIERART: Record<string, { mass: number; schatten: number; hoehe: number; modell?: string; kopf?: number }> = {
+  pferd: { mass: .47, schatten: .82, hoehe: 2.3 }, esel: { mass: .37, schatten: .55, hoehe: 1.5 }, kuh: { mass: .36, schatten: .8, hoehe: 1.7 }, reh: { mass: .3, schatten: .45, hoehe: 1.4 }, hirsch: { mass: .38, schatten: .6, hoehe: 2.2 }, fuchs: { mass: .28, schatten: .36, hoehe: .9 }, wolf: { mass: .5, schatten: .62, hoehe: 1.4 },
+  geiss: { mass: .33, schatten: .5, hoehe: 1.5, modell: 'reh' }, geisslein: { mass: .19, schatten: .3, hoehe: .8, modell: 'reh', kopf: 1.35 },
 };
 const SCHRITT = 2.45, GALOPP = 11.4; // Laufgeschwindigkeit der Animationen, am Huf gemessen (Modellmaß pro Sekunde)
 
@@ -53,10 +90,10 @@ const konturStoff = (bunt: boolean) => (kontur[String(bunt)] ??= (() => { const 
 const netze = new Map<string, [THREE.BufferGeometry, THREE.BufferGeometry]>();
 /** Färbt das Modell ein, baut Mähne, Sattel und Horn an und legt eine zweite, glatt gerundete Fassung für die Kontur an. */
 function netz(art: string, fell: string, m: THREE.SkinnedMesh) {
-  const k = art + '|' + fell; let e = netze.get(k); if (e) return e; const a = m.geometry.attributes, n = a.position.count, { teile, farben } = m.userData as { teile: string[]; farben: number[][] }, eigen = FELLE[fell]?.farben ?? {}, ton = teile.map((t, i) => eigen[t] ? new THREE.Color(eigen[t]).toArray() : farben[i]);
+  const k = art + '|' + fell; let e = netze.get(k); if (e) return e; const a = m.geometry.attributes, n = a.position.count, { teile, farben } = m.userData as { teile: string[]; farben: number[][] }, daten = fellDaten(fell), eigen: Record<string, string> = daten?.farben ?? {}, ton = teile.map((t, i) => eigen[t] ? new THREE.Color(eigen[t]).toArray() : farben[i]);
   const p: number[] = [], nor: number[] = [], c: number[] = [], si: number[] = [], sw: number[] = [], ix = [...m.geometry.index!.array], ixK = [...ix], hell = art === 'pferd' ? 1 : 1.55;
   for (let i = 0; i < n; i++) { p.push(a.position.getX(i), a.position.getY(i), a.position.getZ(i)); nor.push(a.normal.getX(i), a.normal.getY(i), a.normal.getZ(i)); c.push(...ton[a._teil.getX(i)].map(v => Math.min(1, v * hell))); for (let j = 0; j < 4; j++) { si.push(a.skinIndex.getComponent(i, j)); sw.push(a.skinWeight.getComponent(i, j)); } }
-  for (const b of FELLE[fell]?.anbau ?? []) {
+  for (const b of daten?.anbau ?? []) {
     const naechster = (x: number, y: number, z: number) => { let nah = 0, d = 1e9; for (let i = 0; i < n; i++) { const q = (p[i * 3] - x) ** 2 + (p[i * 3 + 1] - y) ** 2 + (p[i * 3 + 2] - z) ** 2; if (q < d) { d = q; nah = i; } } return nah; }, einer = b.an ? naechster(...b.an) : -1;
     const g = bauen(b.teile), v = g.attributes, s = p.length / 3; for (let i = 0; i < v.position.count; i++) { p.push(v.position.getX(i), v.position.getY(i), v.position.getZ(i)); nor.push(v.normal.getX(i), v.normal.getY(i), v.normal.getZ(i)); c.push(v.color.getX(i), v.color.getY(i), v.color.getZ(i)); const nah = einer < 0 ? naechster(0, v.position.getY(i) + (v.position.getZ(i) > 0 ? .12 : 0), v.position.getZ(i)) : einer; for (let j = 0; j < 4; j++) { si.push(si[nah * 4 + j]); sw.push(sw[nah * 4 + j]); } } for (const i of g.index!.array) { ix.push(s + i); if (!b.ohneKontur) ixK.push(s + i); } g.dispose();
   }
@@ -66,26 +103,29 @@ function netz(art: string, fell: string, m: THREE.SkinnedMesh) {
 }
 
 export class Tier extends Figur {
-  private mix: THREE.AnimationMixer; private spiele: Record<string, THREE.AnimationAction> = {}; private gewicht: Record<string, number> = {}; private stehtNoch = 3 + Math.random() * 6; private ruhig = 'Idle';
+  private mix: THREE.AnimationMixer; private spiele: Record<string, THREE.AnimationAction> = {}; private gewicht: Record<string, number> = {}; private stehtNoch = 3 + Math.random() * 6; private ruhig = 'Idle'; private modell: string; /** Feste Haltung statt Stehen und Grasen, zum Beispiel „Death“ = liegt und schläft. */ haltung = '';
   /** Kippt mit dem Hang, die Figur selbst bleibt aufrecht. */
   leib = new THREE.Group(); knochen: Record<string, THREE.Object3D> = {}; grast = true; readonly mass: number;
-  constructor(public art: string, bunt = false, private fell = '') {
-    super(bunt, TIERART[art].schatten); const d = TIERART[art]; this.mass = d.mass; this.hoehe = d.hoehe; (this.children[0] as THREE.Mesh).scale.z = 1.9;
-    const vorlage = geladen!.scene.getObjectByName(art)!, k = clone(vorlage); k.traverse(o => { if ((o as THREE.Bone).isBone) this.knochen[o.name] = o; }); let m!: THREE.SkinnedMesh; k.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) m = o as THREE.SkinnedMesh; });
-    const [g, o] = netz(art, fell, m); m.geometry = g; m.material = stoff(bunt); m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 2.4, .5), 4.2); const l = new THREE.SkinnedMesh(o, konturStoff(bunt)); l.bind(m.skeleton, m.bindMatrix); l.boundingSphere = m.boundingSphere; l.userData.kontur = true; l.position.copy(m.position); l.quaternion.copy(m.quaternion); l.scale.copy(m.scale); m.parent!.add(l);
-    this.leib.scale.setScalar(d.mass); this.leib.add(k); this.add(this.leib); this.mix = new THREE.AnimationMixer(k);
-    for (const c of geladen!.animations) if (c.name.startsWith(art + ':')) { const n = c.name.slice(art.length + 1), a = this.mix.clipAction(c); a.play(); a.weight = n === 'Idle' ? 1 : 0; a.time = Math.random() * c.duration; this.spiele[n] = a; this.gewicht[n] = a.weight; }
+  constructor(public art: string, bunt = false, private fell = '', mass?: number) {
+    super(bunt, TIERART[art].schatten * (mass ?? TIERART[art].mass) / TIERART[art].mass); const d = TIERART[art], modell = this.modell = d.modell ?? art; this.mass = mass ?? d.mass; this.hoehe = d.hoehe * this.mass / d.mass; (this.children[0] as THREE.Mesh).scale.z = 1.9;
+    const vorlage = geladen!.scene.getObjectByName(modell)!, k = clone(vorlage); k.traverse(o => { if ((o as THREE.Bone).isBone) this.knochen[o.name.replace(/_\d+$/, '')] = o; }); let m!: THREE.SkinnedMesh; k.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) m = o as THREE.SkinnedMesh; });
+    const [g, o] = netz(modell, fell, m); if (d.kopf) this.knochen.Head?.scale.setScalar(d.kopf); m.geometry = g; m.material = stoff(bunt); m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 2.4, .5), 4.2); const l = new THREE.SkinnedMesh(o, konturStoff(bunt)); l.bind(m.skeleton, m.bindMatrix); l.boundingSphere = m.boundingSphere; l.userData.kontur = true; l.position.copy(m.position); l.quaternion.copy(m.quaternion); l.scale.copy(m.scale); m.parent!.add(l);
+    this.leib.scale.setScalar(this.mass); this.leib.add(k); this.add(this.leib); this.mix = new THREE.AnimationMixer(k);
+    for (const c of geladen!.animations) if (c.name.startsWith(modell + ':')) { const n = c.name.slice(modell.length + 1), a = this.mix.clipAction(c); a.play(); a.weight = n === 'Idle' ? 1 : 0; a.time = Math.random() * c.duration; if (n === 'Death') { a.time = c.duration - .01; a.timeScale = 0; } this.spiele[n] = a; this.gewicht[n] = a.weight; }
   }
   /** Anderes Fell, gleiche Haltung. */
-  umfaerben(fell: string) { if (fell === this.fell) return; this.fell = fell; const vorlage = geladen!.scene.getObjectByName(this.art)!; let v!: THREE.SkinnedMesh; vorlage.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) v = o as THREE.SkinnedMesh; }); const [g, k] = netz(this.art, fell, v); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.userData.kontur ? k : g; }); }
+  umfaerben(fell: string) { if (fell === this.fell) return; this.fell = fell; const vorlage = geladen!.scene.getObjectByName(this.modell)!; let v!: THREE.SkinnedMesh; vorlage.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) v = o as THREE.SkinnedMesh; }); const [g, k] = netz(this.modell, fell, v); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.userData.kontur ? k : g; }); }
   aktualisieren(dt: number) {
     this.zeit += dt; const t = this.tempo, S = this.spiele, geht = t > .25, gal = S.Gallop ? THREE.MathUtils.smoothstep(t, SCHRITT * this.mass * 2, SCHRITT * this.mass * 3.4) : 0;
     if (geht) { this.ruhig = 'Idle'; this.stehtNoch = 4; } else if ((this.stehtNoch -= dt) < 0) { const l = ['Idle', S.Idle_2 && 'Idle_2', this.grast && S.Eating && 'Eating'].filter((x): x is string => !!x); this.ruhig = this.ruhig === 'Idle' ? l[1 + Math.floor(Math.random() * (l.length - 1))] ?? 'Idle' : 'Idle'; this.stehtNoch = S[this.ruhig].getClip().duration * (this.ruhig === 'Eating' ? 2 : 1.5); }
-    for (const n in S) { const z = n === 'Walk' ? (geht ? 1 - gal : 0) : n === 'Gallop' ? (geht ? gal : 0) : !geht && n === this.ruhig ? 1 : 0, w = this.gewicht[n] += (z - this.gewicht[n]) * Math.min(1, dt * (geht || this.gewicht.Gallop > .05 ? 9 : 3.5)); S[n].enabled = w > .004; S[n].weight = w; }
+    for (const n in S) { const z = this.haltung ? (n === this.haltung ? 1 : 0) : n === 'Walk' ? (geht ? 1 - gal : 0) : n === 'Gallop' ? (geht ? gal : 0) : !geht && n === this.ruhig ? 1 : 0, w = this.gewicht[n] += (z - this.gewicht[n]) * Math.min(1, dt * (geht || this.gewicht.Gallop > .05 ? 9 : 3.5)); S[n].enabled = w > .004; S[n].weight = w; }
     if (S.Walk) S.Walk.timeScale = THREE.MathUtils.clamp(t / (SCHRITT * this.mass), .5, 2.3); if (S.Gallop) S.Gallop.timeScale = THREE.MathUtils.clamp(t / (GALOPP * this.mass), .75, 1.6);
     this.mix.update(dt);
-    if (this.blickZiel && !geht && this.ruhig === 'Idle' && this.knochen.Head) { const l = this.worldToLocal(this.blickZiel.clone()), w = Math.atan2(l.x, l.z); this.wendung += (THREE.MathUtils.clamp(Math.abs(w) < 2.2 ? w : 0, -.9, .9) - this.wendung) * Math.min(1, dt * 3); } else this.wendung *= 1 - Math.min(1, dt * 4);
+    if (this.blickZiel && !geht && this.ruhig === 'Idle' && !this.haltung && this.knochen.Head) { const l = this.worldToLocal(this.blickZiel.clone()), w = Math.atan2(l.x, l.z); this.wendung += (THREE.MathUtils.clamp(Math.abs(w) < 2.2 ? w : 0, -.9, .9) - this.wendung) * Math.min(1, dt * 3); } else this.wendung *= 1 - Math.min(1, dt * 4);
     if (Math.abs(this.wendung) > .01) for (const n of ['Neck1', 'Neck2', 'Neck3']) { const b = this.knochen[n]; if (b) { b.parent!.getWorldQuaternion(q1).invert(); q2.setFromAxisAngle(achse.set(0, 1, 0).applyQuaternion(q1), this.wendung / 3); b.quaternion.premultiply(q2); } }
+    // Sprechen: der Kopf nickt. Jubeln: Bocksprünge.
+    if (this.redet > 0) { this.redet -= dt; const k = this.knochen.Head; if (k) k.rotateX(Math.sin(this.zeit * 9) * .13); }
+    if (this.jubel > 0) { this.jubel -= dt; this.leib.position.y = this.jubel > 0 ? Math.abs(Math.sin(this.zeit * 7)) * .32 : 0; }
     this.bewegung?.(this, dt);
   }
   private wendung = 0;

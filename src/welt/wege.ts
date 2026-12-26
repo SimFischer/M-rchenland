@@ -32,9 +32,10 @@ export class Wege {
     const raus = () => { const o = halde[0], k = halde.pop()!; if (halde.length) { let c = 0; for (;;) { let e = 2 * c + 1; if (e >= halde.length) break; if (e + 1 < halde.length && halde[e + 1].f < halde[e].f) e++; if (halde[e].f >= k.f) break; halde[c] = halde[e]; c = e; } halde[c] = k; } return o; };
     // Start: nächste freie Zellen um die Figur
     const si = Math.round(a.x / RASTER), sj = Math.round(a.z / RASTER); for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const y = this.zelle(si + di, sj + dj, a.y); if (y === null) continue; const g = Math.hypot((si + di) * RASTER - a.x, (sj + dj) * RASTER - a.z), k: Knoten = { i: si + di, j: sj + dj, y, g, f: g + h(si + di, sj + dj, y), her: null, zu: false }; alle.set(`${k.i},${k.j},${Math.round(y / 1.5)}`, k); rein(k); }
-    let best: Knoten | null = null, bw = 1e9; this.besucht = 0;
+    let best: Knoten | null = null, bw = 1e9, seit = 0; this.besucht = 0;
     while (halde.length && this.besucht < 30000) {
-      const k = raus(); if (k.zu) continue; if (this.besucht % 24 === 23) yield; k.zu = true; this.besucht++; const w = Math.hypot(k.i * RASTER - b.x, k.j * RASTER - b.z) + Math.abs(k.y - b.y) * .8; if (w < bw - .01) { bw = w; best = k; } if (w < Math.max(nah, RASTER * .75)) break;
+      const k = raus(); if (k.zu) continue; if (this.besucht % 24 === 23) yield; k.zu = true; this.besucht++; const w = Math.hypot(k.i * RASTER - b.x, k.j * RASTER - b.z) + Math.abs(k.y - b.y) * .8; if (w < bw - .01) { bw = w; best = k; seit = this.besucht; } if (w < Math.max(nah, RASTER * .75)) break;
+      if (bw < 3.5 && this.besucht - seit > 500) break; // Das Ziel selbst ist besetzt (Baum, Tier, Stein): Die nächste freie Stelle daneben genügt.
       for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
         if (!di && !dj) continue; const i = k.i + di, j = k.j + dj, l = di && dj ? 1.414 * RASTER : RASTER, y = this.zelle(i, j, k.y); if (y === null || Math.abs(y - k.y) > l * STEIGUNG) continue;
         if (di && dj && (this.zelle(k.i + di, k.j, k.y) === null || this.zelle(k.i, k.j + dj, k.y) === null)) continue; // nicht um Ecken schneiden

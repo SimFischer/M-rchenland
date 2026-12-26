@@ -24,7 +24,8 @@ export class Brunnen3D implements Buehne {
     for (const x of [-2.45, .25]) { const g = new THREE.Group(); g.add(new THREE.Mesh(em, farbMat({ immerBunt: true }, { side: THREE.DoubleSide }))); g.position.set(x, hoehe(x, 7.5), 7.5); g.visible = false; gg.gruppe.add(g); this.eimer.push(g); }
     g.proBild.push(dt => this.bild(dt));
   }
-  private platz(i: number) { const r = i < 3 ? 0 : i < 7 ? 1 : 2, k = r === 0 ? i - 1 : (i - (r === 1 ? 3 : 7)) - 1.5; return V(k * (r ? 1.3 : 1.42), this.h + .92, 2 + (r - 1) * 1.42); }
+  /** Elf Plätze im Wasser: drei in der Mitte, acht im Kreis. Der Kreis bleibt so weit vom Rand weg, dass keine Kugel beim Schaukeln anstößt. */
+  private platz(i: number) { if (i < 3) return V(0, this.h + .92, 2 + (i - 1) * .95); const a = (i - 2.5) * Math.PI / 4; return V(Math.sin(a) * 1.98, this.h + .92, 2 + Math.cos(a) * 1.98); }
   private punkt(p: () => THREE.Vector3): Punkt { return () => this.w.bildschirm(p()); }
   private bild(dt: number) {
     const t = u.uZeit.value;

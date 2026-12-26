@@ -10,7 +10,7 @@ import { farbMat } from '../welt/material';
 import { hoehe } from '../welt/tal';
 import type { Gegend } from '../welt/gegend';
 import type { Welt } from '../welt/welt';
-const d = alle.tauben, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z); export const TAUBEN_ORT = { x: 29.6, z: -39.6 };
+const d = alle.tauben, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z); export const TAUBEN_ORT = { x: 26.2, z: -43.6 };
 export class Tauben {
   tauben: Figur[] = []; private kropf!: Figur; private topf!: THREE.Mesh; private korn!: THREE.Mesh; private pos = V(0, 0, 0); private kropfG = 1;
   constructor(private w: Welt | null, g?: Gegend) {

@@ -1,0 +1,495 @@
+# Tiere am Wegrand erzählen ihr Märchen. Danach kommen Fragen zum Leseverstehen, zum Schluss ein Geschenk.
+# Die Märchen sind eigene Kurzfassungen nach den Brüdern Grimm („Der gestiefelte Kater“ nach der Grimm-Ausgabe von 1812).
+# text: Seiten > Absätze > Sätze (jeder Satz ein eigener Text, damit man ihn als Beleg antippen kann).
+# seite: Nummer der goldenen Seite (2 bis 12), steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird.
+# fragen: „falsch“ mit Begründung = Auswahlfrage. „belegSeite“ und „richtig: [Nummern]“ = Satz im Text antippen.
+# nochmal: ähnliche Frage, die nur kommt, wenn die erste falsch war.
+knoepfe: { ja: "Ja, erzähl!", nein: "Später", blaettern: "Umblättern", fragen: "Zu den Fragen", fertig: "Danke!", nachlesen: "📖 Nachlesen", zurueck: "Zurück zur Frage", behalten: "Ins Buch legen" }
+nochmalLesen: "Mein Märchen kennst du schon. Möchtest du es noch einmal lesen?"
+stand: "Frage {n} von {alle}"
+standNochmal: "Eine ähnliche Frage zum Üben"
+hilfeFrage:
+  - "Lies noch einmal nach: {stelle}"
+  - "Manches steht nicht wörtlich da, du kannst es aber erschließen. Beispiel: „Seine Knie zitterten.“ Daraus schließt du: Er hatte Angst."
+  - "Richtig ist: „{richtig}“"
+hilfeBeleg:
+  - "Prüfe jeden Satz einzeln: Beweist er genau das, was gefragt ist?"
+  - "Ein Beleg ist eine Textstelle, die etwas beweist. Beispiel: „Es goss in Strömen“ belegt, dass schlechtes Wetter war."
+  - "Dieser Satz ist der Beleg: {richtig}"
+belegFalsch: "Dieser Satz steht zwar im Text, aber er beweist es nicht. Achte genau auf die Frage."
+
+# Logikrätsel in der Mühle. Vor Änderungen genau prüfen: Bei nur EINEM Sack darf genau ein Zettel wahr sein.
+sackraetsel:
+  gruss:
+    - "Miau! Endlich Besuch. Ich bin der gestiefelte Kater, nur leider ohne Stiefel."
+    - "Der Müllersohn hat sie in einem dieser Säcke versteckt. Auf die Säcke hat er Zettel geklebt. Hilfst du mir suchen?"
+  regel: "Lies die drei Zettel. Aber Vorsicht: **Nur ein einziger sagt die Wahrheit!**"
+  saecke: ["Roter Sack", "Blauer Sack", "Grüner Sack"]
+  stiefel:
+    frage: "In welchem Sack stecken die Stiefel?"
+    zettel: ["„Die Stiefel sind in diesem Sack.“", "„Die Stiefel sind nicht in diesem Sack.“", "„Die Stiefel sind nicht im roten Sack.“"]
+    richtig: "Blauer Sack"
+    falsch:
+      - { form: "Roter Sack", grund: "Dann wären der rote und der blaue Zettel wahr. Es darf aber nur einer stimmen." }
+      - { form: "Grüner Sack", grund: "Dann wären der blaue und der grüne Zettel wahr. Es darf aber nur einer stimmen." }
+    lob: "Stimmt! Dann lügen der rote und der blaue Zettel, und nur der grüne sagt die Wahrheit."
+    hilfe:
+      - "Stell dir vor, die Stiefel wären im roten Sack. Welche Zettel wären dann wahr?"
+      - "Prüfe jeden Sack so: Nimm an, die Stiefel stecken darin, und zähle die wahren Zettel. Beispiel: Sind zwei Zettel wahr, ist es der falsche Sack."
+      - "Es ist der blaue Sack. Nur dann ist genau ein Zettel wahr, nämlich der grüne."
+  nochmal:
+    frage: "Und wo steckt meine Hutfeder?"
+    zettel: ["„Die Feder ist nicht in diesem Sack.“", "„Die Feder ist in diesem Sack.“", "„Die Feder ist nicht im blauen Sack.“"]
+    richtig: "Roter Sack"
+    falsch:
+      - { form: "Blauer Sack", grund: "Dann wären der rote und der blaue Zettel wahr. Es darf aber nur einer stimmen." }
+      - { form: "Grüner Sack", grund: "Dann wären der rote und der grüne Zettel wahr. Es darf aber nur einer stimmen." }
+    lob: "Stimmt! Dann lügen der rote und der blaue Zettel, und nur der grüne sagt die Wahrheit."
+    hilfe:
+      - "Stell dir vor, die Feder wäre im blauen Sack. Welche Zettel wären dann wahr?"
+      - "Nimm bei jedem Sack an, die Feder steckt darin. Zähle dann die wahren Zettel. Beispiel: Bei zwei wahren Zetteln suchst du weiter."
+      - "Es ist der rote Sack. Nur dann ist genau ein Zettel wahr, nämlich der grüne."
+  dank: "Schnurr! Sie passen wie angegossen. So kluge Hilfe hatte ich lange nicht."
+
+tiere:
+  pferd:
+    wer: Pferd
+    knopf: "🐴 Mit dem Pferd sprechen"
+    seite: 2
+    titel: "Der Fuchs und das Pferd"
+    gruss:
+      - "Schnaub! Komm mir nicht zu nah. Ich lasse nicht jeden auf meinen Rücken."
+      - "Wer mit mir reiten will, muss mich erst verstehen. Hör dir an, was einem Pferd wie mir einmal geschah."
+    angebot: "Das Pferd erzählt dir sein Märchen. Danach stellt es dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Ein Pferd hatte seinem Bauern viele Jahre lang treu gedient."
+          - "Nun war es alt und konnte den Pflug nicht mehr ziehen."
+          - "Da sagte der Bauer: „Wer nicht mehr arbeitet, bekommt bei mir kein Futter. Du darfst nur bleiben, wenn du mir einen Löwen bringst.“"
+          - "Traurig trottete das Pferd in den Wald."
+        - - "Dort begegnete ihm ein Fuchs."
+          - "„Warum lässt du den Kopf so hängen?“, fragte er."
+          - "Das Pferd seufzte: „Geiz und Treue wohnen nicht im selben Haus. Mein Herr hat vergessen, was ich für ihn getan habe.“"
+      - - - "Der Fuchs dachte nach."
+          - "„Leg dich hin und rühr dich nicht, als wärst du tot“, riet er."
+          - "Dann lief er zur Höhle des Löwen und rief: „Draußen liegt ein totes Pferd! Ich binde es dir ans Bein, dann kannst du es bequem in deine Höhle ziehen.“"
+        - - "Der Vorschlag gefiel dem Löwen, und er hielt ganz still."
+          - "Der Fuchs aber wickelte ihm den Pferdeschweif fest um alle vier Beine."
+          - "Kein Knoten ließ sich mehr lösen."
+          - "Da rief der Fuchs: „Zieh, Pferd, zieh!“"
+      - - - "Das Pferd sprang auf und schleifte den brüllenden Löwen über die Wiesen bis vor die Haustür."
+          - "Der Bauer traute seinen Augen nicht."
+          - "Nun begriff er, wie viel Kraft und Mut noch in dem alten Tier steckten."
+        - - "„Du bleibst bei mir und sollst es gut haben“, versprach er."
+          - "Von da an bekam das Pferd so viel Hafer, wie es wollte, bis an sein Lebensende."
+    fragen:
+      - frage: "Warum sollte das Pferd dem Bauern einen Löwen bringen?"
+        stelle: "Was sagt der Bauer auf der ersten Seite über Tiere, die nicht mehr arbeiten?"
+        richtig: "Es sollte beweisen, dass es noch zu etwas taugt."
+        falsch:
+          - { form: "Der Bauer wollte den Löwen für sich arbeiten lassen.", grund: "Davon steht nichts im Text. Dem Bauern ging es darum, ob das Pferd noch nützlich war." }
+          - { form: "Der Löwe hatte die Tiere des Bauern gefressen.", grund: "Davon steht nichts im Text. Der Bauer stellte dem Pferd eine fast unlösbare Aufgabe." }
+        lob: "Genau. Der Bauer hielt das alte Pferd für nutzlos. Mit dem Löwen zeigte es seine Kraft."
+        nochmal:
+          frage: "Warum wollte der Bauer das Pferd nicht mehr füttern?"
+          stelle: "Achte auf den zweiten und den dritten Satz der ersten Seite."
+          richtig: "Es war zu alt für die Arbeit auf dem Feld."
+          falsch:
+            - { form: "Es war ihm in den Wald davongelaufen.", grund: "Umgekehrt: In den Wald ging es erst, nachdem der Bauer es fortgeschickt hatte." }
+            - { form: "Es hatte ihm schlecht gedient.", grund: "Das Gegenteil steht im ersten Satz: Es hatte ihm viele Jahre lang treu gedient." }
+          lob: "Richtig. Es konnte den Pflug nicht mehr ziehen."
+      - frage: "Was meint das Pferd mit dem Satz: „Geiz und Treue wohnen nicht im selben Haus“?"
+        stelle: "Was sagt das Pferd direkt danach über seinen Herrn?"
+        richtig: "Wer geizig ist, vergisst, wer ihm treu geholfen hat."
+        falsch:
+          - { form: "Das Pferd möchte lieber in einem anderen Haus wohnen.", grund: "Das Pferd spricht in einem Bild. Es geht um Eigenschaften, nicht um ein echtes Haus." }
+          - { form: "Der Fuchs ist geizig, und das Pferd ist treu.", grund: "Den Fuchs trifft es gerade erst. Geizig ist hier der Bauer, der ihm kein Futter mehr gibt." }
+        lob: "Sehr gut. Du hast ein sprachliches Bild verstanden."
+        nochmal:
+          frage: "Mit welcher List fing der Fuchs den Löwen?"
+          stelle: "Was verspricht der Fuchs dem Löwen auf der zweiten Seite, und was tut er wirklich?"
+          richtig: "Er versprach ihm bequeme Beute und fesselte ihn dabei."
+          falsch:
+            - { form: "Er lockte ihn auf den Hof des Bauern.", grund: "Zum Hof kam der Löwe erst, als das Pferd ihn dorthin zog." }
+            - { form: "Er band ihn im Schlaf fest.", grund: "Der Löwe schlief nicht. Er hielt freiwillig still, weil er an die Beute dachte." }
+          lob: "Richtig. Der Löwe dachte nur an die Beute und merkte zu spät, was geschah."
+      - frage: "Tippe einen Satz an, der belegt: Der Bauer änderte seine Meinung über das Pferd."
+        belegSeite: 3
+        richtig: [3, 4]
+        lob: "Das ist ein guter Beleg. Vorher hielt der Bauer das Pferd für nutzlos."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Der Löwe glaubte dem Fuchs."
+          belegSeite: 2
+          richtig: [4]
+          lob: "Richtig. Er hielt still, weil er dem Fuchs vertraute."
+    goldseite:
+      titel: "Der dankbare Helfer"
+      text: "In vielen Märchen wird jemand unterschätzt: ein altes Pferd, ein jüngster Sohn, ein kleines Tier. Am Ende zeigt er, was in ihm steckt."
+    dank: "Du hast wirklich zugehört. Jetzt vertraue ich dir. Von heute an sind wir Freunde!"
+
+  fuchs:
+    wer: Fuchs
+    knopf: "🦊 Mit dem Fuchs sprechen"
+    seite: 3
+    titel: "Der goldene Vogel"
+    gruss: ["Ich gab einem Königssohn guten Rat, aber er hörte nicht auf mich. Da geriet er in große Not. Am Ende half ich ihm trotzdem."]
+    angebot: "Der Fuchs erzählt dir sein Märchen. Danach stellt er dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Im Garten eines Königs stand ein Baum mit goldenen Äpfeln."
+          - "Jede Nacht fehlte einer davon."
+          - "Der jüngste Königssohn hielt Wache und entdeckte den Dieb: einen goldenen Vogel."
+          - "Diesen Vogel wollte der König unbedingt besitzen."
+        - - "Zuerst zogen die beiden älteren Söhne los, einer nach dem anderen."
+          - "Am Waldrand riet ihnen ein Fuchs: „Übernachtet nicht im hell erleuchteten Wirtshaus, sondern in dem schlichten gegenüber!“"
+          - "Doch von einem Tier wollten sie sich nichts sagen lassen."
+          - "Im hellen Wirtshaus wurde getanzt und gesungen, und bald hatten sie den Vogel vergessen."
+      - - - "Der Jüngste aber hörte auf den Fuchs und schlief im schlichten Wirtshaus."
+          - "Am Morgen durfte er sich auf den Schwanz des Fuchses setzen, und schon ging es über Stock und Stein."
+        - - "Vor dem Schloss des goldenen Vogels warnte der Fuchs: „Trag den Vogel in seinem Holzkäfig heraus. Setze ihn nicht in den goldenen!“"
+          - "Doch als der Königssohn die beiden Käfige sah, schüttelte er den Kopf."
+          - "So ein schöner Vogel gehörte doch nicht in ein Holzgitter!"
+          - "Kaum saß der Vogel im goldenen Käfig, schrie er so laut, dass die Wachen erwachten und den Königssohn gefangen nahmen."
+      - - - "Der Herr des Schlosses wollte ihn nur freilassen, wenn er ihm ein goldenes Pferd brachte."
+          - "„Hättest du auf mich gehört!“, schimpfte der Fuchs."
+          - "Trotzdem trug er ihn weiter und half ihm bei jeder Aufgabe."
+          - "So kehrte der Jüngste am Ende mit dem goldenen Vogel heim."
+        - - "Nun bat der Fuchs selbst um Hilfe, und diesmal tat der Königssohn genau, was er sagte."
+          - "Da fiel das rote Fell von ihm ab, und vor dem Königssohn stand ein junger Prinz."
+          - "Ein Zauber hatte ihn vor langer Zeit in einen Fuchs verwandelt."
+    fragen:
+      - frage: "Warum erwachten die Wachen im Schloss?"
+        stelle: "Was tut der Königssohn am Ende der zweiten Seite, obwohl der Fuchs ihn warnt?"
+        richtig: "Der Königssohn setzte den Vogel in den goldenen Käfig."
+        falsch:
+          - { form: "Der Fuchs bellte vor dem Schlosstor.", grund: "Der Fuchs hatte den Königssohn gewarnt. Laut wurde ein anderes Tier." }
+          - { form: "Der Königssohn stahl goldene Äpfel.", grund: "Die Äpfel stahl der Vogel, und zwar im Garten des Königs." }
+        lob: "Genau. Weil er die Warnung missachtete, schrie der Vogel."
+        nochmal:
+          frage: "Warum nahm der Königssohn nicht den Holzkäfig?"
+          stelle: "Was denkt der Königssohn, als er die beiden Käfige sieht?"
+          richtig: "Er fand ihn für den Vogel nicht schön genug."
+          falsch:
+            - { form: "Der Holzkäfig war zerbrochen.", grund: "Davon steht nichts im Text. Es ging dem Königssohn um das Aussehen." }
+            - { form: "Der Fuchs hatte ihm davon abgeraten.", grund: "Umgekehrt: Der Fuchs hatte ihm genau zu diesem Käfig geraten." }
+          lob: "Richtig. Der schöne Schein war ihm wichtiger als der gute Rat."
+      - frage: "Warum war das schlichte Wirtshaus die bessere Wahl?"
+        stelle: "Was geschieht mit den älteren Brüdern im hellen Wirtshaus?"
+        richtig: "Dort lenkte den Königssohn nichts von seinem Ziel ab."
+        falsch:
+          - { form: "Dort wartete der goldene Vogel auf ihn.", grund: "Den Vogel fand er erst später in einem Schloss." }
+          - { form: "Dort war das Essen besser.", grund: "Vom Essen steht nichts im Text. Vergleiche, was den Brüdern geschah." }
+        lob: "Sehr gut erschlossen. Das steht nicht wörtlich da, folgt aber aus dem Text."
+        nochmal:
+          frage: "Warum hörten die älteren Brüder nicht auf den Fuchs?"
+          stelle: "Suche auf der ersten Seite den Satz, der mit „Doch“ beginnt."
+          richtig: "Sie nahmen ihn nicht ernst, weil er ein Tier war."
+          falsch:
+            - { form: "Sie hatten seinen Rat nicht verstanden.", grund: "Der Rat war klar. Sie wollten sich nur nichts sagen lassen." }
+            - { form: "Sie hatten Angst vor dem dunklen Wald.", grund: "Von Angst steht nichts im Text. Es ging um ihren Stolz." }
+          lob: "Richtig. Ihr Stolz war stärker als ihre Klugheit."
+      - frage: "Tippe einen Satz an, der belegt: Der Fuchs war trotz seines Ärgers ein treuer Helfer."
+        belegSeite: 3
+        richtig: [3]
+        lob: "Genau. Das Wort „trotzdem“ zeigt es: Er half, obwohl er sich ärgerte."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Die älteren Brüder gaben ihre Suche auf."
+          belegSeite: 1
+          richtig: [8]
+          lob: "Richtig. Beim Tanzen und Singen vergaßen sie den Vogel."
+    goldseite:
+      titel: "Der Rat des Helfers"
+      text: "Im Märchen kommt Hilfe oft von jemandem, den andere verspotten. Wer auf ihn hört, gelangt ans Ziel. Wer hochmütig ist, scheitert."
+    dank: "Du liest so aufmerksam, wie ein Fuchs lauscht. Setz dich auf meinen Rücken, wann immer du willst!"
+
+  reh:
+    wer: Reh
+    knopf: "🦌 Mit dem Reh sprechen"
+    seite: 4
+    titel: "Brüderchen und Schwesterchen"
+    gruss: ["Psst, nicht so laut! Ich bin sehr scheu. In meiner Familie erzählt man sich von einem Reh, das einmal ein Mensch war."]
+    angebot: "Das Reh erzählt dir sein Märchen. Danach stellt es dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Brüderchen und Schwesterchen liefen von zu Hause fort, denn ihre Stiefmutter war böse zu ihnen."
+          - "Was sie nicht wussten: Die Stiefmutter war eine Hexe."
+          - "Heimlich schlich sie den Kindern nach und verwünschte alle Quellen im Wald."
+        - - "Bald bekam Brüderchen großen Durst."
+          - "Doch im Rauschen der ersten Quelle hörte Schwesterchen eine Stimme: „Wer aus mir trinkt, wird ein Tiger.“"
+          - "An der zweiten Quelle hieß es: „Wer aus mir trinkt, wird ein Wolf.“"
+          - "Beide Male bat Schwesterchen: „Trink nicht, sonst zerreißt du mich!“, und Brüderchen wartete."
+      - - - "Die dritte Quelle raunte: „Wer aus mir trinkt, wird ein Reh.“"
+          - "Wieder flehte Schwesterchen: „Trink nicht, sonst läufst du mir fort!“"
+          - "Aber Brüderchen hatte sich schon über das Wasser gebeugt."
+          - "Kaum berührten die ersten Tropfen seine Lippen, da lag ein Rehkälbchen im Gras."
+        - - "Schwesterchen weinte bitterlich."
+          - "Dann band es dem Reh sein goldenes Strumpfband um den Hals und sagte: „Ich werde dich niemals verlassen.“"
+          - "Tief im Wald fanden die beiden ein leeres Häuschen und lebten dort viele Jahre."
+      - - - "Eines Tages jagte der König im Wald."
+          - "Das Reh sprang für sein Leben gern mit den Jägern um die Wette."
+          - "Der König folgte ihm bis zum Häuschen und fand dort Schwesterchen."
+          - "„Willst du meine Frau werden?“, fragte er."
+          - "„Ja“, sagte Schwesterchen, „aber das Reh muss mitkommen.“"
+        - - "So wurde Schwesterchen Königin."
+          - "Die Hexe wollte ihr das Glück nicht gönnen und versuchte, sie durch eine falsche Königin zu ersetzen."
+          - "Doch der König durchschaute den Betrug."
+          - "Mit der Macht der Hexe endete auch ihr Zauber, und aus dem Reh wurde wieder ein Mensch."
+    fragen:
+      - frage: "Warum trank Brüderchen aus der dritten Quelle, aus den ersten beiden aber nicht?"
+        stelle: "Vergleiche, was Brüderchen auf der ersten und auf der zweiten Seite tut."
+        richtig: "Sein Durst war inzwischen stärker als seine Vorsicht."
+        falsch:
+          - { form: "Schwesterchen hatte vergessen, ihn zu warnen.", grund: "Doch, sie warnte ihn: „Trink nicht, sonst läufst du mir fort!“" }
+          - { form: "Die dritte Quelle war als einzige nicht verwünscht.", grund: "Alle Quellen waren verwünscht. Das steht auf der ersten Seite." }
+        lob: "Gut erschlossen. Zweimal wartete er, beim dritten Mal hielt er es nicht mehr aus."
+        nochmal:
+          frage: "Was wäre geschehen, wenn Brüderchen schon aus der ersten Quelle getrunken hätte?"
+          stelle: "Was sagt die Stimme im Rauschen der ersten Quelle?"
+          richtig: "Er wäre ein Tiger geworden und hätte Schwesterchen bedroht."
+          falsch:
+            - { form: "Er wäre ein Reh geworden und fortgelaufen.", grund: "Das bewirkte erst die dritte Quelle." }
+            - { form: "Er hätte nur seinen Durst gestillt.", grund: "Die Hexe hatte alle Quellen verwünscht, auch die erste." }
+          lob: "Richtig. Schwesterchens Warnung hatte also einen guten Grund."
+      - frage: "Was verrät Schwesterchens Antwort an den König?"
+        stelle: "Was hat Schwesterchen dem Reh auf der zweiten Seite versprochen?"
+        richtig: "Sie hält ihr Versprechen, auch wenn sie Königin werden kann."
+        falsch:
+          - { form: "Sie möchte den König lieber nicht heiraten.", grund: "Sie sagt Ja. Sie stellt aber eine Bedingung." }
+          - { form: "Sie fürchtet sich allein vor den Jägern.", grund: "Von Angst spricht sie nicht. Überlege, warum ihr das Reh so wichtig ist." }
+        lob: "Sehr gut. Du hast zwei Textstellen miteinander verbunden."
+        nochmal:
+          frage: "Wie kam es, dass der König Schwesterchen fand?"
+          stelle: "Wem folgt der König am Anfang der dritten Seite?"
+          richtig: "Das Reh führte ihn hin, ohne es zu wollen."
+          falsch:
+            - { form: "Schwesterchen rief im Wald um Hilfe.", grund: "Davon steht nichts im Text. Der König folgte jemandem." }
+            - { form: "Die Hexe zeigte ihm den Weg.", grund: "Die Hexe gönnte Schwesterchen das Glück gerade nicht." }
+          lob: "Richtig. Weil es so gern um die Wette sprang, folgte ihm der König bis zum Häuschen."
+      - frage: "Tippe einen Satz an, der erklärt, warum das Wasser im Wald gefährlich war."
+        belegSeite: 1
+        richtig: [3]
+        lob: "Genau. Hier steht die Ursache für alles, was danach geschieht."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Schwesterchen blieb ihrem Bruder treu."
+          belegSeite: 2
+          richtig: [6, 7]
+          lob: "Richtig. Schwesterchen ließ das Reh nicht im Stich."
+    goldseite:
+      titel: "Warnungen im Märchen"
+      text: "Eine Warnung wird im Märchen fast immer missachtet, oft erst beim dritten Mal. Genau dadurch kommt die Handlung in Gang."
+    dank: "Du hast ein feines Gehör für Geschichten. Mein großer Vetter, der Hirsch, möchte dich ab heute durchs Land tragen."
+
+  kater:
+    wer: Kater
+    knopf: "🐈 Mit dem Kater sprechen"
+    seite: 5
+    titel: "Der gestiefelte Kater"
+    gruss: ["Mit Stiefeln an den Pfoten denkt es sich besser. Weißt du, wie ich einmal aus einem armen Müllersohn einen Grafen machte?"]
+    angebot: "Der Kater erzählt dir sein Märchen. Danach stellt er dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Ein Müller hinterließ seinen drei Söhnen eine Mühle, einen Esel und einen Kater."
+          - "Der Jüngste bekam nur den Kater."
+          - "„Aus deinem Fell kann ich mir höchstens Handschuhe machen lassen“, seufzte er."
+        - - "Da begann der Kater zu sprechen: „Lass mir lieber ein Paar Stiefel machen, dann ist dir bald geholfen.“"
+          - "Der Müllersohn staunte, gab sein letztes Geld aus und ließ die Stiefel nähen."
+          - "Der Kater zog sie an, warf sich einen Sack über die Schulter und ging auf zwei Beinen zur Tür hinaus."
+      - - - "Der König aß für sein Leben gern Rebhühner, doch die scheuen Vögel ließen sich nicht fangen."
+          - "Der Kater aber wusste, dass sie Körner liebten."
+          - "Er breitete den offenen Sack im Gras aus, streute Korn hinein und versteckte sich hinter einer Hecke."
+          - "Als die Rebhühner im Sack saßen, zog er die Schnur zu."
+        - - "Die Beute trug er zum König und verbeugte sich: „Mein Herr, der Graf, schickt dir diese Rebhühner.“"
+          - "Der König freute sich so sehr, dass er dem Kater den Sack mit Gold füllte."
+          - "Das Gold brachte der Kater dem Müllersohn, und am nächsten Tag ging er wieder auf die Jagd."
+      - - - "Eines Tages fuhr der König an einem See vorbei, in dem der Müllersohn badete."
+          - "Schnell versteckte der Kater die alten Kleider und jammerte: „Ein Dieb hat meinem Herrn die Kleider gestohlen!“"
+          - "Da ließ der König prächtige Gewänder holen, und der Müllersohn sah wirklich wie ein Graf aus."
+        - - "Nun fehlte noch ein Schloss."
+          - "Es gehörte einem mächtigen Zauberer, der sich in jedes Tier verwandeln konnte."
+          - "„In einen Elefanten, das glaube ich“, sagte der Kater, „aber in eine winzige Maus? Unmöglich!“"
+          - "Beleidigt wurde der Zauberer zur Maus, und mit einem Satz hatte der Kater ihn gefangen."
+          - "So bekam der Müllersohn das Schloss und später auch die Königstochter zur Frau."
+    fragen:
+      - frage: "Warum versteckte der Kater die alten Kleider des Müllersohns?"
+        stelle: "Für wen hält der König den Müllersohn?"
+        richtig: "Der König sollte nicht merken, wie arm sein Herr war."
+        falsch:
+          - { form: "Ein Dieb sollte sie nicht finden.", grund: "Den Dieb gab es gar nicht. Der Kater hatte ihn nur erfunden." }
+          - { form: "Er wollte dem Müllersohn einen Streich spielen.", grund: "Der Kater wollte seinem Herrn helfen. Überlege, was der König glauben sollte." }
+        lob: "Genau. An den alten Kleidern hätte der König den Schwindel erkannt."
+        nochmal:
+          frage: "Warum nannte der Kater seinen Herrn einen Grafen?"
+          stelle: "Was denkt der König am Ende der zweiten Seite über den Absender der Rebhühner?"
+          richtig: "Der König sollte ihn für einen vornehmen Mann halten."
+          falsch:
+            - { form: "Der Müllersohn war in Wahrheit ein Graf.", grund: "Nein, er war der jüngste Sohn eines Müllers und besaß nur den Kater." }
+            - { form: "Der König hatte ihn zum Grafen ernannt.", grund: "Davon steht nichts im Text. Der Kater dachte sich den Titel aus." }
+          lob: "Richtig. Das gehörte zum Plan des Katers."
+      - frage: "Welche Schwäche des Zauberers nutzte der Kater aus?"
+        stelle: "Wie fühlt sich der Zauberer, als der Kater „Unmöglich!“ sagt?"
+        richtig: "Er war stolz und wollte beweisen, was er konnte."
+        falsch:
+          - { form: "Er war hungrig und ließ sich mit Korn locken.", grund: "So fing der Kater die Rebhühner, nicht den Zauberer." }
+          - { form: "Er konnte sich nur in große Tiere verwandeln.", grund: "Im Text steht: Er konnte sich in jedes Tier verwandeln, also auch in ein kleines." }
+        lob: "Sehr gut. Das Wort „beleidigt“ verrät seinen Stolz."
+        nochmal:
+          frage: "Warum sagte der Kater zum Zauberer: „Unmöglich!“?"
+          stelle: "Was macht der Kater, sobald der Zauberer eine Maus ist?"
+          richtig: "Er wollte ihn dazu bringen, eine Maus zu werden."
+          falsch:
+            - { form: "Er kannte sich mit Zauberei nicht aus.", grund: "Er tat nur so. Sein Plan ging genau auf." }
+            - { form: "Er hatte Mitleid mit dem Zauberer.", grund: "Nein, er wollte ihn überlisten und fing ihn sofort." }
+          lob: "Richtig. Eine Maus kann ein Kater leicht fangen."
+      - frage: "Tippe einen Satz an, der belegt: Der Müllersohn vertraute dem Kater, obwohl er selbst fast nichts besaß."
+        belegSeite: 1
+        richtig: [5]
+        lob: "Genau. Für die Stiefel gab er sogar sein letztes Geld aus."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Der Kater kannte die Gewohnheiten der Rebhühner."
+          belegSeite: 2
+          richtig: [2]
+          lob: "Richtig. Dieses Wissen machte seine List erst möglich."
+    goldseite:
+      titel: "Klein, aber schlau"
+      text: "Im Märchen siegt oft nicht der Stärkste. Der Jüngste und Ärmste gewinnt mit List, mit Mut oder mit einem treuen Helfer."
+    dank: "Miau, richtig! Du bist fast so schlau wie ich. Dafür sollst du auch so aussehen."
+
+  esel:
+    wer: Esel
+    knopf: "🫏 Mit dem Esel sprechen"
+    seite: 7
+    titel: "Die Bremer Stadtmusikanten"
+    gruss: ["Iah! Auf meinem Rücken stand schon ein Hund, darauf eine Katze und ganz oben ein Hahn. Zusammen waren wir das schönste Gespenst der Welt!"]
+    angebot: "Der Esel erzählt dir sein Märchen. Danach stellt er dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Viele Jahre lang hatte ein Esel schwere Säcke zur Mühle getragen."
+          - "Als seine Kräfte nachließen, wollte sein Herr ihn loswerden."
+          - "Der Esel merkte es rechtzeitig, lief davon und wollte in Bremen Stadtmusikant werden."
+        - - "Unterwegs traf er drei Tiere, denen es nicht besser ging."
+          - "Der Hund war zu langsam für die Jagd, die Katze zu alt zum Mäusefangen, und der Hahn sollte am Sonntag in die Suppe."
+          - "„Kommt mit nach Bremen!“, sagte der Esel, und alle drei schlossen sich ihm an."
+      - - - "Am Abend entdeckten sie im Wald ein hell erleuchtetes Haus."
+          - "Der Esel spähte durch das Fenster: Drinnen saßen Räuber an einem reich gedeckten Tisch."
+          - "Da hatten die hungrigen Tiere eine Idee."
+        - - "Der Hund sprang auf den Esel, die Katze kletterte auf den Hund, und der Hahn flatterte der Katze auf den Kopf."
+          - "Dann schrien, bellten, miauten und krähten sie alle zugleich und stürzten durch das Fenster, dass die Scheiben klirrten."
+          - "Die Räuber glaubten, ein Gespenst käme herein, und flohen in den Wald."
+      - - - "Die vier aßen sich satt, löschten das Licht und legten sich schlafen."
+          - "Um Mitternacht schlich ein Räuber zurück."
+          - "Im Dunkeln hielt er die Augen der Katze für glühende Kohlen und kam ihnen zu nahe."
+          - "Die Katze kratzte ihn, der Hund biss ihn, der Esel trat ihn, und der Hahn schrie vom Dach: „Kikeriki!“"
+        - - "„Im Haus sitzt eine Hexe mit langen Fingern“, berichtete der Räuber zitternd, „und auf dem Dach ruft ein Richter: Bringt mir den Dieb!“"
+          - "Da wagten sich die Räuber nie wieder in das Haus."
+          - "Den vier Musikanten aber gefiel es dort so gut, dass sie gar nicht mehr weiterziehen wollten."
+    fragen:
+      - frage: "Wer war die „Hexe mit langen Fingern“ in Wirklichkeit?"
+        stelle: "Vergleiche, was die Tiere in der Nacht tun und was der Räuber danach erzählt."
+        richtig: "die Katze"
+        falsch:
+          - { form: "der Hund", grund: "Der Hund biss den Räuber. Lange Finger mit Nägeln passen besser zu einem anderen Tier." }
+          - { form: "eine alte Räuberin", grund: "Im Haus waren nur die vier Tiere. Alle Räuber waren geflohen." }
+        lob: "Genau. Ihre Krallen fühlten sich im Dunkeln wie lange Fingernägel an."
+        nochmal:
+          frage: "Wer war der „Richter auf dem Dach“ in Wirklichkeit?"
+          stelle: "Wer ruft in der Nacht etwas vom Dach herunter?"
+          richtig: "der Hahn"
+          falsch:
+            - { form: "der Esel", grund: "Der Esel trat den Räuber. Auf einem Dach stand er nicht." }
+            - { form: "der Räuberhauptmann", grund: "Alle Räuber waren in den Wald geflohen. Auf dem Dach saß ein Tier." }
+          lob: "Richtig. Aus „Kikeriki!“ machte der Räuber in seiner Angst einen ganzen Satz."
+      - frage: "Warum konnten die Tiere die Räuber vertreiben, obwohl sie alt und schwach waren?"
+        stelle: "Was tun die Tiere auf der zweiten Seite alle zugleich?"
+        richtig: "Zusammen wirkten sie groß, laut und unheimlich."
+        falsch:
+          - { form: "Sie waren stärker, als sie dachten.", grund: "Von besonderer Kraft steht nichts im Text. Die Räuber täuschten sich." }
+          - { form: "Die Räuber hatten Mitleid mit ihnen.", grund: "Die Räuber flohen aus Angst, nicht aus Mitleid." }
+        lob: "Sehr gut erschlossen. Allein hätte keines der Tiere das geschafft."
+        nochmal:
+          frage: "Was haben alle vier Tiere am Anfang gemeinsam?"
+          stelle: "Lies auf der ersten Seite nach, warum jedes Tier fortgeht."
+          richtig: "Ihre Herren wollten sie nicht mehr behalten."
+          falsch:
+            - { form: "Sie können besonders schön singen.", grund: "Davon steht nichts im Text. Ihr Gesang klingt eher zum Fürchten." }
+            - { form: "Sie haben schon einmal in Bremen gewohnt.", grund: "Davon steht nichts im Text. Bremen ist erst ihr Ziel." }
+          lob: "Richtig. Die gemeinsame Not machte sie zu Freunden."
+      - frage: "Tippe einen Satz an, der belegt: Die Tiere kamen nie in Bremen an."
+        belegSeite: 3
+        richtig: [7]
+        lob: "Genau. Sie blieben im Haus der Räuber. Der Titel des Märchens führt also in die Irre!"
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Der Esel wartete nicht, bis es zu spät war."
+          belegSeite: 1
+          richtig: [3]
+          lob: "Richtig. Das Wort „rechtzeitig“ verrät es."
+    goldseite:
+      titel: "Gemeinsam stark"
+      text: "Im Märchen siegen oft Freunde, von denen jeder etwas anderes kann. Allein ist jeder schwach, zusammen sind sie stark."
+    dank: "Iah, das hast du klug gelesen! Einen Hahn trage ich heute nicht. Also ist auf meinem Rücken Platz für dich."
+
+  kuh:
+    wer: Kuh
+    knopf: "🐄 Mit der Kuh sprechen"
+    seite: 6
+    titel: "Hans im Glück"
+    gruss: ["Muh! Hans gab sein Pferd her und bekam dafür mich. Dann tauschte er mich gegen ein Schwein. Er war trotzdem glücklich!"]
+    angebot: "Die Kuh erzählt dir das Märchen von Hans. Danach stellt sie dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Sieben Jahre lang hatte Hans fleißig gearbeitet."
+          - "Zum Lohn gab ihm sein Herr einen Goldklumpen, der war so groß wie Hans’ Kopf."
+          - "Hans wickelte ihn in ein Tuch und machte sich auf den Heimweg, aber das Gold drückte schwer auf seine Schulter."
+        - - "Da trabte ein Reiter vorbei."
+          - "„Ach, wer reitet, der sitzt wie auf einem Stuhl!“, rief Hans."
+          - "Sofort bot ihm der Reiter das Pferd für den Goldklumpen an."
+          - "Hans war selig, bis das Pferd losgaloppierte und ihn in den Graben warf."
+      - - - "Ein Bauer, der eine Kuh am Strick führte, fing das Pferd ein."
+          - "„Eine Kuh geht gemütlich, und Milch gibt sie auch“, dachte Hans und tauschte."
+          - "Doch als er sie melken wollte, kam kein Tropfen, denn die Kuh war alt."
+        - - "So ging es weiter: Hans tauschte die Kuh gegen ein Schwein, das Schwein gegen eine Gans und die Gans gegen einen Schleifstein."
+          - "Jedes Mal redete ihm jemand ein, er mache ein gutes Geschäft."
+          - "Und jedes Mal dachte Hans: „Was habe ich doch für ein Glück!“"
+      - - - "Der Schleifstein war schwer, und die Sonne brannte."
+          - "Hans beugte sich über einen Brunnen, um zu trinken."
+          - "Da stieß er gegen den Stein, und plumps, fiel dieser ins tiefe Wasser."
+        - - "Hans sprang vor Freude in die Luft."
+          - "„So glücklich wie ich ist kein Mensch unter der Sonne!“, rief er."
+          - "Mit leichtem Herzen und leeren Händen lief er nach Hause."
+    fragen:
+      - frage: "Warum gab Hans den Goldklumpen her?"
+        stelle: "Wie geht es Hans auf dem Heimweg, bevor der Reiter kommt?"
+        richtig: "Das Gold war ihm lästig, und Reiten erschien ihm bequem."
+        falsch:
+          - { form: "Das Pferd war mehr wert als das Gold.", grund: "Umgekehrt: Der Goldklumpen war viel mehr wert. Daran dachte Hans nicht." }
+          - { form: "Der Reiter drohte ihm.", grund: "Davon steht nichts im Text. Hans schwärmte selbst vom Reiten." }
+        lob: "Genau. Hans dachte nicht an den Wert, sondern an das Gewicht."
+        nochmal:
+          frage: "Warum wollte Hans das Pferd nicht behalten?"
+          stelle: "Lies den letzten Satz der ersten Seite."
+          richtig: "Es hatte ihn abgeworfen."
+          falsch:
+            - { form: "Es gab keine Milch.", grund: "Das war bei der Kuh so." }
+            - { form: "Es lief ihm zu langsam.", grund: "Im Gegenteil: Es galoppierte los." }
+          lob: "Richtig. Danach erschien ihm eine gemütliche Kuh besser."
+      - frage: "Warum ist Hans am Ende glücklich, obwohl er nichts mehr besitzt?"
+        stelle: "Was haben der Goldklumpen und der Schleifstein gemeinsam?"
+        richtig: "Er fühlt sich frei, weil er nichts mehr tragen muss."
+        falsch:
+          - { form: "Er weiß, wo er den Stein wiederfindet.", grund: "Der Stein liegt im tiefen Wasser, und Hans freut sich gerade darüber." }
+          - { form: "Er hat das Gold heimlich behalten.", grund: "Das Gold bekam der Reiter. Hans hat wirklich leere Hände." }
+        lob: "Sehr gut. Für Hans war der Besitz eine Last."
+        nochmal:
+          frage: "Was bedeutet „mit leichtem Herzen“?"
+          stelle: "Was tut und ruft Hans auf der dritten Seite, nachdem der Stein weg ist?"
+          richtig: "Hans war froh und ohne Sorgen."
+          falsch:
+            - { form: "Hans war krank geworden.", grund: "Es ist ein sprachliches Bild und meint seine Stimmung, nicht seinen Körper." }
+            - { form: "Hans war traurig über den Verlust.", grund: "Dann hätte er ein schweres Herz. Hans springt aber vor Freude." }
+          lob: "Richtig. Das ist ein sprachliches Bild für gute Laune."
+      - frage: "Tippe einen Satz an, der belegt: Andere nutzten aus, dass Hans so gutgläubig war."
+        belegSeite: 2
+        richtig: [5]
+        lob: "Genau. „Einreden“ heißt: jemanden etwas glauben machen, das nicht stimmt."
+        nochmal:
+          frage: "Tippe einen Satz an, der verrät: Der Reiter merkte schnell, dass der Tausch sich für ihn lohnte."
+          belegSeite: 1
+          richtig: [6]
+          lob: "Richtig. Das kleine Wort „sofort“ verrät ihn."
+    goldseite:
+      titel: "Glück ist mehr als Gold"
+      text: "Die meisten Märchenhelden werden am Ende reich. „Hans im Glück“ dreht das um: Hans verliert alles und ist trotzdem glücklich."
+    dank: "Muh, sehr gut! Hans hat damals ein paar Sachen bei mir vergessen. Die sollst du haben."

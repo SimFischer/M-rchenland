@@ -26,10 +26,10 @@ ankommen:
 maerchen:
   auftrag: "Das Märchen: Der Froschkönig"
   text:
-    - "Es war einmal eine Königstochter. Der fiel ihre goldene Kugel in den Brunnen."
-    - "Ein Frosch versprach, die Kugel zu holen. Dafür wollte er ihr Freund sein und von ihrem Teller essen."
-    - "Die Königstochter sagte Ja, aber sie hielt ihr Versprechen zuerst nicht. Doch der König befahl ihr, Wort zu halten."
-    - "Am Ende verwandelte sich der Frosch in einen Königssohn."
+    - "Es war einmal eine Königstochter, die spielte am liebsten mit ihrer goldenen Kugel. Eines Tages rollte die Kugel in den Brunnen und versank."
+    - "Da streckte ein Frosch den Kopf aus dem Wasser. Er wollte die Kugel holen, wenn er dafür ihr Freund sein und von ihrem Teller essen durfte. Sie versprach es ihm, aber sie meinte es nicht ernst."
+    - "Am Abend saß der Frosch vor der Tür des Schlosses. „Was du versprochen hast, das musst du auch halten“, befahl der König seiner Tochter."
+    - "Niemand ahnte, dass der Frosch in Wahrheit ein Königssohn war. Eine böse Hexe hatte ihn verwünscht. Erst als die Königstochter ihn voller Zorn an die Wand schleuderte, zerbrach der Zauber."
 fluch:
   - { wer: Prinzessin, text: "Doch dann kam der Vergessensfluch. Nun steht mein Märchen in der falschen Zeit, und nichts kann mehr zu Ende gehen." }
   - { wer: Frosch, text: "Quak! Die Verben sind in goldene Kugeln eingesperrt. Hilfst du uns, sie zu befreien?" }
@@ -184,7 +184,7 @@ ueben:
           - { form: nehmte, grund: "„nehmen“ bekommt kein -te. Aus e wird a." }
           - { form: nahmte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
     - verb: wirft
-      satz: "Voller Zorn ___ sie den Frosch an die Wand. Da stand plötzlich ein Königssohn vor ihr!"
+      satz: "Voller Zorn ___ sie den Frosch an die Wand. Da zerbrach der Zauber der Hexe, und vor ihr stand ein Königssohn."
       richtig: warf
       warum: "„werfen“ verändert den Stammvokal: Aus e wird a."
       falsch:
@@ -213,27 +213,27 @@ ueben:
   fertig: { wer: Prinzessin, text: "Alle Kugeln leuchten! Jetzt steht mein Märchen wieder in der richtigen Zeit." }
 
 sortieren:
-  auftrag: "Was ist mit dem Verb passiert? Tippe auf den passenden Eimer."
+  auftrag: "Bilde im Kopf das Präteritum. Was passiert mit dem Stammvokal? Tippe auf den passenden Eimer."
   eimer:
-    vokal: "verändert den Stammvokal"
-    te: "bekommt nur -te"
+    vokal: "ändert den Stammvokal"
+    te: "behält den Stammvokal"
   hinweis: "„hat → hatte“ fehlt hier mit Absicht. Es ist eine Sonderform."
   hilfe:
-    - "Vergleiche beide Formen. Ist der Vokal in der Mitte noch derselbe?"
-    - "singen → sang: Aus i wird a, der Vokal ist anders. lachen → lachte: Das a bleibt, nur -te kommt dazu."
-    - "„{verb}“ gehört in den Eimer „{eimer}“."
+    - "Bilde einen Satz mit „Gestern“. Hörst du denselben Stammvokal wie in der Grundform?"
+    - "singen → sang: Aus i wird a, der Stammvokal ändert sich. lachen → lachte: Das a bleibt a."
+    - "Das Präteritum von „{verb}“ heißt „{form}“. Das Verb gehört in den Eimer „{eimer}“."
   # Grundform, Präteritum, Eimer (vokal oder te), Begründung
   verben:
-    - [spielen, spielte, te, "Das ie bleibt. Nur -te kommt dazu."]
+    - [spielen, spielte, te, "Das ie bleibt in beiden Formen gleich."]
     - [fallen, fiel, vokal, "Aus a wird ie."]
     - [kommen, kam, vokal, "Aus o wird a."]
-    - [sagen, sagte, te, "Das a bleibt. Nur -te kommt dazu."]
+    - [sagen, sagte, te, "Das a bleibt in beiden Formen gleich."]
     - [versprechen, versprach, vokal, "Aus e wird a."]
     - [laufen, lief, vokal, "Aus au wird ie."]
-    - [klopfen, klopfte, te, "Das o bleibt. Nur -te kommt dazu."]
+    - [klopfen, klopfte, te, "Das o bleibt in beiden Formen gleich."]
     - [nehmen, nahm, vokal, "Aus e wird a."]
     - [werfen, warf, vokal, "Aus e wird a."]
-    - [heiraten, heiratete, te, "Der Vokal bleibt. Nach dem t kommt -ete, damit man es sprechen kann."]
+    - [heiraten, heiratete, te, "Der Stamm heißt in beiden Formen „heirat“. Kein Vokal ändert sich."]
 
 falle:
   einleitung: { wer: Frosch, werDanach: Prinz, text: "Vorsicht, eine Falle! Nicht jedes Verb muss ins Präteritum. Was jemand gerade sagt, darf im Präsens bleiben." }
@@ -358,9 +358,9 @@ zusatz:
   lob: { wer: Prinz, text: "Quak, wie peinlich! Danke. Dieser Stern gehört dir." }
 
 verwandeln:
-  - { wer: Frosch, text: "Quak! Mir wird ganz warm. Ich glaube, mein Märchen geht zu Ende …" }
+  - { wer: Frosch, text: "Quak! Mein Märchen steht wieder in der richtigen Zeit. Jetzt kann der Zauber der Hexe endlich zerbrechen!" }
 nachher:
-  - { wer: Prinz, text: "Ich bin wieder ich! Danke, dass du die Verben befreit hast." }
+  - { wer: Prinz, text: "Endlich bin ich kein Frosch mehr! Ohne dich wäre ich für immer verwünscht geblieben." }
   - { wer: Prinzessin, text: "Sieh nur, die Farben kommen zurück!" }
 
 seite:

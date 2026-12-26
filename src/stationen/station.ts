@@ -13,9 +13,12 @@ export interface Buehne {
   redet(wer: string): void;
   verwandeln(): Promise<void>;
   nachher(): void;
-  sort: SortBuehne;
+  sort?: SortBuehne;
   // Dinge zum Aussuchen (am Brunnen: goldene Kugeln)
-  kugeln(n: number, weg: number[]): void; kugelWo(i: number): Punkt; heben(i: number): void; befreit(i: number): Promise<void>; zurueck(i: number): void;
+  kugeln?(n: number, weg: number[]): void; kugelWo?(i: number): Punkt; heben?(i: number): void; befreit?(i: number): Promise<void>; zurueck?(i: number): void;
+  // Verstecke zum Absuchen, Tore zum Zuordnen, Szenen zu geordneten Sätzen (Ziegenhof)
+  versteckWo?(i: number): Punkt; verstecke?(offen: number[]): void; gefunden?(i: number, satz: number | null): Promise<void>;
+  torWo?(i: number): Punkt; durchTor?(karte: number, tor: number): Promise<void>; torZu?(tor: number): void; szene?(i: number): Promise<void>;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

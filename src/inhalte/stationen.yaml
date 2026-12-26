@@ -6,7 +6,7 @@
 vertiefungen: true
 stationen:
   - { id: brunnen, nummer: 1, an: true, gebaut: true, titel: Am Brunnen, maerchen: Der Froschkönig, thema: Präteritum }
-  - { id: ziegenhof, nummer: 2, an: true, gebaut: false, titel: Auf dem Ziegenhof, maerchen: Der Wolf und die sieben Geißlein, thema: Aufbau und Märchenzahlen }
+  - { id: ziegenhof, nummer: 2, an: true, gebaut: true, titel: Auf dem Ziegenhof, maerchen: Der Wolf und die sieben Geißlein, thema: Aufbau und Märchenzahlen }
   - { id: waldweg, nummer: 3, an: true, gebaut: false, titel: Auf dem Waldweg, maerchen: Rotkäppchen, thema: "Zeit und Ort, Gut und Böse" }
   - { id: knusperhaus, nummer: 4, an: true, gebaut: false, titel: Am Knusperhaus, maerchen: Hänsel und Gretel, thema: Satzanfänge }
   - { id: raeuberhaus, nummer: 5, an: true, gebaut: false, titel: Am Räuberhaus, maerchen: Die Bremer Stadtmusikanten, thema: wörtliche Rede }

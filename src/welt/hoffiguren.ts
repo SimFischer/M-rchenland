@@ -1,0 +1,37 @@
+// Figuren für das zweite Märchen im Stall: Hirtin, Riese, Schaf und Maus.
+import { bauen, drehform, kapsel, kegel, kugel, ring, walze, type Teil } from './formen';
+import { auge, Figur, mensch } from './figuren';
+
+export function hirtin(): Figur {
+  const r = .29; const f = mensch({ r, haar: '#5b3a24', iris: '#4d7a3a', aermel: '#f3e6c8', bein: '#e8d5b0', schuh: '#6a4427', kopfY: 1.38, armY: 1.06, armX: .2, beinY: .45,
+    koerper: [{ g: drehform([[.001, .24], [.44, .25], [.45, .29], [.33, .56], [.2, .84], [.17, .9]], 24), f: '#6d8f5a', f2: '#476b40' }, { g: drehform([[.001, .8], [.18, .82], [.21, 1], [.14, 1.13], [.001, 1.16]]), f: '#8a5a38', f2: '#6a4427' }, { g: drehform([[.46, .28], [.44, .35]], 24), f: '#e4b64c' }, { g: ring(.19, .024), f: '#e4b64c', p: [0, .87, 0], r: [Math.PI / 2, 0, 0] }, { g: ring(.14, .05), f: '#c8443c', p: [0, 1.12, 0], r: [Math.PI / 2, 0, 0] }],
+    kopfTeile: [{ g: kugel(r * 1.1, 22, 14), f: '#c8443c', f2: '#9a322d', p: [0, r * .18, -r * .22], s: [1.02, .96, .95] }, { g: kugel(r * .5, 14, 10), f: '#6f4a2e', p: [-r * .38, r * .72, r * .5], s: [1.05, .42, .7], r: [.2, 0, .5] }, { g: kugel(r * .5, 14, 10), f: '#6f4a2e', p: [r * .38, r * .72, r * .5], s: [1.05, .42, .7], r: [.2, 0, -.5] }, { g: kugel(.07), f: '#c8443c', p: [0, -r * .55, -r * .85], s: [1.5, .8, .7] }] }); return f;
+}
+export function riese(): Figur {
+  const r = .3; const f = mensch({ r, haar: '#7a4a2a', iris: '#5a4a35', aermel: '#8d7a5e', bein: '#6b5a45', schuh: '#3f2d20', kopfY: 1.32, armY: 1.04, armX: .33, beinY: .4,
+    koerper: [{ g: drehform([[.001, .34], [.34, .35], [.43, .6], [.38, .9], [.26, 1.08], [.1, 1.14], [.001, 1.15]], 24), f: '#8d7a5e', f2: '#6a5a44' }, { g: ring(.425, .045), f: '#4a2f1e', p: [0, .6, 0], r: [Math.PI / 2, 0, 0] }, { g: kugel(.07), f: '#c9a24a', p: [0, .6, .44], s: [1.2, 1, .4] }, ...Array.from({ length: 11 }, (_, i): Teil => ({ g: kugel(.11, 8, 6), f: i % 2 ? '#a08a68' : '#7d6a50', p: [Math.sin(i / 11 * 6.283) * .25, 1.06, Math.cos(i / 11 * 6.283) * .22], s: [1, .7, 1] }))],
+    kopfTeile: [{ g: kugel(r * 1.08, 20, 14), f: '#7a4a2a', f2: '#5d3820', p: [0, r * .22, -r * .24] }, ...Array.from({ length: 9 }, (_, i): Teil => ({ g: kugel(r * .27, 10, 8), f: i % 2 ? '#8a5733' : '#7a4a2a', p: [Math.sin((i - 4) * .33) * r * .95, -r * .55 - Math.cos((i - 4) * .4) * r * .22, Math.cos((i - 4) * .33) * r * .72], s: [1, 1.3, .8] })), { g: kugel(r * .24, 12, 8), f: '#e09a78', p: [0, -r * .1, r * 1.02], s: [1, .9, .8] }] }); f.scale.setScalar(1.55); f.hoehe = 2.6; return f;
+}
+export function schaf(): Figur {
+  const f = new Figur(false, .5), l: Teil[] = Array.from({ length: 22 }, (_, i): Teil => { const y = 1 - (i + .5) / 22 * 2, a = i * 2.4, q = Math.sqrt(1 - y * y); return { g: kugel(.19, 9, 7), f: '#fff9ec', f2: '#ded3bf', p: [Math.cos(a) * q * .24, .58 + y * .2, Math.sin(a) * q * .4] }; });
+  f.teil('koerper', bauen([{ g: kugel(.32, 14, 10), f: '#fff9ec', p: [0, .58, 0], s: [.9, .85, 1.35] }, ...l])); f.teil('kopf', bauen([{ g: kugel(.16, 14, 10), f: '#4a3a33', p: [0, 0, .06], s: [.85, 1.1, 1.15] }, { g: kugel(.13, 10, 8), f: '#fff9ec', p: [0, .13, -.02] }, ...[-1, 1].map((s): Teil => ({ g: kugel(.07, 8, 6), f: '#4a3a33', p: [s * .18, .05, -.02], s: [1.4, .5, .8], r: [0, 0, -s * .4] }))]), [0, .76, .5], 'koerper'); f.teil('augen', bauen([...auge(-.075, .04, .19, .035, '#c98f2c'), ...auge(.075, .04, .19, .035, '#c98f2c')]), [0, 0, 0], 'kopf', false);
+  for (const [n, s] of [['L', -1], ['R', 1]] as const) f.teil('bein' + n, bauen([-.24, .24].map((z): Teil => ({ g: walze(.05, .045, .38, 7), f: '#4a3a33', p: [0, -.16, z] }))), [s * .16, .36, 0]); f.hoehe = 1; return f;
+}
+export function maus(): Figur {
+  const f = new Figur(false, .2); f.teil('koerper', bauen([{ g: kugel(.13, 14, 10), f: '#a59a94', f2: '#7f756f', p: [0, .15, 0], s: [.9, 1.05, 1.1] }, { g: kugel(.09, 12, 8), f: '#efe6da', p: [0, .13, .07] }, { g: kapsel(.012, .3), f: '#d9a08e', p: [.05, .06, -.24], r: [1.3, .3, 0] }]));
+  f.teil('kopf', bauen([{ g: kugel(.095, 14, 10), f: '#a59a94', s: [1, .95, 1.15] }, { g: kugel(.024), f: '#e58aa5', p: [0, -.005, .125] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.065, 12, 8), f: '#8d827c', p: [s * .085, .085, -.02], s: [1, 1, .35] }, { g: kugel(.045, 10, 8), f: '#e9b7a8', p: [s * .085, .085, .005], s: [1, 1, .3] }, { g: kugel(.018), f: '#1d1310', p: [s * .045, .03, .09] }])]), [0, .32, .05], 'koerper'); f.hoehe = .5; return f;
+}
+/** Der Kater aus der Mühle. Die Stiefel bekommt er erst nach dem Rätsel: teile.stiefelL und teile.stiefelR. */
+export function kater(): Figur {
+  const f = new Figur(false, .36), fell = '#7d7f8c', fell2 = '#585a67', hell = '#f3ede2', streif = '#4b4d59';
+  f.teil('koerper', bauen([{ g: drehform([[.001, -.02], [.17, 0], [.22, .14], [.19, .34], [.12, .48], [.001, .5]], 20), f: fell, f2: fell2 }, { g: kugel(.16, 14, 10), f: hell, p: [0, .19, .1], s: [.85, 1.15, .75] }, ...[.12, .24, .36].map((y): Teil => ({ g: ring(.2 - Math.abs(y - .15) * .22, .016, Math.PI), f: streif, p: [0, y, -.01], r: [Math.PI / 2, 0, Math.PI] })), { g: ring(.13, .035), f: '#a8332f', p: [0, .47, 0], r: [Math.PI / 2, 0, 0] }, { g: kugel(.035, 10, 8), f: '#f0c65a', p: [0, .44, .15] }]), [0, .36, 0]);
+  f.teil('kopf', bauen([{ g: kugel(.2, 20, 16), f: fell, f2: fell2, s: [1.08, .94, 1] }, { g: kugel(.1, 14, 10), f: hell, p: [0, -.06, .14], s: [1.15, .75, .8] }, { g: kugel(.022, 8, 6), f: '#d98a86', p: [0, -.02, .225], s: [1.3, .8, .7] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: kegel(.075, .17, 10), f: fell2, p: [s * .125, .2, 0], r: [0, 0, -s * .25] }, { g: kegel(.045, .11, 8), f: '#dba7a0', p: [s * .125, .19, .03], r: [0, 0, -s * .25] }, ...[-1, 0, 1].map((i): Teil => ({ g: walze(.004, .004, .2, 4), f: '#fffaf0', p: [s * .17, -.06 + i * .025, .17], r: [0, s * .35, Math.PI / 2 + s * i * .2] })), { g: kapsel(.012, .07), f: streif, p: [s * .06, .16, .11], r: [-.7, 0, s * .2] }])]), [0, .66, .02], 'koerper');
+  f.teil('augen', bauen([...auge(-.075, .035, .165, .047, '#8fae3a'), ...auge(.075, .035, .165, .047, '#8fae3a')]), [0, 0, 0], 'kopf', false);
+  for (const [n, s] of [['L', -1], ['R', 1]] as const) {
+    f.teil('arm' + n, bauen([{ g: kapsel(.05, .2), f: fell, f2: fell2, p: [0, -.13, 0] }, { g: kugel(.058, 10, 8), f: hell, p: [0, -.27, .01] }]), [s * .17, .4, .02], 'koerper');
+    f.teil('bein' + n, bauen([{ g: kapsel(.065, .18), f: fell2, p: [0, -.15, 0] }, { g: kugel(.075, 10, 8), f: hell, p: [0, -.31, .045], s: [.9, .65, 1.4] }]), [s * .1, .38, 0]);
+    f.teil('stiefel' + n, bauen([{ g: walze(.115, .088, .24, 14), f: '#a03a28', f2: '#74241a', p: [0, -.19, 0] }, { g: kugel(.1, 12, 8), f: '#a03a28', f2: '#74241a', p: [0, -.31, .07], s: [.95, .68, 1.6] }, { g: ring(.115, .026), f: '#e4b64c', p: [0, -.08, 0], r: [Math.PI / 2, 0, 0] }]), [0, 0, 0], 'bein' + n);
+  }
+  f.teil('schwanz', bauen([0, 1, 2, 3, 4, 5].map((i): Teil => ({ g: kugel(.05 - i * .003, 9, 7), f: i % 2 ? streif : fell, p: [Math.sin(i * .5) * .06, i * i * .017, -i * .075] }))), [0, .06, -.17], 'koerper'); f.bewegung = g => { g.teile.schwanz.rotation.y = Math.sin(g.zeit * 1.7) * .5; }; f.hoehe = 1.25; f.scale.setScalar(1.15); return f;
+}
+export const stiefelpaar = () => bauen([-.1, .1].flatMap((x): Teil[] => [{ g: walze(.115, .088, .24, 14), f: '#a03a28', f2: '#74241a', p: [x, .2, 0] }, { g: kugel(.1, 12, 8), f: '#a03a28', p: [x, .08, .07], s: [.95, .68, 1.6] }, { g: ring(.115, .026), f: '#e4b64c', p: [x, .31, 0], r: [Math.PI / 2, 0, 0] }]));

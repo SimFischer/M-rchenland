@@ -1,0 +1,260 @@
+# Station 2: Auf dem Ziegenhof (Der Wolf und die sieben Geißlein), Aufbau und Märchenzahlen
+# So änderst du etwas: Nur den Text zwischen den geraden Anführungszeichen "..." bearbeiten.
+# hilfe: immer genau drei Stufen (1. Denkanstoß, 2. Regel mit Beispiel, 3. erklärte Lösung).
+
+# Der Ablauf: Abschnitte (nach jedem wird gespeichert) mit Schritten.
+# art: dialog, lesen, zuordnen, verstecke, ordnen, tippen, satzfinden
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: zuordnen, inhalt: verstehen, ansicht: tore }
+  - - { art: verstecke, inhalt: suchen, ansicht: suchen }
+    - { art: dialog, inhalt: suchen.fertig }
+  - - { art: ordnen, inhalt: ordnen, ansicht: haus }
+  - - { art: zuordnen, inhalt: tore, ansicht: kinder }
+  - - { art: dialog, inhalt: zahlen.einleitung }
+    - { art: tippen, inhalt: zahlen, ansicht: erzaehlen }
+    - { art: zuordnen, inhalt: zahlentore, ansicht: tore }
+  - - { art: dialog, inhalt: vertiefung.einleitung, ansicht: stall, vertiefung: true }
+    - { art: ordnen, inhalt: vertiefung, ansicht: stall, vertiefung: true }
+    - { art: satzfinden, inhalt: vertiefung.forschen, ansicht: stall, vertiefung: true }
+
+ankommen:
+  - { wer: Geißenmutter, text: "Mäh! Ein Kind mit Farben! Hast du meine sieben Geißlein gesehen?" }
+  - { wer: Geißenmutter, text: "Du kennst doch unser Märchen? Ich erzähle es dir kurz." }
+maerchen:
+  auftrag: "Das Märchen: Der Wolf und die sieben Geißlein"
+  text:
+    - "Es war einmal eine alte Geiß, die hatte sieben Geißlein. Eines Tages musste sie in den Wald, um Futter zu holen. „Nehmt euch vor dem Wolf in Acht!“, sagte sie. „Er verstellt sich gern.“"
+    - "Der Wolf wusste, dass die Geißlein nur ihrer Mutter öffneten. Darum versuchte er, so zu sprechen und so auszusehen wie sie. Schließlich fielen die Geißlein auf ihn herein."
+    - "Er war so gierig, dass er sie im Ganzen verschluckte. Nur das jüngste fand er nicht. Satt und müde legte er sich schlafen."
+    - "Als die Mutter heimkam, erzählte ihr das jüngste Geißlein alles. Im Bauch des Wolfs zappelte es noch! Da wusste sie, dass ihre Kinder lebten, und rettete sie."
+fluch:
+  - { wer: Geißenmutter, text: "Dann kam der Vergessensfluch. Nun ist unser Märchen in sieben Sätze zerfallen, und niemand weiß mehr, was zuerst geschah." }
+  - { wer: Geißenmutter, text: "Meine Kinder haben sich vor Schreck versteckt. Jedes hat einen Satz mitgenommen. Hilfst du mir?" }
+
+# zuordnen: ziele sind die drei Tore von links nach rechts. ziel einer Karte = Kennung des Tores.
+verstehen:
+  einleitung: "Auf dem Hof stehen drei Tore. Jedes gehört zu einem Teil des Märchens."
+  auftrag: "Zu welchem Tor gehört diese Aufgabe? Tippe auf das Tor."
+  nicht:
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
+    schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
+  ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
+  hilfe:
+    - "Stell dir ein Märchen vor, das du gut kennst. Wo steht so etwas: am Anfang, in der Mitte oder am Ende?"
+    - "Die Einleitung stellt die Hauptfigur vor. Im Hauptteil wird es spannend. Im Schluss wird das Problem gelöst."
+    - "Richtig ist das Tor „{ziel}“. {grund}"
+  karten:
+    - { text: "Wir lernen die Hauptfigur kennen und erfahren, wo sie lebt.", ziel: einleitung, grund: "Am Anfang müssen wir wissen, um wen es geht." }
+    - { text: "Die Hauptfigur gerät in Gefahr oder muss Prüfungen bestehen.", ziel: hauptteil, grund: "Gefahren und Prüfungen machen die Mitte des Märchens spannend." }
+    - { text: "Das Problem ist gelöst, und meistens geht alles gut aus.", ziel: schluss, grund: "Ist das Problem gelöst, geht das Märchen zu Ende." }
+    - { text: "Hier steht oft: „Es war einmal …“", ziel: einleitung, grund: "Mit diesen Worten beginnen viele Märchen." }
+    - { text: "Hier liegt der Höhepunkt, die spannendste Stelle.", ziel: hauptteil, grund: "Der Höhepunkt gehört zum Hauptteil. Danach löst sich alles auf." }
+  regel: "Ein Märchen hat drei Teile: Einleitung, Hauptteil und Schluss."
+
+# verstecke: satz = Nummer des Satzes unter „ordnen“ (1 bis 7). Ohne satz ist das Versteck leer.
+# Die Reihenfolge der Orte gehört zur Welt und darf sich nicht ändern.
+suchen:
+  auftrag: "Wo stecken die sieben Geißlein? Schau genau hin und tippe auf ein Versteck."
+  stand: "{n} von 7 Geißlein gefunden"
+  hilfe:
+    - "Schau dich auf dem Hof um. Manchmal gucken zwei kleine Hörner hervor."
+    - "Tippe auf ein Schild mit der Lupe 🔎. Findest du nichts, probiere das nächste."
+    - "Hinter dem Versteck „{ort}“ raschelt es. Dort steckt ein Geißlein!"
+  orte:
+    - { name: Fass, satz: 4, fund: "Ein Geißlein hüpft hinter dem Fass hervor!" }
+    - { name: Heuwagen, satz: 1, fund: "Im Heu niest jemand. Gefunden!" }
+    - { name: Holzstoß, satz: 6, fund: "Hinter dem Holz blinzeln zwei Augen. Gefunden!" }
+    - { name: Busch, satz: 3, fund: "Der Busch wackelt, und heraus springt ein Geißlein!" }
+    - { name: Brunnen, satz: 7, fund: "Hinter dem Brunnen duckt sich ein Geißlein. Gefunden!" }
+    - { name: Bank, satz: 2, fund: "Unter der Bank schaut ein Schwänzchen hervor. Gefunden!" }
+    - { name: Hühnerstall, leer: "Gack, gack! Hier sitzt nur ein Huhn und brütet." }
+    - { name: Wäschekorb, leer: "Hier liegen nur Socken. Es sind sieben Paar." }
+    - { name: Strohballen, satz: 5, fund: "Das jüngste Geißlein! Es kann sich am besten verstecken." }
+  fertigAuftrag: "Alle sieben sind da! Lies ihre Sätze. Noch stehen sie durcheinander."
+  fertig:
+    - { wer: Geißenmutter, text: "Meine Kinder! Alle sieben sind wieder da." }
+    - { wer: Jüngstes Geißlein, text: "Aber unsere Sätze sind durcheinander. Was geschah denn zuerst?" }
+
+# ordnen: Die Sätze stehen hier in der richtigen Reihenfolge.
+# zufrueh: Rückmeldung, wenn der Satz zu früh gewählt wird. lob: Rückmeldung, wenn er richtig ist.
+ordnen:
+  auftrag: "Bringe das Märchen in die richtige Reihenfolge. Womit fängt es an?"
+  auftragWeiter: "Was geschah als Nächstes?"
+  geschafft: "Geschafft! Lies das ganze Märchen noch einmal."
+  hilfe:
+    - "Überlege: Was muss schon geschehen sein, damit der Satz möglich ist?"
+    - "Der Wolf braucht mehrere Versuche. Zuerst verriet ihn seine Stimme, dann seine Pfote."
+    - "Hier passt: „{satz}“ {lob}"
+  hilfeLesen:
+    - "Lies langsam von oben nach unten."
+    - "Achte darauf, wie eins zum anderen führt."
+    - "Tippe auf „Weiter“, wenn du fertig gelesen hast."
+  saetze:
+    - { text: "Die Geißenmutter ging in den Wald und warnte ihre Kinder vor dem Wolf.", zufrueh: "", lob: "Nun waren die Geißlein allein zu Hause." }
+    - { text: "Der Wolf klopfte, doch die Geißlein erkannten ihn an seiner rauen Stimme.", zufrueh: "Der Wolf klopfte erst, als die Mutter fort war.", lob: "Das war sein erster Versuch." }
+    - { text: "Er machte seine Stimme mit Kreide fein, aber die Geißlein sahen seine schwarze Pfote.", zufrueh: "Zuerst musste seine raue Stimme den Wolf verraten. Erst danach holte er die Kreide.", lob: "Das war sein zweiter Versuch." }
+    - { text: "Mit einer weißen Pfote täuschte er sie, und sie öffneten die Tür.", zufrueh: "Vorher sahen die Geißlein noch seine schwarze Pfote. Erst danach färbte er sie weiß.", lob: "Beim dritten Versuch gelang ihm die List." }
+    - { text: "Der Wolf verschlang sechs Geißlein, nur das jüngste blieb im Uhrenkasten verborgen.", zufrueh: "Der Wolf war noch nicht im Haus. Zuerst musste ihm jemand die Tür öffnen.", lob: "Das ist die schlimmste und spannendste Stelle." }
+    - { text: "Die Mutter befreite ihre Kinder aus dem Bauch des schlafenden Wolfs.", zufrueh: "Noch hatte der Wolf niemanden gefressen. Die Rettung kam später.", lob: "Zum Glück lebten sie alle noch." }
+    - { text: "Der Wolf fiel, den Bauch voller Steine, in den Brunnen, und alle waren froh.", zufrueh: "Die Steine kamen erst in den Bauch, als die Geißlein befreit waren.", lob: "So nahm das Märchen ein gutes Ende." }
+
+tore:
+  einleitung: "Jedes Geißlein trägt seinen Satz. Führe es durch das richtige Tor."
+  auftrag: "Durch welches Tor gehört dieses Geißlein?"
+  nicht:
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
+    schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
+  derReiheNach: true
+  ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
+  hilfe:
+    - "Wird die Geschichte gerade vorbereitet, ist sie mitten in der Gefahr oder löst sich das Problem?"
+    - "Zur Einleitung gehört, wie alles beginnt. Zum Hauptteil gehören alle Versuche des Wolfs. Zum Schluss gehört die Rettung."
+    - "Richtig ist das Tor „{ziel}“. {grund}"
+  karten:
+    - { text: "Die Geißenmutter ging in den Wald und warnte ihre Kinder vor dem Wolf.", ziel: einleitung, grund: "Wir lernen die Figuren kennen und ahnen schon die Gefahr." }
+    - { text: "Der Wolf klopfte, doch die Geißlein erkannten ihn an seiner rauen Stimme.", ziel: hauptteil, grund: "Der erste Versuch des Wolfs: Jetzt beginnt die Gefahr." }
+    - { text: "Er machte seine Stimme mit Kreide fein, aber die Geißlein sahen seine schwarze Pfote.", ziel: hauptteil, grund: "Der zweite Versuch: Es wird spannender." }
+    - { text: "Mit einer weißen Pfote täuschte er sie, und sie öffneten die Tür.", ziel: hauptteil, grund: "Der dritte Versuch gelingt. Die Gefahr ist jetzt ganz nah." }
+    - { text: "Der Wolf verschlang sechs Geißlein, nur das jüngste blieb im Uhrenkasten verborgen.", ziel: hauptteil, grund: "Das ist der Höhepunkt. Er gehört noch zum Hauptteil." }
+    - { text: "Die Mutter befreite ihre Kinder aus dem Bauch des schlafenden Wolfs.", ziel: schluss, grund: "Mit der Rettung löst sich das Problem." }
+    - { text: "Der Wolf fiel, den Bauch voller Steine, in den Brunnen, und alle waren froh.", ziel: schluss, grund: "Das Böse ist besiegt, und alles ist gut." }
+  regel: "Der Hauptteil ist meistens am längsten. Dort steigt die Spannung bis zum Höhepunkt."
+
+zahlen:
+  einleitung:
+    - { wer: Geißenmutter, text: "Hast du gemerkt, wie oft der Wolf es versuchte? Manche Zahlen kommen in Märchen immer wieder vor." }
+    - { wer: Jüngstes Geißlein, text: "Das sind die Märchenzahlen! Suchst du sie mit mir?" }
+  auftrag: "Tippe das Wort an, in dem eine Märchenzahl steckt."
+  hilfe:
+    - "Welches Wort sagt dir, wie viele es sind oder wie oft etwas geschieht?"
+    - "Besonders häufig sind in Märchen die Drei und die Sieben. Zum Beispiel: drei Wünsche, sieben Berge."
+    - "Richtig ist „{richtig}“. Darin steckt eine Märchenzahl."
+  saetze:
+    - { text: "Es war einmal eine alte Geiß, die hatte sieben Geißlein.", richtig: sieben }
+    - { text: "Dreimal klopfte der Wolf an die Tür des Hauses.", richtig: Dreimal }
+    - { text: "Sechs Geißlein fraß der Wolf, doch das siebte fand er nicht.", richtig: siebte, erzaehlt: [Sechs] }
+  sprecher: Jüngstes Geißlein
+  lob: "Richtig! In „{wort}“ steckt eine Märchenzahl."
+  geschafft: "Alle Märchenzahlen gefunden!"
+  falschErzaehlt: "„{wort}“ ist auch eine Zahl. Viel häufiger sind in Märchen aber die Drei und die Sieben. Suche weiter!"
+  falschAnderes: "In „{wort}“ steckt keine Märchenzahl. Welches Wort sagt, wie viele oder wie oft?"
+  regel: "Märchenzahlen sind zum Beispiel drei, sieben, zwölf und hundert. Oft geschieht etwas dreimal."
+
+zahlentore:
+  einleitung: "Jetzt tragen die Tore Zahlen. Die Fragen kommen aus anderen Märchen."
+  auftrag: "Welche Märchenzahl passt?"
+  nicht: { drei: "„drei“ passt hier nicht. Drei sind in Märchen oft Versuche, Wünsche oder Geschwister.", sieben: "„sieben“ passt hier nicht. Sieben ist in Märchen oft eine ganze Gruppe.", hundert: "„hundert“ passt hier nicht. So viele wären es nur bei etwas, das unendlich lange dauert." }
+  ziele: { drei: drei, sieben: sieben, hundert: hundert }
+  hilfe:
+    - "An welches Märchen erinnert dich der Satz? Erzähle es dir leise."
+    - "Die Drei steht oft für Versuche oder Prüfungen, die Sieben für eine Gruppe. Hundert bedeutet: sehr, sehr viel."
+    - "Richtig ist „{ziel}“. {grund}"
+  karten:
+    - { text: "So viele Zwerge wohnten mit Schneewittchen in einem Häuschen.", ziel: sieben, grund: "Schneewittchen lebte bei den sieben Zwergen." }
+    - { text: "So viele Nächte lang spann Rumpelstilzchen Stroh zu Gold.", ziel: drei, grund: "Rumpelstilzchen half der Müllerstochter in drei Nächten." }
+    - { text: "So viele Jahre schlief Dornröschen.", ziel: hundert, grund: "Dornröschen und das ganze Schloss schliefen hundert Jahre." }
+    - { text: "So viele Fliegen traf das tapfere Schneiderlein auf einen Streich.", ziel: sieben, grund: "„Sieben auf einen Streich“ stand auf seinem Gürtel." }
+    - { text: "So viele Söhne hatte der Müller im Märchen vom gestiefelten Kater.", ziel: drei, grund: "Der Müller hatte drei Söhne. Der jüngste bekam den Kater." }
+  regel: "Steht in einem Märchen drei, sieben oder hundert, ist das oft kein Zufall. Auch dein Märchen braucht eine Märchenzahl."
+
+vertiefung:
+  einleitung:
+    - { wer: Jüngstes Geißlein, text: "Hier im Stall liegt noch ein Märchen. Es ist ganz durcheinander, und niemand kennt es." }
+    - { wer: Jüngstes Geißlein, text: "Ordne es zuerst. Danach suchen wir die spannendsten Stellen." }
+  auftrag: "„Das silberne Glöckchen“: Womit fängt das Märchen an?"
+  auftragWeiter: "Was geschah als Nächstes?"
+  geschafft: "Geschafft! Lies das ganze Märchen noch einmal."
+  hilfe:
+    - "Überlege: Was muss schon geschehen sein, damit der Satz möglich ist?"
+    - "Zuerst lernst du die Hauptfigur kennen. Dann entsteht ein Problem, dann kommen Prüfungen, zuletzt die Lösung."
+    - "Hier passt: „{satz}“ {lob}"
+  hilfeLesen:
+    - "Lies langsam von oben nach unten."
+    - "Frage dich schon jetzt: Wo beginnt das Problem?"
+    - "Tippe auf „Weiter“, wenn du fertig gelesen hast."
+  saetze:
+    - { text: "Es war einmal eine Hirtin, die hatte ein silbernes Glöckchen. Wenn sie damit läutete, kamen alle ihre Schafe.", zufrueh: "", lob: "So lernen wir die Hauptfigur kennen." }
+    - { text: "Eines Nachts stahl ein Riese das Glöckchen und trug es in seine Höhle.", zufrueh: "Wir wissen noch gar nicht, wem das Glöckchen gehörte.", lob: "Nun hat die Hirtin ein Problem." }
+    - { text: "Da liefen die Schafe fort, und die Hirtin machte sich auf den Weg zum Riesen.", zufrueh: "Warum sollten die Schafe fortlaufen? Vorher muss noch etwas geschehen.", lob: "Die Hirtin will ihr Glöckchen zurückholen." }
+    - { text: "„Löse drei Rätsel, sonst bleibst du für immer hier!“, brummte der Riese. Zwei Rätsel löste sie schnell.", zufrueh: "Die Hirtin war noch gar nicht beim Riesen.", lob: "Drei Rätsel: Da ist wieder eine Märchenzahl!" }
+    - { text: "Beim dritten Rätsel wusste sie nicht weiter, und der Riese griff schon nach ihr. Da flüsterte ihr eine Maus die Antwort zu.", zufrueh: "Vor dem dritten Rätsel kommen noch zwei andere.", lob: "Jetzt entscheidet sich alles." }
+    - { text: "Der Riese musste das Glöckchen hergeben. Die Hirtin läutete, und alle Schafe kamen zurück.", zufrueh: "Der Riese gab das Glöckchen nicht freiwillig her. Erst musste die Hirtin alle Rätsel lösen.", lob: "So geht das Märchen gut aus." }
+  # satzfinden: richtig = Nummer des Satzes oben. gruende: Rückmeldung zu jedem Satz, der Reihe nach.
+  forschen:
+    fragen:
+      - auftrag: "An welcher Stelle beginnt das Problem? Tippe sie an."
+        richtig: 2
+        lob: "Genau! Der Riese stiehlt das Glöckchen. Damit beginnt das Problem."
+        gruende:
+          - "Hier ist noch alles in Ordnung. Wir lernen die Hirtin gerade erst kennen."
+          - ""
+          - "Das ist schon eine Folge. Warum liefen die Schafe denn fort?"
+          - "Hier muss die Hirtin schon Prüfungen bestehen. Das Problem begann früher."
+          - "Diese Stelle ist sehr spannend, aber das Problem begann viel früher."
+          - "Hier ist das Problem schon gelöst."
+        hilfe:
+          - "Bis zu welcher Stelle ist noch alles gut?"
+          - "Ein Problem entsteht, wenn der Hauptfigur etwas fehlt oder jemand ihr schadet. Zum Beispiel: Die goldene Kugel fällt in den Brunnen."
+          - "Richtig ist die zweite Stelle. Der Riese stiehlt das Glöckchen, und die Hirtin kann ihre Schafe nicht mehr rufen."
+      - auftrag: "Und wo ist der Höhepunkt, also die spannendste Stelle?"
+        richtig: 5
+        lob: "Richtig! Hier entscheidet sich, ob alles gut oder schlecht ausgeht."
+        gruende:
+          - "Hier ist es noch ganz ruhig."
+          - "Hier beginnt das Problem. Später wird es noch viel spannender."
+          - "Die Hirtin ist erst unterwegs. Die größte Gefahr kommt noch."
+          - "Hier wird es spannend, aber noch läuft alles gut. Gleich wird es gefährlicher."
+          - ""
+          - "Hier ist die Gefahr schon vorbei."
+        hilfe:
+          - "Bei welcher Stelle hältst du beim Lesen den Atem an?"
+          - "Am Höhepunkt ist die Gefahr am größten. Gleich danach entscheidet sich alles."
+          - "Richtig ist die fünfte Stelle. Der Riese greift schon nach der Hirtin, da hilft ihr die Maus."
+    regel: "Mit dem Problem kommt die Geschichte in Gang. Am Höhepunkt ist sie am spannendsten. Danach folgt der Schluss."
+
+zusatz:
+  art: zuordnen
+  ansicht: tore
+  knopf: "⭐ Stern nehmen"
+  angebot: "Möchtest du eine goldene Zusatzaufgabe? Sie ist knifflig und freiwillig."
+  einleitung: "Fünf Sätze aus anderen Märchen haben sich auf den Hof verirrt."
+  auftrag: "Aus welchem Teil eines Märchens stammt dieser Satz?"
+  nicht:
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
+    schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
+  ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
+  hilfe:
+    - "Wird jemand vorgestellt, ist jemand in Gefahr oder ist schon alles gut?"
+    - "Wohnorte und Familien stehen meistens in der Einleitung. Gefahren stehen im Hauptteil, Feste oft im Schluss."
+    - "Richtig ist das Tor „{ziel}“. {grund}"
+  karten:
+    - { text: "Vor einem großen Wald wohnte ein armer Holzhacker mit seiner Frau und seinen zwei Kindern.", ziel: einleitung, grund: "So beginnt „Hänsel und Gretel“: Wir lernen die Familie kennen." }
+    - { text: "Zum zweiten Mal klopfte die böse Königin an die Tür der Zwerge.", ziel: hauptteil, grund: "Schneewittchen ist in Gefahr, und es ist schon der zweite Versuch." }
+    - { text: "Da wurde Hochzeit gefeiert, und sie lebten vergnügt bis an ihr Ende.", ziel: schluss, grund: "So endet „Dornröschen“. Alles ist gut." }
+    - { text: "Es war einmal ein Müller, der war arm, aber er hatte eine schöne Tochter.", ziel: einleitung, grund: "So beginnt „Rumpelstilzchen“, natürlich mit „Es war einmal“." }
+    - { text: "„Kriech in den Ofen“, sagte die Hexe zu Gretel, „und sieh nach, ob er heiß ist!“", ziel: hauptteil, grund: "Das ist der Höhepunkt von „Hänsel und Gretel“. Er gehört zum Hauptteil." }
+  regel: "Achte darauf, ob jemand vorgestellt wird, in Gefahr ist oder gerettet wurde. Dann erkennst du jeden Teil."
+  lob: { wer: Geißenmutter, text: "Mäh, wie klug! Dieser Stern gehört dir." }
+
+# Kurze Rufe in den gespielten Szenen
+rufe: { klopfen: "Poch, poch!", schlafen: "Zzz …", platsch: "Platsch!", raetsel: "Was ist das?" }
+
+verwandeln:
+  - { wer: Jüngstes Geißlein, text: "Mäh! Jetzt weiß ich wieder alles. Kommt heraus, der Wolf ist fort!" }
+nachher:
+  - { wer: Geißenmutter, text: "Unser Märchen ist wieder in der richtigen Reihenfolge. Ich danke dir!" }
+  - { wer: Jüngstes Geißlein, text: "Jetzt spielen wir Fangen! Besuch uns doch auch im Haus." }
+
+seite:
+  titel: "Aufbau und Märchenzahlen"
+  merkregel:
+    - "**Einleitung:** Wer ist die Hauptfigur? Wo lebt sie? Wie beginnt alles?"
+    - "**Hauptteil:** Die Hauptfigur hat ein Problem und besteht Gefahren oder Prüfungen. Am **Höhepunkt** ist es am spannendsten."
+    - "**Schluss:** Das Problem ist gelöst, und meistens geht alles gut aus."
+    - "**Märchenzahlen** sind zum Beispiel drei, sieben, zwölf und hundert."

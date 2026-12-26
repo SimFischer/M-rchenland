@@ -1,8 +1,8 @@
 # Das verzauberte Märchenbuch
 
 Ein stummes 3D-Lernspiel zu Märchen für die 5. Klasse, gedacht für das iPad im Querformat.
-Stand: Prototyp mit Station 1 (Der Froschkönig, Präteritum), den Talwiesen und der begehbaren Mühle.
-Zu Beginn wählt man Mädchen oder Junge. Kleider und Hüte bekommt man als Geschenk für gelöste Rätsel.
+Stand: Station 1 (Der Froschkönig, Präteritum), Station 2 (Ziegenhof: Aufbau eines Märchens und Märchenzahlen), Talwiesen, Mühle und Geißenhaus.
+Tiere und Figuren erzählen ihre Märchen und stellen dazu Fragen (Leseverstehen). Damit schaltet man Reittiere, Sättel, Zaumzeug, Kleider und Hüte frei.
 
 - Keine Anmeldung, keine Namen, keine Datensammlung. Der Spielstand bleibt auf dem Gerät.
 - Weiterspielen auf einem anderen Gerät geht mit dem Zauberspruch aus vier Wörtern.
@@ -11,15 +11,18 @@ Zu Beginn wählt man Mädchen oder Junge. Kleider und Hüte bekommt man als Gesc
 
 ## Inhalte ändern
 Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung am Anfang der Datei.
+`tiermaerchen.yaml` enthält die Märchen der Tiere, ihre Fragen und das Sackrätsel des Katers. `geschenke.yaml` legt fest, was es wofür gibt: `braucht` nennt einen Ort (`ziegenhof`), eine goldene Seite (`seite:2`) oder mehreres mit `+`.
 `zauberwoerter.yaml` nicht umsortieren, sonst gelten alte Zaubersprüche nicht mehr.
 
 ## Aufbau
 - `src/gegenden/`: Orte zum Herumlaufen (Landschaft oder Innenraum). Es ist immer nur einer geladen, beim Verlassen wird er vollständig freigegeben. Vorlage für Innenräume: `muehle.ts`.
 - `src/stationen/`: Lernstationen. Eine neue Station besteht aus einer Inhaltsdatei mit `ablauf`, einer Bühne (was man sieht) und einem Eintrag in `index.ts`. Die Aufgabenarten stehen in `bausteine.ts`. Auf der 2D-Karte läuft sie ohne eigene Bühne.
+- `src/begegnungen/tiermaerchen.ts` und `kater.ts`: Erzählen, Nachlesen, Fragen, Belohnung.
+- `src/buch/buchbilder.ts`: die gemalten Bilder auf den Buchseiten im Vorspann.
 - `src/kern/spielstand.ts`: der einzige Ort, an dem sich der Spielstand ändert (`merken`).
 - `src/welt/physik.ts` und `wege.ts`: feste Körper mit Rapier und die Wegsuche.
 - `src/welt/tiere.ts` und `reiten.ts`: Tiere mit Skelett, Felle der Pferde, Aufsteigen, Reiten, Rufen. `src/gegenden/taltiere.ts` stellt die Tiere ins Tal.
-- Neues Pferd: Fell in `tiere.ts` (`FELLE`) und ein Eintrag in `src/inhalte/geschenke.yaml`. Mit `?pferde=alle` in der Adresse sind alle Pferde zur Ansicht frei.
+- Neues Pferd: Fell in `tiere.ts` (`FELLE`), neues Reittier: Eintrag bei `REITTIER`, jeweils dazu ein Eintrag in `src/inhalte/geschenke.yaml`. Mit `?pferde=alle` in der Adresse sind alle Pferde zur Ansicht frei.
 - `werkzeuge/tiere-packen.mjs` baut `tiere.glb` aus dem Quaternius-Paket.
 - `src/welt/moebel.ts`: Möbel für Innenräume. `stelle(Name, x, y, z, Drehung, Größe)`, am Ende `fertig()`. Feste Körper dazu legt der Ort selbst an.
 - Die Stückliste der Möbel steht in `werkzeuge/modelle-packen.mjs`. Beispiel für den Aufruf: `node werkzeuge/modelle-packen.mjs - - <Ordner Fantasy Props/glTF>`.
