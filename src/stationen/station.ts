@@ -25,6 +25,8 @@ export interface Buehne {
   steineBisher?(n: number): void; stein?(i: number, gut: boolean): Promise<void>;
   /** n Tiere haben ihren Satz zurück und stehen aufeinander (Räuberhaus). */
   turm?(n: number, sofort: boolean): Promise<void> | void;
+  /** Die Figur steht auf Stufe n des Zopfs oder rutscht ein Stück ab (Turm). */
+  stufe?(n: number, sofort: boolean): Promise<void> | void; rutscht?(): Promise<void> | void;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

@@ -1,4 +1,4 @@
-// Der Räuberwald bei Nacht: Station 5, das Schneiderlein und viele Entdeckungen. Der Weg zu den Zauberbergen ist noch verschüttet.
+// Der Räuberwald bei Nacht: Station 5, das Schneiderlein und viele Entdeckungen. Nach der Rettung ist der Weg zu den Zauberbergen frei.
 import * as THREE from 'three';
 import { SCHNEIDERLEIN } from '../begegnungen/schneiderlein';
 import begegnungen from '../inhalte/begegnungen.yaml';
@@ -19,8 +19,8 @@ import { waldtiere } from './waldtiere';
 async function bauenWald() {
   const t = await raeuberwaldBauen(import.meta.env.BASE_URL), g = new Gegend('raeuberwald'), p = g.physik, b = raeuberGelaende(); g.gruppe = t.gruppe; g.hoehe = raeuberHoehe; g.weg = RAEUBERWEG; g.gruppe.userData.wald = t; const h = raeuberHoehe;
   p.boden(b.p, new Uint32Array(b.i)); for (const q of t.hindernisse) p.saeule(q.x, h(q.x, q.z), q.z, q.r); for (const q of t.quader) p.kasten(q.x, h(q.x, q.z) + q.h / 2 - .5, q.z, q.hx, q.h / 2 + .5, q.hz, { d: q.d, art: q.haus ? 'haus' : 'wand' });
-  for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * RW.rand, z = Math.sin(w) * RW.rand; p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 4, .5, 8, 9); p.fertig();
-  g.eingaenge = { wald: { x: -17.4, z: 4.6, blick: 1.6 }, raeuberhaus: { x: -1.5, z: 3.7, blick: 2.4 }, haus: { x: RW.haus.x + RHAUS.tx, z: RW.haus.y + 5, blick: -.4 }, weide: { x: -18.4, z: 6.4, blick: 1.7 } };
+  for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * RW.rand, z = Math.sin(w) * RW.rand; p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 4, .5, 8, 9); g.gruppe.userData.sperre = p.kasten(RW.ende.x, 2, RW.ende.y, 1.1, 2.4, 3); p.fertig();
+  g.eingaenge = { wald: { x: -17.4, z: 4.6, blick: 1.6 }, raeuberhaus: { x: -1.5, z: 3.7, blick: 2.4 }, haus: { x: RW.haus.x + RHAUS.tx, z: RW.haus.y + 5, blick: -.4 }, weide: { x: -18.4, z: 6.4, blick: 1.7 }, berge: { x: 18.6, z: -.2, blick: -1.4 } };
   g.aktualisieren = (k, dt) => t.aktualisieren(k, dt); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; }; return g;
 }
 function beleben(g: Gegend, l: Leitung) {
@@ -35,6 +35,7 @@ function beleben(g: Gegend, l: Leitung) {
   const mitte = new THREE.Vector3(); g.ziele.push({ id: 'raeuberhaus', text: () => bunt() ? '🫏 Zu den Stadtmusikanten' : '🫏 Mit den Tieren sprechen', radius: 1.7, naehe: 3.8, pos: () => mitte.copy(b.ort()).setY(b.ort().y + .9), aktiv: () => !l.beschaeftigt(), aktion: () => l.erleben(() => besuchen(station), () => stationEnde(station)) });
   ziel('zumKnusperwald', RW.tor.x + .8, RW.tor.y, '🚪 Zurück zum Knusperhaus', 3, 2, 1.6, () => l.reisen('knusperwald', 'raeuber'));
   const zu = l.entdeckung(() => E.raeubertuer); ziel('raeubertuer', RW.haus.x + RHAUS.tx, RW.haus.y + RHAUS.t + .3, () => bunt() ? '🚪 Ins Räuberhaus gehen' : '🚪 An der Räubertür lauschen', 2.2, 1, 1.1, () => bunt() ? l.reisen('raeuberstube', 'tuer') : zu());
+  ziel('zumBerg', RW.ende.x + 1.2, RW.ende.y, '🚪 In die Zauberberge gehen', 3.2, 2, 1.6, () => l.reisen('zauberberge', 'raeuber'), bunt); let offen: boolean | null = null; g.proBild.push(() => { if (offen === bunt()) return; offen = bunt(); rw.sperre.visible = !offen; g.physik.schalten(g.gruppe.userData.sperre, !offen); g.wege.leeren(); });
   /** Kamerafahrt, danach geschieht etwas, danach spricht jemand. */
   const schau = (k: THREE.Vector3, z: THREE.Vector3, tun: () => Promise<void> | void, zeile: () => any, d = 1.2, ohneKind = false) => () => l.erleben(async () => { w.steuerbar = false; w.halt(); if (ohneKind) w.spieler.visible = false; await w.kameraFahrt(k, z, d); await tun(); await sprich(zeile(), 'Aha!'); });
   const V = (x: number, y: number, z: number) => new THREE.Vector3(x, h(x, z) + y, z), ruf = (t: string, p: THREE.Vector3, d: number) => { const s = schild(t, 'ruf', () => w.bildschirm(p)); setTimeout(() => weg(s), d * 1000); };

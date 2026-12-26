@@ -51,7 +51,7 @@ igel:
     # Nur auf der gemalten 2D-Karte
     flach: "Tippe auf der Karte an, wohin du reisen willst. Fang am Brunnen an! Dort sitzt ein Froschkönig, dem die Verben fehlen."
   # Wer an welchem Posten steht. Ohne Eintrag ist es der Igel selbst.
-  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind }
+  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind, zauberberge: Igelfrau, bergende: Igelkind }
   brunnen:
     - "Ick bün all hier! Nein, Mama ist nicht gerannt. Ich bin das älteste Igelkind."
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
@@ -115,8 +115,20 @@ igel:
   raeuberende:
     - "Ick bün all hier! Hinter mir liegen die Zauberberge, aber der Weg ist verschüttet. Hilf erst den vier Tieren am Räuberhaus."
   raeuberendeFertig:
+    - "Ick bün all hier! Die Felsen sind weg, der Weg ist frei."
+    - "Hinter dem Tor liegen die Zauberberge. In einem hohen Turm singt dort jemand. Schau nach, wer es ist!"
+  zauberberge:
+    - "Ick bün all hier! Hier oben scheint immer die Abendsonne, und man kann unglaublich weit sehen."
+    - "Im Turm sitzt Rapunzel. Ihr Zopf trägt niemanden mehr. Der Königssohn steht davor und weiß nicht weiter."
+  zauberbergeFertig:
+    - "Prima gemacht! Ich habe dich klettern sehen, bis ganz nach oben."
+    - "Warst du schon in Rapunzels Zimmer? Und im Bergwerk der Zwerge gibt es Rätsel über Zahlen."
+    - "Frau Holle sucht außerdem immer jemanden, der ihr beim Bettenmachen hilft."
+  bergende:
+    - "Ick bün all hier! Hinter den Dornen liegt das verwunschene Schloss. Hilf erst Rapunzel, sie weiß mehr darüber."
+  bergendeFertig:
     - "Ick bün all hier! Aber weiter geht es heute nicht."
-    - "Hinter den Felsen liegen die Zauberberge. In einem hohen Turm singt dort jemand. Der Weg wird gerade noch gemalt."
+    - "Hinter dieser Hecke schläft Dornröschen. Der Weg dorthin wird gerade noch gemalt."
     - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
@@ -235,6 +247,24 @@ entdeckungen:
   ausguck: { wer: Ausguck, text: "Von hier oben hat der Hahn das Licht entdeckt. Da drüben leuchtet das Fenster des Räuberhauses, ganz allein im dunklen Wald." }
   bremen: { wer: Wegweiser, text: "Nach Bremen: noch sehr, sehr weit. Zum Räuberhaus: viel zu nah. Darunter hat jemand eingeritzt: „Wer hier liest, ist selbst neugierig.“" }
   geldbeutel: { wer: Geldbeutel, text: "Den haben die Räuber auf der Flucht verloren. Auf dem Leder steht der Name einer Müllerin. Das Schneiderlein wird ihn ihr zurückbringen." }
+  # In den Zauberbergen
+  edelsteine: { wer: Wagen voller Edelsteine, text: "Die Zwerge haben genau nachgezählt: sieben rote, sieben blaue und zwölf grüne Steine. Einer hat danebengeschrieben: „Drei fehlen. Wer war das?“" }
+  frauholle:
+    - { wer: Frau Holle, text: "Gut, dass du kommst! Wenn meine Betten kräftig geschüttelt werden, fliegen die Federn. Dann schneit es auf der Welt." }
+    - { wer: Frau Holle, text: "Siehst du den Schnee? Du hast geholfen, ohne nach Lohn zu fragen. Bei mir wird so etwas belohnt, das ist die Lehre meines Märchens." }
+  hansimglueck: { wer: Hans im Glück, text: "Ich hatte einen Klumpen Gold. Den tauschte ich gegen ein Pferd, eine Kuh, ein Schwein, eine Gans und einen Schleifstein. Auch der war mir zu schwer. Ohne ihn bin ich frei und glücklich!" }
+  rapunzelbeet: { wer: Garten der Zauberin, text: "Diese Blätter heißen Rapunzeln. Man kennt sie auch als Feldsalat. Nach ihnen hat die Zauberin das Mädchen genannt." }
+  turmtuer: { wer: Turm, text: "Hier war einmal eine Tür. Die Zauberin hat sie zumauern lassen, damit niemand hinein- oder hinauskommt. An den Zopf hat sie dabei nicht gedacht." }
+  aussicht: { wer: Aussicht, text: "Das ganze Märchenland liegt unter dir. Die geretteten Orte leuchten schon. Weit hinten steht ein graues Schloss." }
+  aussichtBunt: { wer: Aussicht, text: "Brunnen, Ziegenhof, Wald, Knusperhaus und Räuberhaus: Von hier oben siehst du deinen ganzen Weg. Nur das Schloss in der Ferne ist noch grau." }
+  dornen: { wer: Dornenhecke, text: "Die Ranken bewegen sich, sobald du näher kommst. Hier ist kein Durchkommen." }
+  dornenBunt: { wer: Dornenhecke, text: "Zwischen den Dornen sind Rosen aufgeblüht. Dahinter schläft jemand, und zwar schon sehr lange." }
+  # In Rapunzels Turmzimmer
+  seidenleiter: { wer: Seidenleiter, text: "Bei jedem Besuch brachte der Königssohn einen Strang Seide mit. Daraus flocht Rapunzel heimlich eine Leiter. Sie wollte sich selbst befreien." }
+  schere: { wer: Kamm und Schere, text: "Mit dieser Schere schnitt die Zauberin im Zorn den Zopf ab. Seit du die Merkmale bewiesen hast, ist er wieder ganz." }
+  turmbett: { wer: Bett, text: "Unter dem Kissen steckt ein Zettel: „Noch elf Stränge Seide.“ Rapunzel hat genau geplant." }
+  turmtruhe: { wer: Truhe, text: "Rapunzel hat jeden Tag im Turm ein Stück Stoff bestickt. Es sind so viele, dass der Deckel kaum noch zugeht." }
+  liederbuch: { wer: Bücherregal, text: "Fünf dicke Bücher voller Lieder! Der Königssohn hörte Rapunzels Gesang, lange bevor er sie zum ersten Mal sah." }
   # Im Räuberhaus
   raeubertisch: { wer: Tisch, text: "Braten, Käse, Brot und Kirschkuchen! Der Hahn bekommt die Krümel, der Hund den Braten und die Katze ein Stück Käse." }
   raeuberbild: { wer: Schiefes Bild, text: "Der Hauptmann hat sich malen lassen, natürlich mit Hut. Darunter steht: „Der mutigste Mann im ganzen Wald.“ Er hat es wohl selbst geschrieben." }
@@ -257,3 +287,20 @@ entdeckungen:
   mahlstein: { wer: Mahlstein, text: "Klipp, klapp, klipp, klapp! Der Bach treibt das Rad an, und ich mahle das Korn. Riechst du das frische Mehl?" }
   mahlsteinLeer: { wer: Mahlstein, text: "Klipp … klapp … Ich drehe mich leer, denn niemand weiß mehr, wie man mahlt. Oben auf dem Dachboden liegt das Buch des Müllers." }
   kornsack: { wer: Maus, text: "Pieps! Bitte verrate mich nicht dem Kater. Den Zauberer hat er schon verspeist, als der sich in eine Maus verwandelte!" }
+# Der Zauberspiegel sagt ehrlich, was das Kind schon kann. {liste} und {ort} füllt das Spiel aus.
+zauberspiegel:
+  wer: Zauberspiegel
+  gruss: "Spieglein, Spieglein an der Wand! Ich schmeichle niemandem. Ich sage nur, was ich wirklich sehe."
+  kann: "Das hast du schon bewiesen: {liste}."
+  kannNichts: "Du stehst noch ganz am Anfang. Das ist kein Fehler, denn dort beginnt jeder."
+  offen: "Eine goldene Zusatzaufgabe hast du noch nicht gelöst: {ort}. Sie ist schwer, aber du bist weit gekommen."
+  alles: "An jedem geretteten Ort hast du sogar die goldene Zusatzaufgabe gelöst. Dazu fällt selbst mir nichts mehr ein."
+  koennen:
+    brunnen: Verben im Präteritum
+    ziegenhof: den Aufbau eines Märchens
+    waldweg: "Zeit, Ort und Figuren"
+    knusperhaus: abwechslungsreiche Satzanfänge
+    raeuberhaus: die wörtliche Rede
+    turm: Belege für Märchenmerkmale
+    hecke: die Märchensprache
+    schloss: deinen eigenen Schreibplan

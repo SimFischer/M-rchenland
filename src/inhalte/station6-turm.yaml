@@ -1,0 +1,272 @@
+# Station 6: Am Turm (Rapunzel). Thema: Märchenmerkmale mit Textstellen belegen.
+# Alle Textstellen sind eigene, kurze Fassungen nach den Brüdern Grimm.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: auswahl, inhalt: beleg }
+  - - { art: dialog, inhalt: vorZopf, ansicht: zopf }
+    - { art: belege, inhalt: zopf, ansicht: zopf }
+  - - { art: dialog, inhalt: oben, ansicht: oben }
+    - { art: auswahl, inhalt: begruenden, ansicht: oben }
+
+ankommen:
+  - { wer: Königssohn, text: "Endlich kommt jemand! Dort oben sitzt Rapunzel gefangen. Dieser Turm hat keine Treppe und keine Tür." }
+  - { wer: Rapunzel, text: "Ich könnte dir meinen Zopf hinunterlassen. Aber er trägt niemanden mehr! Lies mein Märchen, dann verstehst du, wie wichtig er ist." }
+maerchen:
+  auftrag: "Das Märchen: Rapunzel"
+  text:
+    - "Vor langer Zeit erwarteten ein Mann und eine Frau ein Kind. Im Garten nebenan wuchsen Rapunzeln, ein zarter Salat. Die Frau wollte nichts anderes mehr essen. Doch der Garten gehörte einer Zauberin."
+    - "Nachts stieg der Mann über die Mauer, um den Salat zu holen, und wurde ertappt. Die Zauberin ließ ihn gehen, aber sie verlangte dafür das Kind. So kam das Mädchen Rapunzel zu ihr."
+    - "Als Rapunzel zwölf Jahre alt war, schloss die Zauberin sie in einen Turm. Wollte sie hinauf, rief sie: „Rapunzel, Rapunzel, lass dein Haar herunter!“ Jahre später hörte ein Königssohn das Mädchen singen. Er lernte den Ruf und kletterte zu ihm hinauf."
+    - "Die Zauberin entdeckte es und trennte die beiden. Der Königssohn stürzte in die Dornen und verlor sein Augenlicht. Nach langer Suche fand er Rapunzel wieder. Zwei ihrer Tränen fielen auf seine Augen, und da konnte er wieder sehen."
+fluch:
+  - { wer: Rapunzel, text: "In meinen Zopf sind neun Märchenmerkmale geflochten. Sie machen ihn stark. Der Vergessensfluch hat sie herausgelöst, und nun gibt jede Stufe nach." }
+  - { wer: Königssohn, text: "Ich habe einfach gerufen: „Das hier ist ein Märchen!“ Da bin ich schon von der ersten Stufe gerutscht." }
+  - { wer: Rapunzel, text: "Behaupten genügt eben nicht. Eine Stufe hält erst, wenn du ihr Merkmal mit einer Textstelle beweist." }
+
+beleg:
+  saetze: true # kleinere Schrift für lange Antworten
+  frage: "Du behauptest: „In Rapunzels Märchen kommt eine Märchenzahl vor.“ Womit beweist du das?"
+  richtig: "Im Text steht: „Als Rapunzel zwölf Jahre alt war, schloss die Zauberin sie in einen Turm.“"
+  falsch:
+    - { form: "In Märchen kommen oft besondere Zahlen vor.", grund: "Das stimmt, aber es gilt für Märchen allgemein. Ob es auch in diesem Text so ist, zeigt nur eine Stelle aus dem Text." }
+    - { form: "Das Märchen ist spannend, und ich mag es sehr.", grund: "Das ist deine Meinung. Sie beweist nichts über Zahlen im Text." }
+    - { form: "Im Text steht: „Die Zauberin entdeckte es und trennte die beiden.“", grund: "Das ist zwar eine Textstelle, aber „die beiden“ sind einfach zwei Menschen. Eine Märchenzahl wie drei, sieben oder zwölf steht hier nicht." }
+  hilfe:
+    - "Denk an einen Detektiv. Er sagt nicht nur, wer der Täter ist. Was muss er vorzeigen?"
+    - "Ein Beleg ist eine Stelle aus dem Text, die genau zur Behauptung passt. Beispiel: Behauptung „Der Wolf ist listig“, Beleg „Er verstellte seine Stimme“."
+    - "Richtig ist der Satz mit den zwölf Jahren. Er steht im Text und enthält eine Märchenzahl."
+  lob: "Genau. Der Satz steht wörtlich im Text, und die Zwölf ist eine typische Märchenzahl."
+  regel: "Ein **Beleg** ist eine Textstelle, die zeigt, dass deine Behauptung stimmt."
+
+vorZopf:
+  - { wer: Königssohn, text: "Jetzt bist du an der Reihe! Auf jeder Stufe steht ein Merkmal. Finde die Textstelle, die es beweist." }
+  - { wer: Rapunzel, text: "Hab keine Angst. Wenn eine Stufe nachgibt, rutschst du nur ein kleines Stück. Ab der sechsten Stufe suchst du selbst im Text." }
+
+# Neun Stufen. Stufen mit "text" sind ganze Textstücke: Dort tippt das Kind den passenden Satz selbst an.
+# "richtig" ist dann die Nummer des Satzes, "gruende" erklärt die anderen Sätze (null bei der richtigen Stelle).
+# "nochmal" kommt am Ende, wenn eine Stufe nachgegeben hat.
+zopf: &zopf
+  auftrag: "Welche Textstelle beweist dieses Merkmal?"
+  auftragText: "Tippe im Text den Satz an, der dieses Merkmal beweist."
+  stand: "Stufe {n} von {alle}"
+  standNochmal: "Eine Stufe zum Üben"
+  hilfe: ["{tipp}", "{regel}", "Richtig ist: {richtig}"]
+  fertig: "Alle neun Merkmale sind wieder eingeflochten:"
+  regel: "Nenne zuerst das **Merkmal** und dann die **Textstelle**, die es beweist."
+  stufen:
+    - merkmal: "Typischer Anfang"
+      zeichen: "📖"
+      erklaert: "Viele Märchen beginnen mit bekannten Worten."
+      richtig: "„Es war einmal ein armer Müllerbursche.“"
+      falsch:
+        - { form: "„Und wenn sie nicht gestorben sind, dann leben sie noch heute.“", grund: "Das ist auch ein typischer Satz, aber mit ihm hört ein Märchen auf." }
+        - { form: "„Am Montag, dem 3. Mai, begann die Klassenfahrt.“", grund: "Das ist zwar ein Anfang, aber der Anfang eines Berichts. Ein Märchen nennt kein genaues Datum." }
+        - { form: "„Da lachte die Hexe und riss die Tür auf.“", grund: "Hier sind wir mitten in der Handlung. Vorher muss schon etwas geschehen sein." }
+      tipp: "Lies die Sätze leise vor. Welcher könnte der allererste Satz eines Märchens sein?"
+      regel: "Märchen fangen oft mit denselben Worten an. Beispiele: „Vor langer Zeit lebte …“, „In alten Zeiten …“."
+      lob: "„Es war einmal“ ist der bekannteste Märchenanfang."
+      nochmal: { richtig: "„Vor langer, langer Zeit lebte eine kluge Bauerntochter.“", falsch: [ { form: "„Am Ende heirateten die beiden und waren glücklich.“", grund: "So endet ein Märchen." }, { form: "„Gestern regnete es in Kiel den ganzen Tag.“", grund: "So könnte ein Wetterbericht beginnen, aber kein Märchen." } ], tipp: "Welcher Satz öffnet die Tür in eine längst vergangene Welt?", lob: "Auch „Vor langer, langer Zeit“ ist ein typischer Anfang." }
+    - merkmal: "Unbestimmte Zeit und unbestimmter Ort"
+      zeichen: "🧭"
+      erklaert: "Niemand kann genau sagen, wann und wo das Märchen spielt."
+      richtig: "„Eines Abends kam er an eine Hütte tief im Wald.“"
+      falsch:
+        - { form: "„Im Jahr 1812 erschien in Berlin ein Buch der Brüder Grimm.“", grund: "Jahr und Stadt sind genau angegeben. So steht es in einem Sachtext." }
+        - { form: "„Der Frosch tauchte unter und holte die Kugel herauf.“", grund: "Dieser Satz erzählt, was geschieht. Über Zeit und Ort sagt er nichts." }
+        - { form: "„Der Bus hält um 7:15 Uhr vor der Schule.“", grund: "Die Uhrzeit ist genau, und auch der Ort lässt sich finden. Gesucht ist das Gegenteil." }
+      tipp: "Suche in jedem Satz eine Angabe zur Zeit und eine zum Ort. Könntest du sie in einen Kalender und auf einer Landkarte eintragen?"
+      regel: "Unbestimmt heißt: Man erfährt es nur ungefähr. Beispiele: „an einem Wintertag“, „in einem fernen Königreich“."
+      lob: "Welcher Abend? Welcher Wald? Das verrät das Märchen nicht."
+      nochmal: { richtig: "„An einem heißen Tag ruhte sie sich am Rand eines Brunnens aus.“", falsch: [ { form: "„Am 24. Juni 2024 fand in Husum ein Fest statt.“", grund: "Datum und Stadt sind genau genannt." }, { form: "„Das Mädchen weinte bitterlich.“", grund: "Weder Zeit noch Ort kommen vor." } ], tipp: "Welcher Satz nennt Zeit und Ort nur ungefähr?", lob: "Irgendein heißer Tag, irgendein Brunnen: Beides bleibt unbestimmt." }
+    - merkmal: "Typische Figuren, oft ohne Namen"
+      zeichen: "👑"
+      erklaert: "Im Märchen treten Könige, Müller, Hexen oder Stiefmütter auf."
+      richtig: "„Der König schickte seinen jüngsten Sohn hinaus, den alle nur Dummling nannten.“"
+      falsch:
+        - { form: "„Frau Petra Lorenzen aus Husum arbeitet als Tierärztin.“", grund: "Sie hat einen Vor- und einen Nachnamen und einen heutigen Beruf. So stellt man jemanden in der Zeitung vor." }
+        - { form: "„Der Weg war steinig und wurde immer schmaler.“", grund: "Hier wird ein Weg beschrieben. Eine Figur kommt nicht vor." }
+        - { form: "„Um Mitternacht erlosch das letzte Licht.“", grund: "Der Satz sagt, wann etwas geschieht. Aber wer handelt? Eine Figur fehlt." }
+      tipp: "Wer kommt in den Sätzen vor? Und wie werden diese Personen genannt?"
+      regel: "Märchenfiguren heißen nach ihrem Stand, ihrem Beruf oder einem Merkmal. Beispiele: „die Müllerstochter“, „Schneewittchen“."
+      lob: "Der König hat gar keinen Namen, und sein Sohn trägt nur einen Spitznamen."
+      nochmal: { richtig: "„Eine Stiefmutter hatte zwei Töchter, die waren stolz und böse.“", falsch: [ { form: "„Jonas Brandt spielt seit drei Jahren Handball.“", grund: "Vorname, Nachname und Hobby: Das ist ein Junge aus unserer Zeit." }, { form: "„Der Schnee fiel leise auf das Dach.“", grund: "Hier handelt keine Figur, es schneit nur." } ], tipp: "Wo findest du Figuren, die in vielen Märchen auftreten?", lob: "Die böse Stiefmutter ist eine typische Märchenfigur, und einen Namen erfahren wir nicht." }
+    - merkmal: "Märchenzahlen"
+      zeichen: "🔢"
+      erklaert: "Drei, sieben oder zwölf kommen in Märchen besonders oft vor."
+      richtig: "„Drei Tage ließ das Männchen der Königin Zeit, seinen Namen zu erraten.“"
+      falsch:
+        - { form: "„Auf dem Wagen lagen viele Säcke voller Mehl.“", grund: "„Viele“ sagt nur, dass es eine Menge ist. Eine Zahl nennt der Satz nicht." }
+        - { form: "„Eines Morgens ging Rotkäppchen in den Wald.“", grund: "In „eines“ steckt zwar „eins“, aber gemeint ist: an irgendeinem Morgen. Es wird nichts gezählt." }
+        - { form: "„Der Zug nach Lübeck hat 14 Minuten Verspätung.“", grund: "Das ist eine Zahl, aber keine Märchenzahl. In Märchen haben Zahlen etwas Geheimnisvolles." }
+      tipp: "Nicht jede Zahl ist eine Märchenzahl. Welche Zahlen begegnen dir in Märchen immer wieder?"
+      regel: "Typisch sind drei, sieben und zwölf. Beispiele: sieben Zwerge, drei Wünsche, zwölf Brüder."
+      lob: "Drei Tage, drei Versuche: Die Drei ist die häufigste Märchenzahl."
+      nochmal: { richtig: "„Hinter den sieben Bergen stand ein kleines Haus.“", falsch: [ { form: "„Das Haus war klein und sehr alt.“", grund: "Hier wird nichts gezählt." }, { form: "„Das Freibad ist 50 Meter lang.“", grund: "Fünfzig Meter sind ein genaues Maß und keine Märchenzahl." } ], tipp: "Suche eine Zahl, die in vielen Märchen vorkommt.", lob: "Sieben Berge, sieben Zwerge, sieben Geißlein: Die Sieben ist eine Märchenzahl." }
+    - merkmal: "Fantastische Welt"
+      zeichen: "✨"
+      erklaert: "Im Märchen geschieht Wunderbares, und niemand staunt darüber."
+      richtig: "„Der Kater zog seine Stiefel an und sprach mit dem König.“"
+      falsch:
+        - { form: "„Dem Müllerburschen knurrte der Magen wie ein Bär.“", grund: "Das ist nur ein Vergleich. Der Magen verwandelt sich nicht, der Bursche hat einfach Hunger." }
+        - { form: "„Die Königstochter spielte am liebsten allein im Garten.“", grund: "Das könnte auch in Wirklichkeit geschehen. Zauber ist hier nicht im Spiel." }
+        - { form: "„Der Turm war so hoch, dass sie den ganzen Wald sah.“", grund: "Hohe Türme gibt es wirklich. Mit Zauberei hat das nichts zu tun." }
+      tipp: "Prüfe bei jedem Satz: Könnte das in unserer Welt wirklich geschehen?"
+      regel: "Zur fantastischen Welt gehören Zauber, Verwandlungen und sprechende Tiere. Beispiel: „Der Frosch wurde ein Königssohn.“"
+      lob: "Ein Kater, der Stiefel trägt und spricht, und niemand wundert sich darüber!"
+      nochmal: { richtig: "„Kaum war der Topf leer, füllte er sich von selbst mit Brei.“", falsch: [ { form: "„Der Brei war so heiß wie Feuer.“", grund: "Das ist ein Vergleich. Sehr heißen Brei gibt es wirklich." }, { form: "„Die Köchin rührte den Brei um.“", grund: "Das kann jeden Tag in jeder Küche geschehen." } ], tipp: "Was davon wäre in deiner Küche unmöglich?", lob: "Ein Topf, der sich selbst füllt, ist verzaubert." }
+    - merkmal: "Problem oder Konflikt"
+      zeichen: "⚡"
+      erklaert: "Die Hauptfigur gerät in Not oder in einen Streit."
+      aus: "Rumpelstilzchen"
+      text:
+        - "Es war einmal ein Müller, der hatte eine kluge Tochter."
+        - "Eines Tages prahlte er vor dem König, sie könne Stroh zu Gold spinnen."
+        - "Da führte der König das Mädchen in eine Kammer voller Stroh."
+        - "Bis zum Morgen sollte sie alles zu Gold spinnen, doch sie wusste nicht, wie, und weinte."
+        - "Plötzlich ging die Tür auf, und ein Männchen trat herein."
+      richtig: 4
+      gruende:
+        - "Hier lernen wir nur die Figuren kennen. Noch ist alles in Ordnung."
+        - "Die Prahlerei ist die Ursache, aber das Mädchen spürt die Folgen noch nicht. In welchem Satz steckt es in der Klemme?"
+        - "Die Kammer ist nur der Ort. Was dort von dem Mädchen verlangt wird, steht noch nicht in diesem Satz."
+        - null
+        - "Hier naht schon die Hilfe. Das Problem muss vorher entstanden sein."
+      tipp: "Wann ist das Mädchen in Not und weiß nicht weiter?"
+      regel: "Ein Problem erkennst du daran, dass die Figur etwas nicht kann, etwas verliert oder bedroht wird. Beispiel: „Der Wolf stand vor der Tür.“"
+      lob: "Eine Aufgabe, die niemand lösen kann: Das ist ein echtes Problem."
+      nochmal: { richtig: "„Da fiel ihr die goldene Kugel in den tiefen Brunnen.“", falsch: [ { form: "„Die Königstochter hatte eine goldene Kugel.“", grund: "Noch ist nichts verloren." }, { form: "„Der Brunnen lag unter einer alten Linde.“", grund: "Das beschreibt nur den Ort." } ], tipp: "In welchem Satz geht etwas schief?", lob: "Sie verliert, was ihr am liebsten ist, und kann es nicht selbst zurückholen." }
+    - merkmal: "Kampf zwischen Gut und Böse"
+      zeichen: "⚖️"
+      erklaert: "Gute und böse Figuren stehen einander gegenüber."
+      aus: "Schneewittchen"
+      text:
+        - "Schneewittchen führte den sieben Zwergen das Haus."
+        - "Die böse Königin wollte allein die Schönste sein und verkleidete sich als alte Krämerin."
+        - "Zweimal überlistete sie Schneewittchen, und zweimal retteten die treuen Zwerge das Mädchen."
+        - "Am Abend stellten die Zwerge ihre Laternen vor die Tür."
+      richtig: 3
+      gruende:
+        - "Hier leben alle friedlich zusammen. Das Böse fehlt."
+        - "Das Böse ist schon da. Aber zu einem Kampf gehören zwei Seiten. Wer stellt sich der Königin entgegen?"
+        - null
+        - "Das erzählt vom Alltag der Zwerge. Niemand kämpft."
+      tipp: "Zu einem Kampf gehören zwei. In welchem Satz handeln beide Seiten?"
+      regel: "Der Kampf muss keine Schlägerei sein. Oft kämpft List gegen Treue oder Gier gegen Güte. Beispiel: „Gretel überlistete die Hexe.“"
+      lob: "Die Königin schadet, die Zwerge helfen: Böse und Gut in einem Satz."
+      nochmal: { richtig: "„Der Wolf wollte die Geißlein fressen, doch die Mutter befreite sie.“", falsch: [ { form: "„Der Wolf schlief unter einem Baum und schnarchte.“", grund: "Der Wolf ist zwar böse, aber gerade schläft er nur. Niemand stellt sich ihm entgegen." }, { form: "„Die Mutter ging in den Wald, um Futter zu holen.“", grund: "Hier kommt nur die gute Seite vor." } ], tipp: "Suche einen Satz mit einer guten und einer bösen Figur.", lob: "Der Wolf bedroht die Geißlein, und ihre Mutter rettet sie." }
+    - merkmal: "Klare Struktur"
+      zeichen: "🧱"
+      erklaert: "Einleitung, Hauptteil und Schluss sind deutlich zu erkennen."
+      auftrag: "Tippe im Text den Satz an, mit dem der Hauptteil beginnt."
+      aus: "Der Froschkönig"
+      text:
+        - "In alten Zeiten lebte eine Königstochter, die besaß eine goldene Kugel."
+        - "An heißen Tagen spielte sie damit immer am kühlen Brunnen."
+        - "Eines Tages aber fiel die Kugel ins Wasser und versank."
+        - "Ein Frosch versprach zu helfen, wenn er ihr Freund sein dürfe."
+        - "Am Ende stand ein Königssohn vor ihr, und sie feierten Hochzeit."
+      richtig: 3
+      gruende:
+        - "Das ist der Anfang der Einleitung. Sie stellt die Hauptfigur vor."
+        - "Achte auf „immer“: Hier steht, was die Königstochter gewöhnlich tut. Das gehört noch zur Einleitung."
+        - null
+        - "Hier ist der Hauptteil schon in vollem Gang. Was musste vorher geschehen, damit der Frosch helfen kann?"
+        - "„Am Ende“ verrät es: Das ist der Schluss."
+      tipp: "Die Einleitung erzählt, wie es immer war. Wo geschieht zum ersten Mal etwas Besonderes?"
+      regel: "Der Hauptteil beginnt meist mit dem Problem. Oft hilft ein Signal wie „eines Tages“, „da“ oder „plötzlich“."
+      lob: "„Eines Tages aber“: Genau an dieser Naht beginnt der Hauptteil."
+      nochmal: { frage: "Mit welchem Satz beginnt hier der Schluss?", richtig: "„So kehrten Hänsel und Gretel heim, und alle Sorgen hatten ein Ende.“", falsch: [ { form: "„Hänsel und Gretel waren die Kinder eines Holzhackers.“", grund: "Hier werden die Figuren vorgestellt. Das gehört in die Einleitung." }, { form: "„Eines Morgens führte man sie tief in den Wald.“", grund: "Hier beginnt das Problem und damit der Hauptteil." } ], tipp: "Im Schluss ist das Problem gelöst.", lob: "Das Problem ist gelöst, und die Geschichte klingt aus. So erkennt man den Schluss." }
+    - merkmal: "Gutes Ende, oft mit einer Lehre"
+      zeichen: "🌟"
+      erklaert: "Das Gute wird belohnt, und oft kann man etwas daraus lernen."
+      aus: "Frau Holle"
+      text:
+        - "Ein fleißiges Mädchen half Frau Holle jeden Tag im Haus."
+        - "Nach einiger Zeit bekam es Heimweh und wollte zurück zu den Seinen."
+        - "Da führte Frau Holle es zu einem großen Tor."
+        - "Unter dem Tor regnete es Gold auf das Mädchen, denn wer fleißig und hilfsbereit ist, wird belohnt."
+      richtig: 4
+      gruende:
+        - "Das Mädchen arbeitet noch. Eine Belohnung hat es bisher nicht bekommen."
+        - "Heimweh ist kein gutes Ende. Es muss noch etwas Schönes geschehen."
+        - "Das Ende ist nah, aber wir wissen noch nicht, ob es gut wird."
+        - null
+      tipp: "Wo wird jemand belohnt, und wo erfährst du auch, warum?"
+      regel: "Die Lehre sagt, was man aus dem Märchen mitnehmen kann. Beispiel: „Was man verspricht, das muss man auch halten.“"
+      lob: "Hier findest du beides: das gute Ende und die Lehre, die darin steckt."
+      nochmal: { richtig: "„Das geteilte Brot brachte ihr Glück, denn Güte kehrt zurück.“", falsch: [ { form: "„Sie teilte ihr Brot in zwei Stücke.“", grund: "Das ist eine gute Tat, aber noch nicht das Ende." }, { form: "„Hungrig saß sie am Wegrand.“", grund: "Hier ist die Not noch groß." } ], tipp: "Welcher Satz sagt, was man lernen kann?", lob: "Das Glück ist das gute Ende, und „Güte kehrt zurück“ ist die Lehre." }
+
+oben:
+  - { wer: Rapunzel, text: "Du bist oben! Alle neun Stufen halten. Zum ersten Mal kommt jemand zu mir, der Beweise mitbringt." }
+  - { wer: Rapunzel, text: "Eines fehlt noch. Erkläre auch, warum eine Textstelle etwas beweist. Erst dann hält der Zauber für immer." }
+begruenden:
+  saetze: true
+  frage: "Merkmal: fantastische Welt. Textstelle: „Zwei Tränen fielen auf seine Augen, und da konnte er wieder sehen.“ Welche Begründung passt?"
+  richtig: "Tränen können in Wirklichkeit niemanden heilen. Hier wirkt ein Zauber."
+  falsch:
+    - { form: "Der Satz steht in einem Märchen, also ist er fantastisch.", grund: "Dann wäre jeder Satz im Märchen ein Beweis, sogar „Die Sonne schien“. Erkläre, was genau an dieser Stelle unmöglich ist." }
+    - { form: "Die Stelle ist sehr traurig, denn Rapunzel weint.", grund: "Das stimmt, aber Traurigkeit gibt es auch in Wirklichkeit. Was daran ist zauberhaft?" }
+    - { form: "Es kommt die Zahl Zwei vor.", grund: "Damit belegst du etwas über Zahlen. Gefragt ist aber nach der fantastischen Welt." }
+  hilfe:
+    - "Was an dieser Stelle könnte in unserer Welt nie geschehen?"
+    - "Eine gute Begründung verbindet Merkmal und Textstelle. Beispiel: „Der Kater spricht. Das können Tiere in Wirklichkeit nicht.“"
+    - "Richtig ist: Tränen können in Wirklichkeit niemanden heilen. Hier wirkt ein Zauber."
+  lob: "Du erklärst, was an der Stelle unmöglich ist. So überzeugst du jeden."
+  regel: "Drei Schritte führen zum Beweis: **Merkmal** nennen, **Textstelle** zeigen, **Begründung** geben."
+
+verwandeln:
+  - { wer: Rapunzel, text: "Merkmal, Textstelle, Begründung: Der Zauber ist zurück! Komm ans Fenster und schau, was du gerettet hast." }
+nachher:
+  - { wer: Königssohn, text: "Wie weit man von hier sieht! Überall, wo du geholfen hast, leuchtet das Land." }
+  - { wer: Rapunzel, text: "In der Ferne steht das Schloss. Eine Hecke aus Dornen hält es gefangen. Dorthin führt dein Weg." }
+  - { wer: Rapunzel, text: "In meinem Turmzimmer liegt ein Märchen, das niemand kennt. Klettere wieder herauf, dann untersuchen wir es wie Detektive!" }
+
+seite:
+  titel: "Märchenmerkmale belegen"
+  merkregel:
+    - "**Drei Schritte:** Merkmal nennen, Textstelle zeigen, Begründung geben."
+    - "**Anfang und Ende:** „Es war einmal“, ein gutes Ende, oft mit einer Lehre."
+    - "**Zeit, Ort, Figuren:** alles unbestimmt, die Figuren oft ohne Namen."
+    - "**Handlung:** ein Problem, der Kampf zwischen Gut und Böse, klar gegliedert in Einleitung, Hauptteil und Schluss."
+    - "**Zauber:** eine fantastische Welt und Märchenzahlen wie drei, sieben und zwölf."
+
+zusatz:
+  art: stellen
+  ansicht: erzaehlen
+  angebot: "Hier wurde ein Märchen mit einem Zeitungsbericht vermischt. Findest du alle Sätze, die aus dem Bericht stammen? Die Aufgabe ist freiwillig."
+  auftrag: "Tippe alle Sätze an, die nicht in ein Märchen gehören."
+  stand: "{n} von {alle} gefunden"
+  stuecke:
+    - "Vor langer Zeit lebte ein armer Schuster am Rand der Stadt."
+    - "Die Schusterei liegt in der Hafenstraße 12 und öffnet um 9 Uhr."
+    - "Eines Nachts kamen zwei Männchen und nähten im Mondlicht die feinsten Schuhe."
+    - "Nach Angaben der Polizei wurden keine Fingerabdrücke gefunden."
+    - "Schuster Bernd Jansen (52) sprach von einem Glücksfall."
+    - "Zum Dank nähte die Frau des Schusters den Männchen kleine Kleider."
+    - "Der Umsatz stieg im Dezember um 30 Prozent."
+    - "Von da an ging es dem Schuster gut, solange er lebte."
+  richtig: [2, 4, 5, 7]
+  gruende:
+    - "Dieser Satz bleibt: Zeit und Ort sind unbestimmt, und der Schuster hat keinen Namen."
+    - "Straße, Hausnummer und Uhrzeit sind genau angegeben. Das passt in einen Bericht."
+    - "Dieser Satz bleibt: Hilfreiche Männchen gehören in die fantastische Welt."
+    - "Polizei und Fingerabdrücke gehören in unsere Zeit. So schreibt eine Zeitung."
+    - "Vorname, Nachname und Alter in Klammern: So stellt eine Zeitung Leute vor."
+    - "Dieser Satz bleibt: Die gute Tat wird mit einer guten Tat belohnt."
+    - "Prozentzahlen gehören in einen Bericht. Dreißig Prozent sind keine Märchenzahl."
+    - "Dieser Satz bleibt: So klingt ein gutes Ende."
+  hilfe:
+    - "Prüfe jeden Satz: Ist etwas sehr genau angegeben?"
+    - "Berichte nennen genaue Daten, volle Namen und Zahlen. Märchen bleiben unbestimmt. Beispiel: „um 9 Uhr“ passt nicht, „eines Nachts“ schon."
+    - "Dieser Satz gehört in den Bericht: {stelle}"
+  fertig: "Alle vier Sätze entlarvt! Der Rest ist ein echtes Märchen: Die Wichtelmänner."
+  lob: { wer: Rapunzel, text: "Dir macht so schnell niemand etwas vor. Hier ist dein Stern!" }
+
+# Kurze Rufe über den Köpfen
+rufe:
+  sohn: "Rapunzel, Rapunzel, lass dein Haar herunter!"
+  rutscht: "Huch! Festhalten!"
+  weich: "Die Stufe gibt nach!"
+  schloss: "Das verwunschene Schloss"

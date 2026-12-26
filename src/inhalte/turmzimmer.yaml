@@ -1,0 +1,68 @@
+# Vertiefung zu Station 6: Im Turmzimmer liegt ein unbekanntes Märchen. Die Kinder belegen mindestens fünf Merkmale.
+# Das Märchen „Die silberne Nuss“ ist für dieses Spiel erfunden.
+# Wie die anderen Vertiefungen ohne goldene Seite merkt sich das nur das Gerät (Kennung: detektiv).
+knopf: "🔍 Das unbekannte Märchen untersuchen"
+knopfNochmal: "🔍 Mit Rapunzel sprechen"
+grau: "Der Zopf hält noch nicht. Hilf zuerst Rapunzel und dem Königssohn."
+einleitung:
+  - { wer: Rapunzel, text: "Dieses Blatt hat der Wind zu mir hereingeweht. Ist das wirklich ein Märchen? Oder hat das nur jemand behauptet?" }
+  - { wer: Rapunzel, text: "Lies es wie ein Detektiv! Ich glaube es erst, wenn du mir fünf verschiedene Merkmale beweist." }
+lesen:
+  auftrag: "Die silberne Nuss"
+  text:
+    - "Vor langer Zeit hütete eine Magd die Gänse am Rand eines großen Waldes. Eines Morgens war der Dorfbrunnen verschlossen. Eine gierige Zauberin hatte einen Stein darauf gewälzt, und Menschen und Tiere litten bitteren Durst."
+    - "Drei Nächte lang suchte die Gänsemagd im Wald nach Hilfe. In der dritten Nacht raunte eine alte Eiche: „Teile dein letztes Brot!“ Da gab die Magd es einem hungrigen Igel, und er schenkte ihr dafür eine silberne Nuss."
+    - "Die Zauberin wollte ihr die Nuss entreißen, doch die Gänsemagd hielt sie mutig fest. Da sprang die Schale auf, und ein Wind trug die Zauberin für immer davon. Nun sprudelte der Brunnen wieder, und das ganze Dorf feierte ein Fest. So brachte ein geteiltes Stück Brot mehr Glück als alle Gier."
+detektiv:
+  auftragSatz: "Tippe einen Satz an, der ein Merkmal beweist."
+  auftragMerkmal: "Welches Merkmal beweist dieser Satz?"
+  stand: "{n} von {ziel} Merkmalen bewiesen"
+  standMehr: "{n} Merkmale bewiesen"
+  schon: "Dieses Merkmal hast du schon bewiesen. Findest du in diesem Satz noch ein anderes?"
+  allesDa: "Aus diesem Satz hast du schon alles herausgeholt. Nimm einen anderen!"
+  zurueck: "Anderer Satz"
+  genug: "Das genügt mir!"
+  genugFrage: "Fünf Beweise! Du kannst aufhören oder weitersuchen."
+  fertig: "Deine Beweise"
+  ziel: 5
+  # "nicht" erscheint, wenn der Satz dieses Merkmal nicht beweist.
+  merkmale:
+    anfang: { name: "Typischer Anfang", zeichen: "📖", nicht: "Ein typischer Anfang kann nur ganz am Anfang stehen und klingt wie „Es war einmal“.", tipp: "Mit welchen Worten beginnt der Text?" }
+    zeitort: { name: "Unbestimmte Zeit, unbestimmter Ort", zeichen: "🧭", nicht: "Suche nach einer ungenauen Angabe zu Zeit oder Ort. In diesem Satz ist sie nicht zu finden.", tipp: "Wo erfährst du nur ungefähr, wann und wo alles spielt?" }
+    figuren: { name: "Typische Figuren ohne Namen", zeichen: "👑", nicht: "Achte darauf, ob in dem Satz eine typische Märchenfigur ohne Namen auftritt.", tipp: "Wer kommt vor? Hat jemand einen Namen?" }
+    zahlen: { name: "Märchenzahlen", zeichen: "🔢", nicht: "In diesem Satz steht keine Märchenzahl.", tipp: "Suche eine Zahl, die in vielen Märchen vorkommt." }
+    fantastisch: { name: "Fantastische Welt", zeichen: "✨", nicht: "Was in diesem Satz geschieht, wäre auch in Wirklichkeit möglich.", tipp: "Was könnte in unserer Welt niemals geschehen?" }
+    problem: { name: "Problem oder Konflikt", zeichen: "⚡", nicht: "In diesem Satz entsteht kein neues Problem.", tipp: "Was geht im Dorf schief?" }
+    kampf: { name: "Kampf zwischen Gut und Böse", zeichen: "⚖️", nicht: "Zu einem Kampf gehören zwei Seiten. In diesem Satz stehen sie sich nicht gegenüber.", tipp: "In welchem Satz treffen die gute und die böse Figur aufeinander?" }
+    struktur: { name: "Klare Struktur", zeichen: "🧱", nicht: "Die Struktur beweist du mit einer Nahtstelle: Wo beginnt der Hauptteil, und wo beginnt der Schluss?", tipp: "Suche den Satz, mit dem der Hauptteil oder der Schluss beginnt." }
+    ende: { name: "Gutes Ende, oft mit einer Lehre", zeichen: "🌟", nicht: "Hier ist die Geschichte noch nicht gut ausgegangen.", tipp: "Wie geht es aus, und was kann man daraus lernen?" }
+  # Was ein Satz beweist, mit Begründung. Mehrere Merkmale sind möglich.
+  saetze:
+    - text: "Vor langer Zeit hütete eine Magd die Gänse am Rand eines großen Waldes."
+      beweist: { anfang: "„Vor langer Zeit“ ist ein typischer Märchenanfang.", zeitort: "Wann genau? Welcher Wald? Beides bleibt offen.", figuren: "Eine Gänsemagd ist eine typische Figur, und ihren Namen erfahren wir nicht." }
+    - text: "Eines Morgens war der Dorfbrunnen verschlossen."
+      beweist: { struktur: "Mit „Eines Morgens“ endet die Einleitung, und der Hauptteil beginnt.", problem: "Ein verschlossener Brunnen heißt: Das Dorf hat kein Wasser mehr.", zeitort: "Irgendein Morgen in irgendeinem Dorf: Zeit und Ort bleiben unbestimmt." }
+    - text: "Eine gierige Zauberin hatte einen Stein darauf gewälzt, und Menschen und Tiere litten bitteren Durst."
+      beweist: { problem: "Alle leiden Durst. Das ist die Not, die gelöst werden muss.", figuren: "Die Zauberin ist eine typische böse Figur und hat keinen Namen." }
+    - text: "Drei Nächte lang suchte die Gänsemagd im Wald nach Hilfe."
+      beweist: { zahlen: "Drei Nächte: Die Drei ist die häufigste Märchenzahl.", figuren: "Auch hier heißt sie nur „die Gänsemagd“, also nach ihrer Arbeit.", zeitort: "Welcher Wald ist das? Es bleibt unbestimmt." }
+    - text: "In der dritten Nacht raunte eine alte Eiche: „Teile dein letztes Brot!“"
+      beweist: { fantastisch: "Ein Baum, der spricht: Das gibt es nur in einer fantastischen Welt.", zahlen: "Erst in der dritten Nacht geschieht das Wunder. Wieder die Drei!" }
+    - text: "Da gab die Magd es einem hungrigen Igel, und er schenkte ihr dafür eine silberne Nuss."
+      beweist: { fantastisch: "Ein Igel, der Geschenke macht, gehört in eine fantastische Welt.", figuren: "Ein dankbares Tier als Helfer kommt in vielen Märchen vor." }
+    - text: "Die Zauberin wollte ihr die Nuss entreißen, doch die Gänsemagd hielt sie mutig fest."
+      beweist: { kampf: "Die böse Zauberin und die gute Gänsemagd stehen sich gegenüber.", problem: "Die beiden streiten um die Nuss. Auch das ist ein Konflikt.", figuren: "Zauberin und Gänsemagd sind typische Figuren ohne Namen." }
+    - text: "Da sprang die Schale auf, und ein Wind trug die Zauberin für immer davon."
+      beweist: { fantastisch: "Ein Wind aus einer Nuss, der jemanden davonträgt: Das ist Zauberei.", kampf: "Das Böse wird besiegt und verschwindet.", figuren: "Die Zauberin ist eine typische böse Figur ohne Namen." }
+    - text: "Nun sprudelte der Brunnen wieder, und das ganze Dorf feierte ein Fest."
+      beweist: { ende: "Die Not ist vorbei, und alle feiern: ein gutes Ende.", struktur: "Das Problem ist gelöst. Hier beginnt der Schluss." }
+    - text: "So brachte ein geteiltes Stück Brot mehr Glück als alle Gier."
+      beweist: { ende: "Das ist die Lehre: Teilen macht glücklicher als Gier." }
+  hilfe:
+    - "{tipp}"
+    - "Suche dir zuerst ein Merkmal aus und lies dann Satz für Satz. Im Beispiel „Ein König hatte drei Söhne“ findest du eine typische Figur und eine Märchenzahl."
+    - "Dieser Satz passt: {satz} Er beweist das Merkmal „{merkmal}“. {grund}"
+dank:
+  - { wer: Rapunzel, text: "Fünf Merkmale und fünf Beweise! Jetzt glaube ich es: Das ist ein echtes Märchen." }
+  - { wer: Rapunzel, text: "Nenne ab heute immer eine Textstelle, wenn du etwas behauptest. Dann glaubt man dir auch in der Schule!" }
+nochmal: "Du hast den Fall der silbernen Nuss schon gelöst. Möchtest du noch einmal nach Beweisen suchen?"

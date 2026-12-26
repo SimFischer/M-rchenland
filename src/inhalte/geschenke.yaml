@@ -25,6 +25,9 @@ stuecke:
   - { id: muellermuetze, art: hut, name: Müllermütze, zeichen: "🌾", braucht: "gesehen:muehlwerk", wie: "Löse das Rätsel auf dem Dachboden der Mühle." }
   - { id: barett, art: hut, name: Barett der Stadtmusikanten, zeichen: "🎶", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
   - { id: raeuberhut, art: hut, name: Hut des Räuberhauptmanns, zeichen: "🏴", braucht: "gesehen:raeubernacht", wie: "Halte mit den Tieren Wache im Räuberhaus." }
+  - { id: bluetenzopf, art: hut, name: Rapunzels Blütenzopf, zeichen: "🌼", braucht: turm, wie: "Rette den Turm." }
+  - { id: detektiv, art: hut, name: Detektivmütze, zeichen: "🔍", braucht: "gesehen:detektiv", wie: "Untersuche das unbekannte Märchen im Turmzimmer." }
+  - { id: zwergenmuetze, art: hut, name: Zwergenmütze mit Grubenlampe, zeichen: "⛏️", braucht: "gesehen:zwerge", wie: "Löse die Zahlenrätsel der sieben Zwerge." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
@@ -33,6 +36,7 @@ stuecke:
   - { id: wald, art: kleid, name: Waldkleider der Geschwister, zeichen: "🌲", braucht: knusperhaus, wie: "Rette das Knusperhaus." }
   - { id: musikant, art: kleid, name: Musikantenkleider mit Laute, zeichen: "🪕", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
   - { id: schneider, art: kleid, name: Weste mit Fliegengürtel, zeichen: "🧵", braucht: "gesehen:schneiderlein", wie: "Löse die Wörterrätsel des Schneiderleins." }
+  - { id: sohn, art: kleid, name: Umhang des Königssohns, zeichen: "🌟", braucht: turm, wie: "Rette den Turm." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
   - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
@@ -119,6 +123,18 @@ schenken:
     titel: "Der Hut des Räuberhauptmanns"
     text: "Der Hauptmann kommt nicht zurück, um seinen Hut zu holen. Möchtest du ihn aufsetzen?"
     wahl: [raeuberhut]
+  turm:
+    titel: "Ein Geschenk von Rapunzel"
+    text: "Aus meinen Haaren habe ich dir einen Kranz mit Blüten geflochten. Der Königssohn schenkt dir seinen Umhang mit den goldenen Sternen. Was möchtest du tragen?"
+    wahl: [bluetenzopf, sohn]
+  detektiv:
+    titel: "Für Märchendetektive"
+    text: "Wer so genau liest, braucht die richtige Mütze. Ich habe sie an meinen langen Abenden genäht. Möchtest du sie aufsetzen?"
+    wahl: [detektiv]
+  zwerge:
+    titel: "Ein Geschenk der sieben Zwerge"
+    text: "Mit dieser Mütze findest du auch im Dunkeln jede Märchenzahl. Möchtest du sie aufsetzen?"
+    wahl: [zwergenmuetze]
   schneiderlein:
     titel: "Ein Geschenk vom Schneiderlein"
     text: "Schnipp, schnapp! Ich habe dir eine Weste genäht. Auf dem Gürtel sitzen sieben Fliegen, genau wie bei mir. Möchtest du sie anziehen?"

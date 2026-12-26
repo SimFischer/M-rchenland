@@ -1,0 +1,46 @@
+# Die sieben Zwerge in ihrem Bergwerk. Thema: Märchenzahlen. Belohnung: Mütze und Grubenlampe.
+# Merkt sich nur das Gerät (Kennung: zwerge).
+wer: Ältester Zwerg
+knopf: "⛏️ Mit den Zwergen sprechen"
+gruss:
+  - "Glück auf! Eins, zwei, drei, vier, fünf, sechs, sieben: Ja, wir sind vollzählig. Wir zählen jeden Abend nach."
+  - "In unserem Berg wachsen keine Edelsteine mehr, sondern Zahlen! Drei, sieben und zwölf funkeln am hellsten. Die anderen sind bloß Kiesel."
+angebot: "Wer Märchenzahlen versteht, darf unsere Grubenlampe tragen. Löst du vier Zahlenrätsel?"
+grau: "Wir haben alle Hände voll zu tun! Rette erst das Räuberhaus. Danach öffnen wir das Bergwerk."
+ja: "Ja, gern!"
+nein: "Später"
+nochmal: "Unsere Grubenlampe gehört dir schon. Möchtest du die Zahlenrätsel noch einmal lösen?"
+raetsel:
+  - frage: "Ein König hat drei Söhne. Der älteste und der mittlere scheitern an der Aufgabe. Was geschieht im Märchen meistens mit dem dritten?"
+    richtig: "Dem dritten gelingt es."
+    falsch:
+      - { form: "Er scheitert auch.", grund: "Dann gäbe es kein gutes Ende. Zwei Fehlschläge machen gespannt auf den dritten Versuch." }
+      - { form: "Er versucht es gar nicht erst.", grund: "Dann bräuchte das Märchen ihn nicht. Der Jüngste wird oft unterschätzt, gerade darum macht er sich auf den Weg." }
+      - { form: "Er wird älter als seine Brüder.", grund: "Wer als Dritter geboren ist, bleibt der Jüngste. Überlege, wer die Aufgabe löst." }
+    hilfe: ["Wozu erzählt ein Märchen von drei Versuchen, wenn die ersten beiden misslingen?", "Bei der Dreizahl steigt die Spannung: einmal, zweimal, und beim dritten Mal kommt die Wende. Beispiel: Rumpelstilzchens Name wird am dritten Tag erraten.", "Richtig ist: Dem dritten gelingt es. Beim dritten Mal kommt im Märchen meist die Wende."]
+    lob: "Aller guten Dinge sind drei! Beim dritten Mal kommt die Wende."
+  - frage: "Welcher Satz klingt am meisten nach einem Märchen?"
+    richtig: "„Sieben Jahre lang musste er dem Riesen dienen.“"
+    falsch:
+      - { form: "„Sechs Jahre und vier Monate musste er dem Riesen dienen.“", grund: "Das ist zu genau. Im Märchen zählt man nicht die Monate." }
+      - { form: "„Eine ganze Weile musste er dem Riesen dienen.“", grund: "Das wäre im Märchen möglich, aber eine Märchenzahl gibt dem Satz erst den richtigen Klang." }
+      - { form: "„Etwa 2500 Tage lang musste er dem Riesen dienen.“", grund: "Das klingt nach einer Rechenaufgabe. Märchenzahlen sind klein und geheimnisvoll." }
+    hilfe: ["Vergleiche die Zeitangaben. Welche Zahl begegnet dir auch in anderen Märchen?", "Märchen nehmen lieber eine runde, geheimnisvolle Zahl als eine genaue. Beispiele: drei Nächte, sieben Berge, hundert Jahre.", "Richtig ist der Satz mit den sieben Jahren. Die Sieben ist eine typische Märchenzahl."]
+    lob: "Auch Hans im Glück diente sieben Jahre lang."
+  - frage: "Ein König hat nur zwölf goldene Teller, aber in seinem Reich leben dreizehn weise Frauen. Warum ist die Zahl Dreizehn hier wichtig?"
+    richtig: "Eine wird nicht eingeladen, und daraus entsteht das Unglück."
+    falsch:
+      - { form: "Der König kann nicht bis dreizehn zählen.", grund: "Doch, er weiß genau, dass ein Teller fehlt. Und was macht er mit der dreizehnten?" }
+      - { form: "Dreizehn ist einfach eine große Zahl.", grund: "Es geht nicht um die Größe. Vergleiche die Teller mit den Gästen: Was geht nicht auf?" }
+      - { form: "Dreizehn Frauen helfen mehr als zwölf.", grund: "Rechne nach: Für wie viele Frauen reichen die Teller? Und wie fühlt sich die, die übrig bleibt?" }
+    hilfe: ["Verteile die Teller in Gedanken. Was fällt dir auf?", "Zwölf gilt im Märchen als vollständige Zahl. Kommt eine dazu, gerät alles aus dem Gleichgewicht. Auch das Jahr hat zwölf Monate.", "Richtig ist: Eine wird nicht eingeladen, und daraus entsteht das Unglück. So beginnt „Dornröschen“."]
+    lob: "So beginnt das Unglück in „Dornröschen“. Ihr Schloss liegt gleich hinter dem Berg!"
+  - frage: "Welche Aufgabe hat die Zahl in diesem Satz? „Zweimal klopfte sie vergebens, beim dritten Mal sprang die Tür auf.“"
+    richtig: "Sie macht die Stelle spannend, bis endlich etwas geschieht."
+    falsch:
+      - { form: "Sie sagt genau, wie spät es ist.", grund: "Eine Uhrzeit steht hier nicht. Gezählt wird, wie oft sie klopft." }
+      - { form: "Sie zeigt, wie stark die Figur ist.", grund: "Kraft braucht man zum Klopfen kaum. Achte darauf, was beim ersten, zweiten und dritten Mal geschieht." }
+      - { form: "Sie hat gar keine Aufgabe.", grund: "Lies den Satz einmal ohne die Zahlen. Fehlt dann nicht etwas?" }
+    hilfe: ["Was denkst du nach dem ersten Klopfen? Und nach dem zweiten?", "Wiederholungen steigern die Spannung: Man wartet darauf, dass sich endlich etwas ändert. Beispiel: Dreimal klopft der Wolf bei den Geißlein.", "Richtig ist: Die Zahl macht die Stelle spannend, bis endlich etwas geschieht."]
+    lob: "Diesen Kniff kannst du in deinem eigenen Märchen auch benutzen!"
+schluss: "Glück auf, du Zahlenkenner! Nimm unsere Mütze und die Grubenlampe. Und wenn du ein Märchen schreibst, gib ihm eine Zahl, die funkelt!"

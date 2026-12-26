@@ -7,6 +7,7 @@ import type { Buehne, Schritt } from './station';
 
 import { ordnen, satzfinden, verstecke, zuordnen } from './bausteine-ordnen';
 import { absatz, steine, umstellen } from './bausteine-erzaehlen';
+import { belege, detektiv } from './bausteine-belegen';
 import { redezeichen } from './bausteine-reden';
 import { behauptungen, stellen, umschreiben } from './bausteine-urteilen';
 export interface Kontext { id: string; b: Buehne; schritt: Schritt; gerettet: boolean }
@@ -24,7 +25,7 @@ const lesen: Baustein = async (d, { b, schritt }) => {
 };
 /** Eine Frage mit mehreren Antworten, danach eine Merkregel. */
 const auswahl: Baustein = async (d, { b, schritt }) => {
-  b.paar?.(true); await b.ansicht(schritt.ansicht ?? 'erzaehlen', true); const a = new Aufgabe(d.frage); a.hilfe(d.hilfe, zeigAntwort(a.inhalt)); const w = a.auswahl(d.richtig, d.falsch, d.lob); if (d.nachlesen) { a.inhalt.querySelector('.optionen')!.classList.add('saetze'); el('div', 'geschichte nachlesen', d.nachlesen.map((t: string) => `<p>${mitWoerter(t)}</p>`).join(''), a.inhalt); } await w; b.paar?.(false);
+  b.paar?.(true); await b.ansicht(schritt.ansicht ?? 'erzaehlen', true); const a = new Aufgabe(d.frage); a.hilfe(d.hilfe, zeigAntwort(a.inhalt)); const w = a.auswahl(d.richtig, d.falsch, d.lob); if (d.saetze) a.inhalt.querySelector('.optionen')!.classList.add('saetze'); if (d.nachlesen) { a.inhalt.querySelector('.optionen')!.classList.add('saetze'); el('div', 'geschichte nachlesen', d.nachlesen.map((t: string) => `<p>${mitWoerter(t)}</p>`).join(''), a.inhalt); } await w; b.paar?.(false);
   if (d.regel) el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(d.regel)}`, a.inhalt).style.marginTop = '14px'; await a.weiter(); a.schliessen();
 };
 /** Dinge aussuchen und Lücken füllen. Jeder gelöste Satz ergänzt den geretteten Text. Schwierige kommen noch einmal. */
@@ -74,4 +75,4 @@ const fehlertext: Baustein = async (z, { b, schritt }) => {
   for (let n = 0; n < z.fehler.length; n++) { a.hilfe(z.hilfe); if (!dran.length) await offen<void>(ok => { melde = ok; }); const { f, k } = dran.shift()!; a.melden('', 'gut'); k.classList.add('tippHier'); platz.innerHTML = `<p><b>${f.wort}</b> ist falsch. Wie heißt es richtig?</p>`; a.inhalt.scrollTop = 0; a.hilfe(z.hilfeForm.map((h: string) => fuellen(h, { wort: f.wort, richtig: f.richtig })), zeigAntwort(platz)); await a.auswahl(f.richtig, f.falsch, `Richtig: ${f.richtig}.`, platz); k.textContent = f.richtig; k.classList.remove('tippHier'); k.classList.add('richtig'); await warte(.5); platz.innerHTML = ''; beschaeftigt = false; }
   await a.weiter(z.knopf ?? 'Weiter'); a.schliessen();
 };
-export const BAUSTEINE: Record<string, Baustein> = { dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben, steine, umstellen, absatz, redezeichen };
+export const BAUSTEINE: Record<string, Baustein> = { dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben, steine, umstellen, absatz, redezeichen, belege, detektiv };
