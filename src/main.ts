@@ -19,7 +19,7 @@ import { tierErzaehlt, TIERMAERCHEN, type Erzaehlort } from './begegnungen/tierm
 import { anziehen, figurFragen, meinPferd, pferdZeichen, schenken, truheVerbinden } from './buch/truhe';
 import { GEGENDEN } from './gegenden';
 import type { Leitung } from './gegenden/leitung';
-import { aktuellHalten, FASSUNG } from './kern/aktuell';
+import { aktuellHalten } from './kern/aktuell';
 import { beiAenderung, einstellungen, istFertig, merken, platzLesen, PLAETZE, platzWaehlen, sichern, spiel, STATIONEN } from './kern/spielstand';
 import { BAUTEN } from './stationen';
 import { besuchen, buehneAnmelden, spielen, stationEnde } from './stationen/ablauf';
@@ -108,7 +108,7 @@ async function start() {
   else await new Promise<void>(ok => {
     const s = el('div', 'start', '<p>Tippe auf dein Lesezeichen.</p>', wurzel), p = el('div', 'plaetze', '', s); const los = () => { s.remove(); ok(); };
     PLAETZE.forEach((x, i) => { const d = platzLesen(i), b = knopf(`<b>${x.zeichen}</b><span>${x.name}</span><small>${d ? `${d.fertig.length} von ${STATIONEN.filter(q => q.an).length} Orten gerettet` : 'Neues Spiel'}</small>`, 'platz papier', () => { platzWaehlen(i); neu = !d; los(); }, p); b.dataset.platz = String(i); });
-    knopf('🔑 Ich habe einen Zauberspruch', 'klein', () => { const o = el('div', 'overlay', '', wurzel), k = el('div', 'kasten papier', '', o); k.style.maxWidth = '860px'; codeEingeben(k, () => { o.remove(); sichern(); los(); }); knopf('Zurück', '', () => o.remove(), k).style.marginLeft = '12px'; const l = [0, 1, 2].find(i => !platzLesen(i)); if (l === undefined) el('p', '', `Achtung: Der Spielstand „${PLAETZE[2].name}“ wird dabei überschrieben.`, k); platzWaehlen(l ?? 2); }, s).dataset.spruch = ''; el('p', 'fassung', `Fassung vom ${FASSUNG}`, s); aktuellHalten();
+    knopf('🔑 Ich habe einen Zauberspruch', 'klein', () => { const o = el('div', 'overlay', '', wurzel), k = el('div', 'kasten papier', '', o); k.style.maxWidth = '860px'; codeEingeben(k, () => { o.remove(); sichern(); los(); }); knopf('Zurück', '', () => o.remove(), k).style.marginLeft = '12px'; const l = [0, 1, 2].find(i => !platzLesen(i)); if (l === undefined) el('p', '', `Achtung: Der Spielstand „${PLAETZE[2].name}“ wird dabei überschrieben.`, k); platzWaehlen(l ?? 2); }, s).dataset.spruch = ''; aktuellHalten();
   });
   truheVerbinden(r, () => welt); await figurFragen(); if (!platzLesen(spiel.platz)) sichern(); const bunt = istFertig('brunnen');
   if (weltDa && r) {

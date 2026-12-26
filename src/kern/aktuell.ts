@@ -1,8 +1,6 @@
 // Hält das Spiel aktuell. Es startet immer aus dem Speicher des Geräts (auch ohne Netz) und sucht dabei nach einer neuen Fassung.
 // Ist sie geladen, solange die Startseite noch offen ist, lädt die Seite von selbst neu. Mitten im Spiel wird niemand unterbrochen.
 import { el } from '../ui/ui';
-declare const __FASSUNG__: string;
-export const FASSUNG = __FASSUNG__;
 const aufStart = () => !!document.querySelector('.start') && !document.querySelector('.overlay');
 export function aktuellHalten() {
   const sw = navigator.serviceWorker; if (!sw?.controller) return; // Beim allerersten Besuch ist ohnehin alles neu.

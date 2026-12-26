@@ -32,4 +32,4 @@ Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung a
 
 Quellen und Lizenzen: siehe [CREDITS.md](CREDITS.md).
 
-Aktualisierung: Das Spiel startet aus dem Speicher des Geräts und lädt eine neue Fassung im Hintergrund. Ist die Startseite noch offen, lädt sie danach von selbst neu (src/kern/aktuell.ts). Das Datum der Fassung steht unten auf der Startseite.
+Aktualisierung: Das Spiel startet aus dem Speicher des Geräts und lädt eine neue Fassung im Hintergrund. Ist die Startseite noch offen, lädt sie danach von selbst neu (src/kern/aktuell.ts).
