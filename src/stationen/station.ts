@@ -23,6 +23,8 @@ export interface Buehne {
   karteZeigen?(i: number): Promise<void>; karteFertig?(i: number): void; verkleidung?(gefallen: number): void; entlarvt?(i: number): Promise<void>; wahr?(): Promise<void>;
   // Kieselsteine leuchten lassen oder als Brot verfüttern (Knusperhaus)
   steineBisher?(n: number): void; stein?(i: number, gut: boolean): Promise<void>;
+  /** n Tiere haben ihren Satz zurück und stehen aufeinander (Räuberhaus). */
+  turm?(n: number, sofort: boolean): Promise<void> | void;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

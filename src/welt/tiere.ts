@@ -67,6 +67,7 @@ export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anba
   hirsch: { farben: {}, anbau: [POLSTER(3.2, .7, '#7a2f38', '#e4b64c', -.35), { an: [0, 3.1, 1.7], teile: [{ g: ring(1, .11, Math.PI * 2, 22), f: '#f0c65a', f2: '#b98526', p: [0, 3.2, 1.72], r: [.75, 0, 0], s: [.5, .62, .6] }] }] },
   geissenmutter: ziegenFell('#b9ada0', '#6d5f55', '#ddd3c6', '#a83f38', true),
   ...Object.fromEntries(BAENDER.map((b, i) => ['geisslein' + i, ziegenFell(['#b9b2a8', '#a08062', '#bdb5aa', '#8d735c', '#b8a990', '#948c86', '#c0bab2'][i], '#77685c', '#dbd4ca', b)])),
+  hund: { farben: { Main: '#6f4a30', Main_Light: '#d9b27a', Nose: '#1d1a1c', Eyes_Black: '#2c1c12' }, anbau: [...[-1, 1].map((s): Anbau => ({ an: [0, 2.35, 1.85], teile: [{ g: kugel(1, 12, 9), f: '#5a3a26', f2: '#3f281a', p: [s * .37, 2.08, 1.8], s: [.09, .38, .2], r: [.1, 0, s * .22] }] })), { an: [0, 1.75, 1.35], teile: [{ g: ring(.37, .07, Math.PI * 2, 20), f: '#a8332f', p: [0, 1.9, 1.32], r: [1.05, 0, 0], s: [1, 1.15, 1] }, { g: kugel(.1, 10, 8), f: '#e4b64c', p: [0, 1.6, 1.62] }] }] },
   grau: { farben: { Main: '#4c4a4e', Main_Light: '#8d877f', Nose: '#1d1a1c', Eyes_Black: '#d8a62c' }, anbau: [] },
 };
 /** Ausrüstung für Pferde. Kennungen wie in inhalte/geschenke.yaml. */

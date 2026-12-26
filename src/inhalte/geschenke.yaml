@@ -23,12 +23,16 @@ stuecke:
   - { id: perlenkrone, art: hut, name: Krone aus Perlen, zeichen: "🦪", braucht: "seite:10", wie: "Hilf Gretel im Knusperhaus." }
   - { id: erdbeerkranz, art: hut, name: Kranz aus Erdbeeren, zeichen: "🍓", braucht: "seite:11", wie: "Beantworte die Fragen der Ente am Teich." }
   - { id: muellermuetze, art: hut, name: Müllermütze, zeichen: "🌾", braucht: "gesehen:muehlwerk", wie: "Löse das Rätsel auf dem Dachboden der Mühle." }
+  - { id: barett, art: hut, name: Barett der Stadtmusikanten, zeichen: "🎶", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
+  - { id: raeuberhut, art: hut, name: Hut des Räuberhauptmanns, zeichen: "🏴", braucht: "gesehen:raeubernacht", wie: "Halte mit den Tieren Wache im Räuberhaus." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
   - { id: kater, art: kleid, name: Rock und Stiefel des Katers, zeichen: "👢", braucht: "seite:5", wie: "Hilf dem Kater in der Mühle." }
   - { id: rot, art: kleid, name: Roter Umhang, zeichen: "🧣", braucht: waldweg, wie: "Rette den Waldweg." }
   - { id: wald, art: kleid, name: Waldkleider der Geschwister, zeichen: "🌲", braucht: knusperhaus, wie: "Rette das Knusperhaus." }
+  - { id: musikant, art: kleid, name: Musikantenkleider mit Laute, zeichen: "🪕", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
+  - { id: schneider, art: kleid, name: Weste mit Fliegengürtel, zeichen: "🧵", braucht: "gesehen:schneiderlein", wie: "Löse die Wörterrätsel des Schneiderleins." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
   - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
@@ -107,6 +111,18 @@ schenken:
     titel: "Aus der Truhe der Hexe"
     text: "Hier ist deine Krone aus Perlen. Für dein Pferd liegt ein Sattel aus Lebkuchen in der Truhe. Bitte nicht anknabbern! Möchtest du die Krone aufsetzen?"
     wahl: [perlenkrone]
+  raeuberhaus:
+    titel: "Ein Geschenk der Stadtmusikanten"
+    text: "Wer so gut zuhört, gehört zu uns! Hier sind ein Barett und Musikantenkleider mit einer Laute. Was möchtest du tragen?"
+    wahl: [barett, musikant]
+  raeubernacht:
+    titel: "Der Hut des Räuberhauptmanns"
+    text: "Der Hauptmann kommt nicht zurück, um seinen Hut zu holen. Möchtest du ihn aufsetzen?"
+    wahl: [raeuberhut]
+  schneiderlein:
+    titel: "Ein Geschenk vom Schneiderlein"
+    text: "Schnipp, schnapp! Ich habe dir eine Weste genäht. Auf dem Gürtel sitzen sieben Fliegen, genau wie bei mir. Möchtest du sie anziehen?"
+    wahl: [schneider]
   eule:
     titel: "Ein Geschenk der Eule"
     text: "Schuhu! Auf dieser Krone sitzt der kleinste König der Welt: ein geschnitzter Zaunkönig. Möchtest du sie aufsetzen?"

@@ -51,7 +51,7 @@ igel:
     # Nur auf der gemalten 2D-Karte
     flach: "Tippe auf der Karte an, wohin du reisen willst. Fang am Brunnen an! Dort sitzt ein Froschkönig, dem die Verben fehlen."
   # Wer an welchem Posten steht. Ohne Eintrag ist es der Igel selbst.
-  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind }
+  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind }
   brunnen:
     - "Ick bün all hier! Nein, Mama ist nicht gerannt. Ich bin das älteste Igelkind."
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
@@ -104,8 +104,19 @@ igel:
   knusperende:
     - "Ick bün all hier! Mama sagt, ich darf nicht weiter hinein. Hilf erst den beiden Geschwistern auf der Lichtung."
   knusperendeFertig:
+    - "Ick bün all hier! Die Baumstämme sind weg, seit das Knusperhaus gerettet ist."
+    - "Hinter dem Tor liegt der Räuberwald. Dort kräht nachts ein Hahn, und ein Esel ruft. Schau nach, was los ist!"
+  raeuberwald:
+    - "Ick bün all hier! Pst, nicht so laut. In dem Haus dort hinten wohnen Räuber."
+    - "Vier Tiere stehen unter dem hohen Fenster. Sie wissen nicht mehr, wer von ihnen gerade spricht."
+  raeuberwaldFertig:
+    - "Prima gemacht! Die Räuber sind an mir vorbeigerannt, ohne sich umzudrehen."
+    - "Hast du schon mit den Tieren im Räuberhaus Wache gehalten? Hinter dem Lagerfeuer beginnt außerdem ein schmaler Pfad."
+  raeuberende:
+    - "Ick bün all hier! Hinter mir liegen die Zauberberge, aber der Weg ist verschüttet. Hilf erst den vier Tieren am Räuberhaus."
+  raeuberendeFertig:
     - "Ick bün all hier! Aber weiter geht es heute nicht."
-    - "Hinter diesen Stämmen hat jemand gekräht. Oder war es ein Esel? Der Weg dorthin wird gerade noch gemalt."
+    - "Hinter den Felsen liegen die Zauberberge. In einem hohen Turm singt dort jemand. Der Weg wird gerade noch gemalt."
     - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
@@ -212,6 +223,24 @@ entdeckungen:
   ente: { wer: Weiße Ente, text: "Schnatter! Ich habe zwei Kinder im Wald gesehen. Ihnen fehlen die richtigen Anfänge, damit ihre Geschichte weitergeht." }
   nachtbaum: { wer: Alter Baum, text: "Uaah … Ich bewache den Weg bei Tag und bei Nacht. Hinter den drei Baumstümpfen steht mein Bruder, der ist hohl, aber sehr gemütlich!" }
   hohlbaum: { wer: Hohler Baum, text: "Ein Lager aus Laub und ein Mantel aus vielerlei Pelz! Hier hat sich einmal eine Königstochter versteckt, weil niemand sie erkennen sollte." }
+  # Im Räuberwald
+  raeubertuer: { wer: Räubertür, text: "Drinnen klappern Teller, und jemand lacht laut. Hier klopfst du lieber nicht an. Frag erst die Tiere unter dem Fenster!" }
+  marmeladenbrot: { wer: Schneiderlein, text: "Weg da! Siebenmal habe ich zugeschlagen, und schon sitzen die Nächsten auf meinem Brot. Diese Sorte Riesen lässt mir einfach keine Ruhe." }
+  lagerfeuer: { wer: Lagerfeuer, text: "Knister, knister! Hier haben sich die Räuber gewärmt, bevor sie ihr Haus fanden. Im Feuerschein siehst du hinter dem Zelt einen schmalen Pfad." }
+  lagerfeuerAus: { wer: Lagerfeuer, text: "Zisch! Gut so. Ein Feuer im Wald darf niemals allein weiterbrennen." }
+  # Erst ruft das Kind, danach antwortet der Felsen immer kürzer.
+  echorufe: ["Wer ist da?", "Wer ist da?", "… ist da?", "… da?"]
+  echofelsen: { wer: Echofelsen, text: "Ich gebe jede Rede wörtlich wieder. Wer von uns beiden angefangen hat, weiß bei mir aber niemand. Mir fehlt der Begleitsatz!" }
+  beutehoehle: { wer: Beutehöhle, text: "Hier verstecken die Räuber ihre Beute: eine goldene Kugel, eine Krone, eine Spindel und einen gläsernen Schuh. Weißt du, in welche Märchen sie gehören?" }
+  ausguck: { wer: Ausguck, text: "Von hier oben hat der Hahn das Licht entdeckt. Da drüben leuchtet das Fenster des Räuberhauses, ganz allein im dunklen Wald." }
+  bremen: { wer: Wegweiser, text: "Nach Bremen: noch sehr, sehr weit. Zum Räuberhaus: viel zu nah. Darunter hat jemand eingeritzt: „Wer hier liest, ist selbst neugierig.“" }
+  geldbeutel: { wer: Geldbeutel, text: "Den haben die Räuber auf der Flucht verloren. Auf dem Leder steht der Name einer Müllerin. Das Schneiderlein wird ihn ihr zurückbringen." }
+  # Im Räuberhaus
+  raeubertisch: { wer: Tisch, text: "Braten, Käse, Brot und Kirschkuchen! Der Hahn bekommt die Krümel, der Hund den Braten und die Katze ein Stück Käse." }
+  raeuberbild: { wer: Schiefes Bild, text: "Der Hauptmann hat sich malen lassen, natürlich mit Hut. Darunter steht: „Der mutigste Mann im ganzen Wald.“ Er hat es wohl selbst geschrieben." }
+  raeuberkiste: { wer: Kiste, text: "In der Kiste liegen drei Paar Wollsocken und ein Kuscheltier. Auch Räuber haben nachts manchmal Angst." }
+  raeuberbett: { wer: Bett, text: "Unter der Decke liegen Kuchenkrümel. Da hat jemand heimlich genascht, und seine Freunde wussten nichts davon." }
+  stroh: { wer: Esel, text: "Hier habe ich es weich und warm. Nach Bremen wollten wir nur, weil wir kein Zuhause hatten. Nun haben wir eins." }
   # Im Knusperhaus innen
   backofen: { wer: Backofen, text: "Ich bin eigentlich ein ganz normaler Backofen. In mir sollten Brote liegen und sonst nichts." }
   kaefig: { wer: Käfig, text: "Durch dieses Gitter streckte Hänsel einen Knochen statt seines Fingers. So hielt die Hexe ihn vier Wochen lang für mager." }

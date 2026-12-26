@@ -1,10 +1,12 @@
 // Prüft die Inhaltsdateien. Wird bei jedem Bauen automatisch benutzt.
 import { load } from 'js-yaml';
 import path from 'node:path';
+/** „<<: *name“ übernimmt einen Block. Eigene Angaben gehen vor. */
+const uebernehmen = o => { if (!o || typeof o !== 'object') return; if (o['<<']) { const v = o['<<']; delete o['<<']; for (const k in v) if (!(k in o)) o[k] = v[k]; } for (const k in o) uebernehmen(o[k]); };
 export function inhaltLesen(text, id) {
   const datei = path.basename(id);
   let d;
-  try { d = load(text); } catch (e) {
+  try { d = load(text); uebernehmen(d); } catch (e) {
     const z = e.mark ? ` in Zeile ${e.mark.line + 1}` : '';
     throw new Error(`\n\nFEHLER in der Inhaltsdatei „${datei}“${z}:\n${e.reason ?? e.message}\nTipp: Achte auf Einrückung (nur Leerzeichen) und auf die geraden Anführungszeichen am Anfang und Ende des Textes.\n`);
   }
@@ -27,12 +29,13 @@ export function inhaltLesen(text, id) {
     if (Array.isArray(o.saetze) && 'auftragWeiter' in o) o.saetze.forEach((s, i) => pruefe(s.lob && (s.zufrueh || i === 0), `${weg}: Bei Satz ${i + 1} fehlt „lob“ oder „zufrueh“.`));
     if (o.anfaenge) for (const [i, s] of [...o.saetze, ...o.ueben].entries()) { pruefe(s.satz?.startsWith('___') && s.davor && s.braucht, `${weg}: Bei Satz ${i + 1} fehlt „davor“, „braucht“ oder die Lücke am Anfang.`); pruefe(s.passt?.every(k => o.anfaenge[k]), `${weg}: Bei Satz ${i + 1} nennt „passt“ einen unbekannten Anfang.`); }
     if (Array.isArray(o.teile) && o.neu) { const n = o.teile.length; pruefe(Array.from({ length: n }, (_, i) => i + 1).every(i => !o.neu[i] !== !o.gruende[i]), `${weg}: Jeder Teil braucht entweder „neu“ oder „gruende“.`); for (const [i, t] of Object.entries(o.neu)) { const w = x => x.toLowerCase().match(/[\p{L}]+/gu).sort().join(' '); pruefe(t.toLowerCase().startsWith(o.teile[i - 1].toLowerCase() + ' ' + o.teile[1]), `${weg}: „${t}“ beginnt nicht mit dem Teil und dem Verb.`); pruefe(w(t) === w(o.teile.join(' ')), `${weg}: „${t}“ hat andere Wörter als der Ausgangssatz.`); } }
+    if ('begleitsatz' in o) { pruefe(/^(„?[\p{L}]+[“:,.!?]* ?)+$/u.test(o.text) && (o.text.match(/„/g) ?? []).length === (o.text.match(/“/g) ?? []).length, `${weg}: „${o.text}“ enthält ungewöhnliche Zeichen, oder Anführungszeichen fehlen.`); pruefe(o.text.replace(/[„“:,.!?]/g, '').includes(o.begleitsatz), `${weg}: Der Begleitsatz „${o.begleitsatz}“ steht nicht im Satz.`); pruefe(o.sprecher && o.klingt && o.tipp && o.lob, `${weg}: Es fehlt „sprecher“, „klingt“, „tipp“ oder „lob“.`); if (o.begleit) { const n = x => x.replace(/[„“:,.!?]/g, ''); pruefe([`${o.begleit.rede} ${o.begleit.richtig}`, `${o.begleit.richtig} ${o.begleit.rede}`].includes(n(o.text)), `${weg}: Rede und Begleitsatz ergeben nicht den ganzen Satz.`); } }
     if (Array.isArray(o.wahl) && o.tipp) pruefe(o.regel && o.wahl.some(x => x.lob) && o.wahl.every(x => !x.lob !== !x.grund), `${weg}: Jeder Baustein braucht „lob“ oder „grund“.`);
     for (const k of Object.keys(o)) lauf(o[k], weg ? `${weg} > ${k}` : k);
   };
   lauf(d, '');
   if (d?.ablauf) {
-    const arten = ['dialog', 'lesen', 'auswahl', 'luecken', 'sortieren', 'tippen', 'umformen', 'fehlertext', 'zuordnen', 'verstecke', 'ordnen', 'satzfinden', 'behauptungen', 'stellen', 'umschreiben', 'steine', 'umstellen', 'absatz'];
+    const arten = ['dialog', 'lesen', 'auswahl', 'luecken', 'sortieren', 'tippen', 'umformen', 'fehlertext', 'zuordnen', 'verstecke', 'ordnen', 'satzfinden', 'behauptungen', 'stellen', 'umschreiben', 'steine', 'umstellen', 'absatz', 'redezeichen'];
     d.ablauf.forEach((teil, i) => teil.forEach((s, k) => {
       const wo = `ablauf, Abschnitt ${i + 1}, Schritt ${k + 1}`; pruefe(arten.includes(s.art), `${wo}: „${s.art}“ gibt es nicht. Möglich sind: ${arten.join(', ')}.`);
       pruefe(String(s.inhalt).split('.').reduce((o, n) => o?.[n], d) !== undefined, `${wo}: Der Textblock „${s.inhalt}“ fehlt.`);

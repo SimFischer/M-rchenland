@@ -1,0 +1,252 @@
+# Station 5: Am Räuberhaus (Die Bremer Stadtmusikanten). Thema: wörtliche Rede.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: auswahl, inhalt: schnarchen }
+  - - { art: dialog, inhalt: vorZeichen, ansicht: turm }
+    - { art: redezeichen, inhalt: zeichen, ansicht: turm }
+    - { art: auswahl, inhalt: tauschen, ansicht: turm }
+  - - { art: dialog, inhalt: vorVerben, ansicht: turm }
+    - { art: absatz, inhalt: verben, ansicht: turm }
+
+ankommen:
+  - { wer: Esel, text: "Iah! Kennst du den Esel im Tal? Das bin ich, viele Jahre später. Hier geschieht mein Märchen gerade erst." }
+  - { wer: Katze, text: "Und zwar jede Nacht aufs Neue, denn wir kommen nicht weiter. Lies, was bisher geschah!" }
+maerchen:
+  auftrag: "Das Märchen: Die Bremer Stadtmusikanten"
+  text:
+    - "Es war einmal ein alter Esel, der konnte keine schweren Säcke mehr tragen. Da wollte sein Herr ihn nicht länger füttern. Der Esel aber lief fort, denn er wollte in Bremen Stadtmusikant werden."
+    - "Unterwegs traf er einen müden Jagdhund, eine traurige Katze und einen Hahn, der in die Suppe sollte. Keiner von ihnen hatte noch ein Zuhause. So zogen sie gemeinsam weiter."
+    - "Am Abend kamen sie in einen dunklen Wald. Der Hahn flog auf einen Baum und entdeckte in der Ferne ein Licht. Es brannte in einem Räuberhaus."
+    - "Drinnen saßen die Räuber an einem reich gedeckten Tisch. Draußen standen vier hungrige Tiere. Doch das Fenster lag für jeden von ihnen zu hoch."
+fluch:
+  - { wer: Katze, text: "Wir müssten aufeinanderklettern und alle im selben Augenblick losschreien. Dafür muss jeder wissen, wann er an der Reihe ist." }
+  - { wer: Hund, text: "Aber der Fluch hat unsere Redezeichen verschluckt! Keiner weiß mehr, wo der eine aufhört und der andere anfängt." }
+  - { wer: Hahn, text: "Heute Morgen hieß es: Der Hahn rief der Esel schnarcht. Nun streiten wir, wer von uns beiden geschnarcht hat!" }
+
+schnarchen:
+  frage: "Der Hahn rief der Esel schnarcht. Je nach Redezeichen bedeutet das etwas anderes. In welchem Satz schnarcht der Hahn?"
+  richtig: "„Der Hahn“, rief der Esel, „schnarcht!“"
+  falsch:
+    - { form: "Der Hahn rief: „Der Esel schnarcht!“", grund: "Hier spricht der Hahn, und er behauptet, dass der Esel schnarcht." }
+    - { form: "„Der Hahn rief der Esel“, schnarcht.", grund: "Was zwischen den Anführungszeichen steht, ergibt keinen Sinn. Und niemand sagt, wer hier spricht." }
+  hilfe:
+    - "Lies nur, was zwischen den Anführungszeichen steht. Genau das wird gesprochen."
+    - "Suche zuerst, wer spricht. Beispiel: „Die Katze“, sagte der Hund, „ist müde.“ Hier spricht der Hund, und müde ist die Katze."
+    - "Richtig ist: „Der Hahn“, rief der Esel, „schnarcht!“ Der Esel spricht. Gesprochen wird: Der Hahn schnarcht."
+  lob: "Genau. Der Esel spricht, und er sagt: Der Hahn schnarcht!"
+  regel: "Zwischen den Anführungszeichen steht, was jemand sagt. Der **Begleitsatz** verrät, wer spricht und wie."
+
+vorZeichen:
+  - { wer: Esel, text: "Jetzt verstehst du unseren Ärger. Gib jedem von uns seinen Satz zurück, dann wissen wir wieder, wer wann spricht." }
+  - { wer: Katze, text: "Wer seinen Satz wiederhat, klettert auf den Rücken des Nächsten. Und oben wartet das Fenster!" }
+
+# Redezeichen setzen. "text" ist der fertige Satz mit allen Zeichen, das Spiel nimmt sie selbst heraus.
+# "klingt" erklärt, ob die Rede eine Aussage, eine Frage oder ein Ausruf ist. "frei: true": Das Ausrufezeichen darf auch fehlen.
+# "nochmal" ist ein ähnlicher Satz. Er kommt nur, wenn vorher etwas falsch war.
+zeichen: &zeichen
+  auftrag: "Setze die fehlenden Zeichen. Tippe erst auf ein Zeichen, dann auf ein Wort."
+  hinweis: "Das Zeichen „ springt vor das Wort, alle anderen springen dahinter."
+  stand: "Satz {n} von {alle}"
+  standNochmal: "Ein Satz zum Üben"
+  rest: "Es fehlen noch {n} Zeichen."
+  letztes: "Es fehlt noch ein Zeichen."
+  gewaehlt: "Und nun das Wort: Wohin gehört das Zeichen?"
+  hilfe: ["{tipp}", "{regel}", "Richtig ist: {richtig}"]
+  regeln:
+    vorn: "Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Das Satzzeichen der Rede steht noch vor den Anführungszeichen oben. Beispiel: Er rief: „Halt!“"
+    hinten: "Steht der Begleitsatz hinten, trennt ihn ein Komma nach den Anführungszeichen oben. Beispiele: „Ich komme“, sagte sie. „Kommst du?“, fragte er."
+    mitte: "Steht der Begleitsatz in der Mitte, hat er zwei Kommas: eines davor und eines dahinter. Beispiel: „Morgen“, sagte sie, „komme ich.“"
+  # Rückmeldungen bei falschen Zeichen. {begleitsatz} und {klingt} werden eingesetzt.
+  gruende:
+    da: "Dieses Zeichen steht dort schon."
+    doppelpunktOrt: "Der Doppelpunkt kündigt die Rede an. Er steht direkt nach dem Begleitsatz „{begleitsatz}“."
+    doppelpunktNie: "Ein Doppelpunkt kündigt eine Rede an. Hier beginnt der Satz aber schon mit der Rede."
+    auf: "Anführungszeichen unten stehen vor dem ersten gesprochenen Wort. Welches Wort spricht {sprecher} zuerst?"
+    aufMitte: "Anführungszeichen unten öffnen die Rede. Hier wird sie unterbrochen und danach noch einmal geöffnet. Wo fängt das Sprechen jeweils an?"
+    zu: "Anführungszeichen oben schließen die Rede. Sie stehen nach dem letzten gesprochenen Wort, nicht mitten in der Rede oder im Begleitsatz."
+    erstSchluss: "Der Ort stimmt, aber vorher fehlt noch etwas: Das Satzzeichen gehört zur Rede und steht vor den Anführungszeichen. {klingt}"
+    erstZu: "Der Ort stimmt, aber die Reihenfolge nicht. Erst schließen die Anführungszeichen die Rede, dann folgt das Komma."
+    kommaNie: "Vor der Rede steht hier ein Doppelpunkt, und danach kommt kein Begleitsatz mehr. Darum braucht dieser Satz kein Komma."
+    kommaOrt: "Das Komma trennt die Rede vom Begleitsatz. Wo hört die Rede auf, und wo beginnt „{begleitsatz}“?"
+    punktRede: "Folgt der Begleitsatz, verliert eine Aussage in der Rede ihren Punkt. Er steht erst ganz am Ende."
+    punktArt: "Hier endet die Rede, aber ein Punkt passt nicht. {klingt}"
+    punktOrt: "Ein Punkt beendet den ganzen Satz. Hier geht der Satz noch weiter."
+    art: "Hier passt ein anderes Zeichen. {klingt}"
+    keins: "An dieser Stelle steht kein Ausrufezeichen und kein Fragezeichen. {klingt}"
+    ort: "Dieses Zeichen gehört ans Ende der Rede. Welches ist das letzte gesprochene Wort?"
+  auchOhne: "Ohne Ausrufezeichen ist es auch richtig. Dann klingt der Satz ruhiger."
+  saetze:
+    - davor: "Das rief der Esel unterwegs der Katze zu:"
+      sprecher: der Esel
+      begleitsatz: Der Esel rief
+      text: "Der Esel rief: „Komm mit uns nach Bremen!“"
+      klingt: "Der Esel fordert die Katze auf, und er ruft dabei. Das ist ein Ausruf."
+      tipp: "Wer spricht, und was sagt er genau? Trenne in Gedanken den Begleitsatz ab."
+      lob: "Der Doppelpunkt kündigt die Rede an, und das Ausrufezeichen steht noch in der Rede."
+      nochmal:
+        sprecher: die Katze
+        begleitsatz: Die Katze fragte
+        text: "Die Katze fragte: „Wer steht ganz unten?“"
+        klingt: "Die Katze will etwas wissen. Das ist eine Frage."
+        tipp: "Der Begleitsatz steht vorn. Womit kündigt er die Rede an?"
+        lob: "Wieder steht der Begleitsatz vorn, und ein Doppelpunkt folgt."
+    - davor: "Das sagte der Hund, als der Esel ihn am Wegrand fand:"
+      sprecher: der Hund
+      begleitsatz: klagte der Hund
+      text: "„Ich bin zu alt zum Jagen“, klagte der Hund."
+      klingt: "Der Hund klagt leise. Das ist eine Aussage und weder eine Frage noch ein Ausruf."
+      tipp: "Diesmal beginnt der Satz sofort mit der Rede. Wo hört der Hund auf zu sprechen?"
+      lob: "Weil der Begleitsatz folgt, fällt der Punkt in der Rede weg. Dafür steht ein Komma nach den Anführungszeichen."
+      nochmal:
+        sprecher: der Hund
+        begleitsatz: flüsterte der Hund
+        text: "„Ich rieche einen Braten“, flüsterte der Hund."
+        klingt: "Der Hund flüstert. Das ist eine Aussage und weder eine Frage noch ein Ausruf."
+        tipp: "Wo hört der Hund auf zu sprechen? Danach beginnt der Begleitsatz."
+        lob: "Kein Punkt in der Rede, aber ein Komma nach den Anführungszeichen: genau richtig."
+    - davor: "Das wollte die Katze wissen, als Esel und Hund vorbeikamen:"
+      sprecher: die Katze
+      begleitsatz: fragte die Katze
+      text: "„Wohin geht ihr?“, fragte die Katze."
+      klingt: "Die Katze möchte etwas wissen. Das ist eine Frage."
+      tipp: "Die Katze stellt eine Frage. Gehört das Fragezeichen zur Rede oder zum Begleitsatz?"
+      lob: "Fragezeichen und Ausrufezeichen bleiben in der Rede. Das Komma kommt trotzdem dazu."
+      nochmal:
+        sprecher: der Esel
+        begleitsatz: wollte der Esel wissen
+        text: "„Wer wohnt dort?“, wollte der Esel wissen."
+        klingt: "Der Esel möchte etwas wissen. Das ist eine Frage."
+        tipp: "An dieser Stelle treffen sich drei Zeichen: eines beendet die Frage, eines schließt die Rede, eines trennt den Begleitsatz ab."
+        lob: "Erst das Fragezeichen, dann die Anführungszeichen, dann das Komma."
+    - davor: "Das meldete der Hahn aufgeregt vom Baum herab:"
+      sprecher: der Hahn
+      begleitsatz: krähte der Hahn
+      frei: true
+      text: "„Dort hinten brennt ein Licht!“, krähte der Hahn."
+      klingt: "Der Hahn ist aufgeregt und kräht laut. Dazu passt ein Ausruf."
+      tipp: "Der Hahn ist aufgeregt. Welches Satzzeichen passt dazu, und wo steht es?"
+      lob: "Jetzt hört man, wie aufgeregt der Hahn ist."
+      nochmal:
+        sprecher: die Katze
+        begleitsatz: zischte die Katze
+        text: "„Seid endlich still!“, zischte die Katze."
+        klingt: "Die Katze fordert die anderen auf, still zu sein. Das ist ein Ausruf."
+        tipp: "Die Katze gibt einen Befehl. Welches Zeichen gehört dazu, und was kommt danach?"
+        lob: "Das Ausrufezeichen bleibt in der Rede, und das Komma folgt nach den Anführungszeichen."
+  fertig: "Alle vier haben ihre Stimme wieder. Vergleiche die Sätze!"
+  regel: "Steht der **Begleitsatz vorn**, folgt ein Doppelpunkt. Steht er **hinten**, trennt ihn ein Komma. **Fragezeichen und Ausrufezeichen** bleiben in der Rede, der **Punkt** fällt vor dem Begleitsatz weg."
+
+tauschen:
+  frage: "Der Esel seufzte: „Mein Rücken tut weh.“ Welche Fassung mit dem Begleitsatz hinten ist richtig?"
+  richtig: "„Mein Rücken tut weh“, seufzte der Esel."
+  falsch:
+    - { form: "„Mein Rücken tut weh.“, seufzte der Esel.", grund: "Folgt der Begleitsatz, fällt der Punkt in der Rede weg. Es bleibt nur das Komma." }
+    - { form: "„Mein Rücken tut weh,“ seufzte der Esel.", grund: "Das Komma gehört nicht zur Rede. Es steht nach den Anführungszeichen." }
+    - { form: "„Mein Rücken tut weh“ seufzte der Esel.", grund: "Zwischen der Rede und dem Begleitsatz fehlt das Komma." }
+  hilfe:
+    - "Achte auf die Stelle zwischen „weh“ und „seufzte“. Welche Zeichen stehen dort, und in welcher Reihenfolge?"
+    - "Der Punkt der Rede fällt weg, ein Komma kommt nach den Anführungszeichen dazu. Aus: Sie sagte: „Es regnet.“ wird: „Es regnet“, sagte sie."
+    - "Richtig ist: „Mein Rücken tut weh“, seufzte der Esel."
+  lob: "Der Punkt ist verschwunden, und das Komma steht nach den Anführungszeichen."
+
+vorVerben:
+  - { wer: Hahn, text: "Kikeri … oh! Von hier oben sehe ich alles. Jetzt brauchen wir einen Plan." }
+  - { wer: Katze, text: "Und zwar einen leisen! Erzähle, wie wir reden. Mit „sagte“ allein hört das niemand." }
+
+# Redeverben: Bausteine mit "lob" passen (es dürfen mehrere sein), Bausteine mit "grund" passen nicht.
+verben:
+  auftrag: "Die Tiere schmieden unter dem Fenster einen Plan. Welcher Satz erzählt am besten, wie gesprochen wird?"
+  stand: "Satz {n} von {alle}: {name}"
+  hilfe: ["{tipp}", "{regel}", "Gut ist zum Beispiel: {richtig}"]
+  teile:
+    - name: Der Esel späht hinein
+      tipp: "Die Räuber sitzen gleich hinter dem Fenster. Wie laut darf der Esel sprechen?"
+      regel: "Ein Redeverb kann verraten, wie laut jemand spricht. Leise sind „murmeln“ und „hauchen“, laut sind „schreien“ und „donnern“."
+      wahl:
+        - { text: "„Ich sehe einen gedeckten Tisch“, flüsterte der Esel.", lob: "„Flüsterte“ passt: Die Räuber dürfen nichts hören." }
+        - { text: "„Ich sehe einen gedeckten Tisch“, raunte der Esel.", lob: "„Raunen“ heißt leise und geheimnisvoll sprechen. Das passt!" }
+        - { text: "„Ich sehe einen gedeckten Tisch“, brüllte der Esel.", grund: "Dann wären die Räuber gewarnt, und der ganze Plan wäre verraten." }
+        - { text: "„Ich sehe einen gedeckten Tisch“, sagte der Esel.", grund: "Falsch ist das nicht. Aber „sagte“ verrät nicht, wie vorsichtig der Esel sein muss." }
+    - name: Der Hund hat Hunger
+      tipp: "Wie fühlt sich jemand, der seit gestern nichts gefressen hat?"
+      regel: "Ein Redeverb kann ein Gefühl zeigen. Freude hört man in „jubeln“, Ärger in „schimpfen“, Kummer in „schluchzen“."
+      wahl:
+        - { text: "„Seit gestern habe ich nichts gefressen“, jammerte der Hund.", lob: "In „jammerte“ hört man, wie elend es dem Hund geht." }
+        - { text: "„Seit gestern habe ich nichts gefressen“, klagte der Hund.", lob: "„Klagte“ zeigt, dass der Hund leidet." }
+        - { text: "„Seit gestern habe ich nichts gefressen“, jubelte der Hund.", grund: "Wer jubelt, freut sich. Der Hund ist aber hungrig und unglücklich." }
+        - { text: "„Seit gestern habe ich nichts gefressen“, befahl der Hund.", grund: "Einen Befehl gibt man, damit jemand etwas tut. Der Hund erzählt nur von seinem Hunger." }
+    - name: Die Katze denkt nach
+      tipp: "Achte auf das Satzzeichen in der Rede. Was tut die Katze mit diesem Satz?"
+      regel: "Das Redeverb muss zur Art des Satzes passen. Zu einem Fragezeichen passt zum Beispiel „fragen“, zu einem Ausrufezeichen „rufen“."
+      wahl:
+        - { text: "„Wie vertreiben wir die Räuber?“, überlegte die Katze.", lob: "Die Katze fragt sich selbst und die anderen. Man sieht sie nachdenken." }
+        - { text: "„Wie vertreiben wir die Räuber?“, erkundigte sich die Katze.", lob: "„Sich erkundigen“ ist ein anderes Wort für „fragen“." }
+        - { text: "„Wie vertreiben wir die Räuber?“, antwortete die Katze.", grund: "Das Fragezeichen zeigt: Die Katze fragt etwas. Eine Antwort kennt sie noch nicht." }
+        - { text: "„Wie vertreiben wir die Räuber?“, gestand die Katze.", grund: "Wer etwas gesteht, gibt etwas zu. Die Katze stellt aber eine Frage." }
+    - name: Der Hahn hat eine Idee
+      tipp: "Der Hahn bringt die anderen auf einen Einfall. Welches Verb zeigt das?"
+      regel: "Ein Redeverb kann verraten, was jemand mit seinen Worten erreichen will: „bitten“, „warnen“ oder „trösten“."
+      wahl:
+        - { text: "„Wir singen ihnen etwas vor“, schlug der Hahn vor.", lob: "Der Hahn macht einen Vorschlag. Das zweiteilige Verb „vorschlagen“ rahmt den Begleitsatz ein." }
+        - { text: "„Wir singen ihnen etwas vor“, verriet der Hahn verschmitzt.", lob: "„Verschmitzt“ zeigt zusätzlich, dass der Hahn etwas im Schilde führt." }
+        - { text: "„Wir singen ihnen etwas vor“, schluchzte der Hahn.", grund: "Wer schluchzt, weint. Der Hahn freut sich aber über seinen Einfall." }
+        - { text: "„Wir singen ihnen etwas vor“, warnte der Hahn.", grund: "Warnen heißt, auf eine Gefahr hinzuweisen. Seine Freunde brauchen das Lied nicht zu fürchten. Die Räuber schon!" }
+    - name: Der Esel gibt das Zeichen
+      tipp: "Alle hören jetzt auf den Esel. Wer das Zeichen gibt, spricht wie ein Anführer."
+      regel: "Überlege, welche Rolle der Sprecher hat. Ein König verkündet, ein Lehrer erklärt, ein Bettler bittet."
+      wahl:
+        - { text: "„Auf drei geht es los!“, befahl der Esel.", lob: "Der Esel übernimmt die Führung. Jetzt weiß jeder, was zu tun ist." }
+        - { text: "„Auf drei geht es los!“, verkündete der Esel.", lob: "„Verkündete“ klingt feierlich, wie kurz vor einem großen Konzert." }
+        - { text: "„Auf drei geht es los!“, gähnte der Esel.", grund: "Wer gähnt, ist müde. Vor einem so aufregenden Augenblick passt das nicht." }
+        - { text: "„Auf drei geht es los!“, zweifelte der Esel.", grund: "Wer zweifelt, ist sich nicht sicher. Der Esel gibt aber ein klares Zeichen." }
+  fertig: "So klingt der geheime Plan:"
+  zusehen: "Zusehen, was geschieht"
+
+# Kurze Rufe über den Figuren
+rufe: { esel: "Iah!", hund: "Wuff!", katze: "Miau!", hahn: "Kikeriki!", raeuber: "Ein Gespenst!", angst: "Hilfe!", hinauf: "Hopp!", knurren: "Grrr … mein Magen!", frage: "Hm?", idee: "♪ ♫", zaehlen: "Eins … zwei …" }
+
+verwandeln:
+  - { wer: Esel, text: "Sind alle bereit? Eins … zwei … drei!" }
+nachher:
+  - { wer: Hahn, text: "Kikeriki! Sie rennen, als wäre ein Gespenst hinter ihnen her." }
+  - { wer: Hund, text: "Im Haus stehen noch Brot, Käse und Kuchen. Heute wird niemand von uns hungrig einschlafen!" }
+  - { wer: Katze, text: "Freut euch nicht zu früh. Räuber geben selten beim ersten Mal auf. Besuch uns im Haus, dann halten wir zusammen Wache!" }
+
+seite:
+  titel: "Wörtliche Rede"
+  merkregel:
+    - "**Begleitsatz vorn:** Der Esel rief: „Komm mit!“"
+    - "**Begleitsatz hinten:** „Ich bin müde“, klagte der Hund. Der Punkt in der Rede fällt weg."
+    - "**Frage und Ausruf:** Das Zeichen bleibt in der Rede: „Wohin geht ihr?“, fragte die Katze."
+    - "**Komma:** Es trennt Rede und Begleitsatz und steht nach den Anführungszeichen."
+    - "**Redeverben** zeigen, wie jemand spricht: flüstern, jammern, befehlen, vorschlagen."
+
+zusatz:
+  art: redezeichen
+  ansicht: turm
+  <<: *zeichen
+  angebot: "Der Begleitsatz kann auch mitten in der Rede stehen. Das ist die schwierigste Form. Möchtest du drei solche Sätze lösen? Die Aufgabe ist freiwillig."
+  saetze:
+    - sprecher: der Esel
+      begleitsatz: rief der Esel
+      text: "„Kommt“, rief der Esel, „wir ziehen nach Bremen!“"
+      klingt: "Der Esel muntert die anderen auf. Das ist ein Ausruf."
+      tipp: "Suche zuerst den Begleitsatz in der Mitte. Was davor und danach steht, wird gesprochen."
+      lob: "Zweimal geöffnet, zweimal geschlossen, und der Begleitsatz steht zwischen zwei Kommas."
+    - sprecher: der Hund
+      begleitsatz: fragte der Hund
+      text: "„Warum“, fragte der Hund, „kräht der Hahn so früh?“"
+      klingt: "Der Hund möchte etwas wissen. Das ist eine Frage."
+      tipp: "Die Frage wird unterbrochen. Erst nach ihrem allerletzten Wort ist sie zu Ende."
+      lob: "Das Fragezeichen steht erst am Ende, denn vorher ist die Frage nur unterbrochen."
+    - sprecher: die Katze
+      begleitsatz: meinte die Katze
+      text: "„Ein gutes Zuhause“, meinte die Katze, „ist besser als jeder Ruhm.“"
+      klingt: "Die Katze erzählt ruhig, was sie denkt. Das ist eine Aussage."
+      tipp: "Diesmal endet der ganze Satz mit der Rede. Wo steht dann der Punkt?"
+      lob: "Hier folgt kein Begleitsatz mehr, darum darf der Punkt in der Rede stehen."
+  fertig: "Diese Form benutzen auch Schriftsteller gern, weil sie eine kleine Pause macht."
+  regel: "Steht der **Begleitsatz in der Mitte**, trennen ihn **zwei Kommas** von der Rede. Danach öffnen sich die Anführungszeichen noch einmal."
+  lob: { wer: Hahn, text: "Kikeriki! Das hätte kein Räuber geschafft. Hier ist dein Stern!" }

@@ -1,0 +1,122 @@
+# Vertiefung zu Station 5: Um Mitternacht schleichen die Räuber in ihr Haus zurück und streiten im Dunkeln.
+# Alle zwölf goldenen Seiten sind vergeben. Darum merkt sich nur das Gerät, dass diese Aufgabe gelöst ist (Kennung: raeubernacht).
+knopf: "🐈 Mit den Tieren Wache halten"
+knopfNochmal: "🐈 Mit der Katze sprechen"
+ablauf:
+  - - { art: dialog, inhalt: einleitung }
+    - { art: redezeichen, inhalt: streit }
+einleitung:
+  - { wer: Katze, text: "Pst! Gleich ist es Mitternacht. Die Räuber sind zurückgeschlichen und stehen dort im Dunkeln." }
+  - { wer: Hund, text: "Sie reden alle durcheinander. Man versteht die Worte, aber nicht, wer gerade spricht." }
+  - { wer: Katze, text: "Finde heraus, wer was sagt! Wenn wir den Streit verstehen, wissen wir, wann wir sie erschrecken können." }
+streit: &streit
+  auftrag: "Setze die fehlenden Zeichen. Tippe erst auf ein Zeichen, dann auf ein Wort."
+  hinweis: "Das Zeichen „ springt vor das Wort, alle anderen springen dahinter."
+  stand: "Satz {n} von {alle}"
+  standNochmal: "Ein Satz zum Üben"
+  rest: "Es fehlen noch {n} Zeichen."
+  letztes: "Es fehlt noch ein Zeichen."
+  gewaehlt: "Und nun das Wort: Wohin gehört das Zeichen?"
+  hilfe: ["{tipp}", "{regel}", "Richtig ist: {richtig}"]
+  regeln:
+    vorn: "Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Das Satzzeichen der Rede steht noch vor den Anführungszeichen oben. Beispiel: Er rief: „Halt!“"
+    hinten: "Steht der Begleitsatz hinten, trennt ihn ein Komma nach den Anführungszeichen oben. Beispiele: „Ich komme“, sagte sie. „Kommst du?“, fragte er."
+    mitte: "Steht der Begleitsatz in der Mitte, hat er zwei Kommas: eines davor und eines dahinter. Beispiel: „Morgen“, sagte sie, „komme ich.“"
+  gruende: &gruende
+    da: "Dieses Zeichen steht dort schon."
+    doppelpunktOrt: "Der Doppelpunkt kündigt die Rede an. Er steht direkt nach dem Begleitsatz „{begleitsatz}“."
+    doppelpunktNie: "Ein Doppelpunkt kündigt eine Rede an. Hier beginnt der Satz aber schon mit der Rede."
+    auf: "Anführungszeichen unten stehen vor dem ersten gesprochenen Wort. Welches Wort spricht {sprecher} zuerst?"
+    aufMitte: "Anführungszeichen unten öffnen die Rede. Hier wird sie unterbrochen und danach noch einmal geöffnet. Wo fängt das Sprechen jeweils an?"
+    zu: "Anführungszeichen oben schließen die Rede. Sie stehen nach dem letzten gesprochenen Wort, nicht mitten in der Rede oder im Begleitsatz."
+    erstSchluss: "Der Ort stimmt, aber vorher fehlt noch etwas: Das Satzzeichen gehört zur Rede und steht vor den Anführungszeichen. {klingt}"
+    erstZu: "Der Ort stimmt, aber die Reihenfolge nicht. Erst schließen die Anführungszeichen die Rede, dann folgt das Komma."
+    kommaNie: "Vor der Rede steht hier ein Doppelpunkt, und danach kommt kein Begleitsatz mehr. Darum braucht dieser Satz kein Komma."
+    kommaOrt: "Das Komma trennt die Rede vom Begleitsatz. Wo hört die Rede auf, und wo beginnt „{begleitsatz}“?"
+    punktRede: "Folgt der Begleitsatz, verliert eine Aussage in der Rede ihren Punkt. Er steht erst ganz am Ende."
+    punktArt: "Hier endet die Rede, aber ein Punkt passt nicht. {klingt}"
+    punktOrt: "Ein Punkt beendet den ganzen Satz. Hier geht der Satz noch weiter."
+    art: "Hier passt ein anderes Zeichen. {klingt}"
+    keins: "An dieser Stelle steht kein Ausrufezeichen und kein Fragezeichen. {klingt}"
+    ort: "Dieses Zeichen gehört ans Ende der Rede. Welches ist das letzte gesprochene Wort?"
+  auchOhne: "Ohne Ausrufezeichen ist es auch richtig. Dann klingt der Satz ruhiger."
+  # begleit: Zuerst wählt das Kind den passenden Begleitsatz. "rede" ist das Gesprochene ohne Redezeichen.
+  saetze:
+    - begleit:
+        rede: "Wer hat hier das Licht ausgeblasen"
+        frage: "So spricht jemand, der im Räuberhaus das Sagen hat. Welcher Begleitsatz passt?"
+        richtig: "fragte der Hauptmann streng"
+        falsch:
+          - { form: "antwortete der Hauptmann streng", grund: "Mit „Wer“ beginnt eine Frage, keine Antwort." }
+          - { form: "bettelte der jüngste Räuber", grund: "Wer bettelt, möchte etwas haben. Hier stellt jemand seine Leute zur Rede." }
+        hilfe: ["Ist das eine Frage oder eine Antwort? Und wer darf so streng nachfragen?", "Der Begleitsatz muss zum Sprecher und zur Art des Satzes passen. Beispiel: „Wo bist du?“, rief die Mutter besorgt.", "Richtig ist „fragte der Hauptmann streng“. Er ist der Anführer, und der Satz ist eine Frage."]
+        lob: "Der Hauptmann will wissen, wer schuld ist."
+      sprecher: der Hauptmann
+      begleitsatz: fragte der Hauptmann streng
+      text: "„Wer hat hier das Licht ausgeblasen?“, fragte der Hauptmann streng."
+      klingt: "Der Hauptmann will etwas wissen. Das ist eine Frage."
+      tipp: "Der Begleitsatz steht hinten. Welche drei Zeichen treffen sich vor ihm?"
+      lob: "Jetzt ist klar, wer hier die Fragen stellt."
+      nochmal: { sprecher: der Hauptmann, begleitsatz: knurrte der Hauptmann, text: "„Wo ist meine Laterne?“, knurrte der Hauptmann.", klingt: "Der Hauptmann sucht etwas. Das ist eine Frage.", tipp: "Zuerst endet die Frage, dann die Rede. Was trennt danach den Begleitsatz ab?", lob: "Fragezeichen, Anführungszeichen, Komma: Die Reihenfolge stimmt." }
+    - begleit:
+        rede: "Das war bestimmt nur der Wind"
+        frage: "Einer sucht eine harmlose Erklärung. Welcher Begleitsatz passt vor diese Rede?"
+        richtig: "Der lange Räuber murmelte"
+        falsch:
+          - { form: "Der lange Räuber fragte", grund: "Er fragt nichts. Er vermutet, dass es der Wind war." }
+          - { form: "Der lange Räuber befahl", grund: "Ein Befehl fordert jemanden auf. Hier sagt der Räuber nur, was er vermutet." }
+        hilfe: ["Will der Räuber etwas wissen, etwas befehlen oder etwas erklären?", "Prüfe das Redeverb: „Fragen“ passt zu Fragen, „befehlen“ zu Befehlen, „murmeln“ zu leisen Aussagen.", "Richtig ist „Der lange Räuber murmelte“. Er spricht leise, weil er sich selbst nicht sicher ist."]
+        lob: "Er murmelt, weil er selbst nicht ganz daran glaubt."
+      sprecher: der lange Räuber
+      begleitsatz: Der lange Räuber murmelte
+      text: "Der lange Räuber murmelte: „Das war bestimmt nur der Wind.“"
+      klingt: "Der Räuber murmelt eine Vermutung. Das ist eine Aussage."
+      tipp: "Der Begleitsatz steht vorn. Danach endet der ganze Satz mit der Rede."
+      lob: "Hier folgt kein Begleitsatz mehr. Darum steht der Punkt in der Rede."
+      nochmal: { sprecher: der lange Räuber, begleitsatz: Der lange Räuber gestand, text: "Der lange Räuber gestand: „Ich habe die Tür vergessen.“", klingt: "Der Räuber gibt etwas zu. Das ist eine Aussage.", tipp: "Womit kündigt der Begleitsatz die Rede an? Und wo endet die Aussage?", lob: "Doppelpunkt vor der Rede, Punkt in der Rede: richtig." }
+    - begleit:
+        rede: "Ich will hier weg"
+        frage: "Einem klappern vor Angst die Zähne. Welcher Begleitsatz passt?"
+        richtig: "wimmerte der jüngste Räuber"
+        falsch:
+          - { form: "prahlte der jüngste Räuber", grund: "Wer prahlt, macht sich groß. Dieser Räuber hat aber Angst." }
+          - { form: "lachte der jüngste Räuber", grund: "Zum Lachen ist ihm nicht zumute, seine Zähne klappern vor Angst." }
+        hilfe: ["Welches Verb klingt nach Angst?", "Ein Redeverb zeigt das Gefühl des Sprechers. Beispiel: „Endlich!“, jubelte sie. Da hört man Freude.", "Richtig ist „wimmerte der jüngste Räuber“. Wimmern ist ein leises, ängstliches Klagen."]
+        lob: "In „wimmerte“ hört man seine Angst."
+      sprecher: der jüngste Räuber
+      begleitsatz: wimmerte der jüngste Räuber
+      frei: true
+      text: "„Ich will hier weg!“, wimmerte der jüngste Räuber."
+      klingt: "Der Räuber hat große Angst. Dazu passt ein Ausruf."
+      tipp: "Wo endet das, was der jüngste Räuber sagt? Achte auf sein Gefühl."
+      lob: "Der arme Kerl! Fast könnte er einem leidtun."
+      nochmal: { sprecher: der jüngste Räuber, begleitsatz: schrie der jüngste Räuber, text: "„Hier spukt es!“, schrie der jüngste Räuber.", klingt: "Er schreit vor Schreck. Das ist ein Ausruf.", tipp: "Wo hört der Räuber auf zu schreien? Dort treffen sich drei Zeichen.", lob: "Das Ausrufezeichen bleibt in der Rede, danach folgt das Komma." }
+    - begleit:
+        rede: "Geh zum Herd und zünde eine Kerze an"
+        frage: "Der Hauptmann schickt den Jüngsten vor. Welcher Begleitsatz passt vor diese Rede?"
+        richtig: "Der Hauptmann befahl"
+        falsch:
+          - { form: "Der Hauptmann erzählte", grund: "Er erzählt nichts. Er sagt einem anderen, was dieser tun soll." }
+          - { form: "Der Hauptmann erkundigte sich", grund: "Wer sich erkundigt, stellt eine Frage. „Geh“ und „zünde an“ sind Befehle." }
+        hilfe: ["„Geh“ und „zünde an“: Was will der Hauptmann mit diesen Worten erreichen?", "Fordert jemand einen anderen auf, passen Verben wie „auffordern“, „anordnen“ oder „verlangen“.", "Richtig ist „Der Hauptmann befahl“. Er ist der Anführer und gibt einen Befehl."]
+        lob: "Ein Anführer befiehlt. Selbst zum Herd gehen möchte er wohl lieber nicht!"
+      sprecher: der Hauptmann
+      begleitsatz: Der Hauptmann befahl
+      text: "Der Hauptmann befahl: „Geh zum Herd und zünde eine Kerze an!“"
+      klingt: "Der Hauptmann gibt einen Befehl. Das ist ein Ausruf."
+      tipp: "Der Begleitsatz steht vorn. Welches Satzzeichen passt zu einem Befehl?"
+      lob: "Der Befehl ist klar. Der jüngste Räuber muss zum Herd!"
+      nochmal: { sprecher: der Hauptmann, begleitsatz: Der Hauptmann zischte, text: "Der Hauptmann zischte: „Beeil dich endlich!“", klingt: "Der Hauptmann treibt den Räuber an. Das ist ein Ausruf.", tipp: "Doppelpunkt, Anführungszeichen, Rede, Satzzeichen, Anführungszeichen: Wo steht was?", lob: "Kurz, streng und richtig gesetzt." }
+  fertig: "Jetzt ist klar, wer was gesagt hat:"
+  regel: "Ein Gespräch wird lebendig, wenn der Begleitsatz mal **vorn** und mal **hinten** steht und das **Redeverb** zum Sprecher passt."
+# Danach spielt sich die Nacht im Räuberhaus ab.
+nacht:
+  - { wer: Jüngster Räuber, text: "Da glühen ja noch zwei Kohlen im Herd! Daran kann ich meine Kerze anzünden." }
+  - { wer: Hauptmann, text: "Was ist da los? Nichts wie weg hier!" }
+rufe: { katze: "Fauch!", hund: "Wuff!", esel: "Iah!", hahn: "Kikeriki!", raeuber: "Aua! Hilfe!" }
+dank:
+  - { wer: Katze, text: "Zwei Kohlen? Das waren meine Augen! Miau, was für eine Nacht." }
+  - { wer: Hund, text: "Sieh mal, der Hauptmann hat vor lauter Schreck seinen Hut verloren. Den hast du dir verdient." }
+  - { wer: Esel, text: "Nach Bremen gehen wir nicht mehr. Wir haben ja nun ein Zuhause und einander." }
+nochmal: "Die Räuber sind nie wiedergekommen. Möchtest du die Geschichte jener Nacht noch einmal erleben?"
+grau: "Rette zuerst die Tiere vor dem Räuberhaus. Danach kannst du hineingehen."

@@ -89,14 +89,14 @@ export function stoff(m: THREE.MeshStandardMaterial): THREE.Material {
 /** Himmel mit ziehenden Wolken. uFarbe: 0 = verflucht, 1 = bunt. */
 export function himmelBauen() {
   const himmel = new THREE.Mesh(new THREE.SphereGeometry(420, 32, 18), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uFarbe: { value: 0 }, uAbend: { value: 0 }, uZeit: u.uZeit, uPapier: u.uPapier },
+    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: { uFarbe: { value: 0 }, uAbend: { value: 0 }, uNacht: { value: 0 }, uZeit: u.uZeit, uPapier: u.uPapier },
     vertexShader: 'varying vec3 v; void main(){ v=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `varying vec3 v; uniform float uFarbe, uZeit, uPapier, uAbend;
+    fragmentShader: `varying vec3 v; uniform float uFarbe, uZeit, uPapier, uAbend, uNacht;
       float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);} float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
       void main(){ vec3 d=normalize(v); float y=max(0.,d.y); vec3 c=mix(vec3(1.,.86,.66),vec3(.45,.69,.86),smoothstep(0.,.5,y));
         float s=max(0.,dot(d,normalize(vec3(-.8,.34,-.42)))); c+=vec3(1.,.72,.36)*(pow(s,6.)*.28+pow(s,300.)*1.4);
         vec2 p=d.xz/(d.y+.22)*1.7; p.x+=uZeit*.012; float w=n(p)*.55+n(p*2.3)*.3+n(p*5.1)*.15; w=smoothstep(.5,.78,w)*smoothstep(.02,.2,y);
-        c=mix(c,vec3(1.,.96,.88),w*.8); if(uAbend>0.){ vec3 a=mix(vec3(.93,.62,.6),vec3(.2,.21,.42),smoothstep(0.,.45,y)); vec2 q=d.xz/(d.y+.4)*46.; vec2 e=fract(q)-.5; a+=vec3(1.,.95,.8)*step(.93,h(floor(q)))*smoothstep(.2,.03,length(e))*smoothstep(.1,.35,y); vec3 mo=normalize(vec3(.45,.5,-.75)); float t=dot(d,mo); a+=vec3(1.,.95,.8)*(smoothstep(.9965,.9972,t)*.75+pow(max(0.,t),40.)*.16); a=mix(a,vec3(.75,.6,.72),w*.35); c=mix(c,a,uAbend); } float l=dot(c,vec3(.3,.59,.11)); vec3 g=mix(vec3(.55,.53,.52),vec3(.87,.84,.79),smoothstep(.45,1.,l));
+        c=mix(c,vec3(1.,.96,.88),w*.8); if(uAbend>0.){ vec3 a=mix(vec3(.93,.62,.6),vec3(.2,.21,.42),smoothstep(0.,.45,y)); a=mix(a,mix(vec3(.36,.4,.62),vec3(.08,.1,.27),smoothstep(0.,.5,y)),uNacht); vec2 q=d.xz/(d.y+.4)*46.; vec2 e=fract(q)-.5; a+=vec3(1.,.95,.8)*step(.93,h(floor(q)))*smoothstep(.2,.03,length(e))*smoothstep(.1,.35,y); vec3 mo=normalize(vec3(.45,.5,-.75)); float t=dot(d,mo); a+=vec3(1.,.95,.8)*(smoothstep(.9965,.9972,t)*.75+pow(max(0.,t),40.)*.16); a=mix(a,mix(vec3(.75,.6,.72),vec3(.4,.44,.66),uNacht),w*.35); c=mix(c,a,uAbend); } float l=dot(c,vec3(.3,.59,.11)); vec3 g=mix(vec3(.55,.53,.52),vec3(.87,.84,.79),smoothstep(.45,1.,l));
         c=mix(g,c,uFarbe); gl_FragColor=vec4(mix(c,vec3(.97,.93,.83),uPapier),1.); }`,
   })); himmel.renderOrder = -10; himmel.frustumCulled = false; return himmel;
 }

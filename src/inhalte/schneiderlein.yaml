@@ -1,0 +1,46 @@
+# Das tapfere Schneiderlein am Weg zum Räuberhaus. Thema: Redeverben. Belohnung: sein Gürtel.
+# Wie das Müllerrätsel merkt sich das nur das Gerät (Kennung: schneiderlein).
+wer: Schneiderlein
+knopf: "🧵 Mit dem Schneiderlein sprechen"
+gruss:
+  - "Sieben auf einen Streich! So steht es auf meinem Gürtel. Seitdem denken alle, ich hätte sieben Riesen besiegt."
+  - "Pst, es waren nur sieben Fliegen auf meinem Marmeladenbrot. Aber ich habe das passende Verb dafür gewählt!"
+angebot: "Wer gut erzählt, braucht treffende Redeverben. Löst du meine vier Wörterrätsel?"
+grau: "Schnipp, schnapp, ich habe noch zu tun! Rette erst das Knusperhaus, dann findest du mich am Weg zu den Räubern."
+ja: "Ja, gern!"
+nein: "Später"
+nochmal: "Mein Gürtel gehört dir schon. Möchtest du die Wörterrätsel noch einmal lösen?"
+raetsel:
+  - frage: "Ein Mädchen hat ein Geheimnis. Niemand außer der Freundin soll es hören. „Ich weiß, wo der Schatz liegt“, ___ sie."
+    richtig: "wisperte"
+    falsch:
+      - { form: "rief", grund: "Wer ruft, spricht laut. Dann wüssten es bald alle." }
+      - { form: "schimpfte", grund: "Wer schimpft, ist wütend. Von Ärger steht hier nichts." }
+      - { form: "stotterte", grund: "Wer stottert, stockt beim Sprechen. Hier geht es darum, dass es niemand hören soll." }
+    hilfe: ["Achte darauf, wer es hören darf und wer nicht.", "Redeverben haben eine Lautstärke. Leise sind „murmeln“ und „hauchen“, laut sind „kreischen“ und „donnern“.", "Richtig ist „wisperte“. Wispern ist noch ein wenig leiser als Flüstern."]
+    lob: "Wispern ist leises, heimliches Flüstern."
+  - frage: "Der Königssohn hat die Vase zerbrochen und sagt nun die Wahrheit. „Ich bin es gewesen“, ___ er."
+    richtig: "gestand"
+    falsch:
+      - { form: "behauptete", grund: "„Behauptete“ klingt, als könnte es auch gelogen sein. Er sagt aber die Wahrheit." }
+      - { form: "leugnete", grund: "Wer leugnet, streitet etwas ab. Der Königssohn gibt es zu." }
+      - { form: "erkundigte sich", grund: "Wer sich erkundigt, stellt eine Frage. Das ist aber eine Aussage." }
+    hilfe: ["Der Königssohn hat etwas falsch gemacht und gibt es zu. Welches Verb bedeutet genau das?", "Manche Redeverben verraten, ob etwas stimmt: Wer „lügt“, sagt die Unwahrheit. Wer „bestätigt“, sagt, dass etwas stimmt.", "Richtig ist „gestand“. Das Verb heißt „gestehen“ und bedeutet, eine Schuld zuzugeben."]
+    lob: "Gestehen, gestand, gestanden: ein starkes Verb!"
+  - frage: "Der Riese hat einen Stein zerdrückt und will bewundert werden. „Keiner ist so stark wie ich!“, ___ er."
+    richtig: "prahlte"
+    falsch:
+      - { form: "jammerte", grund: "Wer jammert, ist unglücklich. Der Riese ist aber stolz auf sich." }
+      - { form: "bat", grund: "Wer bittet, möchte etwas haben. Der Riese lobt sich selbst." }
+      - { form: "zweifelte", grund: "Wer zweifelt, ist unsicher. Der Riese ist sich sehr sicher." }
+    hilfe: ["Wie nennt man es, wenn jemand sich selbst übertrieben lobt?", "Redeverben zeigen auch, wie jemand über sich denkt: Wer „sich entschuldigt“, ist bescheiden. Wer „angibt“, macht sich groß.", "Richtig ist „prahlte“. Prahlen heißt, laut mit etwas anzugeben."]
+    lob: "Mit Prahlen kenne ich mich aus!"
+  - frage: "Die alte Frau sieht, dass die Brücke morsch ist. „Geht nicht hinüber!“, ___ sie die Kinder."
+    richtig: "warnte"
+    falsch:
+      - { form: "tröstete", grund: "Trösten hilft bei Kummer. Hier geht es um eine Gefahr." }
+      - { form: "lobte", grund: "Ein Lob gibt es, wenn jemand etwas gut gemacht hat. Die Kinder sollen aber stehen bleiben." }
+      - { form: "fragte", grund: "Das Ausrufezeichen und der Befehl zeigen, dass die Frau nichts fragt." }
+    hilfe: ["Warum sagt die alte Frau das? Was könnte sonst geschehen?", "Redeverben verraten die Absicht: „Bitten“ heißt, etwas haben zu wollen. „Aufmuntern“ heißt, jemandem Mut zu machen.", "Richtig ist „warnte“. Die Frau weist auf eine Gefahr hin."]
+    lob: "Mit einem einzigen Verb weiß man: Hier droht Gefahr."
+schluss: "Vier auf einen Streich! Merk dir meinen Rat: „Sagte“ darf auch einmal stehen bleiben. Aber an spannenden Stellen lohnt sich ein treffendes Redeverb."
