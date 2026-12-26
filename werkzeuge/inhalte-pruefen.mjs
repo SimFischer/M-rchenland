@@ -23,6 +23,14 @@ export function inhaltLesen(text, id) {
     for (const k of Object.keys(o)) lauf(o[k], weg ? `${weg} > ${k}` : k);
   };
   lauf(d, '');
+  if (d?.ablauf) {
+    const arten = ['dialog', 'lesen', 'auswahl', 'luecken', 'sortieren', 'tippen', 'umformen', 'fehlertext'];
+    d.ablauf.forEach((teil, i) => teil.forEach((s, k) => {
+      const wo = `ablauf, Abschnitt ${i + 1}, Schritt ${k + 1}`; pruefe(arten.includes(s.art), `${wo}: „${s.art}“ gibt es nicht. Möglich sind: ${arten.join(', ')}.`);
+      pruefe(String(s.inhalt).split('.').reduce((o, n) => o?.[n], d) !== undefined, `${wo}: Der Textblock „${s.inhalt}“ fehlt.`);
+    }));
+    for (const n of ['verwandeln', 'nachher', 'seite']) pruefe(d[n], `Der Textblock „${n}“ fehlt.`);
+  }
   if (datei === 'zauberwoerter.yaml') {
     const w = d.gruppen.flatMap(g => g.woerter);
     pruefe(d.gruppen.length === 8 && d.gruppen.every(g => g.woerter.length === 16), 'Es müssen 8 Gruppen mit je 16 Wörtern sein.');

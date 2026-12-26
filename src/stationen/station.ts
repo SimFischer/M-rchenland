@@ -1,13 +1,31 @@
+// Was eine Station ausmacht: Inhalt (YAML) und eine Bühne (was man sieht). Den Ablauf übernimmt ablauf.ts.
+import type { Punkt, Zeile } from '../ui/ui';
+import type { SortBuehne } from '../ui/sortieren';
+import type { Gegend } from '../welt/gegend';
 import type { Welt } from '../welt/welt';
-/** Jede Station ist ein eigener Baustein mit dieser Schnittstelle. */
-export interface Umgebung { welt: Welt | null; flach?: import('../welt/flach').Flach }
+
+/** Die Bühne zeigt, was in den Aufgaben geschieht. Nur die ersten Punkte sind Pflicht. */
+export interface Buehne {
+  /** Kamera und Kulisse für einen Schritt. panel = rechts liegt das Pergament. */
+  ansicht(name: string, panel: boolean): Promise<void>;
+  /** Alles zurück in den Zustand zum Herumlaufen. */
+  ende(): void;
+  redet(wer: string): void;
+  verwandeln(): Promise<void>;
+  nachher(): void;
+  sort: SortBuehne;
+  // Dinge zum Aussuchen (am Brunnen: goldene Kugeln)
+  kugeln(n: number, weg: number[]): void; kugelWo(i: number): Punkt; heben(i: number): void; befreit(i: number): Promise<void>; zurueck(i: number): void;
+  // Freiwillige Extras
+  paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
+}
+export interface Schritt { art: string; inhalt: string; ansicht?: string; vertiefung?: boolean }
+export interface Inhalt { ablauf: Schritt[][]; verwandeln: Zeile[]; nachher: Zeile[]; seite: { titel: string; merkregel: string[] }; zusatz?: any; [block: string]: any }
 export interface Station {
-  id: string;
-  /** Figuren und Gegenstände aufstellen. gerettet = Ort ist schon farbig. */
-  aufbauen(u: Umgebung, gerettet: boolean): void;
-  /** Spielt die Station ab dem gespeicherten Teil. Liefert true, wenn sie gelöst ist. */
-  spielen(): Promise<boolean>;
-  /** Freiwillige goldene Zusatzaufgabe. */
-  zusatz?(): Promise<void>;
-  seite: { titel: string; merkregel: string[] };
+  id: string; inhalt: Inhalt;
+  /** Wo die Station liegt und wo man beim Reisen ankommt. */
+  gegend: string; ankunft: { x: number; z: number; blick: number };
+  /** Platz auf der gemalten 2D-Karte (0 bis 1). */
+  karte: { x: number; y: number; text: string };
+  buehne(w: Welt, g: Gegend): Buehne;
 }

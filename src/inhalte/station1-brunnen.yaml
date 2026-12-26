@@ -3,11 +3,28 @@
 # Die Lücke im Satz schreibt man mit drei Unterstrichen: ___
 # hilfe: immer genau drei Stufen (1. Denkanstoß, 2. Regel mit Beispiel, 3. erklärte Lösung).
 
+# Der Ablauf: Abschnitte (nach jedem wird gespeichert) mit Schritten.
+# art: dialog, lesen, auswahl, luecken, sortieren, tippen, umformen, fehlertext
+# inhalt: Name des Textblocks weiter unten in dieser Datei.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: auswahl, inhalt: verstehen }
+  - - { art: luecken, inhalt: ueben }
+    - { art: dialog, inhalt: ueben.fertig }
+  - - { art: sortieren, inhalt: sortieren }
+  - - { art: dialog, inhalt: falle.einleitung, ansicht: falle }
+    - { art: tippen, inhalt: falle }
+  - - { art: dialog, inhalt: vertiefung.einleitung, vertiefung: true }
+    - { art: umformen, inhalt: vertiefung, vertiefung: true }
+    - { art: dialog, inhalt: vertiefung.schluss, vertiefung: true }
+
 ankommen:
   - { wer: Prinzessin, text: "Oh, ein Kind mit Farben! Hier am Brunnen ist alles grau geworden." }
   - { wer: Prinzessin, text: "Erinnerst du dich an mein Märchen? Ich erzähle es dir." }
 maerchen:
-  titel: Der Froschkönig
+  auftrag: "Das Märchen: Der Froschkönig"
   text:
     - "Es war einmal eine Königstochter. Der fiel ihre goldene Kugel in den Brunnen."
     - "Ein Frosch versprach, die Kugel zu holen. Dafür wollte er ihr Freund sein und von ihrem Teller essen."
@@ -31,6 +48,19 @@ verstehen:
 
 ueben:
   auftrag: "Fische eine goldene Kugel aus dem Brunnen. Setze das Verb ins Präteritum."
+  auftragSatz: "Setze „{verb}“ ins Präteritum."
+  leer: "Der Text ist noch leer. Jede Kugel bringt einen Satz zurück."
+  aussuchen:
+    hilfe:
+      - "Tippe links im Brunnen auf eine goldene Kugel."
+      - "Auf jeder Kugel steht ein Verb im Präsens. Du suchst danach die Form für früher."
+      - "Egal, mit welcher Kugel du anfängst: Tippe einfach eine an."
+  nachlesen:
+    auftrag: "Lies den ganzen Text noch einmal in Ruhe durch."
+    hilfe:
+      - "Der grüne Text ist dein geretteter Text."
+      - "Alle Verben stehen jetzt im Präteritum."
+      - "Tippe auf „Weiter“, wenn du fertig gelesen hast."
   hilfe:
     - "Sprich den Satz leise mit „Früher …“ am Anfang. Welche Form klingt richtig?"
     - "Manche Verben bekommen -te: sagen → sagte. Andere verändern ihren Vokal und bekommen kein -te: singen → sang."
@@ -180,7 +210,7 @@ ueben:
           - { form: heiraten, grund: "„heiraten“ ist noch Präsens." }
           - { form: heirieten, grund: "„heiraten“ verändert seinen Vokal nicht. Es bekommt -te." }
   wiederholung: "Diese Kugel ist zurück in den Brunnen gefallen. Versuche es mit einem neuen Satz!"
-  fertig: "Alle Kugeln leuchten! Jetzt steht mein Märchen wieder in der richtigen Zeit."
+  fertig: { wer: Prinzessin, text: "Alle Kugeln leuchten! Jetzt steht mein Märchen wieder in der richtigen Zeit." }
 
 sortieren:
   auftrag: "Was ist mit dem Verb passiert? Tippe auf den passenden Eimer."
@@ -206,7 +236,7 @@ sortieren:
     - [heiraten, heiratete, te, "Der Vokal bleibt. Nach dem t kommt -ete, damit man es sprechen kann."]
 
 falle:
-  einleitung: { wer: Frosch, text: "Vorsicht, eine Falle! Nicht jedes Verb muss ins Präteritum. Was jemand gerade sagt, darf im Präsens bleiben." }
+  einleitung: { wer: Frosch, werDanach: Prinz, text: "Vorsicht, eine Falle! Nicht jedes Verb muss ins Präteritum. Was jemand gerade sagt, darf im Präsens bleiben." }
   auftrag: "Tippe das Verb an, das im Präsens bleiben darf."
   hilfe:
     - "Suche zuerst die Anführungszeichen."
@@ -216,6 +246,9 @@ falle:
     - { text: "„Ich hole sie dir“, sagte der Frosch.", richtig: hole, erzaehlt: [sagte] }
     - { text: "Der König fragte: „Wer klopft an unsere Tür?“", richtig: klopft, erzaehlt: [fragte] }
     - { text: "Die Königstochter lief davon und rief: „Ich komme gleich wieder!“", richtig: komme, erzaehlt: [lief, rief] }
+  sprecher: Frosch
+  lob: "„{wort}“ steht in der wörtlichen Rede. Dort darf das Präsens bleiben."
+  geschafft: "Der Falle entkommen!"
   falschErzaehlt: "„{wort}“ gehört zum Erzähltext. Der Erzähler berichtet von früher, deshalb steht es im Präteritum."
   falschAnderes: "„{wort}“ ist kein Verb im Präsens. Suche, was jemand tut."
   regel: "Der Erzähltext steht im Präteritum. In der wörtlichen Rede darf das Präsens stehen."
@@ -226,6 +259,13 @@ vertiefung:
     - { wer: Prinzessin, text: "Verwandle meine Sätze ins Präteritum. Dann siehst du, was damals am Brunnen geschah." }
   auftragFinden: "Tippe das Verb an, das ins Präteritum gehört."
   auftragForm: "Wähle die richtige Form."
+  falschesWort: "„{wort}“ ist hier nicht das gesuchte Verb. Frage: Was geschieht?"
+  nachlesen:
+    auftrag: "So geschah es damals. Lies noch einmal nach."
+    hilfe:
+      - "Alle Verben des Erzählers stehen jetzt im Präteritum."
+      - "Nur „bricht“ steht im Präsens, denn es ist wörtliche Rede."
+      - "Tippe auf „Weiter“, wenn du fertig gelesen hast."
   hilfe:
     - "Frage dich: Was geschieht? Das Wort, das antwortet, ist das Verb."
     - "Erzählt der Erzähler? Dann Präteritum. Spricht eine Figur? Dann darf das Präsens bleiben."
@@ -286,6 +326,7 @@ vertiefung:
     - { wer: Prinzessin, text: "Es zersprang, weil er so glücklich war. Sein Herr war endlich kein Frosch mehr." }
 
 zusatz:
+  knopf: "⭐ Stern nehmen"
   angebot: "Möchtest du eine goldene Zusatzaufgabe? Sie ist knifflig und freiwillig."
   auftrag: "Der Frosch hat selbst geschrieben. Drei Verben sind falsch. Tippe sie an und verbessere sie."
   text: "Der Frosch springte auf den Stuhl. Dann esste er vom goldenen Teller und trinkte aus dem goldenen Becher. Danach schlief er zufrieden ein."
@@ -314,7 +355,7 @@ zusatz:
         - { form: trunk, grund: "Aus i wird a, nicht u. Denke an „singen → sang“." }
         - { form: trankte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
   falschesWort: "„{wort}“ ist in Ordnung. Suche weiter!"
-  lob: "Quak, wie peinlich! Danke. Dieser Stern gehört dir."
+  lob: { wer: Prinz, text: "Quak, wie peinlich! Danke. Dieser Stern gehört dir." }
 
 verwandeln:
   - { wer: Frosch, text: "Quak! Mir wird ganz warm. Ich glaube, mein Märchen geht zu Ende …" }

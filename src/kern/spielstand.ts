@@ -1,3 +1,4 @@
+// Der ganze Spielzustand liegt hier. Alle anderen Dateien dürfen ihn nur lesen und ändern ihn über „merken“.
 import reihenfolge from '../inhalte/stationen.yaml';
 import { codeErzeugen, codeLesen } from './code';
 
@@ -5,11 +6,11 @@ export interface StationInfo { id: string; nummer: number; an: boolean; gebaut: 
 export const STATIONEN: StationInfo[] = reihenfolge.stationen;
 export const VERTIEFUNGEN: boolean = reihenfolge.vertiefungen;
 export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string }
-export interface Stand { figur: Aussehen; fertig: string[]; teil: Record<string, number>; sterne: string[]; seiten: number[]; kammern: number; ueben: Record<string, number>; gesehen: string[] }
+export interface Stand { figur: Aussehen; fertig: string[]; teil: Record<string, number>; stelle: Record<string, number>; sterne: string[]; seiten: number[]; kammern: number; ueben: Record<string, number>; gesehen: string[] }
 export interface Einstellungen { ruhig: boolean; knueppel: boolean; bildrate: boolean; qualitaet: 'auto' | 'niedrig' | 'mittel' | 'hoch' }
 export const PLAETZE = [{ zeichen: '👑', name: 'Krone' }, { zeichen: '🐸', name: 'Frosch' }, { zeichen: '⭐', name: 'Stern' }];
 
-const leer = (): Stand => ({ figur: { wer: '', hut: 'ohne', kleid: 'bauer' }, fertig: [], teil: {}, sterne: [], seiten: [], kammern: 0, ueben: {}, gesehen: [] });
+const leer = (): Stand => ({ figur: { wer: '', hut: 'ohne', kleid: 'bauer' }, fertig: [], teil: {}, stelle: {}, sterne: [], seiten: [], kammern: 0, ueben: {}, gesehen: [] });
 const lesen = <T>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
 const schreiben = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
@@ -20,11 +21,31 @@ export const einstellungen: Einstellungen = {
 };
 export const einstellungenSichern = () => schreiben('maerchen.einstellungen', einstellungen);
 
-export const spiel = { platz: 0, stand: leer() };
+type Nur<T> = T extends (infer U)[] ? readonly Nur<U>[] : T extends object ? { readonly [K in keyof T]: Nur<T[K]> } : T;
+const intern = { platz: 0, stand: leer() };
+/** Nur lesen! Geändert wird über „merken“. */
+export const spiel: { readonly platz: number; readonly stand: Nur<Stand> } = intern;
 export const platzLesen = (i: number) => { const s = lesen<Stand>(`maerchen.stand${i}`); return s ? { ...leer(), ...s } : null; };
-export function platzWaehlen(i: number) { spiel.platz = i; spiel.stand = platzLesen(i) ?? leer(); }
-export const sichern = () => schreiben(`maerchen.stand${spiel.platz}`, spiel.stand);
-export function neuBeginnen(i: number) { try { localStorage.removeItem(`maerchen.stand${i}`); } catch { /* ohne Speicher */ } if (i === spiel.platz) spiel.stand = leer(); }
+export function platzWaehlen(i: number) { intern.platz = i; intern.stand = platzLesen(i) ?? leer(); melden(); }
+export const sichern = () => schreiben(`maerchen.stand${intern.platz}`, intern.stand);
+const horcher = new Set<() => void>(), melden = () => { for (const h of horcher) h(); };
+/** Wird nach jeder Änderung gerufen. Liefert eine Funktion zum Abmelden. */
+export const beiAenderung = (f: () => void) => { horcher.add(f); return () => { horcher.delete(f); }; };
+const aendern = (f: (s: Stand) => void) => { f(intern.stand); sichern(); melden(); };
+const einmal = <T>(l: T[], x: T) => { if (!l.includes(x)) l.push(x); };
+/** Alles, was sich im Spiel ändern kann. Jede Änderung wird sofort gespeichert. */
+export const merken = {
+  /** Abschnitt n einer Station ist geschafft. */
+  teil: (id: string, n: number) => aendern(s => { s.teil[id] = Math.max(s.teil[id] ?? 0, n); s.stelle[id] = 0; }),
+  /** Schritt n im laufenden Abschnitt ist geschafft, zum Beispiel ein Gespräch. */
+  stelle: (id: string, n: number) => aendern(s => { s.stelle[id] = n; }),
+  /** Eine gerettete Station noch einmal üben: ab Abschnitt „ab“. */
+  nochmal: (id: string, ab: number) => aendern(s => { s.teil[id] = ab; s.stelle[id] = 0; s.gesehen = s.gesehen.filter(x => !x.startsWith(id + ':')); }),
+  fertig: (id: string) => aendern(s => einmal(s.fertig, id)), stern: (id: string) => aendern(s => einmal(s.sterne, id)), seite: (n: number) => aendern(s => einmal(s.seiten, n)),
+  gesehen: (x: string) => aendern(s => einmal(s.gesehen, x)), schwierig: (wort: string) => aendern(s => { s.ueben[wort] = (s.ueben[wort] ?? 0) + 1; }),
+  figur: (f: Partial<Aussehen>) => aendern(s => { Object.assign(s.figur, f); }),
+};
+export function neuBeginnen(i: number) { try { localStorage.removeItem(`maerchen.stand${i}`); } catch { /* ohne Speicher */ } if (i === intern.platz) { intern.stand = leer(); melden(); } }
 
 export const istFertig = (id: string) => spiel.stand.fertig.includes(id);
 export const meinCode = () => codeErzeugen({
@@ -40,6 +61,6 @@ export function codeLaden(woerter: string[]): { ok: boolean; unbekannt?: string 
   if (c.kammern === 3) s.fertig.push('schloss');
   s.kammern = c.kammern;
   for (let n = 1; n <= 12; n++) if (c.seiten & (1 << (n - 1))) s.seiten.push(n);
-  spiel.stand = s;
+  intern.stand = s; melden();
   return { ok: true };
 }

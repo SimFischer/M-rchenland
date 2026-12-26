@@ -62,3 +62,5 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 .werwahl{display:flex;gap:10px;justify-content:center;margin-top:12px}.werwahl .an,.stuecke .an{outline:3px solid #4a7a35;outline-offset:1px}
 .stuecke{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}.stuecke button{font-size:13.5px;line-height:1.2;padding:6px 4px;min-height:84px;min-width:0}.stuecke b{display:block;font-size:26px;line-height:1.25}.stuecke small{display:block;font-size:11.5px;font-weight:400}.stuecke button:disabled{opacity:.62}
 .buch .bilder button{min-height:48px}.buch .bilder button b{font-size:21px;line-height:1.1}.buch .gruppen button{padding:4px 7px;font-size:12px}
+/* Ledereinband rund um das Pergament. Dahinter wird die Welt nicht gezeichnet. */
+.aufgabe { box-shadow: 0 0 0 16px #5b241c, 0 0 0 18px #3a1711; }

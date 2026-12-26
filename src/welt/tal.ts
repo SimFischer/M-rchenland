@@ -13,14 +13,14 @@ const stufe = (a: number, b: number, x: number) => { const t = Math.min(1, Math.
 export const ORTE = { start: new THREE.Vector2(-8, 62), brunnen: new THREE.Vector2(0, 2), muehle: new THREE.Vector2(35, -45), tor: new THREE.Vector2(-16, -80), bruecke: new THREE.Vector2(21.5, -27) };
 const kurve = (p: number[][], n: number) => new THREE.CatmullRomCurve3(p.map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(n).map(v => new THREE.Vector2(v.x, v.z));
 export const WEG = kurve([[-8, 66], [-6, 56], [4, 44], [9, 32], [3, 20], [-1, 11], [6, 7], [11, -3], [18, -14], [21, -23], [22, -31], [21, -39], [10, -49], [-2, -56], [-10, -68], [-16, -80], [-18, -92]], 170);
-const BACH = kurve([[-120, -8], [-85, -20], [-50, -14], [-22, -25], [4, -30], [21.5, -27], [34, -33], [47, -38], [75, -26], [120, -40]], 170);
+export const BACH = kurve([[-120, -8], [-85, -20], [-50, -14], [-22, -25], [4, -30], [21.5, -27], [34, -33], [47, -38], [75, -26], [120, -40]], 170);
 const abstand = (l: THREE.Vector2[], x: number, z: number) => { let m = 1e9; for (const p of l) { const d = (p.x - x) ** 2 + (p.y - z) ** 2; if (d < m) m = d; } return Math.sqrt(m); };
 
 function hoeheRoh(x: number, z: number) {
   let h = (rausch(x * .03 + 7, z * .03) - .5) * 3.4 + (rausch(x * .09, z * .09 + 3) - .5) * .7;
   const r = Math.hypot(x * .95, (z + 8) * .82); h += stufe(66, 118, r) * (12 + rausch(x * .035, z * .035) * 16);
   const flach = Math.min(stufe(6, 16, Math.hypot(x, z - 2)), stufe(9, 18, Math.hypot(x - 35, z + 47)), .25 + .75 * stufe(1.5, 7, abstand(WEG, x, z)));
-  h *= flach; return h - (1 - stufe(1.6, 5.5, abstand(BACH, x, z))) * 1.35;
+  h *= flach; const bett = 1 - stufe(1.6, 5.5, abstand(BACH, x, z)); return h + (-1.4 - h) * bett; // Bachbett überall gleich tief, höchstens hüfthohes Wasser
 }
 const N = 160, GR = 260, feld = new Float32Array((N + 1) * (N + 1));
 let feldFertig = false;
@@ -37,8 +37,10 @@ export function hoehe(x: number, z: number): number {
   return h;
 }
 export interface Hindernis { x: number; z: number; r: number }
+/** Quader auf dem Boden: Mitte, halbe Breite und Tiefe, Höhe, Drehung. haus = versperrt auch der Kamera die Sicht. */
+export interface Quader { x: number; z: number; hx: number; hz: number; h: number; d?: number; haus?: boolean }
 export interface Baum { x: number; y: number; z: number; g: number; d: number; art: number }
-export interface Tal { gruppe: THREE.Group; hindernisse: Hindernis[]; muehlrad: THREE.Object3D; himmel: THREE.Mesh; aktualisieren(k: THREE.Camera, dt: number): void; schattenModus(an: boolean): void; dichte(n: number): void; rauch: THREE.Points; leben: THREE.Group }
+export interface Tal { gruppe: THREE.Group; hindernisse: Hindernis[]; quader: Quader[]; muehlrad: THREE.Object3D; himmel: THREE.Mesh; aktualisieren(k: THREE.Camera, dt: number, ruhe?: boolean): void; schattenModus(an: boolean): void; dichte(n: number): void; rauch: THREE.Points; leben: THREE.Group }
 
 // Eigene Pflanzen in runden Bilderbuchformen
 function beule(r: number, n: number, k: number) { const g = new THREE.IcosahedronGeometry(r, n), p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const q = 1 + (Math.sin(v.x * 4.1 / r + k) * Math.sin(v.y * 3.7 / r + k * 2) * Math.sin(v.z * 4.3 / r)) * .16; p.setXYZ(i, v.x * q, v.y * q, v.z * q); } const w = g.attributes.position; const n2 = new Float32Array(w.count * 3); for (let i = 0; i < w.count; i++) { v.fromBufferAttribute(w, i).normalize(); n2.set([v.x, v.y, v.z], i * 3); } g.setAttribute('normal', new THREE.BufferAttribute(n2, 3)); return g; }
@@ -77,10 +79,10 @@ function stoff(m: THREE.MeshStandardMaterial): THREE.Material {
 }
 
 export async function talBauen(basis: string): Promise<Tal> {
-  feldFuellen();
+  feldFuellen(); saat = 5; stoffe.clear(); // immer dasselbe Tal, auch nach der Rückkehr
   const lader = new GLTFLoader();
   const [natur, dorf] = await Promise.all([lader.loadAsync(basis + 'modelle/natur.glb'), lader.loadAsync(basis + 'modelle/dorf.glb')]);
-  const G = new THREE.Group(), hindernisse: Hindernis[] = [];
+  const G = new THREE.Group(), hindernisse: Hindernis[] = [], quader: Quader[] = [];
   const nat = (n: string) => einzelGeo(natur.scene.getObjectByName(n)!);
   // Himmel
   const himmel = new THREE.Mesh(new THREE.SphereGeometry(420, 32, 18), new THREE.ShaderMaterial({
@@ -109,7 +111,7 @@ export async function talBauen(basis: string): Promise<Tal> {
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx); geo.computeVertexNormals();
   const boden = new THREE.Mesh(geo, farbMat({}, { map: pinselTextur(512, 232, 26) })); boden.receiveShadow = true; G.add(boden);
   // Bach
-  const bp: number[] = [], bu: number[] = [], bi: number[] = []; BACH.forEach((p, i) => { const q = BACH[Math.min(i + 1, BACH.length - 1)], o = BACH[Math.max(i - 1, 0)], t = q.clone().sub(o).normalize(); for (const s of [-1, 1]) { bp.push(p.x - t.y * s * 3.4, WASSER, p.y + t.x * s * 3.4); bu.push(s, i * .8); } if (i) { const k = i * 2; bi.push(k - 2, k, k - 1, k - 1, k, k + 1); } });
+  const bp: number[] = [], bu: number[] = [], bi: number[] = []; BACH.forEach((p, i) => { const q = BACH[Math.min(i + 1, BACH.length - 1)], o = BACH[Math.max(i - 1, 0)], t = q.clone().sub(o).normalize(); for (const s of [-1, 1]) { bp.push(p.x - t.y * s * 4.2, WASSER, p.y + t.x * s * 4.2); bu.push(s, i * .8); } if (i) { const k = i * 2; bi.push(k - 2, k - 1, k, k - 1, k + 1, k); } });
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3)); bg.setAttribute('uv', new THREE.Float32BufferAttribute(bu, 2)); bg.setIndex(bi); bg.computeVertexNormals();
   G.add(new THREE.Mesh(bg, wasserStoff()));
   // Bäume: nahe ganz, ferne vereinfacht
@@ -165,10 +167,12 @@ export async function talBauen(basis: string): Promise<Tal> {
   }
   for (const [x, z] of [[3, 3], [-3, 3], [3, -3], [-3, -3]]) { setze('Corner_Exterior_Wood', x, 3, z, 0, 1.6, H); setze('Corner_Exterior_Wood', x, 0, z, 0, [1.8, 1, 1.8], H); }
   setze('Door_1_Round', -.55, 0, 3, 0, 1, H); setze('Roof_RoundTiles_6x6', 0, 6, 0, 0, 1, H); setze('Roof_Front_Brick6', 0, 6, 3, 0, 1, H); setze('Roof_Front_Brick6', 0, 6, -3, pi, 1, H); setze('Prop_Chimney', 1.5, 6.2, -.8, 0, 1.2, H); setze('Prop_Vine1', 2.3, 5.4, 3.16, 0, 1, H); setze('Prop_Vine4', -2.6, 2.7, 3.16, 0, 1.2, H);
-  setze('Prop_Crate', 2.4, 0, 4.3, .4, .8, H); setze('Prop_Crate', 3.2, 0, 4.7, 1.1, .6, H); setze('Prop_Wagon', -5.6, 0, 3.2, .7, .9, H); hindernisse.push({ x: 35, z: -47, r: 4.9 }, { x: 35 - 5.6 * .9 - 1.4, z: -47 + 3.2 * .9 - 2.4, r: 1.5 });
+  setze('Prop_Crate', 2.4, 0, 4.3, .4, .8, H); setze('Prop_Crate', 3.2, 0, 4.7, 1.1, .6, H); setze('Prop_Wagon', -5.6, 0, 3.2, .7, .9, H); const amHaus = (x: number, z: number) => { const p = new THREE.Vector3(x, 0, z).applyMatrix4(H); return { x: p.x, z: p.z }; };
+  quader.push({ ...amHaus(0, 0), hx: 3.15, hz: 3.15, h: 9, d: -.45, haus: true }, { ...amHaus(0, -4), hx: 2.3, hz: .8, h: 4, d: -.45 }); hindernisse.push({ ...amHaus(2.4, 4.3), r: .5 }, { ...amHaus(3.2, 4.7), r: .4 }, { ...amHaus(-5.6, 3.2), r: 1.4 });
+  quader.push({ x: -29, z: 17.8, hx: .15, hz: 14.4, h: 1.5 }, { x: -40.6, z: 35.5, hx: 11.2, hz: .15, h: 1.5 }, { x: -8.35, z: -79.2, hx: 6.2, hz: .2, h: 1.8 }, { x: -23.65, z: -80.8, hx: 6.2, hz: .2, h: 1.8 }, { x: -16, z: -80, hx: 2.6, hz: .5, h: 5, d: .1 });
   for (let i = 0; i < 9; i++) { const x = -29, z = 5 + i * 3.2; setze('Prop_WoodenFence_Single', x, hoehe(x, z) - .05, z, pi / 2, [1.6, 1.15, 1.2]); }
   for (let i = 0; i < 7; i++) { const x = -31 - i * 3.2, z = 35.5; setze('Prop_WoodenFence_Single', x, hoehe(x, z) - .05, z, 0, [1.6, 1.15, 1.2]); }
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = -16 + s * (3 + i * 3.1), z = -80 + s * .8; setze('Prop_WoodenFence_Single', x, hoehe(x, z) - .05, z, 0, [1.55, 1.3, 1.2]); hindernisse.push({ x, z, r: 1.4 }); }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = -16 + s * (3 + i * 3.1), z = -80 + s * .8; setze('Prop_WoodenFence_Single', x, hoehe(x, z) - .05, z, 0, [1.55, 1.3, 1.2]); }
   for (const [n, l] of teile) { const m = new THREE.Mesh(mergeGeometries(l)!, stoff(dst.get(n)!)); m.castShadow = true; m.receiveShadow = true; G.add(m); }
   // Mühlrad, Brücke, Tor, Brunnen, Lichtung, Schloss
   const holz = '#8c5f38', holz2 = '#6a4427', rad = new THREE.Mesh(bauen([{ g: ring(2.1, .1, Math.PI * 2, 32), f: holz, p: [0, 0, .5] }, { g: ring(2.1, .1, Math.PI * 2, 32), f: holz, p: [0, 0, -.5] }, { g: walze(.16, .16, 1.9, 10), f: holz2, r: [pi / 2, 0, 0] }, ...Array.from({ length: 8 }, (_, i): Teil => ({ g: kasten(.12, 4.2, .1), f: holz2, r: [0, 0, i * pi / 8], p: [0, 0, i % 2 ? .5 : -.5] })), ...Array.from({ length: 14 }, (_, i): Teil => { const a = i / 14 * pi * 2; return { g: kasten(.62, .06, 1.05), f: holz, p: [Math.cos(a) * 2.2, Math.sin(a) * 2.2, 0], r: [0, 0, a] }; })]), farbMat());
@@ -176,13 +180,12 @@ export async function talBauen(basis: string): Promise<Tal> {
   const bz = ORTE.bruecke, planken: Teil[] = []; for (let i = -10; i <= 10; i++) { const z = i * .5, t = z / 5; planken.push({ g: kasten(3.1, .1, .44), f: i % 2 ? '#a87848' : '#96683c', p: [0, .22 + .62 * (1 - t * t), z], r: [t * .25, 0, (i % 3 - 1) * .012] }); }
   for (const s of [-1, 1]) { for (const i of [-4.6, -2.3, 0, 2.3, 4.6]) planken.push({ g: walze(.08, .09, 1.35, 8), f: holz2, p: [s * 1.6, .75 + .62 * (1 - (i / 5) ** 2), i] }); for (let i = -4; i < 4; i++) { const a = i * 1.15, b = a + 1.15, h = (z: number) => 1.32 + .62 * (1 - (z / 5) ** 2); planken.push({ g: kasten(.1, .1, 1.22), f: holz, p: [s * 1.6, (h(a) + h(b)) / 2, (a + b) / 2], r: [-Math.atan2(h(b) - h(a), 1.15), 0, 0] }); } }
   const br = new THREE.Mesh(bauen(planken), farbMat()); br.position.set(bz.x, 0, bz.y); br.castShadow = br.receiveShadow = true; G.add(br);
-  for (const z of [-4.6, -2.3, 0, 2.3, 4.6]) for (const s of [-1, 1]) hindernisse.push({ x: bz.x + s * 1.95, z: bz.y + z, r: .35 });
-  const ty = hoehe(-16, -80), tor = new THREE.Mesh(bauen([...[-1, 1].flatMap((s): Teil[] => [{ g: walze(.55, .65, 4.2, 10), f: '#b9ac98', f2: '#8d8172', p: [s * 1.9, 2, 0] }, { g: walze(.75, .75, .3, 10), f: '#a1947f', p: [s * 1.9, 4.2, 0] }, { g: kegel(.8, 1, 10), f: '#a8584a', p: [s * 1.9, 4.85, 0] }]), { g: ring(1.9, .38, pi, 20), f: '#b9ac98', p: [0, 4, 0] }, ...Array.from({ length: 7 }, (_, i): Teil => ({ g: kasten(.4, 3.5 + Math.sin(i / 6 * pi) * 1.3, .14), f: i % 2 ? holz : holz2, p: [(i - 3) * .43, 1.85 + Math.sin(i / 6 * pi) * .65, 0] })), { g: ring(.16, .035), f: '#e4b64c', p: [.35, 2, .13] }]), farbMat()); tor.position.set(-16, ty - .1, -80); tor.rotation.y = .1; tor.castShadow = true; G.add(tor); hindernisse.push({ x: -16, z: -80, r: 2.2 });
+  const ty = hoehe(-16, -80), tor = new THREE.Mesh(bauen([...[-1, 1].flatMap((s): Teil[] => [{ g: walze(.55, .65, 4.2, 10), f: '#b9ac98', f2: '#8d8172', p: [s * 1.9, 2, 0] }, { g: walze(.75, .75, .3, 10), f: '#a1947f', p: [s * 1.9, 4.2, 0] }, { g: kegel(.8, 1, 10), f: '#a8584a', p: [s * 1.9, 4.85, 0] }]), { g: ring(1.9, .38, pi, 20), f: '#b9ac98', p: [0, 4, 0] }, ...Array.from({ length: 7 }, (_, i): Teil => ({ g: kasten(.4, 3.5 + Math.sin(i / 6 * pi) * 1.3, .14), f: i % 2 ? holz : holz2, p: [(i - 3) * .43, 1.85 + Math.sin(i / 6 * pi) * .65, 0] })), { g: ring(.16, .035), f: '#e4b64c', p: [.35, 2, .13] }]), farbMat()); tor.position.set(-16, ty - .1, -80); tor.rotation.y = .1; tor.castShadow = true; G.add(tor);
   // Brunnen
   const steine: Teil[] = []; for (let r = 0; r < 3; r++) for (let i = 0; i < 24; i++) { const a = (i + (r % 2) * .5) / 24 * pi * 2, q = zufall(); steine.push({ g: new THREE.DodecahedronGeometry(.42, 0), f: ['#c4b69f', '#b0a28e', '#cfc2ab', '#a59a8b'][q * 4 | 0], p: [Math.cos(a) * 2.95, .12 + r * .34, Math.sin(a) * 2.95], r: [0, -a, 0], s: [.75, .5, .98] }); }
   for (let i = 0; i < 20; i++) { const a = i / 20 * pi * 2; steine.push({ g: kasten(.86, .16, .95), f: i % 2 ? '#d8ccb4' : '#cabda5', p: [Math.cos(a) * 2.95, 1.12, Math.sin(a) * 2.95], r: [0, -a, 0] }); }
   steine.push({ g: drehform([[2.62, 1.1], [2.6, .1], [0.01, 0]], 30), f: '#8d8577', f2: '#4f5a5f' });
-  const bs = new THREE.Mesh(bauen(steine), farbMat({}, { side: THREE.DoubleSide })); bs.position.set(0, hoehe(0, 2), 2); bs.castShadow = bs.receiveShadow = true; G.add(bs); hindernisse.push({ x: 0, z: 2, r: 3.75 });
+  const bs = new THREE.Mesh(bauen(steine), farbMat({}, { side: THREE.DoubleSide })); bs.position.set(0, hoehe(0, 2), 2); bs.castShadow = bs.receiveShadow = true; G.add(bs); hindernisse.push({ x: 0, z: 2, r: 3.45 });
   const w = new THREE.Mesh(new THREE.CircleGeometry(2.62, 36).rotateX(-pi / 2), wasserStoff(true)); w.position.set(0, hoehe(0, 2) + .82, 2); G.add(w);
   // Schloss in der Ferne, hinter der Dornenhecke
   const ts: Teil[] = [], turm = (x: number, z: number, r: number, h: number) => ts.push({ g: walze(r, r * 1.08, h, 12), f: '#f3e3c3', f2: '#cbb796', p: [x, h / 2, z] }, { g: walze(r * 1.18, r * 1.1, h * .05, 12), f: '#dcc8a2', p: [x, h, z] }, { g: kegel(r * 1.35, h * .42, 12), f: '#6d83ab', f2: '#465b86', p: [x, h * 1.23, z] }, { g: kasten(r * .3, h * .07, r * 2.12), f: '#ffd98a', p: [x, h * .78, z] });
@@ -200,23 +203,25 @@ export async function talBauen(basis: string): Promise<Tal> {
   const rg = new THREE.BufferGeometry(), schorn = new THREE.Vector3(1.5, 10.2, -.8).applyMatrix4(H); rg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(36 * 3), 3)); const rauch = new THREE.Points(rg, new THREE.PointsMaterial({ size: 1.7, map: rundTextur(), transparent: true, opacity: .32, depthWrite: false, color: '#f4eee4' })); rauch.frustumCulled = false; G.add(rauch);
   baeumeOrdnen();
   return {
-    gruppe: G, hindernisse, muehlrad: rad, himmel, rauch, leben,
+    gruppe: G, hindernisse, quader, muehlrad: rad, himmel, rauch, leben,
     schattenModus(an) { alleNah = an; if (an) baeumeOrdnen(); },
     dichte(n) { for (const k of kacheln) k.m.count = Math.ceil(k.voll * n); },
-    aktualisieren(k, dt) {
+    aktualisieren(k, dt, ruhe = false) {
       himmel.position.copy(k.position); warte -= dt; if (warte < 0) { warte = .22; baeumeOrdnen(k); for (const q of kacheln) { const s = q.m.boundingSphere!; q.m.visible = s.center.distanceTo(k.position) - s.radius < (q.m.material === grasStoff ? 24 : 48); } }
       const t = u.uZeit.value, p = rg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < 36; i++) { const a = (t * .09 + i / 36) % 1; p.setXYZ(i, schorn.x + Math.sin(i * 5 + t * .4) * a * 1.4 + a * 3.5, schorn.y + a * 8, schorn.z + Math.cos(i * 3) * a); } p.needsUpdate = true; rauch.visible = leben.visible;
       if (leben.visible) {
         rad.rotation.z -= dt * .5;
-        for (const o of leben.children) { const d = o.userData; if (d.falter) { const a = t * .35 + d.i * 1.9, x = Math.sin(a) * (5 + d.i) + Math.sin(t * 1.7 + d.i) * .8, z = 4 + Math.cos(a * 1.2) * (6 + d.i * .7); o.position.set(x, hoehe(x, z) + 1.1 + Math.sin(t * 2.3 + d.i) * .45, z); o.rotation.y = a + 1.6; const s = Math.sin(t * 16 + d.i) * 1.1; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.vogel) { const a = t * .13 + d.i * .12; o.position.set(Math.cos(a) * 46 + (d.i % 2) * 2, 26 + Math.sin(t * .5 + d.i) * 1.5 + d.i * .4, Math.sin(a) * 46 - 10); o.rotation.y = -a; const s = Math.sin(t * 7 + d.i) * .55; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.schaf) { o.position.y = hoehe(o.position.x, o.position.z); o.rotation.x = Math.max(0, Math.sin(t * .5 + d.d * 3)) * .13; o.rotation.y = d.d + Math.sin(t * .2 + d.x) * .4; } }
+        for (const o of leben.children) { if (ruhe && !blick.intersectsSphere(kugelS.set(o.position, 4))) continue; const d = o.userData; if (d.falter) { const a = t * .35 + d.i * 1.9, x = Math.sin(a) * (5 + d.i) + Math.sin(t * 1.7 + d.i) * .8, z = 4 + Math.cos(a * 1.2) * (6 + d.i * .7); o.position.set(x, hoehe(x, z) + 1.1 + Math.sin(t * 2.3 + d.i) * .45, z); o.rotation.y = a + 1.6; const s = Math.sin(t * 16 + d.i) * 1.1; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.vogel) { const a = t * .13 + d.i * .12; o.position.set(Math.cos(a) * 46 + (d.i % 2) * 2, 26 + Math.sin(t * .5 + d.i) * 1.5 + d.i * .4, Math.sin(a) * 46 - 10); o.rotation.y = -a; const s = Math.sin(t * 7 + d.i) * .55; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.schaf) { o.position.y = hoehe(o.position.x, o.position.z); o.rotation.x = Math.max(0, Math.sin(t * .5 + d.d * 3)) * .13; o.rotation.y = d.d + Math.sin(t * .2 + d.x) * .4; } }
       }
     },
   };
 }
 let rund: THREE.Texture | null = null;
-export function rundTextur() { if (rund) return rund; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!, v = g.createRadialGradient(32, 32, 0, 32, 32, 32); v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(.35, 'rgba(255,255,255,.55)'); v.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = v; g.fillRect(0, 0, 64, 64); return rund = new THREE.CanvasTexture(c); }
+export function rundTextur() { if (rund) return rund; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d')!, v = g.createRadialGradient(32, 32, 0, 32, 32, 32); v.addColorStop(0, 'rgba(255,255,255,1)'); v.addColorStop(.35, 'rgba(255,255,255,.55)'); v.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = v; g.fillRect(0, 0, 64, 64); rund = new THREE.CanvasTexture(c); rund.userData.geteilt = true; return rund; }
 function wasserStoff(ruhig = false) {
   const m = new THREE.MeshLambertMaterial({ color: ruhig ? '#4f9fb0' : '#5fb0bd', transparent: true, opacity: .84, emissive: '#123a44', emissiveIntensity: .5 }); malen(m); const alt = m.onBeforeCompile;
   m.onBeforeCompile = (s, r) => { alt.call(m, s, r); s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>\n{ vec2 q=vWelt.xz*${ruhig ? '1.6' : '1.1'}; float a=mRausch(q+vec2(uZeit*.5,-uZeit*.3)), b=mRausch(q*1.9-vec2(uZeit*.4,uZeit*.55)); float g=smoothstep(.035,.0,abs(a-b)-.012); gl_FragColor.rgb+=vec3(.7,.85,.85)*g*.42; gl_FragColor.rgb*=.85+.3*a; }`); };
   m.customProgramCacheKey = () => 'wasser' + ruhig; return m;
 }
+/** Das Gelände als Dreiecke für die Physik, genau wie gezeichnet. */
+export function gelaende() { feldFuellen(); const n = N + 1, p = new Float32Array(n * n * 3), i: number[] = []; for (let b = 0; b <= N; b++) for (let a = 0; a <= N; a++) { const k = b * n + a; p.set([-GR / 2 + a * GR / N, feld[k], -GR / 2 + b * GR / N], k * 3); if (a < N && b < N) i.push(k, k + n, k + 1, k + 1, k + n, k + n + 1); } return { p, i: new Uint32Array(i) }; }

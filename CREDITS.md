@@ -7,6 +7,7 @@
 | Schrift Andika | SIL International | SIL Open Font License 1.1 |
 | Schrift Almendra | Ana Sanfelippo | SIL Open Font License 1.1 |
 | three.js | three.js-Autoren | MIT |
+| Rapier (`@dimforge/rapier3d-compat`) | Sébastien Crozet, Dimforge | Apache-2.0 |
 | Vite, vite-plugin-pwa, Workbox | jeweilige Autoren | MIT |
 | js-yaml | Vitaly Puzrin und andere | MIT |
 
