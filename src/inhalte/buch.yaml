@@ -1,0 +1,12 @@
+# Texte des Buches: Einstieg, Menü und Zauberspruch
+titel: Das verzauberte Märchenbuch
+einstieg:
+  - "Es war einmal ein Buch, in dem alle Märchen der Welt wohnten."
+  - "Doch eines Nachts kam der Vergessensfluch. Er nahm den Märchen ihre Farben."
+  - "Nur wer noch weiß, wie Märchen gemacht sind, kann sie zurückholen."
+  - "Trau dich hinein!"
+tinte: "Es war einmal …"
+zauberspruch: "Schreibe deinen Zauberspruch ins Heft."
+zauberspruchErklaerung: "Mit diesen vier Wörtern kannst du auf jedem iPad weiterspielen."
+spruchFalsch: "Dieser Zauberspruch wirkt noch nicht. Prüfe jedes Wort und auch die Reihenfolge."
+wortUnbekannt: "Das Wort „{wort}“ kenne ich nicht. Hast du dich verschrieben?"

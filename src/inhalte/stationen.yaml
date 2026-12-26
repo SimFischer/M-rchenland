@@ -1,0 +1,15 @@
+# Reihenfolge und Schalter der Stationen.
+# an: true / false schaltet eine Station an oder ab.
+# Abgeschaltete Stationen zählen für den Weg zum Schloss als gelöst.
+# "nummer" steckt im Speichercode und darf sich NIE ändern.
+# "gebaut: false" heißt: Dieser Ort kommt in einer späteren Etappe.
+vertiefungen: true
+stationen:
+  - { id: brunnen, nummer: 1, an: true, gebaut: true, titel: Am Brunnen, maerchen: Der Froschkönig, thema: Präteritum }
+  - { id: ziegenhof, nummer: 2, an: true, gebaut: false, titel: Auf dem Ziegenhof, maerchen: Der Wolf und die sieben Geißlein, thema: Aufbau und Märchenzahlen }
+  - { id: waldweg, nummer: 3, an: true, gebaut: false, titel: Auf dem Waldweg, maerchen: Rotkäppchen, thema: "Zeit und Ort, Gut und Böse" }
+  - { id: knusperhaus, nummer: 4, an: true, gebaut: false, titel: Am Knusperhaus, maerchen: Hänsel und Gretel, thema: Satzanfänge }
+  - { id: raeuberhaus, nummer: 5, an: true, gebaut: false, titel: Am Räuberhaus, maerchen: Die Bremer Stadtmusikanten, thema: wörtliche Rede }
+  - { id: turm, nummer: 6, an: true, gebaut: false, titel: Am Turm, maerchen: Rapunzel, thema: Merkmale belegen }
+  - { id: hecke, nummer: 7, an: true, gebaut: false, titel: An der Dornenhecke, maerchen: Dornröschen, thema: Märchensprache }
+  - { id: schloss, nummer: 8, an: true, gebaut: false, titel: Im Schloss, maerchen: Rumpelstilzchen, thema: Dein Schreibplan }

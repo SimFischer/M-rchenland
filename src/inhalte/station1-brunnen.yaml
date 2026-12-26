@@ -1,0 +1,331 @@
+# Station 1: Am Brunnen (Der Froschkönig), Präteritum
+# So änderst du etwas: Nur den Text zwischen den geraden Anführungszeichen "..." bearbeiten.
+# Die Lücke im Satz schreibt man mit drei Unterstrichen: ___
+# hilfe: immer genau drei Stufen (1. Denkanstoß, 2. Regel mit Beispiel, 3. erklärte Lösung).
+
+ankommen:
+  - { wer: Prinzessin, text: "Oh, ein Kind mit Farben! Hier am Brunnen ist alles grau geworden." }
+  - { wer: Prinzessin, text: "Erinnerst du dich an mein Märchen? Ich erzähle es dir." }
+maerchen:
+  titel: Der Froschkönig
+  text:
+    - "Es war einmal eine Königstochter. Der fiel ihre goldene Kugel in den Brunnen."
+    - "Ein Frosch versprach, die Kugel zu holen. Dafür wollte er ihr Freund sein und von ihrem Teller essen."
+    - "Die Königstochter sagte Ja, aber sie hielt ihr Versprechen zuerst nicht. Doch der König befahl ihr, Wort zu halten."
+    - "Am Ende verwandelte sich der Frosch in einen Königssohn."
+fluch:
+  - { wer: Prinzessin, text: "Doch dann kam der Vergessensfluch. Nun steht mein Märchen in der falschen Zeit, und nichts kann mehr zu Ende gehen." }
+  - { wer: Frosch, text: "Quak! Die Verben sind in goldene Kugeln eingesperrt. Hilfst du uns, sie zu befreien?" }
+
+verstehen:
+  frage: "Zwei Kugeln, zwei Sätze. Welcher Satz klingt nach einem Märchen?"
+  richtig: "Eine Königstochter spielte am Brunnen."
+  falsch:
+    - { form: "Eine Königstochter spielt am Brunnen.", grund: "So klingt es, als würde es gerade jetzt geschehen. Das ist das Präsens. Ein Märchen erzählt von früher." }
+  lob: "Genau! „spielte“ zeigt: Es ist schon lange vorbei."
+  hilfe:
+    - "Ein Märchen beginnt oft mit „Es war einmal“. Geschieht es heute oder früher?"
+    - "Von früher erzählt man im Präteritum. Zum Beispiel: Heute lacht sie. Früher lachte sie."
+    - "Richtig ist „Eine Königstochter spielte am Brunnen“, denn „spielte“ steht im Präteritum."
+  regel: "Märchen erzählt man im Präteritum: Sie spielt → sie spielte. Er kommt → er kam."
+
+ueben:
+  auftrag: "Fische eine goldene Kugel aus dem Brunnen. Setze das Verb ins Präteritum."
+  hilfe:
+    - "Sprich den Satz leise mit „Früher …“ am Anfang. Welche Form klingt richtig?"
+    - "Manche Verben bekommen -te: sagen → sagte. Andere verändern ihren Vokal und bekommen kein -te: singen → sang."
+    - "Die richtige Form ist „{richtig}“. {warum}"
+  verben:
+    - verb: spielt
+      satz: "Es war einmal eine Königstochter. Sie ___ am Brunnen mit ihrer goldenen Kugel."
+      richtig: spielte
+      warum: "„spielen“ bekommt im Präteritum einfach -te."
+      falsch:
+        - { form: spielt, grund: "„spielt“ ist noch Präsens. Gesucht ist die Form für früher." }
+        - { form: spielten, grund: "„spielten“ passt zu mehreren Personen. Hier spielt nur eine." }
+      nochmal:
+        satz: "Der jüngste Sohn ___ auf seiner Flöte."
+        richtig: spielte
+        falsch:
+          - { form: spielt, grund: "„spielt“ ist noch Präsens." }
+          - { form: spielten, grund: "„spielten“ passt nur zu mehreren Personen." }
+    - verb: fällt
+      satz: "Plötzlich ___ die Kugel tief ins Wasser."
+      richtig: fiel
+      warum: "„fallen“ verändert den Stammvokal: Aus a wird ie."
+      falsch:
+        - { form: fallte, grund: "„fallen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: fällt, grund: "„fällt“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Dornröschen ___ in einen tiefen Schlaf."
+        richtig: fiel
+        falsch:
+          - { form: fallte, grund: "„fallen“ bekommt kein -te. Aus a wird ie." }
+          - { form: fielte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: kommt
+      satz: "Da ___ ein Frosch aus dem Brunnen."
+      richtig: kam
+      warum: "„kommen“ verändert den Stammvokal: Aus o wird a."
+      falsch:
+        - { form: kommte, grund: "„kommen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: kommt, grund: "„kommt“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Rotkäppchen ___ zum Haus der Großmutter."
+        richtig: kam
+        falsch:
+          - { form: kommte, grund: "„kommen“ bekommt kein -te. Aus o wird a." }
+          - { form: kamte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: sagt
+      satz: "„Ich hole sie dir“, ___ der Frosch."
+      richtig: sagte
+      warum: "„sagen“ bekommt im Präteritum einfach -te."
+      falsch:
+        - { form: sagt, grund: "„sagt“ ist noch Präsens. Der Begleitsatz erzählt aber von früher." }
+        - { form: sug, grund: "„sagen“ verändert seinen Vokal nicht. Es bekommt nur -te." }
+      nochmal:
+        satz: "„Guten Tag, Rotkäppchen“, ___ der Wolf."
+        richtig: sagte
+        falsch:
+          - { form: sagt, grund: "„sagt“ ist noch Präsens." }
+          - { form: sagten, grund: "„sagten“ passt zu mehreren Personen. Hier spricht nur der Wolf." }
+    - verb: verspricht
+      satz: "Die Königstochter ___ ihm, seine Freundin zu sein."
+      richtig: versprach
+      warum: "„versprechen“ verändert den Stammvokal: Aus e wird a."
+      falsch:
+        - { form: versprechte, grund: "„versprechen“ bekommt kein -te. Denke an „sprechen → sprach“." }
+        - { form: verspricht, grund: "„verspricht“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Die Müllerstochter ___ Rumpelstilzchen ihr erstes Kind."
+        richtig: versprach
+        falsch:
+          - { form: versprechte, grund: "„versprechen“ bekommt kein -te. Aus e wird a." }
+          - { form: versprachte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: hat
+      satz: "Bald ___ sie ihre Kugel wieder."
+      richtig: hatte
+      warum: "„haben“ ist eine Sonderform. Merke dir: hat → hatte."
+      falsch:
+        - { form: habte, grund: "Das klingt logisch, aber „haben“ ist eine Sonderform: Das b verschwindet." }
+        - { form: hat, grund: "„hat“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Rapunzel ___ langes, goldenes Haar."
+        richtig: hatte
+        falsch:
+          - { form: habte, grund: "„haben“ ist eine Sonderform: Das b verschwindet." }
+          - { form: hat, grund: "„hat“ ist noch Präsens." }
+    - verb: läuft
+      satz: "Schnell ___ sie ohne den Frosch nach Hause."
+      richtig: lief
+      warum: "„laufen“ verändert den Stammvokal: Aus au wird ie."
+      falsch:
+        - { form: laufte, grund: "„laufen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: läuft, grund: "„läuft“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Der alte Esel ___ seinem Herrn davon."
+        richtig: lief
+        falsch:
+          - { form: laufte, grund: "„laufen“ bekommt kein -te. Aus au wird ie." }
+          - { form: liefte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: klopft
+      satz: "Am Abend ___ es an der Tür des Schlosses."
+      richtig: klopfte
+      warum: "„klopfen“ bekommt im Präteritum einfach -te."
+      falsch:
+        - { form: klopft, grund: "„klopft“ ist noch Präsens. Gesucht ist die Form für früher." }
+        - { form: klapf, grund: "„klopfen“ verändert seinen Vokal nicht. Es bekommt nur -te." }
+      nochmal:
+        satz: "Der Wolf ___ an die Tür der Geißlein."
+        richtig: klopfte
+        falsch:
+          - { form: klopft, grund: "„klopft“ ist noch Präsens." }
+          - { form: klopften, grund: "„klopften“ passt zu mehreren. Hier klopft nur der Wolf." }
+    - verb: nimmt
+      satz: "Am Tisch ___ der Frosch einen Bissen von ihrem Teller."
+      richtig: nahm
+      warum: "„nehmen“ verändert den Stammvokal: Aus e wird a."
+      falsch:
+        - { form: nehmte, grund: "„nehmen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: nimmt, grund: "„nimmt“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Gretel ___ ihren Bruder an die Hand."
+        richtig: nahm
+        falsch:
+          - { form: nehmte, grund: "„nehmen“ bekommt kein -te. Aus e wird a." }
+          - { form: nahmte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: wirft
+      satz: "Voller Zorn ___ sie den Frosch an die Wand. Da stand plötzlich ein Königssohn vor ihr!"
+      richtig: warf
+      warum: "„werfen“ verändert den Stammvokal: Aus e wird a."
+      falsch:
+        - { form: werfte, grund: "„werfen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: wirft, grund: "„wirft“ ist noch Präsens. Gesucht ist die Form für früher." }
+      nochmal:
+        satz: "Hänsel ___ heimlich Kieselsteine auf den Weg."
+        richtig: warf
+        falsch:
+          - { form: werfte, grund: "„werfen“ bekommt kein -te. Aus e wird a." }
+          - { form: warfte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - verb: heiraten
+      satz: "Bald darauf ___ die beiden und waren glücklich."
+      richtig: heirateten
+      warum: "„heiraten“ bekommt -te. Weil der Stamm auf t endet, kommt noch ein e dazwischen: heirat-e-ten."
+      falsch:
+        - { form: heiraten, grund: "„heiraten“ ist noch Präsens. Gesucht ist die Form für früher." }
+        - { form: heiratete, grund: "„heiratete“ passt zu einer Person. Hier sind es zwei: die beiden." }
+      nochmal:
+        satz: "Am Ende ___ der Prinz und Aschenputtel."
+        richtig: heirateten
+        falsch:
+          - { form: heiraten, grund: "„heiraten“ ist noch Präsens." }
+          - { form: heirieten, grund: "„heiraten“ verändert seinen Vokal nicht. Es bekommt -te." }
+  wiederholung: "Diese Kugel ist zurück in den Brunnen gefallen. Versuche es mit einem neuen Satz!"
+  fertig: "Alle Kugeln leuchten! Jetzt steht mein Märchen wieder in der richtigen Zeit."
+
+sortieren:
+  auftrag: "Was ist mit dem Verb passiert? Tippe auf den passenden Eimer."
+  eimer:
+    vokal: "verändert den Stammvokal"
+    te: "bekommt nur -te"
+  hinweis: "„hat → hatte“ fehlt hier mit Absicht. Es ist eine Sonderform."
+  hilfe:
+    - "Vergleiche beide Formen. Ist der Vokal in der Mitte noch derselbe?"
+    - "singen → sang: Aus i wird a, der Vokal ist anders. lachen → lachte: Das a bleibt, nur -te kommt dazu."
+    - "„{verb}“ gehört in den Eimer „{eimer}“."
+  # Grundform, Präteritum, Eimer (vokal oder te), Begründung
+  verben:
+    - [spielen, spielte, te, "Das ie bleibt. Nur -te kommt dazu."]
+    - [fallen, fiel, vokal, "Aus a wird ie."]
+    - [kommen, kam, vokal, "Aus o wird a."]
+    - [sagen, sagte, te, "Das a bleibt. Nur -te kommt dazu."]
+    - [versprechen, versprach, vokal, "Aus e wird a."]
+    - [laufen, lief, vokal, "Aus au wird ie."]
+    - [klopfen, klopfte, te, "Das o bleibt. Nur -te kommt dazu."]
+    - [nehmen, nahm, vokal, "Aus e wird a."]
+    - [werfen, warf, vokal, "Aus e wird a."]
+    - [heiraten, heiratete, te, "Der Vokal bleibt. Nach dem t kommt -ete, damit man es sprechen kann."]
+
+falle:
+  einleitung: { wer: Frosch, text: "Vorsicht, eine Falle! Nicht jedes Verb muss ins Präteritum. Was jemand gerade sagt, darf im Präsens bleiben." }
+  auftrag: "Tippe das Verb an, das im Präsens bleiben darf."
+  hilfe:
+    - "Suche zuerst die Anführungszeichen."
+    - "In der wörtlichen Rede spricht eine Figur in ihrem eigenen Jetzt. Zum Beispiel: „Ich singe“, sagte der Vogel."
+    - "Richtig ist „{richtig}“, denn es steht in der wörtlichen Rede."
+  saetze:
+    - { text: "„Ich hole sie dir“, sagte der Frosch.", richtig: hole, erzaehlt: [sagte] }
+    - { text: "Der König fragte: „Wer klopft an unsere Tür?“", richtig: klopft, erzaehlt: [fragte] }
+    - { text: "Die Königstochter lief davon und rief: „Ich komme gleich wieder!“", richtig: komme, erzaehlt: [lief, rief] }
+  falschErzaehlt: "„{wort}“ gehört zum Erzähltext. Der Erzähler berichtet von früher, deshalb steht es im Präteritum."
+  falschAnderes: "„{wort}“ ist kein Verb im Präsens. Suche, was jemand tut."
+  regel: "Der Erzähltext steht im Präteritum. In der wörtlichen Rede darf das Präsens stehen."
+
+vertiefung:
+  einleitung:
+    - { wer: Prinzessin, text: "Willst du wissen, wie es weiterging? Ich kann es nur noch im Präsens erzählen." }
+    - { wer: Prinzessin, text: "Verwandle meine Sätze ins Präteritum. Dann siehst du, was damals am Brunnen geschah." }
+  auftragFinden: "Tippe das Verb an, das ins Präteritum gehört."
+  auftragForm: "Wähle die richtige Form."
+  hilfe:
+    - "Frage dich: Was geschieht? Das Wort, das antwortet, ist das Verb."
+    - "Erzählt der Erzähler? Dann Präteritum. Spricht eine Figur? Dann darf das Präsens bleiben."
+    - "Aus „{verb}“ wird „{richtig}“. {warum}"
+  saetze:
+    - text: "Am nächsten Morgen hält eine Kutsche am Brunnen."
+      verb: hält
+      richtig: hielt
+      warum: "„halten“ verändert den Stammvokal: Aus a wird ie."
+      falsch:
+        - { form: haltete, grund: "„halten“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: hieltete, grund: "Der Vokal stimmt schon. Das -ete ist zu viel." }
+        - { form: halten, grund: "„halten“ ist die Grundform, nicht das Präteritum." }
+    - text: "Acht weiße Pferde ziehen den Wagen."
+      verb: ziehen
+      richtig: zogen
+      warum: "„ziehen“ verändert den Stammvokal: Aus ie wird o."
+      falsch:
+        - { form: ziehten, grund: "„ziehen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: zog, grund: "„zog“ passt zu einem Pferd. Hier sind es acht." }
+        - { form: zogten, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - text: "Hinten auf der Kutsche steht der treue Heinrich."
+      verb: steht
+      richtig: stand
+      warum: "„stehen“ verändert den Stammvokal: Aus e wird a."
+      falsch:
+        - { form: stehte, grund: "„stehen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: standen, grund: "„standen“ passt zu mehreren. Heinrich ist allein." }
+        - { form: standte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - text: "Plötzlich kracht es laut."
+      verb: kracht
+      richtig: krachte
+      warum: "„krachen“ bekommt einfach -te."
+      falsch:
+        - { form: kruch, grund: "„krachen“ verändert seinen Vokal nicht." }
+        - { form: krachten, grund: "„krachten“ passt zu mehreren. Hier steht „es“." }
+        - { form: krachen, grund: "„krachen“ ist die Grundform, nicht das Präteritum." }
+    - text: "„Der Wagen bricht!“, ruft der Prinz."
+      verb: ruft
+      bleibt: bricht
+      bleibtGrund: "„bricht“ steht in der wörtlichen Rede und darf im Präsens bleiben. Suche das Verb des Erzählers."
+      richtig: rief
+      warum: "„rufen“ verändert den Stammvokal: Aus u wird ie."
+      falsch:
+        - { form: rufte, grund: "„rufen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: riefte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+        - { form: rufen, grund: "„rufen“ ist die Grundform, nicht das Präteritum." }
+    - text: "Aber Heinrich lacht vor Glück."
+      verb: lacht
+      richtig: lachte
+      warum: "„lachen“ bekommt einfach -te."
+      falsch:
+        - { form: luch, grund: "„lachen“ verändert seinen Vokal nicht." }
+        - { form: lachten, grund: "„lachten“ passt zu mehreren. Heinrich lacht allein." }
+        - { form: lachen, grund: "„lachen“ ist die Grundform, nicht das Präteritum." }
+  schluss:
+    - { wer: Prinzessin, text: "Der Wagen war gar nicht gebrochen! Es war ein eisernes Band um Heinrichs Herz." }
+    - { wer: Prinzessin, text: "Es zersprang, weil er so glücklich war. Sein Herr war endlich kein Frosch mehr." }
+
+zusatz:
+  angebot: "Möchtest du eine goldene Zusatzaufgabe? Sie ist knifflig und freiwillig."
+  auftrag: "Der Frosch hat selbst geschrieben. Drei Verben sind falsch. Tippe sie an und verbessere sie."
+  text: "Der Frosch springte auf den Stuhl. Dann esste er vom goldenen Teller und trinkte aus dem goldenen Becher. Danach schlief er zufrieden ein."
+  hilfe:
+    - "Lies den Text ganz langsam. Wo stolperst du?"
+    - "Diese drei Verben verändern ihren Vokal und bekommen kein -te, zum Beispiel: finden → fand."
+    - "Falsch sind „springte“, „esste“ und „trinkte“. Richtig heißt es: sprang, aß, trank."
+  hilfeForm:
+    - "Sprich dir leise vor: Heute … und früher … Welche Form kennst du aus Märchen?"
+    - "Das Verb verändert nur seinen Vokal und bekommt kein -te, zum Beispiel: finden → fand."
+    - "Richtig ist „{richtig}“. „{wort}“ hat ein -te, das nicht dazugehört."
+  fehler:
+    - wort: springte
+      richtig: sprang
+      falsch:
+        - { form: sprung, grund: "„Sprung“ ist ein Nomen: der Sprung. Das Verb heißt anders." }
+        - { form: sprangte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - wort: esste
+      richtig: aß
+      falsch:
+        - { form: isste, grund: "„essen“ bekommt kein -te. Es verändert seinen Vokal." }
+        - { form: aßte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+    - wort: trinkte
+      richtig: trank
+      falsch:
+        - { form: trunk, grund: "Aus i wird a, nicht u. Denke an „singen → sang“." }
+        - { form: trankte, grund: "Der Vokal stimmt schon. Das -te ist zu viel." }
+  falschesWort: "„{wort}“ ist in Ordnung. Suche weiter!"
+  lob: "Quak, wie peinlich! Danke. Dieser Stern gehört dir."
+
+verwandeln:
+  - { wer: Frosch, text: "Quak! Mir wird ganz warm. Ich glaube, mein Märchen geht zu Ende …" }
+nachher:
+  - { wer: Prinz, text: "Ich bin wieder ich! Danke, dass du die Verben befreit hast." }
+  - { wer: Prinzessin, text: "Sieh nur, die Farben kommen zurück!" }
+
+seite:
+  titel: "Präteritum"
+  merkregel:
+    - "Märchen erzählt man im **Präteritum**."
+    - "Manche Verben bekommen **-te**: sagen → sagte, spielen → spielte."
+    - "Andere verändern den **Stammvokal**: fallen → fiel, kommen → kam."
+    - "In der **wörtlichen Rede** darf das Präsens stehen: „Ich hole sie dir“, sagte der Frosch."

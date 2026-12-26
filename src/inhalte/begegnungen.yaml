@@ -1,0 +1,75 @@
+# Figuren am Weg. Höchstens drei kurze Sätze pro Sprechblase.
+igel:
+  start:
+    - "Ick bün all hier! Das heißt: Ich bin schon da. Ich bin der Igel, und ich begleite dich."
+    - "Der Vergessensfluch hat alle Märchen verblassen lassen. Nur wer weiß, wie Märchen gemacht sind, kann sie retten."
+    - "Tippe auf den Boden, wohin du gehen willst. Mit einem Finger drehst du die Kamera. Folge dem goldenen Lichtfaden zum Brunnen!"
+  brunnen:
+    - "Ick bün all hier! Na, da staunst du."
+    - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
+  brunnenFertig:
+    - "Prima gemacht! Sieh dir an, wie bunt es ist."
+    - "Hinter der Brücke steht eine Mühle. Dort gurren Aschenputtels Tauben. Sie haben etwas für dich."
+  muehle:
+    - "Ick bün all hier! Die Tauben sitzen vor der Mühle."
+    - "Bei ihnen kannst du eine goldene Buchseite gewinnen. Das ist freiwillig."
+  tor:
+    - "Ick bün all hier! Aber weiter geht es heute nicht."
+    - "Hinter diesem Tor liegt der Ziegenhof. Er wird gerade noch gemalt."
+    - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
+  # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
+  zurueck:
+    - "Ick bün all hier! Schön, dass du wieder da bist. Gerettet hast du schon: {geschafft}."
+  zurueckLeer:
+    - "Ick bün all hier! Schön, dass du wieder da bist. Der erste Ort wartet noch auf dich: der Brunnen."
+  hase:
+    - "Da rennt der Hase! Er will mich immer noch einholen. Der Arme."
+
+tauben:
+  seite: 1   # Nummer der goldenen Seite (1 bis 12), steckt im Speichercode
+  vorher:
+    - "Gurr! Komm wieder, wenn der Brunnen gerettet ist. Dann haben wir Farbe und Futter für dich."
+  einleitung:
+    - "Gurr, gurr! Wir sind Aschenputtels Tauben. Wir sortieren alles, auch Verben."
+    - "Verben, die ihren Vokal verändern, kommen ins Töpfchen. Verben mit -te kommen ins Kröpfchen. Hilfst du uns?"
+  auftrag: "Töpfchen oder Kröpfchen?"
+  eimer:
+    vokal: "Töpfchen: verändert den Vokal"
+    te: "Kröpfchen: bekommt nur -te"
+  hilfe:
+    - "Sprich dir beide Formen leise vor. Klingt der Vokal gleich oder anders?"
+    - "rufen → rief: Der Vokal ist anders. machen → machte: Der Vokal ist gleich."
+    - "„{verb}“ gehört hierher: {eimer}."
+  verben:
+    - [finden, fand, vokal, "Aus i wird a."]
+    - [tanzen, tanzte, te, "Das a bleibt. Nur -te kommt dazu."]
+    - [schlafen, schlief, vokal, "Aus a wird ie."]
+    - [weinen, weinte, te, "Das ei bleibt. Nur -te kommt dazu."]
+    - [helfen, half, vokal, "Aus e wird a."]
+    - [fragen, fragte, te, "Das a bleibt. Nur -te kommt dazu."]
+  raetselAngebot: "Gurr! Und nun ein Rätsel für eine goldene Buchseite. Möchtest du?"
+  raetsel:
+    frage: "Ich verändere meinen Vokal und bekomme trotzdem -te. Welches Verb bin ich?"
+    richtig: "bringen → brachte"
+    falsch:
+      - { form: "singen → sang", grund: "„sang“ verändert den Vokal, hat aber kein -te." }
+      - { form: "lachen → lachte", grund: "„lachte“ hat -te, aber das a bleibt gleich." }
+      - { form: "gehen → ging", grund: "„ging“ verändert den Vokal, hat aber kein -te." }
+    hilfe:
+      - "Prüfe zwei Dinge: Ist der Vokal neu? Steht am Ende -te?"
+      - "Beides muss stimmen. Ein anderes Beispiel ist: denken → dachte."
+      - "Richtig ist „bringen → brachte“: Aus i wird a, und am Ende steht -te."
+  lob: "Gurr, richtig! Du bekommst eine goldene Buchseite."
+  goldseite:
+    titel: "Die Verkleidungskünstler"
+    text: "Wenige Verben verändern den Vokal und bekommen trotzdem -te: bringen → brachte, denken → dachte, kennen → kannte."
+  abschied: "Gurr! Bis bald. Folge dem Lichtfaden bis zum Tor."
+
+# Kleine Entdeckungen am Wegrand (Position in der Welt nur mit Vorsicht ändern)
+entdeckungen:
+  wegweiser: { wer: Wegweiser, text: "Auf dem oberen Schild steht „Zum Brunnen“. Auf dem unteren steht „Zur Mühle“." }
+  vogelscheuche: { wer: Vogelscheuche, text: "Psst! Früher sangen hier die Vögel. Ohne Farben haben sie ihr Lied vergessen." }
+  vogelscheucheBunt: { wer: Vogelscheuche, text: "Schau, die Farben sind zurück! Da sangen die Vögel, bis die Sonne unterging." }
+  linde: { wer: Die alte Linde, text: "In den Zweigen liegt ein Nest. Drei Eier sind darin. Drei ist eine Märchenzahl!" }
+  schafe: { wer: Schafe, text: "Mäh! Wir grasten, wir schliefen, wir blökten. Das war ein schöner Tag." }
+  muehle: { wer: Mühle, text: "Die Tür ist verschlossen. Drinnen hört man leise: klipp, klapp, klipp, klapp." }

@@ -1,0 +1,19 @@
+# Die 128 Wörter des Speichercodes.
+# ACHTUNG: Reihenfolge nicht ändern! Sonst gelten alte Zaubersprüche der Kinder nicht mehr.
+gruppen:
+  - name: Tiere
+    woerter: [[WOLF, 🐺], [FROSCH, 🐸], [IGEL, 🦔], [HASE, 🐇], [ZIEGE, 🐐], [HUND, 🐕], [KATZE, 🐈], [HAHN, 🐓], [TAUBE, 🕊️], [SCHWAN, 🦢], [EULE, 🦉], [FUCHS, 🦊], [BÄR, 🐻], [MAUS, 🐁], [PFERD, 🐎], [BIENE, 🐝]]
+  - name: Wald und Wasser
+    woerter: [[HIRSCH, 🦌], [DACHS, 🦡], [BIBER, 🦫], [OTTER, 🦦], [SCHLANGE, 🐍], [SPINNE, 🕷️], [SCHNECKE, 🐌], [KÄFER, 🐞], [FALTER, 🦋], [AMEISE, 🐜], [FISCH, 🐟], [ENTE, 🦆], [ADLER, 🦅], [SCHAF, 🐑], [SCHWEIN, 🐖], [DRACHE, 🐉]]
+  - name: Natur
+    woerter: [[ROSE, 🌹], [TULPE, 🌷], [BLUME, 🌼], [EICHE, 🌳], [TANNE, 🌲], [BLATT, 🍁], [KLEE, 🍀], [PILZ, 🍄], [SONNE, ☀️], [MOND, 🌙], [STERN, ⭐], [WOLKE, ☁️], [BLITZ, ⚡], [FEUER, 🔥], [BERG, ⛰️], [WELLE, 🌊]]
+  - name: Schätze
+    woerter: [[KRONE, 👑], [RING, 💍], [SPIEGEL, 🪞], [KERZE, 🕯️], [GLOCKE, 🔔], [SCHLÜSSEL, 🔑], [KUGEL, 🔮], [EDELSTEIN, 💎], [PERLEN, 📿], [KETTE, ⛓️], [BUCH, 📖], [FEDER, 🪶], [ROLLE, 📜], [BRIEF, ✉️], [MÜNZE, 🪙], [POKAL, 🏆]]
+  - name: Haus und Reise
+    woerter: [[SCHLOSS, 🏰], [HAUS, 🏠], [ZELT, ⛺], [BRÜCKE, 🌉], [BRUNNEN, ⛲], [TURM, 🗼], [INSEL, 🏝️], [TÜR, 🚪], [FENSTER, 🪟], [LEITER, 🪜], [STUHL, 🪑], [BETT, 🛏️], [KORB, 🧺], [BESEN, 🧹], [ANKER, ⚓], [KOMPASS, 🧭]]
+  - name: Speisen
+    woerter: [[APFEL, 🍎], [BIRNE, 🍐], [KIRSCHE, 🍒], [MELONE, 🍉], [ERDBEERE, 🍓], [BROT, 🍞], [KÄSE, 🧀], [HONIG, 🍯], [KUCHEN, 🍰], [KEKS, 🍪], [EI, 🥚], [MILCH, 🥛], [TEE, 🍵], [SUPPE, 🍲], [SALZ, 🧂], [NUSS, 🌰]]
+  - name: Werkzeug und Klang
+    woerter: [[HAMMER, 🔨], [AXT, 🪓], [SÄGE, 🪚], [NADEL, 🪡], [GARN, 🧶], [SCHERE, ✂️], [SCHILD, 🛡️], [SCHWERT, 🗡️], [BOGEN, 🏹], [TROMMEL, 🥁], [GEIGE, 🎻], [TROMPETE, 🎺], [EIMER, 🪣], [KRUG, 🏺], [KNOTEN, 🪢], [LUPE, 🔍]]
+  - name: Kleidung und mehr
+    woerter: [[HUT, 🎩], [MANTEL, 🧥], [KLEID, 👗], [STIEFEL, 👢], [SCHUH, 👞], [HANDSCHUH, 🧤], [SCHAL, 🧣], [SOCKE, 🧦], [HERZ, ❤️], [ZAHN, 🦷], [KNOCHEN, 🦴], [AUGE, 👁️], [HAND, ✋], [OHR, 👂], [GEIST, 👻], [SCHLEIFE, 🎀]]
