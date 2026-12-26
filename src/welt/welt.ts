@@ -39,6 +39,8 @@ export class Welt {
   qualitaet(q: typeof einstellungen.qualitaet) { this.stufeSetzen(q === 'niedrig' ? 1 : q === 'mittel' ? 2 : q === 'hoch' ? 4 : 3); }
   private stufeSetzen(n: number) { this.stufe = n; this.tal?.dichte(STUFEN[n].gras); this.groesse(); }
   setzen(x: number, z: number, blick = 0) { this.spieler.position.set(x, hoehe(x, z), z); this.spieler.rotation.y = blick; this.winkel = blick + Math.PI; this.laufZiel = null; this.blick.set(x, hoehe(x, z) + 1.4, z); this.kameraFolgeziel(this.kamera.position); this.kamera.lookAt(this.blick); }
+  /** Neue Kleidung: ersetzt die Spielfigur an derselben Stelle. */
+  spielerTauschen(n: Figur) { const a = this.spieler; n.position.copy(a.position); n.rotation.copy(a.rotation); n.visible = a.visible; this.szene.remove(a); this.szene.add(n); this.spieler = n; }
   figur(f: Figur, x: number, z: number, blick = 0, y?: number) { f.position.set(x, y ?? hoehe(x, z), z); f.rotation.y = blick; this.figuren.push(f); this.szene.add(f); return f; }
 
   private strahl = new THREE.Raycaster();

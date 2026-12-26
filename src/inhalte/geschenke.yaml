@@ -1,0 +1,28 @@
+# Kleidertruhe der Spielfigur.
+# art: hut oder kleid. aussehen: Kennung in welt/figuren.ts (nicht ändern).
+# braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1).
+# Nur solche Bedingungen verwenden: Sie stecken im Zauberspruch und gelten deshalb auf jedem iPad.
+frage: "Wer bist du in diesem Märchen?"
+hinweis: "Du kannst das später im Buch unter „Truhe“ ändern."
+maedchen: Mädchen
+junge: Junge
+truhe: "Zum Dank schenken dir die Märchenfiguren Kleider und Hüte. Tippe an, was du tragen möchtest."
+stuecke:
+  - { id: ohne, art: hut, name: Ohne Hut, zeichen: "–", braucht: start }
+  - { id: strohhut, art: hut, name: Strohhut, zeichen: "👒", braucht: start }
+  - { id: diadem, art: hut, name: Goldenes Diadem, zeichen: "💎", braucht: brunnen, wie: "Rette den Brunnen." }
+  - { id: krone, art: hut, name: Krone des Froschkönigs, zeichen: "👑", braucht: brunnen, wie: "Rette den Brunnen." }
+  - { id: federhut, art: hut, name: Federhut, zeichen: "🪶", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
+  - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+schenken:
+  brunnen:
+    titel: "Ein Geschenk vom Froschkönig"
+    text: "Du hast mein Märchen gerettet. Zum Dank schenke ich dir Gold aus meiner Schatzkammer! Was möchtest du tragen?"
+    wahl: [diadem, krone]
+  tauben:
+    titel: "Ein Geschenk der Tauben"
+    text: "Gurr! Du hast unser Rätsel gelöst. Aus unseren Federn haben wir etwas für dich gemacht. Was möchtest du tragen?"
+    wahl: [federhut, umhang]
+  spaeter: "Später anziehen"

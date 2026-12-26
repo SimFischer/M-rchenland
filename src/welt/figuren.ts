@@ -92,20 +92,39 @@ function mensch(o: MenschOpt): Figur {
   f.hoehe = o.kopfY + r + .15; return f;
 }
 
-export function kind(): Figur { // die Spielfigur, bleibt immer farbig
-  const r = .31;
-  return mensch({
-    bunt: true, r, haar: '#6a4024', iris: '#4a6b3a', aermel: '#efe0bd', bein: '#6b5138', schuh: '#4a2f1e', kopfY: 1.27, armY: .93,
-    koerper: [
-      { g: drehform([[.001, .36], [.27, .38], [.25, .6], [.19, .9], [.12, 1.02], [.001, 1.04]]), f: '#efe0bd', f2: '#c9a66b' },
-      { g: drehform([[.43, .3], [.36, .62], [.25, .9], [.14, 1.05], [.1, 1.07]], 20).scale(1, 1, .9), f: '#2f7f86', f2: '#1e5a66', p: [0, 0, -.06] },
-      { g: ring(.16, .045), f: '#e4b64c', p: [0, 1.0, .0], r: [Math.PI / 2, 0, 0] }, { g: kugel(.05), f: '#ffd66b', p: [0, .97, .19] },
-      { g: kasten(.17, .2, .08), f: '#8c5a2f', p: [.27, .55, .1], r: [0, .5, 0] }],
+const GOLD = '#ffcf4a', GOLD2 = '#c98a1e';
+const kranz = (n: number, r: number, y: number, g: () => THREE.BufferGeometry, f: string): Teil[] => Array.from({ length: n }, (_, i) => ({ g: g(), f, p: [Math.sin(i / n * 6.283) * r, y, Math.cos(i / n * 6.283) * r] }));
+const HUETE: Record<string, Teil[]> = {
+  ohne: [],
+  strohhut: [{ g: walze(.45, .47, .03, 24), f: '#e6c069', p: [0, .2, -.05], r: [-.14, 0, 0] }, { g: kugel(.33, 18, 12), f: '#efcf7e', f2: '#d9ad52', p: [0, .22, -.06], s: [1, .78, 1] }, { g: ring(.325, .028), f: '#b5473c', p: [0, .25, -.055], r: [Math.PI / 2 - .14, 0, 0] }],
+  diadem: [{ g: ring(.325, .02), f: GOLD, p: [0, .2, -.02], r: [Math.PI / 2 - .3, 0, 0] }, { g: kegel(.075, .17, 4), f: GOLD, f2: GOLD2, p: [0, .35, .27], r: [-.25, 0, 0], s: [1, 1, .4] }, ...[-1, 1].map((x): Teil => ({ g: kegel(.05, .11, 4), f: GOLD, f2: GOLD2, p: [x * .12, .32, .25], r: [-.25, 0, -x * .25], s: [1, 1, .4] })), { g: kugel(.036, 10, 8), f: '#3fae6a', p: [0, .31, .325] }],
+  krone: [{ g: walze(.23, .21, .12, 18), f: GOLD, f2: GOLD2, p: [0, .4, -.03] }, ...kranz(7, .2, .5, () => kegel(.05, .15, 6), GOLD).map(x => ({ ...x, p: [x.p![0], x.p![1], x.p![2] - .03] as [number, number, number] })), ...kranz(7, .225, .4, () => kugel(.025, 8, 6), '#3fae6a').map(x => ({ ...x, p: [x.p![0], x.p![1], x.p![2] - .03] as [number, number, number] }))],
+  federhut: [{ g: walze(.34, .36, .07, 20), f: '#3f6b45', p: [0, .2, -.05], r: [-.12, 0, 0] }, { g: kegel(.31, .34, 18), f: '#5a8f5a', f2: '#3f6b45', p: [0, .38, -.09], r: [-.25, 0, 0] }, { g: kugel(.07, 10, 8), f: '#ffffff', f2: '#cfd9e6', p: [.27, .45, -.08], s: [.45, 3.4, 1], r: [-.5, 0, -.45] }, { g: kugel(.05, 10, 8), f: '#dfe8f2', f2: '#b5c4d6', p: [.25, .38, .02], s: [.45, 3, 1], r: [-.2, 0, -.65] }],
+};
+/** Die Spielfigur, bleibt immer farbig. Beginnt als Bauernkind, Hüte und Kleider kommen als Geschenke dazu. */
+export function kind(a: { wer: string; hut: string; kleid: string } = { wer: 'maedchen', hut: 'ohne', kleid: 'bauer' }): Figur {
+  const r = .31, junge = a.wer === 'junge', edel = a.kleid === 'koenig', H = junge ? '#7a4a2a' : '#8f4f26', H2 = junge ? '#5d3820' : '#6b3719', hut = HUETE[a.hut] ?? [], bedeckt = a.hut === 'strohhut' || a.hut === 'federhut' || a.hut === 'krone';
+  const hemd = edel ? (junge ? '#3b5fa3' : '#a93f62') : '#efe0bd', stoff = edel ? (junge ? '#2f4a86' : '#c4567a') : junge ? '#8a6038' : '#2f7f86', stoff2 = edel ? (junge ? '#22376a' : '#8f3352') : junge ? '#6b4727' : '#1e5a66';
+  const zopf = (x: number): Teil[] => [...Array.from({ length: 5 }, (_, i): Teil => ({ g: kugel(.075 - i * .005, 10, 8), f: i % 2 ? H : '#a3602f', p: [x * (.29 + i * .018), -.13 - i * .085, .03 + i * .012], s: [1, .82, .9] })), { g: ring(.045, .02), f: edel ? GOLD : '#d9534a', p: [x * .37, -.53, .08], r: [Math.PI / 2, 0, 0] }, { g: kugel(.05, 8, 6), f: '#a3602f', p: [x * .375, -.6, .085], s: [.8, 1.3, .8] }];
+  const koerper: Teil[] = junge ? [
+    { g: drehform([[.001, .4], [.25, .41], [.24, .6], [.2, .88], [.12, 1.02], [.001, 1.04]]), f: hemd, f2: edel ? '#2f4a86' : '#d9c08c' },
+    { g: drehform([[.262, .55], [.255, .66], [.222, .84], [.17, .96]]), f: stoff, f2: stoff2 }, { g: drehform([[.001, .3], [.2, .31], [.255, .44], [.25, .52]]), f: edel ? '#e9dcc0' : '#6b5a45', f2: edel ? '#cdbb92' : '#4f4233' },
+    { g: ring(.25, .028), f: edel ? GOLD : '#4a2f1e', p: [0, .54, 0], r: [Math.PI / 2, 0, 0] }, { g: kasten(.075, .07, .03), f: '#e4b64c', p: [0, .54, .265] }, ...[0, 1].map((i): Teil => ({ g: kugel(.02, 8, 6), f: '#e4b64c', p: [0, .68 + i * .12, .25 - i * .025] })),
+  ] : [
+    { g: drehform([[.001, .7], [.2, .72], [.19, .9], [.12, 1.02], [.001, 1.04]]), f: hemd },
+    { g: drehform([[.001, .24], [.42, .25], [.43, .29], [.33, .52], [.215, .74], [.2, .78]], 24), f: stoff, f2: stoff2 }, { g: drehform([[.44, .27], [.425, .34]], 24), f: edel ? GOLD : '#e4b64c' },
+    { g: drehform([[.212, .72], [.215, .86], [.18, .95]]), f: edel ? '#8f3352' : '#8a4b35', f2: edel ? '#6f2540' : '#6f3a29' }, { g: ring(.21, .024), f: '#e4b64c', p: [0, .76, 0], r: [Math.PI / 2, 0, 0] },
+    ...(edel ? [] : [{ g: kasten(.26, .34, .02), f: '#f6ead0', f2: '#e3cfa0', p: [0, .53, .315] as [number, number, number], r: [-.42, 0, 0] as [number, number, number] }]),
+  ];
+  if (a.kleid === 'umhang' || edel) { const u = edel ? '#a8332f' : '#f4f6fa', u2 = edel ? '#7d2326' : '#b9c7da'; koerper.push({ g: new THREE.CylinderGeometry(.17, .5, .8, 22, 1, true, Math.PI * .32, Math.PI * 1.36), f: u, f2: u2, p: [0, .64, -.05] }, { g: ring(.17, .05), f: edel ? '#fbf6ea' : '#dfe8f2', p: [0, 1.0, 0], r: [Math.PI / 2, 0, 0] }, { g: kugel(.045), f: GOLD, p: [0, .97, .2] }); if (!edel) for (let z = 0; z < 4; z++) for (let i = 0; i < 9; i++) { const w = Math.PI * (.4 + (i + (z % 2) * .5) / 9 * 1.24), q = .27 + z * .075; koerper.push({ g: kugel(.07, 7, 5), f: z % 2 ? '#ffffff' : '#dbe5f0', p: [Math.sin(w) * q, .84 - z * .17, Math.cos(w) * q - .05], s: [1, 1.35, .4], r: [0, w, 0] }); } }
+  else koerper.push(junge ? { g: ring(.135, .04), f: '#b5473c', p: [0, 1.01, 0], r: [Math.PI / 2, 0, 0] } : { g: ring(.13, .03), f: '#f6ead0', p: [0, 1.01, 0], r: [Math.PI / 2, 0, 0] });
+  const f = mensch({
+    bunt: true, r, haar: H2, iris: junge ? '#4a6b3a' : '#4b6f94', aermel: hemd, bein: junge ? (edel ? '#e9dcc0' : '#6b5a45') : '#efe0bd', schuh: '#4a2f1e', kopfY: 1.27, armY: .93, koerper,
     kopfTeile: [
-      { g: new THREE.SphereGeometry(r * 1.09, 22, 14, 0, Math.PI * 2, 0, Math.PI * .5), f: '#7a4a2a', f2: '#5d3820', p: [0, r * .16, -r * .1], r: [-.28, 0, 0] },
-      ...[-.6, -.2, .25, .62].map((x, i): Teil => ({ g: kugel(r * .33, 12, 8), f: '#7a4a2a', p: [x * r * 1.15, r * (.72 - Math.abs(x) * .28), r * (.66 - Math.abs(x) * .3)], s: [1, .55, .7], r: [0, 0, -x * .9 + i * .08] })),
-      { g: kegel(.05, .2, 8), f: '#7a4a2a', p: [.05, r * 1.18, -.05], r: [-.5, 0, -.5] }],
-  });
+      { g: new THREE.SphereGeometry(r * 1.09, 22, 14, 0, Math.PI * 2, 0, Math.PI * (junge ? .5 : .56)), f: H, f2: H2, p: [0, r * .16, -r * .1], r: [junge ? -.28 : -.38, 0, 0] },
+      ...(junge ? [-.6, -.2, .25, .62].map((x, i): Teil => ({ g: kugel(r * .33, 12, 8), f: H, p: [x * r * 1.15, r * (.72 - Math.abs(x) * .28), r * (.66 - Math.abs(x) * .3)], s: [1, .55, .7], r: [0, 0, -x * .9 + i * .08] })) : [...[-1, 1].map((x): Teil => ({ g: kugel(r * .52, 14, 10), f: H, p: [x * r * .42, r * .72, r * .48], s: [1.05, .42, .7], r: [.2, 0, -x * .55] })), ...zopf(-1), ...zopf(1)]),
+      ...(junge && !bedeckt ? [{ g: kegel(.05, .2, 8), f: H, p: [.05, r * 1.18, -.05] as [number, number, number], r: [-.5, 0, -.5] as [number, number, number] }] : []), ...hut],
+  }); return f;
 }
 export function prinzessin(): Figur { // Leinenkleid und langer Zopf statt Ballkleid
   const r = .29;
@@ -177,26 +196,28 @@ export function frosch(): Figur {
   f.bewegung = g => { const q = 1 + Math.max(0, Math.sin(g.zeit * 2.2)) * .22 + (g.redet > 0 ? Math.abs(Math.sin(g.zeit * 11)) * .5 : 0); g.teile.kehle.scale.setScalar(q); };
   f.hoehe = .95; return f;
 }
-export function igel(): Figur { // Begleiter, bleibt immer farbig
-  const f = new Figur(true, .4), st: Teil[] = [];
-  for (let i = 0; i < 190; i++) {
-    const y = 1 - (i + .5) / 190 * 2, a = i * 2.39996, q = Math.sqrt(1 - y * y), n = new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q);
-    if (n.z > .38 || n.y < -.72) continue;
-    const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n.clone().add(new THREE.Vector3(0, .15, -.35)).normalize()));
-    st.push({ g: kegel(.032, .2, 5), f: '#e9d3a5', f2: '#5a3c26', p: [n.x * .31, .42 + n.y * .37, n.z * .3 - .02], r: [e.x, e.y, e.z] });
+/** Einzelner Stachel: dunkler Schaft, helle Spitze. */
+function stachel(p: THREE.Vector3, n: THREE.Vector3, l: number, d: number, k: number): Teil[] {
+  const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n)), r: [number, number, number] = [e.x, e.y, e.z], q = (s: number): [number, number, number] => [p.x + n.x * s, p.y + n.y * s, p.z + n.z * s], braun = ['#4a2e1c', '#5d3b24', '#3d2517'][k % 3];
+  return [{ g: walze(d * .55, d, l * .62, 5), f: braun, p: q(l * .31), r }, { g: kegel(d * .55, l * .42, 5), f: '#f6e3b4', p: q(l * .83), r }];
+}
+export function igel(): Figur { // Begleiter, bleibt immer farbig. Ein dichtes Stachelkleid umrahmt Gesicht und Bauch.
+  const f = new Figur(true, .45), st: Teil[] = [], N = 150;
+  for (let i = 0; i < N; i++) {
+    const y = 1 - (i + .5) / N * 2, a = i * 2.39996, q = Math.sqrt(1 - y * y), n = new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q);
+    if (n.z > .22 || n.y < -.78 || n.y > .86) continue;
+    st.push(...stachel(new THREE.Vector3(n.x * .3, .43 + n.y * .36, n.z * .3 - .06), n.clone().add(new THREE.Vector3(0, .28, -.12)).normalize(), .2 + (i % 4) * .018, .036, i));
   }
   f.teil('koerper', bauen([
-    { g: kugel(.31, 20, 16), f: '#7a5535', p: [0, .42, -.02], s: [1, 1.18, .96] }, { g: kugel(.25, 18, 14), f: '#f3dcb2', p: [0, .37, .12], s: [.95, 1.2, .8] }, ...st,
-    { g: drehform([[.3, .2], [.325, .36], [.27, .6]], 22), f: '#3f6e8c', f2: '#2f5670', p: [0, 0, .005], s: [1, 1, 1.02] }, { g: kapsel(.012, .3), f: '#f3dcb2', p: [0, .4, .335], r: [-.05, 0, 0] },
-    { g: ring(.2, .055), f: '#c8443c', p: [0, .66, .05], r: [Math.PI / 2 + .2, 0, 0] }, { g: kasten(.1, .24, .035), f: '#c8443c', f2: '#a8332f', p: [.12, .54, .29], r: [-.12, 0, .18] },
-    { g: kugel(.022), f: '#ffd45e', p: [.05, .46, .335] }, { g: kugel(.022), f: '#ffd45e', p: [.05, .35, .345] }]));
-  const kopfSt: Teil[] = [];
-  for (let i = 0; i < 70; i++) { const a = i * 2.39996, q = Math.sqrt((i + .5) / 70), n = new THREE.Vector3(Math.cos(a) * q, .55 * (1 - q) + .25, Math.sin(a) * q * .8 - .55).normalize(); const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n)); kopfSt.push({ g: kegel(.03, .16, 5), f: '#e9d3a5', f2: '#5a3c26', p: [n.x * .23, n.y * .22 + .02, n.z * .23], r: [e.x, e.y, e.z] }); }
+    { g: kugel(.32, 20, 16), f: '#4f321f', p: [0, .43, -.05], s: [1, 1.18, .96] }, { g: kugel(.27, 18, 14), f: '#f6e2ba', f2: '#e6c891', p: [0, .39, .1], s: [.96, 1.2, .85] }, ...st,
+    { g: ring(.19, .05), f: '#d14a3f', p: [0, .68, .08], r: [Math.PI / 2 + .25, 0, 0] }, { g: kasten(.1, .22, .035), f: '#d14a3f', f2: '#a8332f', p: [.1, .55, .315], r: [-.1, 0, .18] }]));
+  const kopfSt: Teil[] = [], M = 74;
+  for (let i = 0; i < M; i++) { const y = 1 - (i + .5) / M * 2, a = i * 2.39996, q = Math.sqrt(1 - y * y), n = new THREE.Vector3(Math.cos(a) * q, y, Math.sin(a) * q); if (n.z > .34 || n.y < -.45 || (n.z > 0 && n.y < .3)) continue; kopfSt.push(...stachel(new THREE.Vector3(n.x * .21, n.y * .21 + .01, n.z * .2 - .02), n.clone().add(new THREE.Vector3(0, .22, -.2)).normalize(), .19 + (i % 3) * .018, .033, i)); }
   f.teil('kopf', bauen([
-    { g: kugel(.23, 20, 16), f: '#f3dcb2' }, { g: kegel(.13, .24, 16), f: '#f0d3a3', p: [0, -.045, .24], r: [Math.PI / 2, 0, 0] }, { g: kugel(.048, 12, 10), f: '#2b1a14', p: [0, -.04, .365] },
-    { g: kugel(.075, 12, 8), f: '#c99a6b', p: [-.19, .14, .02], s: [1, 1, .5] }, { g: kugel(.075, 12, 8), f: '#c99a6b', p: [.19, .14, .02], s: [1, 1, .5] },
-    { g: ring(.07, .009, Math.PI * .8, 12), f: '#7a3b2c', p: [0, -.1, .2], r: [.5, 0, Math.PI * 1.1] }, { g: kugel(.04, 8, 6), f: '#eb9d86', p: [-.14, -.05, .17] }, { g: kugel(.04, 8, 6), f: '#eb9d86', p: [.14, -.05, .17] }, ...kopfSt]), [0, .84, .07], 'koerper');
-  f.teil('augen', bauen([...auge(-.09, .06, .185, .055, '#3a2618'), ...auge(.09, .06, .185, .055, '#3a2618')]), [0, 0, 0], 'kopf', false);
+    { g: kugel(.225, 20, 16), f: '#f6e2ba', p: [0, 0, .02] }, { g: kugel(.215, 18, 12), f: '#4f321f', p: [0, .035, -.045] }, { g: kegel(.125, .26, 16), f: '#f0d3a3', p: [0, -.05, .27], r: [Math.PI / 2 - .12, 0, 0] }, { g: kugel(.052, 12, 10), f: '#2b1a14', p: [0, -.03, .405] },
+    { g: kugel(.06, 12, 8), f: '#c99a6b', p: [-.185, .11, .1], s: [1, 1, .5] }, { g: kugel(.06, 12, 8), f: '#c99a6b', p: [.185, .11, .1], s: [1, 1, .5] },
+    { g: ring(.07, .009, Math.PI * .8, 12), f: '#7a3b2c', p: [0, -.11, .22], r: [.5, 0, Math.PI * 1.1] }, { g: kugel(.04, 8, 6), f: '#eb9d86', p: [-.14, -.05, .19] }, { g: kugel(.04, 8, 6), f: '#eb9d86', p: [.14, -.05, .19] }, ...kopfSt]), [0, .87, .07], 'koerper');
+  f.teil('augen', bauen([...auge(-.09, .06, .205, .055, '#3a2618'), ...auge(.09, .06, .205, .055, '#3a2618')]), [0, 0, 0], 'kopf', false);
   for (const [n, x] of [['L', -1], ['R', 1]] as const) {
     f.teil('arm' + n, bauen([{ g: kapsel(.045, .13), f: '#c99a6b', p: [x * .03, -.09, .02], r: [-.3, 0, x * .3] }, { g: kugel(.055, 10, 8), f: '#f0d3a3', p: [x * .06, -.2, .06] }]), [x * .27, .58, .08], 'koerper');
     f.teil('bein' + n, bauen([{ g: kugel(.09, 12, 8), f: '#c99a6b', p: [0, -.05, .06], s: [.9, .55, 1.5] }]), [x * .13, .09, 0]);
