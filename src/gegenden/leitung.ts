@@ -8,6 +8,7 @@ import type { Welt } from '../welt/welt';
 import type { Erzaehlort } from '../begegnungen/tiermaerchen';
 import type { Grossmutterort } from '../begegnungen/grossmutter';
 import type { Hexenort } from '../begegnungen/hexenhaus';
+import type { Mahlort } from '../begegnungen/mahlwerk';
 import type { Katerort } from '../begegnungen/kater';
 import { pferdZeichen } from '../buch/truhe';
 export interface Leitung {
@@ -17,7 +18,7 @@ export interface Leitung {
   /** Kleine Entdeckung: ein paar Sätze am Wegrand. */
   entdeckung(zeilen: () => any): () => void;
   /** Ein Tier erzählt sein Märchen, danach gibt es Fragen und ein Geschenk. */
-  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>; waldfee(o: Erzaehlort): Promise<void>;
+  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>; waldfee(o: Erzaehlort): Promise<void>; mahlwerk(o: Mahlort): Promise<void>;
   igel(ort: string): Promise<void>; reisen(gegend: string, eingang: string): void; tauben: { besuch(): Promise<void>; ende(): void; anmelden(g: Gegend): void };
 }
 export interface Bauplan {

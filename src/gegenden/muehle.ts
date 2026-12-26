@@ -2,19 +2,31 @@
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
 import { katerAufstellen } from '../begegnungen/kater';
+import { mahlwerkLaeuft, type Mahlort } from '../begegnungen/mahlwerk';
+import { rundTextur } from '../welt/tal';
 import { TIERMAERCHEN } from '../begegnungen/tiermaerchen';
 import { bauen, drehform, kasten, kugel, ring, walze, type Teil } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
 import { farbMat } from '../welt/material';
 import { Moebel } from '../welt/moebel';
+import { sprich } from '../ui/ui';
 import { zielBauer, type Bauplan, type Leitung } from './leitung';
 
 const BX = 4.5, BZ = 4, H = 3.3, OBEN = H; // halbe Breite, halbe Tiefe, Raumhöhe, Boden des Dachzimmers
 const TX = -3.65, TU = 2.5, TO = -2.1, TB = .8; // Treppe: Mitte x, unten z, oben z, halbe Breite
+/** Korn im Trichter, Mehlstrom und Sack. stufe: so viele Schritte sind getan, 5 = das Mahlwerk läuft. */
+let werk: { stufe: number; sack: THREE.Mesh; korn: THREE.Mesh; mitte: THREE.Vector3 };
+function mahlwerkBauen(g: Gegend, stein: THREE.Mesh, MX: number, MZ: number) {
+  const korn = new THREE.Mesh(bauen([{ g: kugel(.44, 14, 8), f: '#eebf52', f2: '#c98f2e', s: [1, .4, 1] }, ...Array.from({ length: 14 }, (_, i): Teil => ({ g: kugel(.045, 6, 4), f: '#ffd977', p: [Math.sin(i * 2.4) * (.08 + (i % 5) * .07), .17 - (i % 5) * .02, Math.cos(i * 2.4) * (.08 + (i % 5) * .07)], s: [1, .7, 1.5] }))]), farbMat()); korn.position.set(MX, 2.12, MZ); g.gruppe.add(korn);
+  const sack = new THREE.Mesh(bauen([{ g: drehform([[.001, 0], [.27, .02], [.33, .24], [.28, .5], [.2, .62], [.25, .7]], 14), f: '#f3ead6', f2: '#c9b990' }, { g: walze(.21, .21, .03, 14), f: '#ffffff', p: [0, .62, 0] }, { g: ring(.215, .025), f: '#5b7fe0', p: [0, .61, 0], r: [Math.PI / 2, 0, 0] }]), farbMat({}, { side: THREE.DoubleSide })); sack.position.set(MX - 1.02, 0, MZ + 1.02); g.gruppe.add(sack); g.gruppe.add(new THREE.Mesh(bauen([{ g: kasten(.24, .1, .55), f: '#8c5f38', p: [MX - .9, .84, MZ + .9], r: [.35, -.785, 0] }]), farbMat()));
+  const n = 70, geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(n * 3), 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, i) => (i % 2 ? [1, .8, .35] : [1, 1, .97])).flat(), 3)); const strom = new THREE.Points(geo, new THREE.PointsMaterial({ size: .09, map: rundTextur(), vertexColors: true, transparent: true, depthWrite: false })); strom.frustumCulled = false; g.gruppe.add(strom);
+  werk = { stufe: 0, sack, korn, mitte: new THREE.Vector3(MX, 1, MZ) }; const w = werk; let t = 0, tempo = .25;
+  g.aktualisieren = (_k, dt) => { t += dt; tempo += ((w.stufe >= 5 ? 2.6 : .25) - tempo) * Math.min(1, dt * 1.4); stein.rotation.y += dt * tempo; korn.visible = w.stufe >= 3; sack.visible = w.stufe >= 4; strom.visible = w.stufe >= 5; if (!strom.visible) return; sack.scale.x = sack.scale.z = 1 + Math.sin(t * 2) * .02; const a = geo.attributes.position as THREE.BufferAttribute; for (let i = 0; i < n; i++) { const q = (t * .9 + i * .137) % 1; if (i % 2) a.setXYZ(i, MX + Math.sin(i * 9) * .06, 1.45 - q * .45, MZ + Math.cos(i * 9) * .06); else a.setXYZ(i, MX - 1.02 + Math.sin(i * 7) * .05, .86 - q * .26, MZ + 1.02 + Math.cos(i * 7) * .05); } a.needsUpdate = true; };
+}
 async function bauenMuehle() {
   const mo = await Moebel.laden(import.meta.env.BASE_URL), g = new Gegend('muehle'), p = g.physik; g.innen = true; g.kamera = { abstand: 4.6, neigung: .3 }; g.eingaenge = { tuer: { x: 0, z: 1.7, y: 0, blick: Math.PI } };
   const putz = '#ead7b0', putz2 = '#c9ab7c', holz = '#8c5f38', holz2 = '#6a4427', diele = ['#b98a58', '#a97a4b', '#b08150'];
-  const unten: Teil[] = [], decke: Teil[] = [], oben: Teil[] = [];
+  const treppe: Teil[] = [], unten: Teil[] = [], decke: Teil[] = [], oben: Teil[] = [];
   const wand = (l: Teil[], y: number, h: number) => { for (const s of [-1, 1]) l.push({ g: kasten(BX * 2 + .4, h, .2), f: putz, f2: putz2, p: [0, y + h / 2, s * (BZ + .1)] }, { g: kasten(.2, h, BZ * 2), f: putz, f2: putz2, p: [s * (BX + .1), y + h / 2, 0] }); for (const x of [-BX, -1.5, 1.5, BX]) for (const s of [-1, 1]) l.push({ g: kasten(.2, h, .12), f: holz2, p: [x, y + h / 2, s * (BZ - .04)] }); for (const z of [-BZ, 0, BZ]) for (const s of [-1, 1]) l.push({ g: kasten(.12, h, .2), f: holz2, p: [s * (BX - .04), y + h / 2, z] }); for (const s of [-1, 1]) l.push({ g: kasten(BX * 2, .18, .12), f: holz, p: [0, y + 1, s * (BZ - .03)] }, { g: kasten(.12, .18, BZ * 2), f: holz, p: [s * (BX - .03), y + 1, 0] }); };
   wand(unten, 0, H); wand(oben, H, 2.6);
   for (let i = 0; i < 18; i++) unten.push({ g: kasten(.5, .1, BZ * 2), f: diele[i % 3], p: [-BX + .25 + i * .5, -.05, 0] });
@@ -22,8 +34,8 @@ async function bauenMuehle() {
   const loch = TX + TB + .05; for (let i = 0; i < 18; i++) { const x = -BX + .25 + i * .5; if (x > loch) decke.push({ g: kasten(.5, .1, BZ * 2), f: diele[(i + 1) % 3], p: [x, H - .05, 0] }); else decke.push({ g: kasten(.5, .1, TO + BZ), f: diele[(i + 1) % 3], p: [x, H - .05, (TO - BZ) / 2] }, { g: kasten(.5, .1, BZ - 3), f: diele[(i + 1) % 3], p: [x, H - .05, (BZ + 3) / 2] }); }
   for (const z of [-2.6, 0, 2.6]) decke.push({ g: kasten(BX - loch, .22, .2), f: holz2, p: [(BX + loch) / 2, H - .21, z] });
   // Treppe
-  const n = 14, lang = TU - TO; for (let i = 0; i < n; i++) unten.push({ g: kasten(TB * 2, .08, lang / n + .06), f: diele[i % 3], p: [TX, (i + 1) * H / n - .04, TU - (i + .5) * lang / n] }, { g: kasten(TB * 2, H / n, .04), f: holz2, p: [TX, (i + .5) * H / n, TU - i * lang / n] });
-  const neig = Math.atan2(H, lang), schraeg = Math.hypot(H, lang); for (const s of [-1, 1]) unten.push({ g: kasten(.1, .3, schraeg), f: holz, p: [TX + s * TB, H / 2 - .08, (TU + TO) / 2], r: [neig, 0, 0] }); unten.push({ g: kasten(.09, .09, schraeg), f: holz, p: [TX + TB, H / 2 + .9, (TU + TO) / 2], r: [neig, 0, 0] }); for (let i = 0; i <= 4; i++) unten.push({ g: walze(.045, .045, 1, 8), f: holz2, p: [TX + TB, i / 4 * H + .45, TU - i / 4 * lang] });
+  const n = 14, lang = TU - TO; for (let i = 0; i < n; i++) treppe.push({ g: kasten(TB * 2, .08, lang / n + .06), f: diele[i % 3], p: [TX, (i + 1) * H / n - .04, TU - (i + .5) * lang / n] }, { g: kasten(TB * 2, H / n, .04), f: holz2, p: [TX, (i + .5) * H / n, TU - i * lang / n] });
+  const neig = Math.atan2(H, lang), schraeg = Math.hypot(H, lang); for (const s of [-1, 1]) treppe.push({ g: kasten(.1, .3, schraeg), f: holz, p: [TX + s * TB, H / 2 - .08, (TU + TO) / 2], r: [neig, 0, 0] }); treppe.push({ g: kasten(.09, .09, schraeg), f: holz, p: [TX + TB, H / 2 + .9, (TU + TO) / 2], r: [neig, 0, 0] }); for (let i = 0; i <= 4; i++) treppe.push({ g: walze(.045, .045, 1, 8), f: holz2, p: [TX + TB, i / 4 * H + .45, TU - i / 4 * lang] });
   // Geländer oben
   for (let i = 0; i <= 5; i++) oben.push({ g: walze(.045, .045, 1, 8), f: holz2, p: [loch, H + .5, TO + i * 1.02] }); oben.push({ g: kasten(.09, .09, 5.1), f: holz, p: [loch, H + 1, TO + 2.55] }, { g: kasten(1.7, .09, .09), f: holz, p: [TX, H + 1, 3] });
   // Dach
@@ -59,7 +71,7 @@ async function bauenMuehle() {
   mo.stelle('Cabinet', BX - .26, H, -.75, RE); mo.stelle('Book_Stack_1', BX - .28, H + 1, -1.15, RE + .2); mo.stelle('Scroll_1', BX - .25, H + 1, -.7, 1.2, 1.3); mo.stelle('Pot_1', BX - .27, H + 1.02, -.3, 0, .7);
   mo.stelle('Chandelier', .8, H + 3.66, 0, 0, .72); g.gruppe.add(mo.fertig());
   const mesh = (l: Teil[], o = {}) => { const m = new THREE.Mesh(bauen(l), farbMat({}, o)); g.gruppe.add(m); return m; };
-  mesh(unten, { side: THREE.DoubleSide }); mesh(decke); mesh(oben, { side: THREE.DoubleSide }); g.gruppe.add(stein); const hell = new THREE.Mesh(bauen(licht), farbMat({}, { emissive: '#ffdf98', emissiveIntensity: .75 })); g.gruppe.add(hell);
+  g.gruppe.add(new THREE.Mesh(bauen(treppe), farbMat({ durchsicht: true }))); mesh(unten, { side: THREE.DoubleSide }); mahlwerkBauen(g, stein, MX, MZ); mesh(decke); mesh(oben, { side: THREE.DoubleSide }); g.gruppe.add(stein); const hell = new THREE.Mesh(bauen(licht), farbMat({}, { emissive: '#ffdf98', emissiveIntensity: .75 })); g.gruppe.add(hell);
   // Feste Körper
   const boden = (x: number, y: number, z: number, hx: number, hz: number) => p.kasten(x, y - .1, z, hx, .1, hz, { art: 'decke' }); boden(0, 0, 0, BX + .5, BZ + .5); boden((loch + BX) / 2, OBEN, 0, (BX - loch) / 2, BZ); boden((loch - BX) / 2, OBEN, (TO - BZ) / 2, (loch + BX) / 2, (TO + BZ) / 2); boden((loch - BX) / 2, OBEN, (BZ + 3) / 2, (loch + BX) / 2, (BZ - 3) / 2);
   for (const s of [-1, 1]) { p.kasten(s * (BX + .5), 4, 0, .5, 5, BZ + 1, { art: 'haus' }); p.kasten(0, 4, s * (BZ + .5), BX + 1, 5, .5, { art: 'haus' }); }
@@ -68,12 +80,20 @@ async function bauenMuehle() {
   p.kasten(TX + TB, H / 2 + .35, (TU + TO) / 2, .06, .75, schraeg / 2 - .1, { n: neig }); p.kasten(TX, .4, (TO + 1) / 2, TB, .4, (1 - TO) / 2); // Handlauf, Raum unter der Treppe
   p.kasten(loch, H + .7, TO + 2.55, .06, .7, 2.55); p.kasten(TX, H + .7, 3, TB + .1, .7, .06);
   p.saeule(MX, 0, MZ, 1.25, 2); p.saeule(3.8, 0, .85, .65, 1); p.saeule(3.2, 0, .75, .35, 1); p.kasten(-1.75, .5, -3.45, 1.03, .5, .53); p.kasten(-.35, .4, -3.55, .35, .4, .4); p.kasten(3.6, .5, -3.6, .8, .5, .4); p.kasten(-3.7, .25, -3.65, .8, .25, .35); p.saeule(-1.35, 0, 3.7, .3, .8); p.kasten(2.85, .5, 3.1, 1.33, .5, .82); p.kasten(3.95, .5, -1.05, .55, .5, 1); p.kasten(3.95, .4, 1.85, .55, .4, .4); p.kasten(3.5, H + .5, -3, .9, .5, .9); p.kasten(3.6, H + .4, 2.4, .85, .4, 1.6); p.kasten(2.4, H + .6, 3.75, .35, .6, .25); p.kasten(-1.75, H + 1.2, -3.75, .76, 1.2, .25); p.kasten(0, H + .7, -3.2, .3, .7, .3); p.kasten(1.25, H + .5, -3.35, .32, .5, .32); p.kasten(BX - .25, H + .5, -.75, .22, .5, .7); p.fertig();
-  g.aktualisieren = (_k, dt) => { stein.rotation.y += dt * .7; }; return g;
+  return g;
 }
 function beleben(g: Gegend, l: Leitung) {
   const ziel = zielBauer(g, l), E = begegnungen.entdeckungen;
-  ziel('hinaus', 0, 3.7, '🚪 Hinausgehen', 1.5, 1.1, 1.2, () => l.reisen('tal', 'muehle'), undefined, 0); ziel('mahlstein', 2.3, -1.6, '⚙️ Dem Mahlstein zuhören', 2.3, 1.2, 1, l.entdeckung(() => E.mahlstein), undefined, 0);
+  ziel('hinaus', 0, 3.7, '🚪 Hinausgehen', 1.5, 1.1, 1.2, () => l.reisen('tal', 'muehle'), undefined, 0); ziel('mahlstein', 2.3, -1.6, '⚙️ Dem Mahlstein zuhören', 2.3, 1.2, 1, l.entdeckung(() => mahlwerkLaeuft() ? E.mahlstein : E.mahlsteinLeer), undefined, 0);
   const k = katerAufstellen(l.w, g); ziel('kater', .75, -.75, TIERMAERCHEN.kater.knopf, 2.4, .9, .7, () => l.erleben(() => l.kater(k), () => { k.bereit(); l.w.spieler.visible = true; l.w.kameraFolgen(); l.w.steuerbar = true; }), undefined, 0);
-  ziel('kornsack', 3.6, .8, '🌾 Kornsack ansehen', 1.7, .8, .5, l.entdeckung(() => E.kornsack), undefined, 0); ziel('altesBuch', 0, -3.3, '📕 Im alten Buch lesen', 1.8, .9, .9, l.entdeckung(() => E.altesBuch), undefined, H);
+  // Im Kornsack wohnt eine Maus
+  const w = l.w, V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z), frei = () => { w.versatzZiel = 0; w.spieler.visible = true; w.kameraFolgen(); w.steuerbar = true; }, maus = new THREE.Mesh(bauen([{ g: kugel(.11, 12, 9), f: '#a99f98', f2: '#80766f', s: [.85, 1, 1] }, { g: kugel(.05, 9, 7), f: '#c9beb5', p: [0, -.01, .1], s: [.9, .8, 1.2] }, { g: kugel(.017, 6, 5), f: '#e58f94', p: [0, 0, .165] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.065, 9, 7), f: '#8f857d', p: [s * .09, .1, 0], s: [1, 1, .35] }, { g: kugel(.045, 8, 6), f: '#f0b9b5', p: [s * .09, .1, .015], s: [1, 1, .35] }, { g: kugel(.017, 7, 5), f: '#1d1310', p: [s * .045, .035, .092] }])]), farbMat()); maus.position.set(3.2, .5, .75); maus.rotation.y = -.9; maus.visible = false; g.gruppe.add(maus);
+  ziel('kornsack', 3.6, .8, '🌾 Kornsack ansehen', 1.3, .8, .5, () => l.erleben(async () => { w.steuerbar = false; w.halt(); w.spieler.visible = false; await w.kameraFahrt(V(1.6, 1.5, 1.7), V(3.2, .65, .75), .9); maus.visible = true; await w.verlauf(.9, q => { maus.position.y = .45 + Math.sin(Math.min(1, q * 1.3) * Math.PI / 2) * .33; maus.rotation.z = Math.sin(q * 20) * .12; }); await sprich(E.kornsack, 'Aha!'); await w.verlauf(.3, q => { maus.position.y = .78 - q * .35; }); }, () => { maus.visible = false; frei(); }), undefined, 0);
+  // Das Rätsel des Müllers
+  werk.stufe = mahlwerkLaeuft() ? 5 : 0; const mo: Mahlort = {
+    sicht: async panel => { w.steuerbar = false; w.halt(); w.spieler.visible = false; w.versatzZiel = panel ? .47 : 0; if (panel) werk.stufe = 0; await w.kameraFahrt(V(2.75, 2.15, 2.1), V(2.05, 1.05, -1.6), 1.2); }, freut: () => { k.freut(); },
+    async schritt(i) { const m = werk.mitte; werk.stufe = i + 1; w.funkeln([m, V(3.4, .9, .9), m.clone().setY(2.2), werk.sack.position.clone().setY(.6), m][i], i === 4 ? 60 : 26, i === 4 ? 3 : 1.6); if (i === 2) await w.verlauf(.8, q => werk.korn.scale.setScalar(.2 + .8 * q)); if (i === 3) await w.verlauf(.6, q => { werk.sack.scale.y = .25 + .3 * q; }); if (i === 4) { void w.verlauf(3.5, q => { werk.sack.scale.y = .55 + .45 * q; }); k.freut(); await w.verlauf(1.6, () => {}); } },
+  };
+  ziel('altesBuch', 0, -3.3, () => mahlwerkLaeuft() ? '📕 Im alten Buch lesen' : '📕 Das Rätsel des Müllers', 1.8, .9, .9, () => l.erleben(() => l.mahlwerk(mo), () => { werk.stufe = mahlwerkLaeuft() ? 5 : 0; werk.sack.scale.y = 1; k.bereit(); frei(); }), undefined, H);
 }
 export const muehle: Bauplan = { bauen: bauenMuehle, beleben };

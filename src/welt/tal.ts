@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { bauen, drehform, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
+import { platzFrei, talZauber, type Talzauber } from './talzauber';
 import { farbMat, malen, pinselTextur, u } from './material';
 
 let saat = 5; const zufall = () => (saat = (saat * 16807) % 2147483647) / 2147483647;
@@ -14,7 +15,7 @@ export const ORTE = { start: new THREE.Vector2(-8, 62), brunnen: new THREE.Vecto
 export const kurve = (p: number[][], n: number) => new THREE.CatmullRomCurve3(p.map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(n).map(v => new THREE.Vector2(v.x, v.z));
 /** Der kleine Acker neben dem Start: Hier liefen der Hase und der Igel um die Wette. Ringsum bleibt die Sicht frei. */
 export const RENNACKER = { x0: -2.6, x1: 9, z0: 53.6, z1: 58.4 }, amRennacker = (x: number, z: number, rand = 0) => x > RENNACKER.x0 - rand && x < RENNACKER.x1 + rand && z > RENNACKER.z0 - rand && z < RENNACKER.z1 + rand;
-const freieSicht = (x: number, z: number) => x > -6.5 && x < 13 && z > 49.5 && z < 77;
+const freieSicht = (x: number, z: number) => (x > -6.5 && x < 13 && z > 49.5 && z < 77) || !platzFrei(x, z);
 export const WEG = kurve([[-8, 66], [-6, 56], [4, 44], [9, 32], [3, 20], [-1, 11], [6, 7], [11, -3], [18, -14], [21, -23], [22, -31], [21, -39], [10, -49], [-2, -56], [-10, -68], [-16, -80], [-18, -92]], 170);
 export const BACH = kurve([[-120, -8], [-85, -20], [-50, -14], [-22, -25], [4, -30], [21.5, -27], [30, -31], [36.6, -38.4], [39.6, -44.7], [42.6, -50.9], [49, -53.5], [60, -45], [75, -28], [120, -40]], 190);
 /** Weg von der Brücke zur Mühlentür. */
@@ -45,7 +46,7 @@ export interface Hindernis { x: number; z: number; r: number }
 /** Quader auf dem Boden: Mitte, halbe Breite und Tiefe, Höhe, Drehung. haus = versperrt auch der Kamera die Sicht. */
 export interface Quader { x: number; z: number; hx: number; hz: number; h: number; d?: number; haus?: boolean }
 export interface Baum { x: number; y: number; z: number; g: number; d: number; art: number }
-export interface Tal { gruppe: THREE.Group; hindernisse: Hindernis[]; quader: Quader[]; muehlrad: THREE.Object3D; himmel: THREE.Mesh; aktualisieren(k: THREE.Camera, dt: number, ruhe?: boolean): void; schattenModus(an: boolean): void; dichte(n: number): void; rauch: THREE.Points; leben: THREE.Group }
+export interface Tal { gruppe: THREE.Group; hindernisse: Hindernis[]; quader: Quader[]; muehlrad: THREE.Object3D; himmel: THREE.Mesh; aktualisieren(k: THREE.Camera, dt: number, ruhe?: boolean): void; schattenModus(an: boolean): void; dichte(n: number): void; rauch: THREE.Points; leben: THREE.Group; zauber: Talzauber }
 
 // Eigene Pflanzen in runden Bilderbuchformen
 function beule(r: number, n: number, k: number) { const g = new THREE.IcosahedronGeometry(r, n), p = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const q = 1 + (Math.sin(v.x * 4.1 / r + k) * Math.sin(v.y * 3.7 / r + k * 2) * Math.sin(v.z * 4.3 / r)) * .16; p.setXYZ(i, v.x * q, v.y * q, v.z * q); } const w = g.attributes.position; const n2 = new Float32Array(w.count * 3); for (let i = 0; i < w.count; i++) { v.fromBufferAttribute(w, i).normalize(); n2.set([v.x, v.y, v.z], i * 3); } g.setAttribute('normal', new THREE.BufferAttribute(n2, 3)); return g; }
@@ -144,8 +145,8 @@ export async function talBauen(basis: string): Promise<Tal> {
   }
   baeume.splice(0, baeume.length, ...baeume.filter(b => !freieSicht(b.x, b.z)));
   { const l: Teil[] = []; for (let r = 0; r < 7; r++) for (let i = 0; i < 12; i++) { const z = RENNACKER.z0 + .3 + r * .7, x = RENNACKER.x0 + .5 + i * .96; l.push({ g: kugel(.6, 9, 6), f: r % 2 ? '#a8794f' : '#9c6e47', f2: '#6f4b30', p: [x, hoehe(x, z) - .03, z], s: [1.1, .26, .38] }); } const m = new THREE.Mesh(bauen(l), farbMat()); m.receiveShadow = true; G.add(m); }
-  const linde: Baum = { x: -6.2, z: -4.4, y: hoehe(-6.2, -4.4) - .1, g: 1.45, d: 1, art: 0 }; baeume.push(linde); // Die alte Linde am Brunnen
-  for (const b of baeume) hindernisse.push({ x: b.x, z: b.z, r: .55 * b.g });
+  const zauber = talZauber(G, hoehe, WEG, (x, z) => abstand(WEG, x, z) > 1.8 && abstand(MUEHLWEG, x, z) > 1.8 && abstand(BACH, x, z) > 4.2 && !amRennacker(x, z, .5) && Math.hypot(x, z - 2) > 4.6); // Linde, Rosenbögen, Feenring, Ruine, Wichtelhäuser
+  hindernisse.push(...zauber.hindernisse); for (const b of baeume) hindernisse.push({ x: b.x, z: b.z, r: .55 * b.g });
   const NAH = 24, arten = [laubbaum(1), laubbaum(2), tanne(3), tanne(4)].map(g => { const m = new THREE.InstancedMesh(g, farbMat({ wind: .008 }), 340); m.castShadow = true; m.frustumCulled = false; G.add(m); return [m]; });
   const fernLaub = bauen([{ g: walze(.16, .24, 2.4, 6), f: '#7a5a3c', p: [0, 1.2, 0] }, { g: new THREE.IcosahedronGeometry(1.3, 1), f: '#8fb84e', f2: '#4f7f37', p: [0, 3.6, 0], s: [1, 1.05, 1] }, { g: new THREE.IcosahedronGeometry(.95, 1), f: '#a3c65a', f2: '#639343', p: [.35, 5, .2] }]);
   const fernTanne = bauen([{ g: walze(.15, .22, 1.6, 6), f: '#6b4d35', p: [0, .8, 0] }, ...[0, 1, 2].map((i): Teil => ({ g: kegel(1.45 - i * .35, 2.7, 8), f: '#5f8f56', f2: '#335f41', p: [0, 2.5 + i * 1.6, 0] }))]);
@@ -225,15 +226,15 @@ export async function talBauen(basis: string): Promise<Tal> {
   const rg = new THREE.BufferGeometry(), schorn = new THREE.Vector3(1.5, 10.2, -.8).applyMatrix4(H); rg.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(36 * 3), 3)); const rauch = new THREE.Points(rg, new THREE.PointsMaterial({ size: 1.7, map: rundTextur(), transparent: true, opacity: .32, depthWrite: false, color: '#f4eee4' })); rauch.frustumCulled = false; G.add(rauch);
   baeumeOrdnen();
   return {
-    gruppe: G, hindernisse, quader, muehlrad: rad, himmel, rauch, leben,
+    gruppe: G, hindernisse, quader, muehlrad: rad, himmel, rauch, leben, zauber,
     schattenModus(an) { alleNah = an; if (an) baeumeOrdnen(); },
     dichte(n) { for (const k of kacheln) k.m.count = Math.ceil(k.voll * n); },
     aktualisieren(k, dt, ruhe = false) {
-      himmel.position.copy(k.position); warte -= dt; if (warte < 0) { warte = .22; baeumeOrdnen(k); for (const q of kacheln) { const s = q.m.boundingSphere!; q.m.visible = s.center.distanceTo(k.position) - s.radius < (q.m.material === grasStoff ? 24 : 48); } }
+      himmel.position.copy(k.position); zauber.aktualisieren(k); warte -= dt; if (warte < 0) { warte = .22; baeumeOrdnen(k); for (const q of kacheln) { const s = q.m.boundingSphere!; q.m.visible = s.center.distanceTo(k.position) - s.radius < (q.m.material === grasStoff ? 24 : 48); } }
       const t = u.uZeit.value, p = rg.attributes.position as THREE.BufferAttribute; for (let i = 0; i < 36; i++) { const a = (t * .09 + i / 36) % 1; p.setXYZ(i, schorn.x + Math.sin(i * 5 + t * .4) * a * 1.4 + a * 3.5, schorn.y + a * 8, schorn.z + Math.cos(i * 3) * a); } p.needsUpdate = true; rauch.visible = leben.visible;
       if (leben.visible) {
         rad.rotation.z += dt * .5;
-        for (const o of leben.children) { if (ruhe && !blick.intersectsSphere(kugelS.set(o.position, 4))) continue; const d = o.userData; if (d.falter) { const a = t * .35 + d.i * 1.9, x = Math.sin(a) * (5 + d.i) + Math.sin(t * 1.7 + d.i) * .8, z = 4 + Math.cos(a * 1.2) * (6 + d.i * .7); o.position.set(x, hoehe(x, z) + 1.1 + Math.sin(t * 2.3 + d.i) * .45, z); o.rotation.y = a + 1.6; const s = Math.sin(t * 16 + d.i) * 1.1; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.vogel) { const a = t * .13 + d.i * .12; o.position.set(Math.cos(a) * 46 + (d.i % 2) * 2, 26 + Math.sin(t * .5 + d.i) * 1.5 + d.i * .4, Math.sin(a) * 46 - 10); o.rotation.y = -a; const s = Math.sin(t * 7 + d.i) * .55; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.schaf) { o.position.y = hoehe(o.position.x, o.position.z); o.rotation.x = Math.max(0, Math.sin(t * .5 + d.d * 3)) * .13; o.rotation.y = d.d + Math.sin(t * .2 + d.x) * .4; } }
+        for (const o of leben.children) { if (ruhe && !blick.intersectsSphere(kugelS.set(o.position, 4))) continue; const d = o.userData; if (d.falter) { const a = t * .35 + d.i * 1.9, x = Math.sin(a) * (5 + d.i) + Math.sin(t * 1.7 + d.i) * .8, z = 4 + Math.cos(a * 1.2) * (6 + d.i * .7); o.position.set(x, hoehe(x, z) + 1.1 + Math.sin(t * 2.3 + d.i) * .45, z); o.rotation.y = a + 1.6; const s = Math.sin(t * 16 + d.i) * 1.1; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.vogel) { const a = t * .13 + d.i * .12; o.position.set(Math.cos(a) * 46 + (d.i % 2) * 2, 26 + Math.sin(t * .5 + d.i) * 1.5 + d.i * .4, Math.sin(a) * 46 - 10); o.rotation.y = -a; const s = Math.sin(t * 7 + d.i) * .55; d.a.rotation.z = s; d.b.rotation.z = -s; } else if (d.schaf) { o.position.y = hoehe(o.position.x, o.position.z) + (d.sprung ?? 0); o.rotation.x = Math.max(0, Math.sin(t * .5 + d.d * 3)) * .13; o.rotation.y = d.d + Math.sin(t * .2 + d.x) * .4; } }
       }
     },
   };

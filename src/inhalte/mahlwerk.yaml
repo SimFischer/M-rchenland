@@ -1,0 +1,50 @@
+# Das Rätsel auf dem Mühlenboden: Die Sätze im Müllerbuch verraten, was zuerst und was danach kommt.
+# Wer die Reihenfolge erschließt, setzt das Mahlwerk in Gang. Belohnung: die Müllermütze.
+# Goldene Seiten sind nicht mehr frei. Darum merkt sich nur das Gerät, dass die Mühle läuft, nicht der Zauberspruch.
+# runden > schritte stehen in der richtigen Reihenfolge. zuFrueh: Begründung, wenn das Kind den Schritt zu früh wählt.
+# Die zweite Runde kommt nur, wenn in der ersten etwas falsch war.
+wer: Altes Buch
+gruss:
+  - "Auf meiner ersten Seite steht: „Es war einmal ein Müller, der hatte drei Söhne.“ Doch weiter hinten hat er sich aufgeschrieben, wie man richtig mahlt."
+  - "Dann kam der Fluch und wirbelte seine Sätze durcheinander. Seitdem dreht sich der Mahlstein leer und mahlt kein Korn mehr."
+angebot: "Findest du die richtige Reihenfolge? Dann läuft das Mahlwerk wieder."
+ja: "Ja, ich versuche es!"
+nein: "Später"
+nochmal: "Das Mahlwerk läuft wieder. Möchtest du das Rätsel noch einmal lösen?"
+auftrag: "Was kommt als Nächstes?"
+auftragErster: "Womit fängt der Müller an?"
+hinweis: "Der Fluch hat die Sätze durcheinandergewirbelt:"
+fertigBisher: "Erledigt"
+regel: "Achte auf „bevor“, „nachdem“ und „erst“. Ein Beispiel: „Bevor ich esse, wasche ich mir die Hände.“ Zuerst kommt also das Händewaschen."
+loesung: "Richtig ist: {richtig}. {lob}"
+runden:
+  - titel: "So mahle ich Korn"
+    saetze:
+      - "Das Wehr öffne ich erst, wenn der Sack am Mahlwerk hängt."
+      - "Bevor ich das Korn in den Trichter schütte, siebe ich die Steinchen heraus."
+      - "Nachdem ich den Trichter gefüllt habe, hänge ich den Sack an. Zum Füllen brauche ich nämlich beide Hände."
+      - "Gefegt wird immer vor dem Sieben, denn der Staub darf nicht ins saubere Korn."
+    schritte:
+      - { text: "Mahlstein fegen", zuFrueh: "", tipp: "Suche den Satz über den Staub. Was muss vor dem Sieben geschehen?", lob: "Der Staub ist weg, das Korn bleibt sauber." }
+      - { text: "Korn sieben", zuFrueh: "Lies den Satz über den Staub. Vor dem Sieben kommt noch etwas anderes.", tipp: "Der Mahlstein ist gefegt. Was muss mit dem Korn geschehen, bevor es in den Trichter kommt?", lob: "Nun sind keine Steinchen mehr im Korn." }
+      - { text: "Trichter füllen", zuFrueh: "Im Korn sind noch Steinchen. Bevor es in den Trichter kommt, muss es gesiebt sein.", tipp: "Suche den Satz mit „nachdem“. Was muss geschehen sein, bevor der Sack angehängt wird?", lob: "Der Trichter ist voll, und der Müller hat wieder beide Hände frei." }
+      - { text: "Sack anhängen", zuFrueh: "Der Müller hängt den Sack erst an, nachdem er den Trichter gefüllt hat.", tipp: "Stell dir vor, das Wasser käme schon jetzt. Wohin würde das Mehl rieseln?", lob: "Jetzt geht kein Mehl verloren." }
+      - { text: "Wehr öffnen", zuFrueh: "Halt, es hängt noch kein Sack am Mahlwerk! Das Mehl würde auf den Boden rieseln.", tipp: "", lob: "" }
+    schluss: "Zum Schluss öffnet sich das Wehr. Das Wasser schießt auf das Rad, und das Mahlwerk läuft!"
+  - titel: "So backe ich Brot"
+    saetze:
+      - "Nachdem ich den Laib geformt habe, fege ich die Asche aus dem Ofen. So kühlt er kaum ab."
+      - "In die Asche kommt mir kein Brot!"
+      - "Bevor ich den Teig knete, heize ich den Ofen an, denn er braucht lange."
+      - "Einen Laib kann ich erst formen, wenn der Teig geknetet ist."
+    schritte:
+      - { text: "Ofen anheizen", zuFrueh: "", tipp: "Suche den Satz mit „bevor“. Was braucht besonders lange?", lob: "Der Ofen wird langsam heiß." }
+      - { text: "Teig kneten", zuFrueh: "Der Ofen braucht lange. Darum wird er angeheizt, bevor der Teig geknetet wird.", tipp: "Was muss mit dem Teig geschehen, damit ein Laib daraus werden kann?", lob: "Der Teig ist weich und glatt." }
+      - { text: "Laib formen", zuFrueh: "Einen Laib kann man erst formen, wenn der Teig geknetet ist.", tipp: "Suche den Satz mit „nachdem“. Was geschieht vor dem Ausfegen?", lob: "Der Laib liegt bereit." }
+      - { text: "Asche ausfegen", zuFrueh: "Die Asche wird erst ausgefegt, nachdem der Laib geformt ist. Sonst kühlt der Ofen zu stark ab.", tipp: "Was liegt noch im Ofen und darf nicht an das Brot?", lob: "Der Ofen ist sauber und noch heiß." }
+      - { text: "Brot backen", zuFrueh: "Das Brot würde in der Asche landen. Der Ofen muss vorher sauber sein.", tipp: "", lob: "" }
+    schluss: "Zum Schluss kommt das Brot in den Ofen. Bald duftet die ganze Mühle!"
+merksatz:
+  titel: "Müllers Merksatz"
+  text: "„Bevor“ und „nachdem“ zeigen, was zuerst geschieht. Das zuerst Genannte ist nicht immer das Erste: Bei „Bevor ich esse, wasche ich mir die Hände“ kommt das Waschen zuerst. Solche Wörter helfen dir auch, wenn du selbst ein Märchen schreibst."
+grau: "Rette zuerst den Brunnen. Danach kannst du in die Mühle gehen."

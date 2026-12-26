@@ -11,7 +11,7 @@ interface Stueck { id: string; art: 'hut' | 'kleid' | 'licht' | 'pferd' | 'satte
 const stuecke: Stueck[] = d.stuecke;
 /** Vorschau für Lehrkräfte: Mit „?pferde=alle“ in der Adresse sind alle Pferde frei. */
 const allePferde = new URLSearchParams(location.search).get('pferde') === 'alle';
-export const hatStueck = (s: Stueck) => (allePferde && s.art !== 'hut' && s.art !== 'kleid' && s.art !== 'licht') || s.braucht.split('+').every(b => b === 'start' || (b.startsWith('seite:') ? spiel.stand.seiten.includes(Number(b.slice(6))) : istFertig(b)));
+export const hatStueck = (s: Stueck) => (allePferde && s.art !== 'hut' && s.art !== 'kleid' && s.art !== 'licht') || s.braucht.split('+').every(b => b === 'start' || (b.startsWith('gesehen:') ? spiel.stand.gesehen.includes(b.slice(8)) : b.startsWith('seite:') ? spiel.stand.seiten.includes(Number(b.slice(6))) : istFertig(b)));
 
 const gewaehlt = (art: 'pferd' | 'sattel' | 'zaum') => { const l = stuecke.filter(s => s.art === art && hatStueck(s)); return l.find(s => s.id === spiel.stand.figur[art]) ?? l[0]; };
 const ausruestung = (fell: string, sattel = gewaehlt('sattel')?.id ?? 'rot', zaum = gewaehlt('zaum')?.id ?? 'leder') => REITTIER[fell] ? fell : `${fell}+${sattel}+${zaum}`;

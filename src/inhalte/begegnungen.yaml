@@ -58,11 +58,12 @@ igel:
   brunnenFertig:
     - "Prima gemacht! Sieh dir an, wie bunt es ist."
     - "Auf der Wiese steht ein Pferd, das niemandem vertraut. Sprich mit ihm! Vielleicht werdet ihr Freunde."
-    - "Hinter der Brücke steht eine Mühle. Dort gibt es viel zu entdecken. Auch andere Tiere im Tal kennen Märchen. Wer sie findet, wird belohnt."
+    - "Hinter der Brücke steht eine Mühle. Auch die Tiere im Tal kennen Märchen. Wer sie findet, wird belohnt."
+    - "Hast du schon ins Nest der alten Linde geschaut? Und irgendwo im Tal steht ein Feenring."
   muehle:
     - "Ick bün all hier! Ich bin das jüngste Igelkind und darf heute zum ersten Mal am Weg stehen."
     - "Neben dem Weg sitzen Aschenputtels Tauben. Bei ihnen kannst du eine goldene Buchseite gewinnen."
-    - "Und die Tür der Mühle steht offen! Geh hinein. Drinnen sucht jemand seine Stiefel."
+    - "Und die Tür der Mühle steht offen! Drinnen sucht jemand seine Stiefel, und auf dem Dachboden wartet ein Rätsel."
   tor:
     - "Ick bün all hier! Bin ich nun der Igel oder seine Frau? Der Hase hat es nie herausgefunden."
     - "Hinter diesem Tor liegt der Ziegenhof."
@@ -164,9 +165,18 @@ tauben:
 entdeckungen:
   wegweiser: { wer: Wegweiser, text: "Auf dem oberen Schild steht „Zum Brunnen“. Auf dem unteren steht „Zur Mühle“." }
   vogelscheuche: { wer: Vogelscheuche, text: "Psst! Früher sangen hier die Vögel. Ohne Farben haben sie ihr Lied vergessen." }
-  vogelscheucheBunt: { wer: Vogelscheuche, text: "Schau, die Farben sind zurück! Da sangen die Vögel, bis die Sonne unterging." }
+  vogelscheucheBunt: { wer: Vogelscheuche, text: "Hui, das tat gut! Seit die Farben zurück sind, tanze ich jeden Tag. Erschrecken will ich eigentlich niemanden." }
   linde: { wer: Die alte Linde, text: "In den Zweigen liegt ein Nest. Drei Eier sind darin. Drei ist eine Märchenzahl!" }
-  schafe: { wer: Schafe, text: "Mäh! Wir grasten, wir schliefen, wir blökten. Das war ein schöner Tag." }
+  lindeKueken: { wer: Die alte Linde, text: "Piep, piep, piep! Drei Küken sind geschlüpft. Drei ist eine Märchenzahl, darum bringen sie bestimmt Glück." }
+  schaukel: { wer: Die alte Linde, text: "Hui! Von hier oben sieht man das Schloss. An heißen Tagen saß die Königstochter gern in meinem kühlen Schatten." }
+  froesche: { wer: Frösche, text: "Quak! Bei den Brüdern Grimm küsst die Königstochter den Frosch gar nicht. Sie wirft ihn an die Wand, und genau dadurch wird er erlöst!" }
+  feenring: { wer: Feenring, text: "Die Lichter tanzen um dich herum und kichern leise. Eines flüstert: „Such unsere Lichtung im Tiefen Wald!“" }
+  feenringGrau: { wer: Feenring, text: "Pilze wachsen hier in einem Kreis. Ohne Farben tanzt niemand darin." }
+  ruine: { wer: Alte Mauer, text: "Die Rosen sind erwacht! Hier stand einmal ein Schloss, in dem alle hundert Jahre lang schliefen. So erzählt es jedenfalls der Wind." }
+  ruineGrau: { wer: Alte Mauer, text: "An der Mauer hängen graue Knospen. Sie warten darauf, dass jemand die Farben zurückbringt." }
+  wichtel: { wer: Wichtelmänner, text: "Pst, nicht so laut! Nachts nähen wir Schuhe für einen armen Schuster. Am Tag müssen wir schlafen." }
+  wichtelGrau: { wer: Pilzhaus, text: "Du klopfst, aber niemand öffnet. Hinter den Fenstern ist alles dunkel." }
+  schafe: { wer: Schafe, text: "Mäh! Hast du mitgezählt? Wer uns abends zählt, schläft schneller ein als Dornröschen." }
   muehle: { wer: Mühle, text: "Die Tür ist verschlossen. Drinnen hört man leise: klipp, klapp, klipp, klapp." }
   # Tiere auf den Talwiesen: Ihre Märchen stehen in tiermaerchen.yaml
   torZu: { wer: Altes Tor, text: "Knarr! Ich öffne mich erst, wenn am Brunnen die Farben zurück sind." }
@@ -215,6 +225,6 @@ entdeckungen:
   bett: { wer: Bett, text: "Auf dem Kissen liegen graue Haare. Die sind viel zu borstig für eine Großmutter." }
   korb: { wer: Körbchen, text: "Kuchen und Wein von Rotkäppchens Mutter! Ein Stück fehlt schon. An der Gabel klebt ein roter Faden." }
   # In der Mühle
-  mahlstein: { wer: Mahlstein, text: "Klipp, klapp! Früher trieb der Bach das Rad an, und ich mahlte das Korn. Jetzt drehe ich mich endlich wieder." }
-  kornsack: { wer: Kornsack, text: "In mir steckte Korn für hundert Brote. Dann kam der Fluch, und alle vergaßen das Backen." }
-  altesBuch: { wer: Altes Buch, text: "Auf meiner ersten Seite steht: „Es war einmal ein Müller, der hatte drei Söhne.“ So beginnt das Märchen vom gestiefelten Kater." }
+  mahlstein: { wer: Mahlstein, text: "Klipp, klapp, klipp, klapp! Der Bach treibt das Rad an, und ich mahle das Korn. Riechst du das frische Mehl?" }
+  mahlsteinLeer: { wer: Mahlstein, text: "Klipp … klapp … Ich drehe mich leer, denn niemand weiß mehr, wie man mahlt. Oben auf dem Dachboden liegt das Buch des Müllers." }
+  kornsack: { wer: Maus, text: "Pieps! Bitte verrate mich nicht dem Kater. Den Zauberer hat er schon verspeist, als der sich in eine Maus verwandelte!" }
