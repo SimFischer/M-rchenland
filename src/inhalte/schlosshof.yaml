@@ -1,0 +1,117 @@
+# Vertiefung zur Dornenhecke: Im Schlosshof schläft ein ganzer Absatz in Alltagssprache.
+# Mit jedem Satz, den die Kinder in Märchensprache verwandeln, erwacht jemand.
+knopf: "💤 Den Schlosshof wecken"
+knopfWach: "🌹 Mit der weisen Frau sprechen"
+nochmal: { titel: "", text: "Alle sind wach. Möchtest du die Sätze noch einmal verwandeln?", ja: "Ja, gern!", nein: "Nein, danke" }
+grau: { wer: Weise Frau, text: "Hinter der Hecke schläft ein ganzer Schlosshof. Hilf zuerst dem Königssohn, die Dornen zu öffnen." }
+einleitung:
+  - { wer: Weise Frau, text: "Sieh nur: Der Koch schläft am Herd, die Hunde schlafen im Hof, und das Wasser steht in der Luft. Die Hecke ist fort, aber der Schlaf ist geblieben." }
+  - { wer: Weise Frau, text: "Schuld ist die letzte Seite des Märchens. Der Fluch hat sie in Alltagssprache umgeschrieben, und davon wacht hier niemand auf." }
+  - { wer: Weise Frau, text: "Verwandle Satz für Satz in Märchensprache. Mit jedem gelungenen Satz erwacht jemand." }
+dank:
+  - { wer: Dornröschen, text: "Hundert Jahre habe ich geschlafen, und das Erste, was ich höre, ist mein eigenes Märchen. Ich danke dir!" }
+  - { wer: Weise Frau, text: "Du kannst nun beides: falsche Wörter finden und bessere wählen. Dasselbe tust du, wenn du dein eigenes Märchen überarbeitest." }
+# Was man hört, wenn jemand erwacht (in der Reihenfolge der Sätze)
+rufe: ["Hüüü!", "Wuff, wuff!", "Gurr!", "Mein Braten!", "Verzeihung!", "Wie lange …?", "Oh!", "Hurra!"]
+aufwecken:
+  stand: "Satz {n} von {alle}"
+  auftragFinden: "Welche Stellen klingen nicht nach Märchen? Tippe sie an."
+  auftragNeu: "Welche Fassung klingt durchgehend nach Märchen?"
+  noch: "Eine Stelle fehlt noch."
+  hilfeFinden:
+    - "Lies den Satz laut in deinem Kopf vor. Wo klingt er nach heute?"
+    - "Prüfe drei Dinge: Ist etwas zu genau? Gibt es das nur in unserer Zeit? Spricht man so nur mit Freunden?"
+    - "Diese Stelle passt nicht: {stelle}"
+  hilfeNeu:
+    - "Vergleiche die Fassungen Wort für Wort. Sie unterscheiden sich nur an wenigen Stellen."
+    - "In der richtigen Fassung ist alles ersetzt, was gestört hat, und die Verben stehen im Präteritum. Beispiel: „Die Magd eilte herbei.“"
+    - "Richtig ist: {richtig}"
+  standNochmal: "Ein Satz zum Üben"
+  ueben:
+    - alltag: "Um Punkt acht Uhr düste die Hexe mit dem Taxi weg."
+      richtig: "Bei Einbruch der Nacht flog die Hexe auf ihrem Besen davon."
+      falsch:
+        - { form: "Um acht Uhr abends flog die Hexe auf ihrem Besen davon.", grund: "Der Besen passt gut. Die Uhrzeit ist aber noch zu genau." }
+        - { form: "Bei Einbruch der Nacht düste die Hexe auf ihrem Besen davon.", grund: "Zeit und Ding passen. „Düste“ klingt aber nach einem Gespräch unter Freunden." }
+      lob: "Alles Störende ist fort: die Uhrzeit, das Taxi und die Umgangssprache."
+    - alltag: "Der Riese hatte null Bock auf Streit und chillte in seiner Hütte."
+      richtig: "Der Riese wollte keinen Streit und ruhte in seiner Hütte."
+      falsch:
+        - { form: "Der Riese will keinen Streit und ruht in seiner Hütte.", grund: "Die Wörter sind richtig gewählt, aber beide Verben stehen im Präsens." }
+        - { form: "Der Riese wollte keinen Stress und ruhte in seiner Hütte.", grund: "„Stress“ ist ein englisches Wort aus unserer Zeit." }
+      lob: "Schlichte Wörter und das Präteritum: So erzählt ein Märchen."
+  fertig: "So steht es nun wieder im Buch:"
+  regel: "Überarbeite in zwei Schritten: **Erst** die störenden Stellen finden, **dann** neu formulieren."
+  saetze:
+    - wer: "Das Pferd erwacht!"
+      stuecke: ["Am Samstag um 10:15 Uhr", "kam", "der Königssohn", "mit dem Mofa", "in den Schlosshof."]
+      stoert: [1, 4]
+      gruende: ["Richtig, das ist viel zu genau.", "„Kam“ steht im Präteritum und ist schlicht. Das passt.", "Ein Königssohn gehört ins Märchen.", "Richtig, ein Mofa hat einen Motor. Den kennt das Märchen nicht.", "Ein Schlosshof ist ein typischer Märchenort."]
+      richtig: "Eines Morgens kam der Königssohn auf seinem Ross in den Schlosshof."
+      falsch:
+        - { form: "Am Samstag kam der Königssohn auf seinem Ross in den Schlosshof.", grund: "Das Ross passt gut. „Am Samstag“ nennt aber noch immer einen genauen Tag." }
+        - { form: "Eines Morgens kommt der Königssohn auf seinem Ross in den Schlosshof.", grund: "Alle Wörter passen, nur die Zeitform nicht: „kommt“ ist Präsens." }
+      lob: "Ein unbestimmter Morgen und ein Ross: So klingt der Satz nach Märchen."
+    - wer: "Die Hunde erwachen!"
+      stuecke: ["Die Hunde", "checkten sofort,", "dass jemand da war,", "und bellten", "mega laut."]
+      stoert: [2, 5]
+      gruende: ["Hunde schlafen auch bei den Brüdern Grimm im Schlosshof.", "Richtig, „checken“ ist Umgangssprache aus dem Englischen.", "Dieser Teil ist schlicht und passt.", "„Bellten“ steht im Präteritum. Das passt.", "Richtig, „mega“ verstärkt auf moderne Art."]
+      richtig: "Die Hunde bemerkten sogleich, dass jemand da war, und bellten aus Leibeskräften."
+      falsch:
+        - { form: "Die Hunde kapierten sogleich, dass jemand da war, und bellten aus Leibeskräften.", grund: "„Kapieren“ sagt man unter Freunden. Es ist Umgangssprache wie „checken“." }
+        - { form: "Die Hunde bemerkten sogleich, dass jemand da war, und bellten voll laut.", grund: "Der erste Teil ist gelungen. „Voll laut“ ist aber genauso modern wie „mega laut“." }
+      lob: "„Aus Leibeskräften“ heißt: so kräftig, wie man nur kann."
+    - wer: "Die Tauben erwachen!"
+      stuecke: ["Auf dem Dach", "hoben die Tauben", "ihre Köpfchen", "und flogen", "mit 40 km/h", "davon."]
+      stoert: [5]
+      gruende: ["Ein Dach gibt es zu jeder Zeit.", "„Hoben“ steht im Präteritum. Das passt.", "Verkleinerungen wie „Köpfchen“ sind typisch für Märchen.", "„Flogen“ steht im Präteritum. Das passt.", "Richtig, eine gemessene Geschwindigkeit gehört in ein Sachbuch.", "„Davon“ ist ein schlichtes Wort und stört nicht."]
+      richtig: "Auf dem Dach hoben die Tauben ihre Köpfchen und flogen pfeilschnell davon."
+      falsch:
+        - { form: "Auf dem Dach hoben die Tauben ihre Köpfchen und flogen mit vierzig Stundenkilometern davon.", grund: "Jetzt ist die Zahl ausgeschrieben, aber es ist noch immer eine Messung." }
+        - { form: "Auf dem Dach hoben die Tauben ihre Köpfchen und flogen krass schnell davon.", grund: "Gemessen wird nicht mehr. Dafür stört nun ein Wort vom Schulhof." }
+      lob: "„Pfeilschnell“ vergleicht die Tauben mit einem Pfeil. Das ist anschaulicher als jede Zahl."
+    - wer: "Der Koch erwacht!"
+      stuecke: ["Der Koch", "war voll genervt,", "weil der Braten", "noch nicht", "in der Mikrowelle war."]
+      stoert: [2, 5]
+      gruende: ["Ein Koch gehört zum Gesinde des Schlosses.", "Richtig, „voll genervt“ ist Umgangssprache.", "Einen Braten gibt es in jeder Schlossküche.", "Diese beiden Wörter sind schlicht und passen.", "Richtig, eine Mikrowelle braucht Strom."]
+      richtig: "Der Koch war voller Zorn, weil der Braten noch nicht am Spieß steckte."
+      falsch:
+        - { form: "Der Koch war voller Zorn, weil der Braten noch nicht im Backofen mit Umluft war.", grund: "Der Anfang ist gelungen. Umluft gibt es aber nur in modernen Küchen." }
+        - { form: "Der Koch ist voller Zorn, weil der Braten noch nicht am Spieß steckt.", grund: "Die Wörter passen, aber der Satz steht im Präsens." }
+      lob: "Aus „voll genervt“ wird „voller Zorn“, und der Braten steckt dort, wo er hingehört."
+    - wer: "Der Küchenjunge erwacht!"
+      stuecke: ["Der Küchenjunge", "sagte „Sorry, Chef“", "und joggte", "zurück", "in die Küche."]
+      stoert: [2, 3]
+      gruende: ["Den Küchenjungen gibt es schon bei den Brüdern Grimm.", "Richtig, „Sorry“ und „Chef“ gehören in unsere Zeit.", "Richtig, „joggen“ ist ein englisches Wort für einen Sport von heute.", "„Zurück“ ist ein schlichtes Wort und passt.", "Eine Küche hat jedes Schloss."]
+      richtig: "Der Küchenjunge bat um Verzeihung und eilte zurück in die Küche."
+      falsch:
+        - { form: "Der Küchenjunge bat um Verzeihung und sprintete zurück in die Küche.", grund: "Der Junge ist nun höflich. „Sprinten“ kommt aber aus dem Sport von heute." }
+        - { form: "Der Küchenjunge entschuldigte sich per Zettel und eilte zurück in die Küche.", grund: "„Eilte“ passt gut. Aber „per Zettel“ klingt nach Büro, und der Koch steht doch direkt vor ihm." }
+      lob: "„Um Verzeihung bitten“ und „eilen“ klingen älter und feierlicher."
+    - wer: "König und Königin erwachen!"
+      stuecke: ["Der König und die Königin", "glotzten sich an", "und fanden alles", "irgendwie strange."]
+      stoert: [2, 4]
+      gruende: ["Mit König und Königin beginnt sogar das ganze Märchen.", "Richtig, „glotzen“ ist grob und passt nicht zu einem Königspaar.", "Dieser Teil allein stört nicht. Achte darauf, was sie finden!", "Richtig, „irgendwie strange“ ist lockere Umgangssprache."]
+      richtig: "Der König und die Königin blickten einander an und waren voller Staunen."
+      falsch:
+        - { form: "Der König und die Königin blicken einander an und sind voller Staunen.", grund: "Die Wörter sind gut gewählt. Die Verben stehen jedoch im Präsens." }
+        - { form: "Der König und die Königin blickten einander an und waren echt baff.", grund: "„Blickten einander an“ ist gelungen. „Echt baff“ bleibt aber Umgangssprache." }
+      lob: "„Einander“ und „voller Staunen“ klingen königlich."
+    - wer: "Dornröschen erwacht!"
+      stuecke: ["Dornröschen", "schlug die Augen auf", "und dachte:", "„Was für ein cooler Typ!“"]
+      stoert: [4]
+      gruende: ["Ohne Dornröschen gäbe es dieses Märchen nicht.", "So steht es ganz ähnlich auch in alten Märchenbüchern.", "„Dachte“ steht im Präteritum. Das passt.", "Richtig, „cool“ und „Typ“ klingen nach heute."]
+      richtig: "Dornröschen schlug die Augen auf und dachte: „Welch ein edler Königssohn!“"
+      falsch:
+        - { form: "Dornröschen schlug die Augen auf und dachte: „Welch ein cooler Königssohn!“", grund: "„Welch ein“ klingt schon alt. Ein Wort im Gedanken ist aber noch von heute." }
+        - { form: "Dornröschen schlug die Augen auf und dachte: „Den adde ich gleich!“", grund: "Freunde fügt man am Handy hinzu. Dornröschen hat keines." }
+      lob: "Auch was eine Figur denkt, gehört in Märchensprache."
+    - wer: "Das ganze Schloss feiert!"
+      stuecke: ["Da", "gab es eine fette Party,", "und alle", "hatten bis Montag gute Laune."]
+      stoert: [2, 4]
+      gruende: ["„Da“ ist ein beliebter Satzanfang in Märchen.", "Richtig, „fette Party“ ist Umgangssprache.", "„Alle“ ist schlicht und passt.", "Richtig, „bis Montag“ ist zu genau. Ein Märchen schließt anders."]
+      richtig: "Da wurde ein prächtiges Fest gefeiert, und alle lebten vergnügt bis an ihr Ende."
+      falsch:
+        - { form: "Da wurde ein prächtiges Fest gefeiert, und alle lebten vergnügt bis zum 3. September.", grund: "Das Fest ist gelungen. Das Datum verrät aber wieder einen genauen Tag." }
+        - { form: "Da wurde eine prächtige Party gefeiert, und alle lebten vergnügt bis an ihr Ende.", grund: "Der Schluss ist typisch für Märchen. Eine „Party“ feiert man allerdings erst heute." }
+      lob: "Mit „und alle lebten vergnügt bis an ihr Ende“ schließt sich das Buch."

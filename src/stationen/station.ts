@@ -27,6 +27,8 @@ export interface Buehne {
   turm?(n: number, sofort: boolean): Promise<void> | void;
   /** Die Figur steht auf Stufe n des Zopfs oder rutscht ein Stück ab (Turm). */
   stufe?(n: number, sofort: boolean): Promise<void> | void; rutscht?(): Promise<void> | void;
+  /** Vier Wörter hängen in der Hecke: Platz für die Schilder, zurückwachsen, abfallen, aufblühen. n Ranken sind frei (Dornenhecke). */
+  wortWo?(i: number): Punkt; ranke?(n: number, sofort: boolean): void; waechst?(i: number): void; geschnitten?(i: number): void; ersetzt?(i: number): void; rankeFertig?(n: number): Promise<void> | void;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

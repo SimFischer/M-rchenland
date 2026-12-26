@@ -12,6 +12,7 @@ import type { Mahlort } from '../begegnungen/mahlwerk';
 import type { Nachtort } from '../begegnungen/raeubernacht';
 import type { Detektivort } from '../begegnungen/turmzimmer';
 import type { Katerort } from '../begegnungen/kater';
+import type { Hofort } from '../begegnungen/schlosshof';
 import { pferdZeichen } from '../buch/truhe';
 export interface Leitung {
   w: Welt; beschaeftigt(): boolean;
@@ -20,7 +21,7 @@ export interface Leitung {
   /** Kleine Entdeckung: ein paar Sätze am Wegrand. */
   entdeckung(zeilen: () => any): () => void;
   /** Ein Tier erzählt sein Märchen, danach gibt es Fragen und ein Geschenk. */
-  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>; waldfee(o: Erzaehlort): Promise<void>; mahlwerk(o: Mahlort): Promise<void>; raeubernacht(o: Nachtort): Promise<void>; schneiderlein(o: Erzaehlort): Promise<void>; zwerge(o: Erzaehlort): Promise<void>; turmzimmer(o: Detektivort): Promise<void>;
+  tier(id: string, o: Erzaehlort): Promise<void>; kater(o: Katerort): Promise<void>; grossmutter(o: Grossmutterort): Promise<void>; hexenhaus(o: Hexenort): Promise<void>; waldfee(o: Erzaehlort): Promise<void>; mahlwerk(o: Mahlort): Promise<void>; raeubernacht(o: Nachtort): Promise<void>; schneiderlein(o: Erzaehlort): Promise<void>; zwerge(o: Erzaehlort): Promise<void>; turmzimmer(o: Detektivort): Promise<void>; schlosshof(o: Hofort): Promise<void>;
   igel(ort: string): Promise<void>; reisen(gegend: string, eingang: string): void; tauben: { besuch(): Promise<void>; ende(): void; anmelden(g: Gegend): void };
 }
 export interface Bauplan {

@@ -1,4 +1,4 @@
-// Die Zauberberge in der Abendsonne: Station 6, die sieben Zwerge und viele Entdeckungen. Der Weg zum Schloss ist noch von Dornen versperrt.
+// Die Zauberberge in der Abendsonne: Station 6, die sieben Zwerge und viele Entdeckungen. Hinter dem Dornentor beginnt der Weg zu Dornröschens Schloss.
 import * as THREE from 'three';
 import { ZWERGE } from '../begegnungen/zwerge';
 import begegnungen from '../inhalte/begegnungen.yaml';
@@ -17,8 +17,8 @@ import { waldtiere } from './waldtiere';
 async function bauenBerge() {
   const t = await zauberbergeBauen(import.meta.env.BASE_URL), g = new Gegend('zauberberge'), p = g.physik, b = bergGelaende(), h = bergHoehe; g.gruppe = t.gruppe; g.hoehe = h; g.weg = BERGWEG; g.gruppe.userData.berge = t;
   p.boden(b.p, new Uint32Array(b.i)); for (const q of t.hindernisse) p.saeule(q.x, h(q.x, q.z), q.z, q.r); for (const q of t.quader) p.kasten(q.x, h(q.x, q.z) + q.h / 2 - .5, q.z, q.hx, q.h / 2 + .5, q.hz, { d: q.d, art: q.haus ? 'haus' : 'wand' });
-  for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * ZB.rand, z = Math.sin(w) * ZB.rand; if (z > -20) p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 9, .5, 8, 9); p.kasten(24.6, 2, 0, .5, 8, 9); p.fertig();
-  g.kamera = { abstand: 5.4, neigung: .1 }; g.eingaenge = { raeuber: { x: -18.4, z: 9.4, blick: 2.05 }, turm: { x: 3.8, z: .8, blick: 2.6 }, zopf: { x: 2.4, z: -.6, blick: .3 }, weide: { x: -17.6, z: 7.2, blick: 1.7 } };
+  for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * ZB.rand, z = Math.sin(w) * ZB.rand; if (z > -20) p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 9, .5, 8, 9); p.kasten(24.6, 2, 0, .5, 8, 9); g.gruppe.userData.dornenkoerper = p.kasten(ZB.ende.x + .3, h(ZB.ende.x, ZB.ende.y) + 1.5, ZB.ende.y, 1.2, 2, 2.4); p.fertig();
+  g.kamera = { abstand: 5.4, neigung: .1 }; g.eingaenge = { raeuber: { x: -18.4, z: 9.4, blick: 2.05 }, turm: { x: 3.8, z: .8, blick: 2.6 }, zopf: { x: 2.4, z: -.6, blick: .3 }, weide: { x: -17.6, z: 7.2, blick: 1.7 }, schloss: { x: 19.6, z: .8, blick: -1.6 } };
   g.aktualisieren = (k, dt) => t.aktualisieren(k, dt); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; }; return g;
 }
 /** Der Spiegel zählt ehrlich auf, was schon gelingt und was noch offen ist. */
@@ -54,7 +54,9 @@ function beleben(g: Gegend, l: Leitung) {
   ziel('rapunzelbeet', ZB.beet.x, ZB.beet.y + 1.5, '🥬 In den Garten schauen', 2.6, 1, .5, schau(V(ZB.beet.x - 1.6, 2.4, ZB.beet.y + 4.4), V(ZB.beet.x, .1, ZB.beet.y - .2), () => {}, () => E.rapunzelbeet, 1.2, true));
   ziel('turmtuer', ZB.turm.x, ZB.turm.y - 3.1, '🧱 Die Rückseite des Turms ansehen', 2.4, 1, 1.2, schau(V(ZB.turm.x + 2.2, 2, ZB.turm.y - 7), V(ZB.turm.x, 1.3, ZB.turm.y - 2), () => {}, () => E.turmtuer, 1.2, true));
   ziel('aussicht', ZB.aussicht.x, ZB.aussicht.y - 1, '🔭 Über das Land schauen', 2.6, 1.4, 1.2, () => l.erleben(async () => { w.steuerbar = false; w.halt(); w.spieler.visible = false; const p = ZB.aussicht, y = h(p.x, p.y); await w.kameraFahrt(new THREE.Vector3(p.x, y + 3.4, p.y - .6), new THREE.Vector3(4, y - 12, -95), 1.6); await warte(.6); await w.kameraFahrt(new THREE.Vector3(p.x, y + 4, p.y - 1.4), new THREE.Vector3(8, y - 6, -190), 2.2); await sprich(bunt() ? E.aussichtBunt : E.aussicht, 'Aha!'); }));
-  ziel('dornen', ZB.ende.x - 1.2, ZB.ende.y, '🥀 Die Dornenhecke ansehen', 2.8, 1.6, 1.4, schau(V(ZB.ende.x - 7.6, 2.7, ZB.ende.y + 2.6), V(ZB.ende.x, 1.4, ZB.ende.y), () => {}, () => bunt() ? E.dornenBunt : E.dornen, 1.2, true));
+  const offen = STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id)); zb.dornen.visible = !offen; g.physik.schalten(g.gruppe.userData.dornenkoerper, !offen); ziel('zumSchloss', ZB.ende.x - .6, ZB.ende.y, '🌹 Zum Schloss hinter der Hecke', 3, 1.8, 1.4, () => l.reisen('schlosshof', 'berge'), () => STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id)));
+  g.proBild.push(() => { if (zb.dornen.visible && !l.beschaeftigt() && STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id))) { zb.dornen.visible = false; g.physik.schalten(g.gruppe.userData.dornenkoerper, false); g.wege.leeren(); w.funkeln(V(ZB.ende.x, 1.6, ZB.ende.y), 60, 3); } });
+  ziel('dornen', ZB.ende.x - 1.2, ZB.ende.y, '🥀 Die Dornenhecke ansehen', 2.8, 1.6, 1.4, schau(V(ZB.ende.x - 7.6, 2.7, ZB.ende.y + 2.6), V(ZB.ende.x, 1.4, ZB.ende.y), () => {}, () => bunt() ? E.dornenBunt : E.dornen, 1.2, true), () => zb.dornen.visible);
   waldtiere(g, l, [[-6, 10], [9, 8.5], [18, 6], [-16, 2], [15, -5]], bunt); g.proBild.push(() => zb.zauber(bunt())); g.physik.fertig();
 }
 export const zauberberge: Bauplan = { bauen: bauenBerge, beleben };

@@ -13,6 +13,7 @@ const inhalte = (): Plugin => ({
 
 export default defineConfig({
   base: '/M-rchenland/',
+  define: { __FASSUNG__: JSON.stringify(process.env.FASSUNG ?? new Date().toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })) },
   build: { target: 'es2020', chunkSizeWarningLimit: 1500 },
   plugins: [inhalte(), VitePWA({
     registerType: 'autoUpdate',

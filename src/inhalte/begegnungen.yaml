@@ -51,7 +51,7 @@ igel:
     # Nur auf der gemalten 2D-Karte
     flach: "Tippe auf der Karte an, wohin du reisen willst. Fang am Brunnen an! Dort sitzt ein Froschkönig, dem die Verben fehlen."
   # Wer an welchem Posten steht. Ohne Eintrag ist es der Igel selbst.
-  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind, zauberberge: Igelfrau, bergende: Igelkind }
+  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind, zauberberge: Igelfrau, bergende: Igelkind, dornenweg: Igelfrau, schlosstor: Igelkind }
   brunnen:
     - "Ick bün all hier! Nein, Mama ist nicht gerannt. Ich bin das älteste Igelkind."
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
@@ -127,9 +127,17 @@ igel:
   bergende:
     - "Ick bün all hier! Hinter den Dornen liegt das verwunschene Schloss. Hilf erst Rapunzel, sie weiß mehr darüber."
   bergendeFertig:
-    - "Ick bün all hier! Aber weiter geht es heute nicht."
-    - "Hinter dieser Hecke schläft Dornröschen. Der Weg dorthin wird gerade noch gemalt."
-    - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
+    - "Ick bün all hier! Seit Rapunzels Turm gerettet ist, sind die Dornen vor diesem Tor verschwunden."
+    - "Dahinter beginnt der Weg zu Dornröschens Schloss. Achte auf die Dinge am Wegrand, sie verraten viel über das Märchen."
+  dornenweg:
+    - "Ick bün all hier! Riechst du die Rosen? Hier ist es immer kurz vor Mitternacht."
+    - "Folge dem Weg bis zur großen Hecke. Dort wartet ein Königssohn, und bei ihm steht eine weise Frau."
+  dornenwegFertig:
+    - "Ick bün all hier! Und das Schlosstor ist offen. Das haben hundert Jahre lang alle vergeblich versucht."
+    - "Geh in den Schlosshof! Dort schläft sogar das Wasser im Brunnen."
+  schlosstor:
+    - "Ick bün all hier! Hinter dieser Tür liegt das Schloss. Ein Männchen spinnt dort Stroh zu Gold, und niemand darf seinen Namen kennen."
+    - "Die Räume dahinter werden gerade noch gemalt. Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
     - "Ick bün all hier! Schön, dass du wieder da bist. Gerettet hast du schon: {geschafft}."
@@ -259,6 +267,20 @@ entdeckungen:
   aussichtBunt: { wer: Aussicht, text: "Brunnen, Ziegenhof, Wald, Knusperhaus und Räuberhaus: Von hier oben siehst du deinen ganzen Weg. Nur das Schloss in der Ferne ist noch grau." }
   dornen: { wer: Dornenhecke, text: "Die Ranken bewegen sich, sobald du näher kommst. Hier ist kein Durchkommen." }
   dornenBunt: { wer: Dornenhecke, text: "Zwischen den Dornen sind Rosen aufgeblüht. Dahinter schläft jemand, und zwar schon sehr lange." }
+  # Auf dem Dornenweg und im Schlosshof
+  dornentor: { wer: Tor zum Schloss, text: "Dichte Dornen versperren das Tor. Der Igel daneben hat bestimmt einen Rat für dich." }
+  froschteich: { wer: Frosch, text: "Quak! Ich habe der Königin damals gesagt, dass sie eine Tochter bekommt. Noch bevor ein Jahr vorüber war, lag das Mädchen in der Wiege." }
+  teller: { wer: Steintisch, text: "Zwölf goldene Teller, sauber poliert, und dreizehn Stühle. Für einen fehlenden Teller schläft nun ein ganzes Schloss." }
+  spinnraeder: { wer: Verkohlte Spinnräder, text: "Der König ließ alle Spindeln im Land verbrennen. Seiner Tochter hat er aber nie gesagt, warum. Hätte sie es gewusst, wäre sie vorsichtiger gewesen." }
+  schilde: { wer: Schilde in der Hecke, text: "Hier sind viele Königssöhne umgekehrt und haben ihre Schilde hängen lassen. Mut allein genügt eben nicht, es kam auch auf die richtige Zeit an." }
+  schildeBunt: { wer: Schilde in der Hecke, text: "In jedem Schild nistet jetzt ein Vogel. Die Königssöhne von früher wären bestimmt einverstanden." }
+  schlossbrunnen: { wer: Brunnen, text: "Jeder Tropfen steht still in der Luft. Du kannst sogar um sie herumgehen." }
+  schlossbrunnenWach: { wer: Brunnen, text: "Das Wasser plätschert wieder. Der erste Tropfen hat für seinen Weg nach unten hundert Jahre gebraucht." }
+  herd: { wer: Feuerstelle, text: "Das Feuer ist mitten im Flackern eingeschlafen. Daneben steht der Küchenjunge, der gerade nach dem Kuchen greifen wollte." }
+  herdWach: { wer: Feuerstelle, text: "Es knistert, und der Braten brutzelt wieder. Hundert Jahre Pause haben ihm nicht geschadet." }
+  fliege: { wer: Fliege an der Wand, text: "Bei den Brüdern Grimm schlafen sogar die Fliegen an der Wand. Diese hier hält sich mit allen sechs Beinen fest." }
+  fliegeWach: { wer: Fliege an der Wand, text: "Sie putzt sich die Flügel und tut so, als hätte sie nie geschlafen." }
+  schlosstuer: { wer: Schlosstür, text: "Hinter der Tür surrt es leise wie ein Spinnrad. Durch das Schlüsselloch schimmert etwas Goldenes." }
   # In Rapunzels Turmzimmer
   seidenleiter: { wer: Seidenleiter, text: "Bei jedem Besuch brachte der Königssohn einen Strang Seide mit. Daraus flocht Rapunzel heimlich eine Leiter. Sie wollte sich selbst befreien." }
   schere: { wer: Kamm und Schere, text: "Mit dieser Schere schnitt die Zauberin im Zorn den Zopf ab. Seit du die Merkmale bewiesen hast, ist er wieder ganz." }

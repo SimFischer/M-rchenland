@@ -28,6 +28,8 @@ stuecke:
   - { id: bluetenzopf, art: hut, name: Rapunzels Blütenzopf, zeichen: "🌼", braucht: turm, wie: "Rette den Turm." }
   - { id: detektiv, art: hut, name: Detektivmütze, zeichen: "🔍", braucht: "gesehen:detektiv", wie: "Untersuche das unbekannte Märchen im Turmzimmer." }
   - { id: zwergenmuetze, art: hut, name: Zwergenmütze mit Grubenlampe, zeichen: "⛏️", braucht: "gesehen:zwerge", wie: "Löse die Zahlenrätsel der sieben Zwerge." }
+  - { id: rosenkranz, art: hut, name: Dornröschens Rosenkranz, zeichen: "🌹", braucht: hecke, wie: "Rette die Dornenhecke." }
+  - { id: kochmuetze, art: hut, name: Mütze des Schlosskochs, zeichen: "👨‍🍳", braucht: "gesehen:schlosshof", wie: "Wecke alle im Schlosshof." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
@@ -37,6 +39,7 @@ stuecke:
   - { id: musikant, art: kleid, name: Musikantenkleider mit Laute, zeichen: "🪕", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
   - { id: schneider, art: kleid, name: Weste mit Fliegengürtel, zeichen: "🧵", braucht: "gesehen:schneiderlein", wie: "Löse die Wörterrätsel des Schneiderleins." }
   - { id: sohn, art: kleid, name: Umhang des Königssohns, zeichen: "🌟", braucht: turm, wie: "Rette den Turm." }
+  - { id: rosen, art: kleid, name: Rosengewand, zeichen: "🥀", braucht: hecke, wie: "Rette die Dornenhecke." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
   - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
@@ -52,6 +55,7 @@ stuecke:
   - { id: rot, art: sattel, name: Roter Sattel, zeichen: "🔴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
   - { id: blau, art: sattel, name: Samtsattel des Grafen, zeichen: "🔵", braucht: "seite:2+seite:5", wie: "Gewinne das Pferd und hilf dem Kater in der Mühle." }
   - { id: lebkuchen, art: sattel, name: Lebkuchensattel, zeichen: "🍪", braucht: "seite:2+seite:10", wie: "Gewinne das Pferd und hilf Gretel im Knusperhaus." }
+  - { id: rosen, art: sattel, name: Rosensattel, zeichen: "🌹", braucht: "seite:2+hecke", wie: "Gewinne das Pferd und rette die Dornenhecke." }
   - { id: gold, art: sattel, name: Königssattel, zeichen: "🟡", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
   - { id: leder, art: zaum, name: Zaumzeug aus Leder, zeichen: "🟤", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
   - { id: gloecke, art: zaum, name: Zaumzeug mit Glöckchen, zeichen: "🔔", braucht: "seite:2+ziegenhof", wie: "Gewinne das Pferd und rette den Ziegenhof." }
@@ -127,6 +131,14 @@ schenken:
     titel: "Ein Geschenk von Rapunzel"
     text: "Aus meinen Haaren habe ich dir einen Kranz mit Blüten geflochten. Der Königssohn schenkt dir seinen Umhang mit den goldenen Sternen. Was möchtest du tragen?"
     wahl: [bluetenzopf, sohn]
+  hecke:
+    titel: "Ein Geschenk der weisen Frau"
+    text: "Aus den Rosen der Hecke habe ich einen Kranz und ein Gewand gezaubert. Kein einziger Dorn sitzt mehr daran. Was möchtest du tragen?"
+    wahl: [rosenkranz, rosen]
+  schlosshof:
+    titel: "Ein Geschenk des Schlosskochs"
+    text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge findet, sie steht dir viel besser. Möchtest du sie aufsetzen?"
+    wahl: [kochmuetze]
   detektiv:
     titel: "Für Märchendetektive"
     text: "Wer so genau liest, braucht die richtige Mütze. Ich habe sie an meinen langen Abenden genäht. Möchtest du sie aufsetzen?"

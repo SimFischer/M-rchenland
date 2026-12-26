@@ -1,0 +1,292 @@
+# Station 7: An der Dornenhecke (Dornröschen). Thema: Märchensprache.
+# Die Kurzfassung ist selbst geschrieben, nach den Brüdern Grimm.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: auswahl, inhalt: wirkung }
+  - - { art: dialog, inhalt: vorHecke }
+    - { art: hecke, inhalt: hecke, ansicht: hecke }
+  - - { art: dialog, inhalt: gedicht }
+    - { art: auswahl, inhalt: pruefen }
+
+ankommen:
+  - { wer: Königssohn, text: "Halt, nicht anfassen! Diese Hecke lebt. Hundert Jahre lang hat sie niemanden durchgelassen, und heute sollte sie sich endlich öffnen." }
+  - { wer: Weise Frau, text: "Ich kenne den Grund, warum sie geschlossen bleibt. Lies zuerst, was in diesem Schloss geschehen ist." }
+maerchen:
+  auftrag: "Das Märchen: Dornröschen"
+  text:
+    - "Vor langer Zeit bekamen ein König und eine Königin nach vielen Jahren endlich eine Tochter. Zum Fest wollte der König die weisen Frauen des Landes einladen. Es waren dreizehn, doch er besaß nur zwölf goldene Teller. Also blieb eine zu Hause."
+    - "Elf Frauen hatten das Kind schon beschenkt, da trat zornig die dreizehnte herein. „Mit fünfzehn Jahren soll sich die Königstochter an einer Spindel stechen und tot umfallen!“, rief sie. Die zwölfte konnte den Fluch nur mildern: Aus dem Tod wurde ein Schlaf von hundert Jahren."
+    - "Der König ließ alle Spindeln im Land verbrennen. Doch an ihrem fünfzehnten Geburtstag stieg das Mädchen auf einen alten Turm. Dort saß eine Frau und spann. Kaum berührte es die Spindel, schlief es ein, und mit ihm schlief das ganze Schloss."
+    - "Rings um das Schloss wuchs eine Hecke aus Dornen. Viele Königssöhne wollten hindurch, und alle blieben stecken. Als die hundert Jahre vorüber waren, kam wieder einer. Vor ihm verwandelten sich die Dornen in Blumen. Er fand Dornröschen, küsste es, und das Schloss erwachte."
+fluch:
+  - { wer: Weise Frau, text: "Ich war die zwölfte. Meinen Zauber habe ich aus Worten gemacht: aus alten, schönen Märchenworten. Sie hängen bis heute in den Ranken." }
+  - { wer: Weise Frau, text: "Der Vergessensfluch hat fremde Wörter zwischen sie gehängt. Sie stammen aus deiner Zeit. Nun erkennt die Hecke das Märchen nicht mehr und bleibt zu." }
+  - { wer: Königssohn, text: "Ich habe es mit dem Schwert versucht. Für jede Ranke, die ich abschlug, wuchsen zwei neue." }
+
+wirkung:
+  saetze: true
+  frage: "In der Hecke raschelt ein Satz: „Die Königstochter nahm ihr Handy und rief die Polizei.“ Warum stört er in einem Märchen?"
+  richtig: "Er holt uns aus der fernen Märchenwelt zurück in unsere eigene Zeit."
+  falsch:
+    - { form: "Er steht in der falschen Zeitform.", grund: "Prüfe die Verben: „nahm“ und „rief“ stehen im Präteritum. Die Zeitform ist also richtig." }
+    - { form: "Im Märchen darf eine Königstochter nicht um Hilfe bitten.", grund: "Doch, das kommt sogar oft vor. Am Brunnen bittet eine Königstochter den Frosch um Hilfe." }
+    - { form: "Der Satz ist zu lang für ein Märchen.", grund: "Er ist kurz und leicht zu verstehen. Märchensätze sind manchmal viel länger." }
+  hilfe:
+    - "Welche Wörter in diesem Satz hätte vor dreihundert Jahren niemand verstanden?"
+    - "Ein Märchen spielt in einer fernen, unbestimmten Zeit. Ein Gegenstand wie ein Fernseher zerstört diese Vorstellung sofort."
+    - "Richtig ist: Der Satz holt uns zurück in unsere Zeit. Handy und Polizei kennen wir aus unserem Alltag."
+  lob: "Genau. Ein einziges modernes Wort genügt, und das Märchenbild im Kopf ist weg."
+  regel: "**Märchensprache** klingt alt und schlicht. Sie versetzt uns in eine Zeit, die niemand genau kennt."
+
+vorHecke:
+  - { wer: Weise Frau, text: "In jeder Ranke hängen vier Wörter. Zwei gehören dorthin, zwei hat der Fluch hineingehängt. Fahre mit dem Finger quer über ein falsches Wort, dann ist es ab." }
+  - { wer: Königssohn, text: "Pass gut auf! Triffst du ein echtes Märchenwort, wächst die Ranke zurück." }
+
+# Vier Ranken mit je vier Wörtern.
+# passt: true = gehört ins Märchen, „bedeutung“ erklärt das Wort. passt: false = herausschneiden und ersetzen.
+# „nochmal“ kommt am Ende, wenn ein Wort Schwierigkeiten gemacht hat.
+hecke:
+  auftrag: "Wische quer durch die Wörter, die **nicht** in ein Märchen passen. Du kannst sie auch antippen."
+  stand: "Ranke {n} von {alle}"
+  noch: "Noch {zahl} zu schneiden"
+  nochEins: "Noch ein Wort zu schneiden"
+  beideAb: "Beide falschen Wörter sind ab"
+  auftragErsatz: "Was passt an die Stelle von „{wort}“?"
+  waechst: "Die Ranke wächst zurück!"
+  bleibt: "Diese Wörter bleiben in der Ranke:"
+  standNochmal: "Eine Ranke zum Üben"
+  hilfe:
+    - "Stell dir ein Schloss vor dreihundert Jahren vor. Welches Wort hätte dort niemand benutzt?"
+    - "Verdächtig sind Dinge aus unserer Zeit, genaue Zahlen und Wörter vom Schulhof. Beispiele: „Fernseher“, „um 9:20 Uhr“, „krass“."
+    - "Schneide „{wort}“ heraus. {warum}"
+  hilfeErsatz: ["{tipp}", "{regel}", "Richtig ist „{richtig}“. {lob}"]
+  auftragNochmal: "Was passt in die Lücke?"
+  regelFrage: "Alte Wörter versteht man oft, wenn man an das ganze Märchen denkt: Wer benutzt das Ding, und wo geschieht es?"
+  arten:
+    ding: "Ein Ding aus unserer Zeit wird durch ein altes Ding oder ein Zauberding ersetzt. Beispiel: Aus einem Auto wird eine Kutsche."
+    zeit: "Ein Märchen sagt nie genau, wann etwas geschieht. Beispiele: „Vor langer Zeit“, „An einem Wintermorgen“."
+    alltag: "Umgangssprache klingt nach einem Gespräch unter Freunden. Märchen wählen schlichte, ältere Wörter. Beispiel: Aus „quatschte“ wird „sprach“."
+    ort: "Orte und Berufe müssen in eine Zeit ohne Strom und Maschinen passen. Beispiel: Aus dem Kaufhaus wird der Laden einer Krämerin."
+    mass: "Ein Märchen misst nicht nach. Es nennt lieber eine geheimnisvolle Zahl. Beispiel: „hinter den sieben Bergen“."
+  fertig: "Alles, was in unsere Zeit gehört, ist ersetzt. Lies noch einmal nach:"
+  regel: "Prüfe jedes Wort: Klingt es alt genug, und bleibt offen, wann und wo alles geschieht?"
+  runden:
+    - woerter:
+        - wort: "Handy"
+          art: ding
+          warum: "Handys gibt es erst seit wenigen Jahrzehnten."
+          satz: "Die böse Königin blickte in den ___ und fragte, wer die Schönste sei."
+          richtig: "Zauberspiegel"
+          falsch:
+            - { form: "Computer", grund: "Der Computer stammt genau wie das Handy aus unserer Zeit." }
+            - { form: "Taschenspiegel", grund: "Einen Spiegel kennt das Märchen, aber dieser hier könnte nicht antworten. Die Königin braucht ein Zauberding." }
+            - { form: "Briefkasten", grund: "In einen Briefkasten wirft man Post. Eine Antwort bekommt die Königin dort nicht." }
+          tipp: "Die Königin stellt eine Frage und bekommt sofort eine Antwort. Welches Ding kann das im Märchen?"
+          lob: "Im Märchen antworten keine Geräte, sondern Zauberdinge."
+          nochmal: { satz: "Um in die Ferne zu sehen, blickte der Zauberer in seine ___.", richtig: "Kristallkugel", falsch: [ { form: "Kamera", grund: "Kameras sind viel jünger als die alten Märchen." }, { form: "Fernsehzeitung", grund: "Wo es keine Fernseher gibt, braucht niemand eine Fernsehzeitung." } ], tipp: "Welches Ding zeigt durch Zauberei, was weit weg geschieht?", lob: "Eine Kristallkugel ist ein Zauberding und braucht keinen Strom." }
+        - wort: "Spindel"
+          passt: true
+          bedeutung: "Eine Spindel ist ein spitzer Holzstab. Beim Spinnen wickelt sich der Faden darauf."
+          nochmal: { frage: "Woran sticht sich Dornröschen, bevor es einschläft?", richtig: "an der Spindel, auf die man beim Spinnen den Faden wickelt", falsch: [ { form: "an der Nadel einer Nähmaschine", grund: "Nähmaschinen gab es damals noch nicht. Die alte Frau im Turm spinnt einen Faden." }, { form: "an einem Dorn der Hecke", grund: "Die Hecke wächst erst, nachdem Dornröschen eingeschlafen ist." } ], tipp: "Was tut die alte Frau oben im Turm?", lob: "Die Spindel gehört zu Dornröschen wie der gläserne Schuh zu Aschenputtel." }
+        - wort: "Am 12. Mai 2019"
+          art: zeit
+          warum: "Tag, Monat und Jahr sind genau angegeben. So steht es in einem Kalender."
+          satz: "___ ging die Königstochter allein durch das ganze Schloss."
+          richtig: "Eines Tages"
+          falsch:
+            - { form: "Am 12. Mai", grund: "Ohne Jahr bleibt es trotzdem ein genauer Tag. Im Märchen soll offenbleiben, wann es war." }
+            - { form: "Vorgestern", grund: "Dann wäre das Märchen erst zwei Tage alt. Es soll aber weit zurückliegen." }
+            - { form: "Um 15:30 Uhr", grund: "Eine Uhrzeit auf die Minute genau passt zu einem Fahrplan, nicht zu einem Märchen." }
+          tipp: "Könntest du die Angabe in einen Kalender eintragen? Dann ist sie zu genau."
+          lob: "An welchem Tag es war, verrät das Märchen nicht."
+          nochmal: { satz: "___ kam ein alter Soldat an das Schlosstor.", richtig: "An einem kalten Winterabend", falsch: [ { form: "Am Donnerstag, dem 7. Januar,", grund: "Wochentag und Datum sind genau angegeben." }, { form: "Letztes Wochenende", grund: "Das wäre erst wenige Tage her. Märchen spielen vor langer Zeit." } ], tipp: "Bei welcher Angabe weiß niemand, welches Jahr gemeint ist?", lob: "Es war irgendein Winterabend. Mehr verrät das Märchen nicht." }
+        - wort: "vor langer Zeit"
+          passt: true
+          bedeutung: "Diese Zeitangabe ist absichtlich ungenau. So kann das Märchen in jedem vergangenen Jahrhundert spielen."
+          nochmal: { frage: "Warum passt „vor langer Zeit“ so gut in ein Märchen?", richtig: "Es bleibt offen, wann alles geschehen ist.", falsch: [ { form: "Man erfährt genau, in welchem Jahr alles geschehen ist.", grund: "Ein Jahr wird ja gerade nicht genannt." }, { form: "Der Satz wird dadurch lustiger.", grund: "Lustig ist die Angabe nicht. Sie klingt eher geheimnisvoll." } ], tipp: "Vergleiche „vor langer Zeit“ mit „im Jahr 1950“. Was erfährst du nicht?", lob: "Unbestimmte Zeitangaben sind ein Merkmal von Märchen." }
+    - woerter:
+        - wort: "Königstochter"
+          passt: true
+          bedeutung: "So heißt im Märchen oft die Tochter eines Königs. „Prinzessin“ bedeutet dasselbe, klingt aber jünger."
+          nochmal: { frage: "Was ist eine Königstochter?", richtig: "die Tochter eines Königs, also eine Prinzessin", falsch: [ { form: "die Frau eines Königs", grund: "Die Frau eines Königs heißt Königin." }, { form: "eine Dienerin am Königshof", grund: "Eine Dienerin nennt man im Märchen Magd oder Kammerfrau." } ], tipp: "Zerlege das Wort in seine beiden Teile.", lob: "Das zusammengesetzte Wort erklärt sich selbst: die Tochter eines Königs." }
+        - wort: "chillte"
+          art: alltag
+          warum: "Das Wort kommt aus dem Englischen. Man benutzt es nur, wenn man locker mit Freunden spricht."
+          satz: "Der alte König ___ nach dem Essen auf seinem Thron."
+          richtig: "ruhte"
+          falsch:
+            - { form: "relaxte", grund: "Auch dieses Wort stammt aus dem Englischen und ist so jung wie „chillte“." }
+            - { form: "ruht", grund: "Das Wort passt, die Zeitform aber nicht. Märchen erzählen im Präteritum." }
+            - { form: "gammelte", grund: "So spricht man unter Freunden. Für einen König im Märchen ist das zu salopp." }
+          tipp: "Gesucht ist ein schlichtes, älteres Wort. Achte auch auf die Zeitform!"
+          lob: "„Ruhte“ klingt schlicht und steht im Präteritum."
+          nochmal: { satz: "Der Müller war ___ vor Freude.", richtig: "außer sich", falsch: [ { form: "geflasht", grund: "Das Wort kommt aus dem Englischen und ist noch sehr jung." }, { form: "total happy", grund: "„Total“ und „happy“ sagt man heute zu Freunden. Im Märchen stört beides." } ], tipp: "Welche Lösung kommt ohne englische Wörter aus?", lob: "„Außer sich vor Freude“ ist eine alte, feste Wendung." }
+        - wort: "mega schön"
+          art: alltag
+          warum: "„Mega“ sagt man heute, um etwas zu verstärken. In alten Geschichten kommt es nicht vor."
+          satz: "Das Kind wuchs heran und war ___ und klug."
+          richtig: "wunderschön"
+          falsch:
+            - { form: "voll hübsch", grund: "„Hübsch“ ginge, aber „voll“ als Verstärkung ist Umgangssprache." }
+            - { form: "super schön", grund: "„Super“ verstärkt genauso modern wie „mega“." }
+            - { form: "überdurchschnittlich schön", grund: "Das klingt nach einer Messung. Märchen rechnen Schönheit nicht aus." }
+          tipp: "Welches Wort verstärkt „schön“, ohne nach Schulhof oder Statistik zu klingen?"
+          lob: "In „wunderschön“ steckt sogar das Wort „Wunder“."
+          nochmal: { satz: "Der Riese war ___ und trug einen Baum als Wanderstab.", richtig: "so groß wie ein Turm", falsch: [ { form: "krass groß", grund: "„Krass“ ist Umgangssprache von heute." }, { form: "genau 4,80 Meter groß", grund: "Märchen messen nicht nach. Ein Vergleich wirkt stärker." } ], tipp: "Märchen verstärken gern mit einem Vergleich.", lob: "Der Vergleich malt ein Bild, und niemand braucht ein Maßband." }
+        - wort: "Gemach"
+          passt: true
+          bedeutung: "Ein Gemach ist ein vornehmes Zimmer in einem Schloss."
+          nochmal: { frage: "Die Königin zieht sich in ihr Gemach zurück. Wo ist sie?", richtig: "in einem vornehmen Zimmer", falsch: [ { form: "in einer Kutsche", grund: "Eine Kutsche fährt. Ein Gemach gehört zum Schloss." }, { form: "in einem Kräutergarten", grund: "Ein Gemach hat Wände und eine Tür. Es liegt nicht im Freien." } ], tipp: "Dorthin zieht man sich zurück, um allein zu sein oder zu schlafen.", lob: "Ein Gemach ist ein vornehmer Raum, zum Beispiel ein Schlafgemach." }
+    - woerter:
+        - wort: "Supermarkt"
+          art: ort
+          warum: "Supermärkte gibt es bei uns erst seit gut siebzig Jahren."
+          satz: "Die Magd trug ihre Eier auf den ___."
+          richtig: "Markt"
+          falsch:
+            - { form: "Parkplatz", grund: "Wo keine Autos fahren, braucht man auch keinen Parkplatz." }
+            - { form: "Bahnhof", grund: "In Deutschland fahren erst seit 1835 Eisenbahnen. Das Märchen soll älter klingen." }
+            - { form: "Pausenhof", grund: "Der Pausenhof gehört in deine Schulzeit, nicht in die Zeit der Könige." }
+          tipp: "Wo verkauften die Leute früher unter freiem Himmel ihre Waren?"
+          lob: "Märkte gibt es seit vielen Jahrhunderten."
+          nochmal: { satz: "Müde kehrte der Königssohn in einem ___ am Waldrand ein.", richtig: "Wirtshaus", falsch: [ { form: "Schnellrestaurant", grund: "Das ist ein Ort aus unserer Zeit." }, { form: "Hotel mit WLAN", grund: "WLAN braucht Strom und Computer. Beides kennt das Märchen nicht." } ], tipp: "Wo bekamen Reisende früher Essen und ein Bett?", lob: "Im Wirtshaus rasteten Reisende schon vor Jahrhunderten." }
+        - wort: "verwunschen"
+          passt: true
+          bedeutung: "Verwunschen heißt: durch einen Zauber verwandelt oder verborgen."
+          nochmal: { frage: "Was ist mit einem verwunschenen Schloss geschehen?", richtig: "Ein Zauber liegt darauf.", falsch: [ { form: "Alle haben es sich gewünscht.", grund: "Das Wort klingt ähnlich wie „gewünscht“. Gemeint ist aber ein Zauber, oft sogar ein böser." }, { form: "Es ist frisch gestrichen.", grund: "Mit Farbe hat das Wort nichts zu tun. Denk an einen Fluch!" } ], tipp: "Dieses Schloss hier ist verwunschen. Was hat die dreizehnte Frau getan?", lob: "Ein verwunschenes Schloss wartet darauf, dass jemand den Zauber löst." }
+        - wort: "Gesinde"
+          passt: true
+          bedeutung: "Zum Gesinde gehörten alle, die auf einem Hof oder Schloss dienten: Mägde, Knechte und Köche."
+          nochmal: { frage: "„Auch das Gesinde schlief ein.“ Wer schlief ein?", richtig: "die Mägde, Knechte und Köche", falsch: [ { form: "die Kinder des Königs", grund: "Die Kinder gehören zur Königsfamilie. Das Gesinde arbeitet für sie." }, { form: "die Tiere im Stall", grund: "Das Gesinde besteht aus Menschen, die im Schloss arbeiten." } ], tipp: "Gesucht sind Menschen, die für den König arbeiten.", lob: "Das Gesinde hielt das ganze Schloss am Laufen." }
+        - wort: "Polizei"
+          art: ort
+          warum: "Eine Polizei mit Uniform und Blaulicht gehört in unsere Zeit."
+          satz: "Da rief der König seine ___, und sie durchsuchten das ganze Schloss."
+          richtig: "Wachen"
+          falsch:
+            - { form: "Detektive", grund: "Detektive kennst du aus Krimis. Im Märchen dienen dem König andere Leute." }
+            - { form: "Polizisten", grund: "Das ist dieselbe Polizei, nur anders genannt." }
+            - { form: "Security", grund: "Das ist Englisch und so modern wie ein Rockkonzert." }
+          tipp: "Wer bewacht im Märchen das Schlosstor?"
+          lob: "Wachen beschützen seit alten Zeiten Schlösser und Burgen."
+          nochmal: { satz: "Der Bauer wusste nicht weiter und bat den ___ um Rat.", richtig: "alten Einsiedler", falsch: [ { form: "Kundendienst", grund: "Einen Kundendienst ruft man heute an, wenn ein Gerät kaputt ist." }, { form: "Klassensprecher", grund: "Klassensprecher gibt es in deiner Schule, aber nicht im Märchen." } ], tipp: "Wer lebt im Märchen allein im Wald und gilt als weise?", lob: "Ein Einsiedler lebt allein und fern von anderen Menschen." }
+    - woerter:
+        - wort: "hundert Jahre"
+          passt: true
+          bedeutung: "Die Zahl steht hier für eine sehr lange Zeit. Kein Datum verrät, wann sie beginnt oder endet."
+          nochmal: { frage: "„Am 12. Mai 2019“ passt nicht ins Märchen, „hundert Jahre“ aber schon. Warum?", richtig: "„Hundert Jahre“ nennt nur eine sehr lange Dauer, aber kein Datum.", falsch: [ { form: "Weil Zahlen als Wort geschrieben immer erlaubt sind.", grund: "Auf die Schreibweise kommt es nicht an. Auch „am zwölften Mai“ wäre zu genau." }, { form: "Weil hundert eine kleine Zahl ist.", grund: "Hundert Jahre sind länger als fast jedes Menschenleben." } ], tipp: "Könntest du die hundert Jahre in einen Kalender eintragen?", lob: "Niemand erfährt, wann die hundert Jahre angefangen haben." }
+        - wort: "zehn Kilometer"
+          art: mass
+          warum: "In Kilometern misst man bei uns erst seit rund 150 Jahren. Außerdem ist die Angabe sehr genau."
+          satz: "Das verwunschene Schloss lag ___ entfernt."
+          richtig: "sieben Tagesreisen"
+          falsch:
+            - { form: "zehntausend Meter", grund: "Das ist dieselbe Strecke, nur in Metern. Genau gemessen bleibt sie trotzdem." }
+            - { form: "eine Busstunde", grund: "Wo keine Busse fahren, zählt auch niemand Busstunden." }
+            - { form: "3,7 Meilen", grund: "„Meile“ ist ein altes Wort. Die Zahl mit dem Komma ist aber viel zu genau." }
+          tipp: "Wie reiste man früher, und welche Zahl klingt nach Märchen?"
+          lob: "Sieben ist eine Märchenzahl, und wie weit man an einem Tag kommt, weiß niemand genau."
+          nochmal: { satz: "Der Brunnen war ___ tief, und niemand kannte seinen Grund.", richtig: "unermesslich", falsch: [ { form: "12,5 Meter", grund: "Ein Märchen misst nicht mit dem Zollstock." }, { form: "mega", grund: "„Mega“ ist Umgangssprache von heute." } ], tipp: "Welches Wort sagt, dass man die Tiefe gar nicht messen kann?", lob: "Unermesslich heißt: so tief, dass niemand es messen kann." }
+        - wort: "Kein Problem!"
+          art: alltag
+          warum: "So antworten wir heute im Alltag. Ein Königssohn im Märchen spricht feierlicher."
+          satz: "„___“, antwortete der Königssohn und verneigte sich."
+          richtig: "Das will ich gern tun"
+          falsch:
+            - { form: "Okay, mach ich", grund: "„Okay“ ist aus Amerika zu uns gekommen und gehört in unseren Alltag." }
+            - { form: "Geht klar", grund: "Das sagt man zu Freunden. Zu einer Verneigung passt es nicht." }
+            - { form: "Ja, null Stress", grund: "„Null Stress“ ist lockere Umgangssprache von heute." }
+          tipp: "Der Königssohn verneigt sich. Welche Antwort klingt genauso höflich?"
+          lob: "Im Märchen klingen auch Gespräche ein wenig feierlich."
+          nochmal: { satz: "„___“, rief die Königin, als sie das verlorene Kind sah.", richtig: "Welch ein Glück", falsch: [ { form: "Wie cool ist das denn", grund: "„Cool“ ist ein englisches Wort aus unserer Zeit." }, { form: "Wow, nice", grund: "Beide Wörter stammen aus dem Englischen." } ], tipp: "Suche einen Ausruf, der alt und feierlich klingt.", lob: "„Welch ein …“ klingt älter und feierlicher als „Was für ein …“." }
+        - wort: "Herold"
+          passt: true
+          bedeutung: "Ein Herold ritt durch das Land und rief laut aus, was der König verkünden wollte."
+          nochmal: { frage: "Was tat ein Herold?", richtig: "Er verkündete laut die Nachrichten des Königs.", falsch: [ { form: "Er kochte das Essen für den Hofstaat.", grund: "Dafür war der Koch zuständig." }, { form: "Er bewachte nachts das Schlosstor.", grund: "Das taten die Wachen." } ], tipp: "Wie erfuhren die Menschen früher Neuigkeiten, als es noch keine Nachrichten im Fernsehen gab?", lob: "Der Herold war das Nachrichtenprogramm des Königs." }
+
+gedicht:
+  - { wer: Königssohn, text: "Die Hecke wird weicher! Ich habe selbst einen Märchensatz gedichtet, um ihr zu helfen. Hörst du ihn dir an?" }
+  - { wer: Königssohn, text: "„Das verwunschene Gemach war echt gruselig, denn dort stand seit 1743 ein Spinnrad.“ Klingt doch sehr alt, oder?" }
+pruefen:
+  saetze: true
+  frage: "„Das verwunschene Gemach war echt gruselig, denn dort stand seit 1743 ein Spinnrad.“ Was rätst du dem Königssohn?"
+  richtig: "Ersetze „echt gruselig“ und „seit 1743“. Alte Wörter allein machen noch keine Märchensprache."
+  falsch:
+    - { form: "Ändere nichts. „Verwunschen“, „Gemach“ und „Spinnrad“ sind alte Wörter, also passt der Satz.", grund: "Drei Wörter passen wirklich gut. Lies aber auch den Rest: Klingt jede Stelle nach Märchen?" }
+    - { form: "Ersetze nur „seit 1743“, denn genaue Jahreszahlen passen nicht.", grund: "Die Jahreszahl hast du entdeckt. Eine zweite Stelle klingt aber noch nach Schulhof." }
+    - { form: "Ersetze „Gemach“ durch „Wohnzimmer“, dann verstehen es alle.", grund: "„Gemach“ ist gerade das passende Wort. Ein Wohnzimmer würde uns in unsere Zeit zurückholen." }
+  hilfe:
+    - "Prüfe den Satz Wort für Wort, nicht nur die alten Wörter."
+    - "Ein Satz ist erst dann märchenhaft, wenn nichts mehr stört: keine Umgangssprache, keine genaue Zeit, kein modernes Ding."
+    - "Richtig ist der Rat, „echt gruselig“ und „seit 1743“ zu ersetzen. Besser wäre zum Beispiel: „Das verwunschene Gemach war unheimlich, denn dort stand seit alten Zeiten ein Spinnrad.“"
+  lob: "Gut geprüft! Nun lautet der Satz: „Das verwunschene Gemach war unheimlich, denn dort stand seit alten Zeiten ein Spinnrad.“"
+  regel: "Ein einziges falsches Wort kann den Zauber stören. Lies deinen Text deshalb am Ende **Wort für Wort**."
+
+verwandeln:
+  - { wer: Weise Frau, text: "Nun ist jedes Wort an seinem Platz. Die hundert Jahre sind vorüber. Tritt einen Schritt zurück!" }
+nachher:
+  - { wer: Königssohn, text: "Lauter Rosen! Die Dornen sind von selbst zur Seite gewichen, genau wie im Märchen." }
+  - { wer: Weise Frau, text: "Das Tor steht offen, doch im Schlosshof schlafen noch alle. Geh hinein und sieh dich um. Ich warte am Brunnen auf dich." }
+
+seite:
+  titel: "Märchensprache"
+  merkregel:
+    - "Wähle **alte, schlichte Wörter**: Gemach, Wachen, sprach, wunderschön."
+    - "Lass weg, was es **nur in unserer Zeit** gibt: Handy, Supermarkt, Polizei."
+    - "Nenne **keine genauen Angaben**: „Eines Tages“ statt „Am 12. Mai 2019“."
+    - "Meide **Umgangssprache**: „ruhte“ statt „chillte“."
+
+zusatz:
+  art: stellen
+  ansicht: erzaehlen
+  knopf: "⭐ Stern nehmen"
+  angebot: "Möchtest du eine goldene Zusatzaufgabe? Sie ist knifflig und freiwillig."
+  auftrag: "In diesem unbekannten Märchen haben sich fünf Fehler versteckt. Tippe alle Stellen an, die nicht nach Märchen klingen."
+  stand: "{n} von {alle} gefunden"
+  fertig: "Alle fünf Stellen gefunden. Du hast ein scharfes Ohr für Märchensprache!"
+  hilfe:
+    - "Lies den Text leise von vorn. An welcher Stelle stolperst du?"
+    - "Achte auf Licht, Geld, Zeitangaben, Geschenke und Geräte: Was gab es früher noch nicht, und was klingt nach Umgangssprache?"
+    - "Eine Stelle, die nicht passt, ist: {stelle}"
+  stuecke:
+    - "In einer kalten Winternacht"
+    - "saß ein armer Schuster in seiner Werkstatt"
+    - "und nähte bei Neonlicht"
+    - "ein Paar Schuhe."
+    - "Da klopfte es dreimal,"
+    - "und eine Bettlerin bat um ein Stück Brot."
+    - "Er teilte sein Abendbrot mit ihr,"
+    - "obwohl er total pleite war."
+    - "Nach exakt zwölf Minuten"
+    - "stand sie auf und sprach:"
+    - "„Weil du ein gutes Herz hast,"
+    - "kriegst du von mir einen Gutschein.“"
+    - "Am nächsten Morgen"
+    - "standen zwölf Paar goldene Schuhe"
+    - "neben der Kaffeemaschine."
+  richtig: [3, 8, 9, 12, 15]
+  gruende:
+    - "Diese Stelle passt. Welche Winternacht es war, bleibt offen."
+    - "Diese Stelle passt. Arme Handwerker ohne Namen kommen in Märchen oft vor."
+    - "Gefunden! Neonlicht braucht Strom. Besser: „bei Kerzenlicht“."
+    - "Diese Stelle passt. Schuhe nähte ein Schuster schon vor Jahrhunderten."
+    - "Diese Stelle passt sogar sehr gut: Drei ist eine Märchenzahl."
+    - "Diese Stelle passt. Oft prüft im Märchen eine arme Gestalt, ob jemand ein gutes Herz hat."
+    - "Diese Stelle passt. „Abendbrot“ klingt schlicht und alt."
+    - "Gefunden! „Total pleite“ ist Umgangssprache. Besser: „obwohl er bettelarm war“."
+    - "Gefunden! Zwölf ist zwar eine Märchenzahl, aber „exakt“ und „Minuten“ messen zu genau. Besser: „Nach einer Weile“."
+    - "Diese Stelle passt. „Sprach“ ist ein typisches Märchenverb."
+    - "Diese Stelle passt. Im Märchen wird ein gutes Herz belohnt."
+    - "Gefunden! Gutscheine gibt es im Geschäft. Besser: „hast du einen Wunsch frei“."
+    - "Diese Stelle passt. „Am nächsten Morgen“ nennt keinen genauen Tag."
+    - "Diese Stelle passt. Zwölf ist hier eine Märchenzahl, und goldene Schuhe sind ein Wunder."
+    - "Gefunden! Eine Kaffeemaschine gehört in unsere Küche. Besser: „auf der Werkbank“."
+  lob: { wer: Weise Frau, text: "Sogar die versteckten Wörter hast du gehört. So genau lesen nur weise Frauen und gute Märchenerzähler." }
+
+rufe:
+  waechst: "Autsch, die Ranke wächst!"
+  schnipp: "Schnipp!"
+  knospe: "Eine Rose!"
+  offen: "Das Tor ist frei!"

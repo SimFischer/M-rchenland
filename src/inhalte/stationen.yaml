@@ -11,5 +11,5 @@ stationen:
   - { id: knusperhaus, nummer: 4, an: true, gebaut: true, titel: Am Knusperhaus, maerchen: Hänsel und Gretel, thema: Satzanfänge }
   - { id: raeuberhaus, nummer: 5, an: true, gebaut: true, titel: Am Räuberhaus, maerchen: Die Bremer Stadtmusikanten, thema: wörtliche Rede }
   - { id: turm, nummer: 6, an: true, gebaut: true, titel: Am Turm, maerchen: Rapunzel, thema: Merkmale belegen }
-  - { id: hecke, nummer: 7, an: true, gebaut: false, titel: An der Dornenhecke, maerchen: Dornröschen, thema: Märchensprache }
+  - { id: hecke, nummer: 7, an: true, gebaut: true, titel: An der Dornenhecke, maerchen: Dornröschen, thema: Märchensprache }
   - { id: schloss, nummer: 8, an: true, gebaut: false, titel: Im Schloss, maerchen: Rumpelstilzchen, thema: Dein Schreibplan }
