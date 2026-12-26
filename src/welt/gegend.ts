@@ -9,7 +9,7 @@ export interface Ziel { id: string; pos: () => THREE.Vector3; radius: number; na
 /** Gibt Geometrien, Materialien und Bilder frei. Gemeinsam Genutztes trägt userData.geteilt. */
 export function wegwerfen(o: THREE.Object3D) {
   o.traverse(k => {
-    const m = k as THREE.Mesh; m.geometry?.dispose(); if ((k as THREE.InstancedMesh).isInstancedMesh) (k as THREE.InstancedMesh).dispose();
+    const m = k as THREE.Mesh; m.geometry?.dispose(); if ((k as THREE.InstancedMesh).isInstancedMesh) (k as THREE.InstancedMesh).dispose(); if ((k as THREE.SkinnedMesh).isSkinnedMesh) (k as THREE.SkinnedMesh).skeleton.dispose();
     for (const s of [m.material].flat()) { if (!s || s.userData.geteilt) continue; const t = (s as THREE.MeshLambertMaterial).map; if (t && !t.userData.geteilt) { t.dispose(); (t.image as Partial<ImageBitmap> | null)?.close?.(); } s.dispose(); }
   });
 }

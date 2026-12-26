@@ -5,6 +5,7 @@ import { farbMat, malen } from './material';
 
 const matten = new Map<string, THREE.Material>();
 const mat = (bunt: boolean) => { const k = 'm' + bunt; if (!matten.has(k)) matten.set(k, farbMat({ immerBunt: bunt })); return matten.get(k)!; };
+export const stoff = (bunt: boolean) => mat(bunt);
 const linie = (bunt: boolean) => {
   const k = 'l' + bunt;
   if (!matten.has(k)) {

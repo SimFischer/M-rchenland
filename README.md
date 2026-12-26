@@ -18,6 +18,9 @@ Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung a
 - `src/stationen/`: Lernstationen. Eine neue Station besteht aus einer Inhaltsdatei mit `ablauf`, einer Bühne (was man sieht) und einem Eintrag in `index.ts`. Die Aufgabenarten stehen in `bausteine.ts`. Auf der 2D-Karte läuft sie ohne eigene Bühne.
 - `src/kern/spielstand.ts`: der einzige Ort, an dem sich der Spielstand ändert (`merken`).
 - `src/welt/physik.ts` und `wege.ts`: feste Körper mit Rapier und die Wegsuche.
+- `src/welt/tiere.ts` und `reiten.ts`: Tiere mit Skelett, Felle der Pferde, Aufsteigen, Reiten, Rufen. `src/gegenden/taltiere.ts` stellt die Tiere ins Tal.
+- Neues Pferd: Fell in `tiere.ts` (`FELLE`) und ein Eintrag in `src/inhalte/geschenke.yaml`. Mit `?pferde=alle` in der Adresse sind alle Pferde zur Ansicht frei.
+- `werkzeuge/tiere-packen.mjs` baut `tiere.glb` aus dem Quaternius-Paket.
 
 ## Bauen
 `npm install`, dann `npm run dev` (Entwicklung), `npm run build` (fertige Fassung in `dist`), `npm run pruefen` (Speichercode testen).

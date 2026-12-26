@@ -4,6 +4,7 @@ import { einstellungen } from '../kern/spielstand';
 import { Figur, kind } from './figuren';
 import { type Gegend, type Ziel } from './gegend';
 import { u } from './material';
+import { Reiten } from './reiten';
 import { rundTextur } from './tal';
 
 const weich = (t: number) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
@@ -13,6 +14,7 @@ export class Welt {
   szene = new THREE.Scene(); kamera = new THREE.PerspectiveCamera(52, 1, .1, 900); spieler: Figur = kind();
   /** Die Gegend, in der man gerade ist. Immer nur eine. */
   gegend!: Gegend; proBild: ((dt: number) => void)[] = [];
+  reiten = new Reiten(this); /** Läuft gerade eine Szene mit fester Kamera? */ get szeneLaeuft() { return !!this.fest; } beiZielwechsel() { this.naechstes = null; this.beiNaehe(null); }
   laeuft = false; fps = 60; bildAn = true; private darf = false;
   /** Darf man laufen? Beim Einschalten steht die Figur garantiert an einer freien Stelle. */
   get steuerbar() { return this.darf; } set steuerbar(an: boolean) { if (an && !this.darf && this.gegend) this.freistellen(); this.darf = an; }
@@ -40,7 +42,7 @@ export class Welt {
   /** Wechselt in eine andere Gegend. Die alte wird vorher vollständig freigegeben. */
   async betreten(bauen: () => Promise<Gegend>) { this.verlassen(); const g = await bauen(); this.gegend = g; this.szene.add(g.gruppe); const i = g.innen; this.himmelslicht.intensity = i ? 2.7 : 2.15; this.sonne.intensity = i ? 1.5 : 2.9; this.sonne.shadow.intensity = i ? 0 : .72; g.dichte?.(STUFEN[this.stufe].gras); this.neigung = g.kamera.neigung; return g; }
   private verlassen() {
-    const g = this.gegend as Gegend | undefined; this.naechstes = null; this.beiNaehe(null); this.halt(); if (!g) return;
+    const g = this.gegend as Gegend | undefined; if (g) this.reiten.verlassen(); this.naechstes = null; this.beiNaehe(null); this.halt(); if (!g) return;
     // Die übersetzten Malprogramme (wenige, klein) bleiben, sonst dauert jeder Wechsel viele Sekunden.
     const da = new Set<string>(); g.gruppe.traverse(o => { for (const m of [(o as THREE.Mesh).material].flat()) { if (!m || (m as THREE.ShaderMaterial).isShaderMaterial) continue; const l = (this.r.properties.get(m) as { programs?: Map<string, { usedTimes: number }> }).programs; l?.forEach((p, k) => { if (!da.has(k) && !this.gehalten.has(k)) { p.usedTimes++; this.gehalten.add(k); } da.add(k); }); } });
     g.entfernen(); this.r.renderLists.dispose(); this.gegend = undefined as unknown as Gegend;
@@ -55,7 +57,8 @@ export class Welt {
   /** Steht die Figur nach einer Szene in einem Hindernis, rückt sie an die nächste freie Stelle. */
   private freistellen() { const p = this.spieler.position, f = this.gegend.physik; if (!f.frei(p.x, p.y, p.z)) such: for (let r = .3; r < 4; r += .3) for (let i = 0; i < 12; i++) { const x = p.x + Math.sin(i * .5236) * r, z = p.z + Math.cos(i * .5236) * r, y = f.bodenUnter(x, p.y + 1.2, z, 4); if (y !== null && f.frei(x, y, z)) { p.set(x, y, z); break such; } } f.setzen(p); }
   /** Neue Kleidung: ersetzt die Spielfigur an derselben Stelle. */
-  spielerTauschen(n: Figur) { const a = this.spieler; n.position.copy(a.position); n.rotation.copy(a.rotation); n.visible = a.visible; this.szene.remove(a); this.szene.add(n); this.spieler = n; }
+  spielerTauschen(n: Figur) { this.reiten.mitTausch(() => this.tauschen(n)); }
+  private tauschen(n: Figur) { const a = this.spieler; n.position.copy(a.position); n.rotation.copy(a.rotation); n.visible = a.visible; this.szene.remove(a); this.szene.add(n); this.spieler = n; }
 
   private strahl = new THREE.Raycaster();
   private boden(x: number, y: number): THREE.Vector3 | null { this.strahl.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -y / innerHeight * 2 + 1), this.kamera); const { origin: o, direction: d } = this.strahl.ray, t = this.gegend.physik.treffer(o, d, 80, 'boden'); return t === null ? null : d.clone().multiplyScalar(t).add(o); }
@@ -86,21 +89,23 @@ export class Welt {
   halt() { this.laufWeg = []; this.suche = null; this.marke.visible = false; this.spieler.tempo = 0; }
 
   private laufen(dt: number) {
-    const s = this.spieler, p = s.position, g = this.gegend; if (!this.darf) return; let rx = 0, rz = 0; const k = this.knueppel, knueppel = Math.hypot(k.x, k.y) > .15;
+    const s = this.spieler, p = s.position, g = this.gegend; if (!this.darf) return; let rx = 0, rz = 0, rollt = false; const reitet = this.reiten.sitzt, k = this.knueppel, knueppel = Math.hypot(k.x, k.y) > .15;
     if (this.suche) this.weitersuchen(); if (knueppel) { if (this.unterwegs) this.halt(); this.wartendesZiel = null; const c = Math.cos(this.winkel), n = Math.sin(this.winkel); rx = k.x * c + k.y * n; rz = -k.x * n + k.y * c; }
+    else if (this.reiten.sitzt && !this.unterwegs && this.reiten.rollt) { rollt = true; rx = Math.sin(s.rotation.y); rz = Math.cos(s.rotation.y); }
     else while (this.laufWeg.length) {
       const w = this.wartendesZiel; if (w && w.aktiv() && this.beiZiel(w, .8)) { this.halt(); this.wartendesZiel = null; w.aktion(); return; }
       const q = this.laufWeg[0]; rx = q.x - p.x; rz = q.z - p.z; if (Math.hypot(rx, rz) > (this.laufWeg.length > 1 ? .1 : .18)) break; this.laufWeg.shift(); if (!this.laufWeg.length) { this.halt(); rx = rz = 0; if (w && w.aktiv() && this.beiZiel(w)) { this.wartendesZiel = null; w.aktion(); return; } }
     }
-    g.figurenPruefen(); const l = Math.hypot(rx, rz), v = l < .01 ? 0 : 4.4 * (knueppel ? Math.min(1, l) : 1), ax = p.x, az = p.z, weit = Math.min(v * dt, knueppel ? 9 : l);
+    g.figurenPruefen(); const l = Math.hypot(rx, rz); let rest = 99; if (!knueppel && !rollt) { rest = l; for (let i = 1; i < this.laufWeg.length; i++) rest += this.laufWeg[i].distanceTo(this.laufWeg[i - 1]); } let dreh = Math.atan2(rx, rz) - s.rotation.y; dreh = Math.abs(Math.atan2(Math.sin(dreh), Math.cos(dreh)));
+    if (reitet && l < .01) this.reiten.anhalten(); const v = l < .01 ? 0 : reitet ? this.reiten.tempo(rollt ? 0 : knueppel ? Math.min(1, l) : 1, rest, dreh, dt) : 4.4 * (knueppel ? Math.min(1, l) : 1), ax = p.x, az = p.z, weit = Math.min(v * dt, knueppel || rollt ? 9 : l);
     if (!v && g.physik.amBoden) { s.tempo = 0; return; }
-    g.physik.bewegen(p, v ? rx / l * weit : 0, v ? rz / l * weit : 0, dt, !knueppel); s.tempo = v; if (!v) return;
+    g.physik.bewegen(p, v ? rx / l * weit : 0, v ? rz / l * weit : 0, dt, !knueppel && !rollt); s.tempo = v; if (!v) return;
     // Kein Vorankommen: höchstens dreimal neu suchen, dann stehen bleiben statt gegen die Wand zu laufen.
-    if (Math.hypot(p.x - ax, p.z - az) < weit * .25) { this.stecken += dt; if (this.stecken > .35 && this.laufWeg.length) { const z = this.laufWeg[this.laufWeg.length - 1], w = this.wartendesZiel; if (this.versuche > 2) this.halt(); else { const n = this.versuche + 1; this.geheZu(z.x, z.z, z.y); this.wartendesZiel = w; this.versuche = n; } } else if (this.stecken > .35) s.tempo = 0; } else this.stecken = 0;
-    const ziel = Math.atan2(rx, rz); let d = ziel - s.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); s.rotation.y += d * Math.min(1, dt * 9);
+    if (weit > .001 && Math.hypot(p.x - ax, p.z - az) < weit * .25) { if (rollt) this.reiten.anhalten(); this.stecken += dt; if (this.stecken > .35 && this.laufWeg.length) { const z = this.laufWeg[this.laufWeg.length - 1], w = this.wartendesZiel; if (this.versuche > 2) this.halt(); else { const n = this.versuche + 1; this.geheZu(z.x, z.z, z.y); this.wartendesZiel = w; this.versuche = n; } } else if (this.stecken > .35) s.tempo = 0; } else this.stecken = 0;
+    const ziel = Math.atan2(rx, rz); let d = ziel - s.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); s.rotation.y += d * Math.min(1, dt * (reitet ? 6 : 9));
     let kd = ziel + Math.PI - this.winkel; kd = Math.atan2(Math.sin(kd), Math.cos(kd)); if (Math.abs(kd) < 2.3) this.winkel += kd * dt * .75;
   }
-  private kameraFolgeziel(aus: THREE.Vector3) { const p = this.spieler.position, g = this.gegend, r = g.kamera.abstand, h = Math.cos(this.neigung) * r; aus.set(p.x + Math.sin(this.winkel) * h, p.y + 1.5 + Math.sin(this.neigung) * r, p.z + Math.cos(this.winkel) * h); if (!g.innen) aus.y = Math.max(aus.y, g.hoehe(aus.x, aus.z) + .7);
+  private kameraFolgeziel(aus: THREE.Vector3) { const p = this.spieler.position, g = this.gegend, r = g.kamera.abstand * (1 + this.reiten.hoch * .3), h = Math.cos(this.neigung) * r; aus.set(p.x + Math.sin(this.winkel) * h, p.y + 1.5 + this.reiten.hoch * .8 + Math.sin(this.neigung) * r, p.z + Math.cos(this.winkel) * h); if (!g.innen) aus.y = Math.max(aus.y, g.hoehe(aus.x, aus.z) + .7);
     else { // Ist hinter der Figur eine Wand, steigt die Kamera, statt ihr in den Nacken zu rücken.
       const kopf = new THREE.Vector3(p.x, p.y + 1.45, p.z), nach = new THREE.Vector3(Math.sin(this.winkel), 0, Math.cos(this.winkel)), t = g.physik.treffer(kopf, nach, h + .35, 'sicht'); if (t !== null) { const q = Math.max(.4, t - .35), hoch = new THREE.Vector3(0, 1, 0), auf = Math.min(g.physik.treffer(kopf, hoch, 4, 'sicht') ?? 4, g.physik.treffer(new THREE.Vector3(p.x + nach.x * q, kopf.y, p.z + nach.z * q), hoch, 4, 'sicht') ?? 4); aus.set(p.x + nach.x * q, kopf.y + Math.min(auf - .35, Math.max(aus.y - kopf.y, Math.sqrt(Math.max(0, r * r - q * q)) * .6)), p.z + nach.z * q); }
     } return aus; }
@@ -112,7 +117,7 @@ export class Welt {
     if (Math.abs(this.versatz - this.versatzZiel) > .0005) { this.versatz += (this.versatzZiel - this.versatz) * Math.min(1, dt * 5); this.versatzSetzen(); }
     const f = this.fahrt; if (f) { f.t += dt / f.d; const t = weich(Math.min(1, f.t)); this.kamera.position.lerpVectors(f.von, f.pos, t); this.blick.lerpVectors(f.vz, f.ziel, t); this.kamera.lookAt(this.blick); if (f.t >= 1) { this.fahrt = null; f.fertig(); } return; }
     if (this.fest) { const t = u.uZeit.value, m = einstellungen.ruhig ? 0 : .05; this.kamera.position.set(this.fest.pos.x + Math.sin(t * .4) * m, this.fest.pos.y + Math.sin(t * .55) * m, this.fest.pos.z); this.blick.copy(this.fest.ziel); this.kamera.lookAt(this.blick); return; }
-    this.kameraFolgeziel(this.kNah); const a = 1 - Math.exp(-dt * 5); this.kamera.position.lerp(this.kNah, a); this.kameraFrei(this.kamera.position); const p = this.spieler.position; this.blick.lerp(new THREE.Vector3(p.x, p.y + 1.35, p.z), 1 - Math.exp(-dt * 8)); this.kamera.lookAt(this.blick); if (this.darf) this.spieler.visible = this.kamera.position.distanceTo(this.blick) > .9;
+    this.kameraFolgeziel(this.kNah); const a = 1 - Math.exp(-dt * 5); this.kamera.position.lerp(this.kNah, a); this.kameraFrei(this.kamera.position); const p = this.spieler.position; this.blick.lerp(new THREE.Vector3(p.x, p.y + 1.35 + this.reiten.hoch * .75, p.z), 1 - Math.exp(-dt * 8)); this.kamera.lookAt(this.blick); if (this.darf) this.spieler.visible = this.kamera.position.distanceTo(this.blick) > .9;
   }
   ankern(el: HTMLElement, wo: () => THREE.Vector3 | null) { this.anker.set(el, wo); }
   loesen(el: HTMLElement) { this.anker.delete(el); }
@@ -135,7 +140,7 @@ export class Welt {
   anhalten() { this.laeuft = false; this.r.setAnimationLoop(null); }
   private blickfeld = new THREE.Frustum(); private kreis = new THREE.Sphere();
   schritt(dt: number) {
-    u.uZeit.value += dt; u.uWind.value = einstellungen.ruhig ? .15 : 1; const G = this.gegend, ruhe = !this.darf; for (const f of [...this.proBild, ...G.proBild]) f(dt); if (this.gegend !== G) return; this.laufen(dt); if (this.gegend !== G) return; this.spieler.aktualisieren(dt); const kp = this.kamera.position;
+    u.uZeit.value += dt; u.uWind.value = einstellungen.ruhig ? .15 : 1; const G = this.gegend, ruhe = !this.darf; for (const f of [...this.proBild, ...G.proBild]) f(dt); if (this.gegend !== G) return; this.laufen(dt); if (this.gegend !== G) return; this.spieler.aktualisieren(dt); this.reiten.schritt(dt); const kp = this.kamera.position;
     this.blickfeld.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.kamera.projectionMatrix, this.kamera.matrixWorldInverse));
     for (const f of G.figuren) if (f.visible) { const fern = f.position.distanceTo(kp); f.ferne(fern); if (fern > 42 || !this.blickfeld.intersectsSphere(this.kreis.set(f.position, 2.5))) continue; f.blickZiel ??= new THREE.Vector3(); const p = this.spieler.position; if (f.position.distanceToSquared(p) < 90 && !f.userData.starr) f.blickZiel.set(p.x, p.y + 1.25, p.z); else f.blickZiel = null; f.aktualisieren(dt); }
     this.kameraBewegen(dt); this.kamera.updateMatrixWorld(); u.uKam.value.copy(this.kamera.matrixWorld); G.aktualisieren?.(this.kamera, dt, ruhe); if (!ruhe) this.fadenZeichnen(); else this.faden.visible = false; if (this.marke.visible) { const s = 1 + Math.sin(u.uZeit.value * 6) * .14; this.marke.scale.set(s, 1, s); }

@@ -64,3 +64,5 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 .buch .bilder button{min-height:48px}.buch .bilder button b{font-size:21px;line-height:1.1}.buch .gruppen button{padding:4px 7px;font-size:12px}
 /* Ledereinband rund um das Pergament. Dahinter wird die Welt nicht gezeichnet. */
 .aufgabe { box-shadow: 0 0 0 16px #5b241c, 0 0 0 18px #3a1711; }
+
+.pferdbild canvas{width:100%;max-width:118px;border-radius:10px;display:block;margin:0 auto 3px}

@@ -1,12 +1,12 @@
 # Kleidertruhe der Spielfigur.
-# art: hut oder kleid. aussehen: Kennung in welt/figuren.ts (nicht ändern).
+# art: hut, kleid oder pferd. aussehen: Kennung in welt/figuren.ts (nicht ändern).
 # braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1).
 # Nur solche Bedingungen verwenden: Sie stecken im Zauberspruch und gelten deshalb auf jedem iPad.
 frage: "Wer bist du in diesem Märchen?"
 hinweis: "Du kannst das später im Buch unter „Truhe“ ändern."
 maedchen: Mädchen
 junge: Junge
-truhe: "Zum Dank schenken dir die Märchenfiguren Kleider und Hüte. Tippe an, was du tragen möchtest."
+truhe: "Zum Dank schenken dir die Märchenfiguren Kleider, Hüte und Pferde. Tippe an, was dir gefällt."
 stuecke:
   - { id: ohne, art: hut, name: Ohne Hut, zeichen: "–", braucht: start }
   - { id: strohhut, art: hut, name: Strohhut, zeichen: "👒", braucht: start }
@@ -16,6 +16,11 @@ stuecke:
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  # Pferde stehen auf den Talwiesen. Aussehen (Fell, Sattel, Horn): welt/tiere.ts
+  - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: brunnen, wie: "Rette den Brunnen." }
+  - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: ziegenhof, wie: "Rette den Ziegenhof. Dieser Ort wird noch gemalt." }
+  - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
 schenken:
   brunnen:
     titel: "Ein Geschenk vom Froschkönig"

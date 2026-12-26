@@ -9,6 +9,7 @@ igel:
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
   brunnenFertig:
     - "Prima gemacht! Sieh dir an, wie bunt es ist."
+    - "Auf der Wiese steht jetzt ein Pferd für dich. Tippe es an, dann steigst du auf. Mit dem Knopf 🐴 oben rufst du es zu dir."
     - "Hinter der Brücke steht eine Mühle. Dort gurren Aschenputtels Tauben. Sie haben etwas für dich."
   muehle:
     - "Ick bün all hier! Die Tauben sitzen vor der Mühle."
@@ -73,6 +74,11 @@ entdeckungen:
   linde: { wer: Die alte Linde, text: "In den Zweigen liegt ein Nest. Drei Eier sind darin. Drei ist eine Märchenzahl!" }
   schafe: { wer: Schafe, text: "Mäh! Wir grasten, wir schliefen, wir blökten. Das war ein schöner Tag." }
   muehle: { wer: Mühle, text: "Die Tür ist verschlossen. Drinnen hört man leise: klipp, klapp, klipp, klapp." }
+  # Tiere auf den Talwiesen
+  esel: { wer: Esel, text: "Iah! Ein Müller starb und hinterließ drei Söhne. Der zweite Sohn bekam mich, der jüngste bekam nur den Kater." }
+  kuh: { wer: Kuh, text: "Muh! Hans gab sein Pferd her und bekam dafür mich. Dann tauschte er mich gegen ein Schwein. Er war trotzdem glücklich!" }
+  reh: { wer: Reh, text: "Ich war einmal ein Junge. Dann trank ich aus einer verzauberten Quelle und wurde ein Reh. Mein Schwesterchen blieb immer bei mir." }
+  fuchs: { wer: Fuchs, text: "Ich gab einem Königssohn guten Rat, aber er hörte nicht auf mich. Da geriet er in große Not. Am Ende half ich ihm trotzdem." }
   # In der Mühle
   mahlstein: { wer: Mahlstein, text: "Klipp, klapp! Früher trieb der Bach das Rad an, und ich mahlte das Korn. Jetzt drehe ich mich endlich wieder." }
   kornsack: { wer: Kornsack, text: "In mir steckte Korn für hundert Brote. Dann kam der Fluch, und alle vergaßen das Backen." }

@@ -1,0 +1,94 @@
+// Tiere mit Skelett aus „Ultimate Animated Animals“ von Quaternius (CC0). Mähne, Schweif, Sattel und Horn sind dazugebaut.
+import * as THREE from 'three';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { Figur, stoff } from './figuren';
+import { bauen, kegel, kugel, ring, walze, type Teil } from './formen';
+import { malen } from './material';
+
+type P3 = [number, number, number];
+/** Ein angebautes Teil folgt der Stelle des Körpers, die „an“ am nächsten liegt. null = jeder Punkt folgt seiner nächsten Stelle, das ist weich für Haare. */
+interface Anbau { an: P3 | null; teile: Teil[]; ohneKontur?: boolean }
+let geladen: GLTF | null = null, laedt: Promise<void> | null = null;
+export const tiereLaden = (basis: string) => (laedt ??= new GLTFLoader().loadAsync(basis + 'modelle/tiere.glb').then(g => { geladen = g; }, e => { laedt = null; throw e; }));
+
+/** Haarsträhne: weicher Schlauch durch die Punkte, vierte Zahl = Dicke. platt = Breite quer zur Blickrichtung. */
+function straehne(roh: [number, number, number, number][], platt = 1, n = 9): THREE.BufferGeometry {
+  const kurve = new THREE.CatmullRomCurve3(roh.map(q => new THREE.Vector3(q[0], q[1], q[2]))), stufen = roh.length * 3, p: number[] = [], ix: number[] = [], t = new THREE.Vector3(), o = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
+  for (let i = 0; i <= stufen; i++) { const f = i / stufen, k = f * (roh.length - 1), g = Math.min(roh.length - 2, Math.floor(k)), r = roh[g][3] + (roh[g + 1][3] - roh[g][3]) * (k - g); kurve.getPoint(f, o); kurve.getTangent(f, t); a.set(1, 0, 0).addScaledVector(t, -t.x).normalize(); b.crossVectors(t, a); for (let s = 0; s < n; s++) { const w = s / n * Math.PI * 2, c = Math.cos(w) * r * platt, d = Math.sin(w) * r; p.push(o.x + a.x * c + b.x * d, o.y + a.y * c + b.y * d, o.z + a.z * c + b.z * d); if (i < stufen) { const e = i * n + s, h = i * n + (s + 1) % n; ix.push(e, h, e + n, h, h + n, e + n); } } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g;
+}
+const LOCKEN = (haar: string, haar2: string): Anbau[] => {
+  const l: Anbau[] = [], kamm: P3[] = [[0, 4.5, 2.62], [0, 4.5, 2.42], [0, 4.4, 2.2], [0, 4.24, 1.98], [0, 4.06, 1.76], [0, 3.9, 1.54], [0, 3.76, 1.32], [0, 3.64, 1.12]];
+  l.push({ an: null, teile: [{ g: straehne(kamm.map(([x, y, z], i) => [x, y + .03, z, i === 0 || i === kamm.length - 1 ? .07 : .15]), .8), f: haar }] });
+  kamm.slice(1).forEach(([, y, z], i) => { for (const s of [1, -1]) { const g = (s > 0 ? .95 : .6) * (.72 + Math.min(i, 3) * .1 - (i > 5 ? .25 : 0)); l.push({ an: null, teile: [{ g: straehne([[0, y + .1, z, .1], [s * .2, y - .02, z - .02, .17], [s * .29, y - g * .45, z - .07, .16], [s * .33, y - g * .8, z - .16, .1], [s * .31, y - g, z - .27, .012]], .55), f: haar, f2: haar2 }] }); } });
+  l.push({ an: [0, 4.5, 2.7], teile: [{ g: straehne([[0, 4.56, 2.6, .08], [.03, 4.52, 2.84, .12], [.06, 4.3, 2.98, .1], [.04, 4.08, 3.02, .012]], .9), f: haar, f2: haar2 }] });
+  l.push({ an: null, teile: [{ g: straehne([[0, 3.3, -1.66, .07], [0, 3.22, -1.86, .13], [0, 2.95, -2.03, .2], [0, 2.5, -2.09, .25], [0, 2.05, -2.09, .25], [0, 1.6, -2.12, .2], [0, 1.2, -2.2, .1], [0, .98, -2.27, .012]], .85, 10), f: haar, f2: haar2 }] }); return l;
+};
+const SATTEL = (decke: string, saum: string): Anbau[] => {
+  const halb = (r: number, l: number) => new THREE.CylinderGeometry(r, r, l, 14, 1, true, Math.PI * .5, Math.PI).rotateX(-Math.PI / 2), leder = '#7a4524', dunkel = '#57301a';
+  return [{ an: [0, 3.42, .1], teile: [
+    { g: halb(1, 1.3), f: decke, p: [0, 2.72, .05], s: [.66, .78, 1] }, ...[-.62, .72].map((z): Teil => ({ g: halb(1, .1), f: saum, p: [0, 2.72, z], s: [.675, .795, 1] })), ...[-1, 1].map((s): Teil => ({ g: walze(.035, .035, 1.34, 6), f: saum, p: [s * .665, 2.72, .05], r: [Math.PI / 2, 0, 0] })),
+    { g: kugel(1, 16, 10), f: leder, f2: dunkel, p: [0, 3.5, .06], s: [.36, .13, .56] }, { g: kugel(1, 12, 8), f: leder, p: [0, 3.66, -.42], s: [.3, .16, .1], r: [-.3, 0, 0] }, { g: kugel(1, 10, 8), f: leder, p: [0, 3.66, .55], s: [.13, .15, .1] },
+    ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(1, 10, 8), f: leder, f2: dunkel, p: [s * .62, 3.05, .1], s: [.06, .42, .3] }, { g: walze(.02, .02, .5, 5), f: dunkel, p: [s * .74, 2.98, .36], r: [-.25, 0, 0] }, { g: ring(.12, .03, Math.PI * 2, 14), f: '#c9a24a', p: [s * .74, 2.66, .45], r: [0, Math.PI / 2, 0] }])] }];
+};
+const HORN: Anbau[] = [{ an: [0, 4.45, 2.75], teile: [{ g: kegel(.125, 1.2, 12), f: '#fffaf0', f2: '#f3d98c', p: [0, 4.98, 3.13], r: [.62, 0, 0] }] },
+  { an: [0, 4.45, 2.75], ohneKontur: true, teile: Array.from({ length: 7 }, (_, i): Teil => { const h = .1 + i * .145; return { g: ring(.125 * (1 - h / 1.2) + .004, .013, Math.PI * 2, 14), f: '#cf952f', p: [0, 4.98 + (h - .6) * .814, 3.13 + (h - .6) * .581], r: [Math.PI / 2 + .62, .2, 0] }; }) }];
+
+/** Felle des Reitpferds. Reihenfolge der Farben: siehe Namen der Farbflächen im Modell. */
+export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anbau[] }> = {
+  braun: { farben: { Main: '#9a5a2e', Main_Dark: '#6f3f22', Main_Light: '#c08450', Hair: '#2c211d', Muzzle: '#3c2820', Hooves: '#5b4a3c' }, anbau: [...LOCKEN('#3a2a23', '#241a17'), ...SATTEL('#b5473c', '#e4b64c')] },
+  schwarz: { farben: { Main: '#34323c', Main_Dark: '#24232b', Main_Light: '#46434f', Hair: '#16151b', Muzzle: '#201e25', Hooves: '#5a5560' }, anbau: [...LOCKEN('#211f29', '#121117'), ...SATTEL('#3b5fa3', '#dfe3ea')] },
+  schimmel: { farben: { Main: '#efeae0', Main_Dark: '#cfc7bd', Main_Light: '#fbf8f2', Hair: '#c9bfae', Muzzle: '#b59d90', Hooves: '#7d6f60' }, anbau: [...LOCKEN('#ddd3c2', '#bfb3a0'), ...SATTEL('#4f7d4a', '#e4b64c')] },
+  einhorn: { farben: { Main: '#fbf9ff', Main_Dark: '#dcd6ea', Main_Light: '#ffffff', Hair: '#e2bd6a', Muzzle: '#dcb9bd', Hooves: '#d9ab45' }, anbau: [...LOCKEN('#f0d288', '#d6a94e'), ...SATTEL('#7d5a9c', '#f0d288'), ...HORN] },
+};
+const TIERART: Record<string, { mass: number; farben?: Record<string, string>; schatten: number; hoehe: number }> = {
+  pferd: { mass: .47, schatten: .82, hoehe: 2.3 }, esel: { mass: .37, schatten: .55, hoehe: 1.5 }, kuh: { mass: .36, schatten: .8, hoehe: 1.7 }, reh: { mass: .3, schatten: .45, hoehe: 1.4 }, hirsch: { mass: .38, schatten: .6, hoehe: 2.2 }, fuchs: { mass: .28, schatten: .36, hoehe: .9 },
+};
+const SCHRITT = 2.45, GALOPP = 11.4; // Laufgeschwindigkeit der Animationen, am Huf gemessen (Modellmaß pro Sekunde)
+
+let kontur: Record<string, THREE.Material> = {};
+const konturStoff = (bunt: boolean) => (kontur[String(bunt)] ??= (() => { const m = malen(new THREE.MeshBasicMaterial({ color: '#33211a', side: THREE.BackSide }), { immerBunt: bunt }), alt = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { alt.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * .03;'); }; m.customProgramCacheKey = () => 'tierlinie' + bunt; return m; })());
+
+const netze = new Map<string, [THREE.BufferGeometry, THREE.BufferGeometry]>();
+/** Färbt das Modell ein, baut Mähne, Sattel und Horn an und legt eine zweite, glatt gerundete Fassung für die Kontur an. */
+function netz(art: string, fell: string, m: THREE.SkinnedMesh) {
+  const k = art + '|' + fell; let e = netze.get(k); if (e) return e; const a = m.geometry.attributes, n = a.position.count, { teile, farben } = m.userData as { teile: string[]; farben: number[][] }, eigen = FELLE[fell]?.farben ?? {}, ton = teile.map((t, i) => eigen[t] ? new THREE.Color(eigen[t]).toArray() : farben[i]);
+  const p: number[] = [], nor: number[] = [], c: number[] = [], si: number[] = [], sw: number[] = [], ix = [...m.geometry.index!.array], ixK = [...ix], hell = art === 'pferd' ? 1 : 1.55;
+  for (let i = 0; i < n; i++) { p.push(a.position.getX(i), a.position.getY(i), a.position.getZ(i)); nor.push(a.normal.getX(i), a.normal.getY(i), a.normal.getZ(i)); c.push(...ton[a._teil.getX(i)].map(v => Math.min(1, v * hell))); for (let j = 0; j < 4; j++) { si.push(a.skinIndex.getComponent(i, j)); sw.push(a.skinWeight.getComponent(i, j)); } }
+  for (const b of FELLE[fell]?.anbau ?? []) {
+    const naechster = (x: number, y: number, z: number) => { let nah = 0, d = 1e9; for (let i = 0; i < n; i++) { const q = (p[i * 3] - x) ** 2 + (p[i * 3 + 1] - y) ** 2 + (p[i * 3 + 2] - z) ** 2; if (q < d) { d = q; nah = i; } } return nah; }, einer = b.an ? naechster(...b.an) : -1;
+    const g = bauen(b.teile), v = g.attributes, s = p.length / 3; for (let i = 0; i < v.position.count; i++) { p.push(v.position.getX(i), v.position.getY(i), v.position.getZ(i)); nor.push(v.normal.getX(i), v.normal.getY(i), v.normal.getZ(i)); c.push(v.color.getX(i), v.color.getY(i), v.color.getZ(i)); const nah = einer < 0 ? naechster(0, v.position.getY(i) + (v.position.getZ(i) > 0 ? .12 : 0), v.position.getZ(i)) : einer; for (let j = 0; j < 4; j++) { si.push(si[nah * 4 + j]); sw.push(sw[nah * 4 + j]); } } for (const i of g.index!.array) { ix.push(s + i); if (!b.ohneKontur) ixK.push(s + i); } g.dispose();
+  }
+  const g = new THREE.BufferGeometry(), f = (l: number[], z: number) => new THREE.Float32BufferAttribute(l, z); g.setIndex(ix); g.setAttribute('position', f(p, 3)); g.setAttribute('normal', f(nor, 3)); g.setAttribute('color', f(c, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', f(sw, 4));
+  const rund = new Map<string, number[]>(), schl = (i: number) => `${p[i * 3].toFixed(3)},${p[i * 3 + 1].toFixed(3)},${p[i * 3 + 2].toFixed(3)}`; for (let i = 0; i < p.length / 3; i++) { const q = schl(i), s = rund.get(q) ?? [0, 0, 0]; for (let j = 0; j < 3; j++) s[j] += nor[i * 3 + j]; rund.set(q, s); }
+  const gl: number[] = []; for (let i = 0; i < p.length / 3; i++) { const s = rund.get(schl(i))!, l = Math.hypot(s[0], s[1], s[2]) || 1; gl.push(s[0] / l, s[1] / l, s[2] / l); } const o = new THREE.BufferGeometry(); o.setIndex(ixK); for (const q of ['position', 'skinIndex', 'skinWeight']) o.setAttribute(q, g.attributes[q]); o.setAttribute('normal', f(gl, 3)); e = [g, o]; netze.set(k, e); return e;
+}
+
+export class Tier extends Figur {
+  private mix: THREE.AnimationMixer; private spiele: Record<string, THREE.AnimationAction> = {}; private gewicht: Record<string, number> = {}; private stehtNoch = 3 + Math.random() * 6; private ruhig = 'Idle';
+  /** Kippt mit dem Hang, die Figur selbst bleibt aufrecht. */
+  leib = new THREE.Group(); knochen: Record<string, THREE.Object3D> = {}; grast = true; readonly mass: number;
+  constructor(public art: string, bunt = false, private fell = '') {
+    super(bunt, TIERART[art].schatten); const d = TIERART[art]; this.mass = d.mass; this.hoehe = d.hoehe; (this.children[0] as THREE.Mesh).scale.z = 1.9;
+    const vorlage = geladen!.scene.getObjectByName(art)!, k = clone(vorlage); k.traverse(o => { if ((o as THREE.Bone).isBone) this.knochen[o.name] = o; }); let m!: THREE.SkinnedMesh; k.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) m = o as THREE.SkinnedMesh; });
+    const [g, o] = netz(art, fell, m); m.geometry = g; m.material = stoff(bunt); m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 2.4, .5), 4.2); const l = new THREE.SkinnedMesh(o, konturStoff(bunt)); l.bind(m.skeleton, m.bindMatrix); l.boundingSphere = m.boundingSphere; l.userData.kontur = true; l.position.copy(m.position); l.quaternion.copy(m.quaternion); l.scale.copy(m.scale); m.parent!.add(l);
+    this.leib.scale.setScalar(d.mass); this.leib.add(k); this.add(this.leib); this.mix = new THREE.AnimationMixer(k);
+    for (const c of geladen!.animations) if (c.name.startsWith(art + ':')) { const n = c.name.slice(art.length + 1), a = this.mix.clipAction(c); a.play(); a.weight = n === 'Idle' ? 1 : 0; a.time = Math.random() * c.duration; this.spiele[n] = a; this.gewicht[n] = a.weight; }
+  }
+  /** Anderes Fell, gleiche Haltung. */
+  umfaerben(fell: string) { if (fell === this.fell) return; this.fell = fell; const vorlage = geladen!.scene.getObjectByName(this.art)!; let v!: THREE.SkinnedMesh; vorlage.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) v = o as THREE.SkinnedMesh; }); const [g, k] = netz(this.art, fell, v); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.userData.kontur ? k : g; }); }
+  aktualisieren(dt: number) {
+    this.zeit += dt; const t = this.tempo, S = this.spiele, geht = t > .25, gal = S.Gallop ? THREE.MathUtils.smoothstep(t, SCHRITT * this.mass * 2, SCHRITT * this.mass * 3.4) : 0;
+    if (geht) { this.ruhig = 'Idle'; this.stehtNoch = 4; } else if ((this.stehtNoch -= dt) < 0) { const l = ['Idle', S.Idle_2 && 'Idle_2', this.grast && S.Eating && 'Eating'].filter((x): x is string => !!x); this.ruhig = this.ruhig === 'Idle' ? l[1 + Math.floor(Math.random() * (l.length - 1))] ?? 'Idle' : 'Idle'; this.stehtNoch = S[this.ruhig].getClip().duration * (this.ruhig === 'Eating' ? 2 : 1.5); }
+    for (const n in S) { const z = n === 'Walk' ? (geht ? 1 - gal : 0) : n === 'Gallop' ? (geht ? gal : 0) : !geht && n === this.ruhig ? 1 : 0, w = this.gewicht[n] += (z - this.gewicht[n]) * Math.min(1, dt * (geht || this.gewicht.Gallop > .05 ? 9 : 3.5)); S[n].enabled = w > .004; S[n].weight = w; }
+    if (S.Walk) S.Walk.timeScale = THREE.MathUtils.clamp(t / (SCHRITT * this.mass), .5, 2.3); if (S.Gallop) S.Gallop.timeScale = THREE.MathUtils.clamp(t / (GALOPP * this.mass), .75, 1.6);
+    this.mix.update(dt);
+    if (this.blickZiel && !geht && this.ruhig === 'Idle' && this.knochen.Head) { const l = this.worldToLocal(this.blickZiel.clone()), w = Math.atan2(l.x, l.z); this.wendung += (THREE.MathUtils.clamp(Math.abs(w) < 2.2 ? w : 0, -.9, .9) - this.wendung) * Math.min(1, dt * 3); } else this.wendung *= 1 - Math.min(1, dt * 4);
+    if (Math.abs(this.wendung) > .01) for (const n of ['Neck1', 'Neck2', 'Neck3']) { const b = this.knochen[n]; if (b) { b.parent!.getWorldQuaternion(q1).invert(); q2.setFromAxisAngle(achse.set(0, 1, 0).applyQuaternion(q1), this.wendung / 3); b.quaternion.premultiply(q2); } }
+    this.bewegung?.(this, dt);
+  }
+  private wendung = 0;
+  aufraeumen() { this.mix.stopAllAction(); this.leib.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) (o as THREE.SkinnedMesh).skeleton.dispose(); }); const s = this.children[0] as THREE.Mesh; s.geometry.dispose(); (s.material as THREE.Material).dispose(); this.removeFromParent(); }
+}
+const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), achse = new THREE.Vector3();

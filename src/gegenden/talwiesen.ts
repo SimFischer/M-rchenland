@@ -11,6 +11,8 @@ import { bauen, kasten, kegel, kugel, walze } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
 import { farbMat, u } from '../welt/material';
 import { BACH, gelaende, hoehe, ORTE, talBauen, WEG } from '../welt/tal';
+import { tiereLaden } from '../welt/tiere';
+import { tiereAufstellen } from './taltiere';
 import { zielBauer, type Bauplan, type Leitung } from './leitung';
 
 function koerper(g: Gegend, t: Awaited<ReturnType<typeof talBauen>>) {
@@ -29,11 +31,11 @@ function koerper(g: Gegend, t: Awaited<ReturnType<typeof talBauen>>) {
   p.fertig();
 }
 async function bauenTal() {
-  const t = await talBauen(import.meta.env.BASE_URL), g = new Gegend('tal'); g.gruppe = t.gruppe; g.hoehe = hoehe; koerper(g, t); g.weg = WEG;
+  const [t] = await Promise.all([talBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL)]), g = new Gegend('tal'); g.gruppe = t.gruppe; g.hoehe = hoehe; koerper(g, t); g.weg = WEG;
   // Ans andere Ufer geht es über die Brücke.
   const { x: bx, y: bz } = ORTE.bruecke, bachZ = (x: number) => { let i = 1; while (i < BACH.length - 1 && BACH[i].x < x) i++; const a = BACH[i - 1], c = BACH[i]; return a.y + (c.y - a.y) * THREE.MathUtils.clamp((x - a.x) / (c.x - a.x), 0, 1); }, seite = (p: THREE.Vector3) => p.z > bachZ(p.x) ? 1 : -1, kopf = (s: number) => new THREE.Vector3(bx, hoehe(bx, bz + s * 7.2), bz + s * 7.2);
   g.wege.uebergaenge = (a, b) => { const von = seite(a), nach = seite(b); if (von === nach) return []; return Math.abs(a.x - bx) < 1.7 && Math.abs(a.z - bz) < 7 ? [kopf(nach)] : [kopf(von), kopf(nach)]; };
-  g.eingaenge = { start: { x: ORTE.start.x, z: ORTE.start.y, blick: Math.PI - .15 }, brunnen: { x: -1, z: 11, blick: Math.PI }, muehle: { x: 32.4, z: -41.6, blick: -.45 } };
+  g.eingaenge = { start: { x: ORTE.start.x, z: ORTE.start.y, blick: Math.PI - .15 }, brunnen: { x: -1, z: 11, blick: Math.PI }, muehle: { x: 32.4, z: -41.6, blick: -.45 }, weide: { x: 6.5, z: 14.5, blick: -.9 } };
   g.aktualisieren = (k, dt, ruhe) => t.aktualisieren(k, dt, ruhe); g.schattenModus = an => t.schattenModus(an); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; t.leben.visible = v > 0; };
   return g;
 }
@@ -49,6 +51,7 @@ function beleben(g: Gegend, l: Leitung) {
   }
   const brunnen = BAUTEN[0]; ziel('brunnen', 2.9, 6.4, () => bunt() ? '👑 Am Brunnen' : '👑 Mit der Prinzessin sprechen', 3.4, 1.7, .9, () => l.erleben(() => besuchen(brunnen), () => stationEnde(brunnen)));
   ziel('tauben', TAUBEN_ORT.x, TAUBEN_ORT.z, '🕊️ Zu den Tauben', 3.6, 2.2, .5, () => l.erleben(() => l.tauben.besuch(), () => l.tauben.ende()));
+  tiereAufstellen(g, l); g.ziele.push({ id: 'pferd', text: '🐴 Aufsteigen', radius: 1.5, naehe: 2.7, pos: () => pferdOrt.copy(w.reiten.pferd?.position ?? pferdOrt).setY((w.reiten.pferd?.position.y ?? -99) + 1.2), aktiv: () => !l.beschaeftigt() && w.reiten.da && !w.reiten.sitzt && !w.reiten.rennt, aktion: () => w.reiten.aufsteigen() });
   // Wegweiser
   const weiser = new THREE.Mesh(bauen([{ g: walze(.08, .11, 2.5, 8), f: '#8c5f38', p: [0, 1.25, 0] }, { g: kasten(1.3, .32, .07), f: '#b98852', p: [.35, 2.15, .06], r: [0, 0, .05] }, { g: kasten(1.2, .3, .07), f: '#a87848', p: [.4, 1.72, .06], r: [0, .3, -.06] }, { g: kegel(.18, .22, 8), f: '#a8584a', p: [0, 2.6, 0] }, { g: kasten(.8, .035, .02), f: '#4a2d18', p: [.35, 2.16, .1], r: [0, 0, .05] }, { g: kasten(.7, .035, .02), f: '#4a2d18', p: [.41, 1.73, .1], r: [0, .3, -.06] }]), farbMat()); weiser.position.set(1.6, hoehe(1.6, 48.5), 48.5); g.gruppe.add(weiser); ziel('wegweiser', 1.6, 48.5, '🪧 Wegweiser lesen', 2.6, 1.1, 1.5, l.entdeckung(() => E.wegweiser)); g.physik.saeule(1.6, hoehe(1.6, 48.5), 48.5, .25);
   // Vogelscheuche
@@ -60,4 +63,5 @@ function beleben(g: Gegend, l: Leitung) {
   let schritt = 0; g.proBild.push(dt => { schritt += w.spieler.tempo * dt; if (schritt > 1.5) { schritt = 0; const p = w.spieler.position; if (p.y < -.8) w.funkeln(p.clone(), 5, 1); } });
   g.physik.fertig();
 }
+const pferdOrt = new THREE.Vector3();
 export const talwiesen: Bauplan = { bauen: bauenTal, beleben };

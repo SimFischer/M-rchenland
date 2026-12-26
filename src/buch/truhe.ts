@@ -4,11 +4,17 @@ import d from '../inhalte/geschenke.yaml';
 import { istFertig, merken, spiel, type Aussehen } from '../kern/spielstand';
 import { el, knopf, waehlen } from '../ui/ui';
 import { kind, type Figur } from '../welt/figuren';
+import { Tier } from '../welt/tiere';
 import type { Welt } from '../welt/welt';
 
-interface Stueck { id: string; art: 'hut' | 'kleid'; name: string; zeichen: string; braucht: string; wie?: string }
+interface Stueck { id: string; art: 'hut' | 'kleid' | 'pferd'; name: string; zeichen: string; braucht: string; wie?: string }
 const stuecke: Stueck[] = d.stuecke;
-export const hatStueck = (s: Stueck) => s.braucht === 'start' || (s.braucht.startsWith('seite:') ? spiel.stand.seiten.includes(Number(s.braucht.slice(6))) : istFertig(s.braucht));
+/** Vorschau für Lehrkräfte: Mit „?pferde=alle“ in der Adresse sind alle Pferde frei. */
+const allePferde = new URLSearchParams(location.search).get('pferde') === 'alle';
+export const hatStueck = (s: Stueck) => (allePferde && s.art === 'pferd') || s.braucht === 'start' || (s.braucht.startsWith('seite:') ? spiel.stand.seiten.includes(Number(s.braucht.slice(6))) : istFertig(s.braucht));
+
+/** Das gewählte Pferd oder null, solange keines freigeschaltet ist. */
+export function meinPferd() { const l = stuecke.filter(s => s.art === 'pferd' && hatStueck(s)); return (l.find(s => s.id === spiel.stand.figur.pferd) ?? l[0])?.id ?? null; }
 
 let r: THREE.WebGLRenderer | null = null, welt: () => Welt | null = () => null, buehne: { s: THREE.Scene; k: THREE.PerspectiveCamera } | null = null;
 export function truheVerbinden(renderer: THREE.WebGLRenderer | null, w: () => Welt | null) { r = renderer; welt = w; }
@@ -19,6 +25,11 @@ function portraet(a: Aussehen): HTMLElement {
   if (!buehne) { const s = new THREE.Scene(); s.background = new THREE.Color('#f3e3bb'); s.add(new THREE.HemisphereLight('#ffffff', '#c4a66c', 2.4)); const l = new THREE.DirectionalLight('#ffe2b0', 2.4); l.position.set(-2, 3, 4); s.add(l); buehne = { s, k: new THREE.PerspectiveCamera(26, 1, .1, 20) }; }
   const f = kind(a), { s, k } = buehne, q = r.domElement, schatten = r.shadowMap.autoUpdate; f.zeit = 1; f.blinzel = 9; f.rotation.y = .35; f.aktualisieren(.01); s.add(f); k.aspect = q.width / q.height; k.position.set(0, 1.15, 4.6); k.lookAt(0, .93, 0); k.updateProjectionMatrix(); r.shadowMap.autoUpdate = false; r.render(s, k); r.shadowMap.autoUpdate = schatten;
   const c = el('canvas', '', '', e), h = q.height, b = h * .78; c.width = 312; c.height = 400; c.getContext('2d')!.drawImage(q, (q.width - b) / 2, 0, b, h, 0, 0, 312, 400); s.remove(f); wegwerfen(f); return e;
+}
+const pferdBilder = new Map<string, HTMLCanvasElement>();
+function pferdBild(fell: string): HTMLElement {
+  const e = el('div', 'pferdbild'); let c = pferdBilder.get(fell); if (!c) { portraet(spiel.stand.figur); const { s } = buehne!, q = r!.domElement, k = new THREE.PerspectiveCamera(24, q.width / q.height, .1, 30), p = new Tier('pferd', true, fell), schatten = r!.shadowMap.autoUpdate; p.grast = false; p.rotation.y = 1.05; p.aktualisieren(.01); s.add(p); k.position.set(0, 1.5, 7.2); k.lookAt(.1, 1.08, 0); r!.shadowMap.autoUpdate = false; r!.render(s, k); r!.shadowMap.autoUpdate = schatten; const h = q.height * .92, b = h * 1.2; c = el('canvas'); c.width = 288; c.height = 240; c.getContext('2d')!.drawImage(q, (q.width - b) / 2, q.height * .04, b, h, 0, 0, 288, 240); p.aufraeumen(); pferdBilder.set(fell, c); }
+  e.append(c); return e;
 }
 export function anziehen() { const w = welt(); if (!w) return; const alt = w.spieler; w.spielerTauschen(kind(spiel.stand.figur)); wegwerfen(alt); }
 export async function figurFragen() {
@@ -32,6 +43,6 @@ export async function schenken(was: string) {
 }
 export function truheZeigen(l: HTMLElement, rechts: HTMLElement) {
   const neu = () => { l.innerHTML = '<h2>Deine Figur</h2>'; l.append(portraet(spiel.stand.figur)); const z = el('div', 'werwahl', '', l); for (const w of ['maedchen', 'junge'] as const) { const b = knopf(d[w], spiel.stand.figur.wer === w ? 'an' : '', () => { merken.figur({ wer: w }); fertig(); }, z); b.setAttribute('aria-pressed', String(spiel.stand.figur.wer === w)); b.dataset.wer = w; }
-    rechts.innerHTML = `<h2>Kleidertruhe</h2><p>${d.truhe}</p>`; for (const [art, titel] of [['hut', 'Hüte'], ['kleid', 'Kleider']] as const) { el('h3', '', titel, rechts); const g = el('div', 'stuecke', '', rechts); for (const s of stuecke.filter(s => s.art === art)) { const da = hatStueck(s), an = spiel.stand.figur[art] === s.id, b = knopf(`<b>${da ? s.zeichen : '🔒'}</b>${s.name}${da ? (an ? '<small>✓ angezogen</small>' : '') : `<small>${s.wie}</small>`}`, an ? 'an' : '', () => { merken.figur({ [art]: s.id }); fertig(); }, g); b.disabled = !da; b.dataset.stueck = s.id; } } };
-  const fertig = () => { anziehen(); neu(); welt()?.auffrischen(); }; neu(); welt()?.auffrischen(); // Das Vorschaubild entsteht auf derselben Leinwand wie die Welt.
+    rechts.innerHTML = `<h2>Kleidertruhe</h2><p>${d.truhe}</p>`; for (const [art, titel] of [['hut', 'Hüte'], ['kleid', 'Kleider'], ['pferd', 'Pferde']] as const) { if (art === 'pferd' && !welt()) continue; el('h3', '', titel, rechts); const g = el('div', 'stuecke', '', rechts); for (const s of stuecke.filter(s => s.art === art)) { const da = hatStueck(s), an = art === 'pferd' ? meinPferd() === s.id : spiel.stand.figur[art] === s.id, b = knopf(`<b>${da ? s.zeichen : '🔒'}</b>${s.name}${da ? (an ? `<small>✓ ${art === 'pferd' ? 'dein Pferd' : 'angezogen'}</small>` : '') : `<small>${s.wie}</small>`}`, an ? 'an' : '', () => { merken.figur({ [art]: s.id }); fertig(); }, g); if (art === 'pferd' && da) b.querySelector('b')!.replaceWith(pferdBild(s.id)); b.disabled = !da; b.dataset.stueck = s.id; } } };
+  const fertig = () => { anziehen(); const p = meinPferd(); if (p) welt()?.reiten.bringen(p, true); neu(); welt()?.auffrischen(); }; neu(); welt()?.auffrischen(); // Das Vorschaubild entsteht auf derselben Leinwand wie die Welt.
 }
