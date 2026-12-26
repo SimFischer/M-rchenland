@@ -5,20 +5,22 @@ import type { Kontext } from './bausteine';
 
 const merksatz = (a: Aufgabe, regel?: string) => { if (regel) el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(regel)}`, a.inhalt); };
 
-/** Karten einem von drei Toren zuordnen. Falsch gelöste Karten kommen am Ende noch einmal. */
+/** Karten einem Tor oder Platz zuordnen. Mit „beweis“ folgt eine Frage nach der Begründung. Falsch gelöste Karten kommen am Ende noch einmal. */
 export async function zuordnen(d: any, { b, schritt }: Kontext) {
-  await b.ansicht(schritt.ansicht ?? 'tore', true); const kennung = Object.keys(d.ziele), a = new Aufgabe(d.auftrag), stand = el('p', 'stand', '', a.inhalt), karte = el('div', 'geschichte', '', a.inhalt), gesamt = d.karten.length; let fertig = 0;
+  await b.ansicht(schritt.ansicht ?? 'tore', true); const kennung = Object.keys(d.ziele), a = new Aufgabe(d.auftrag), stand = el('p', 'stand', '', a.inhalt), karte = el('div', 'geschichte', '', a.inhalt), platz = el('div', '', '', a.inhalt), gesamt = d.karten.length; let fertig = 0;
   const reihe: { k: any; nr: number; neu: boolean }[] = d.karten.map((k: any, nr: number) => ({ k, nr, neu: false })); const l = d.derReiheNach ? reihe : mischen(reihe);
   while (l.length) {
-    const { k, nr, neu } = l.shift()!, tore: HTMLElement[] = []; let fehler = 0; a.melden('', 'gut');
-    stand.innerHTML = `${!fertig && !neu && d.einleitung ? d.einleitung + '<br>' : ''}<b>${fertig} von ${gesamt}</b> geschafft${neu ? '. Diese Karte kommt noch einmal.' : ''}`; karte.innerHTML = `<p class="jetzt">${mitWoerter(k.text)}</p>`; a.inhalt.scrollTop = 0;
+    const { k, nr, neu } = l.shift()!, tore: HTMLElement[] = []; let fehler = 0; a.melden('', 'gut'); a.auftrag(d.auftrag); platz.innerHTML = '';
+    stand.innerHTML = `${!fertig && !neu && d.einleitung ? d.einleitung + '<br>' : ''}<b>${fertig} von ${gesamt}</b> geschafft${neu ? '. Diese Karte kommt noch einmal.' : ''}`; karte.innerHTML = `<p class="jetzt">${mitWoerter(k.text)}</p>`; a.inhalt.scrollTop = 0; await b.karteZeigen?.(nr);
     a.hilfe(d.hilfe.map((h: string) => fuellen(h, { ziel: d.ziele[k.ziel], grund: k.grund })), () => tore[kennung.indexOf(k.ziel)].classList.add('tippHier'));
     try {
       await offen<void>(ok => { let zu = false; kennung.forEach((z, i) => { const t = tore[i] = schild(d.ziele[z], 'eimer tor', b.torWo!(i), () => { if (zu) return; if (z === k.ziel) { zu = true; a.melden(k.grund, 'gut'); ok(); } else { fehler++; t.classList.add('falsch'); b.torZu?.(i); a.melden(d.nicht[z], 'hm'); } }); t.dataset.eimer = z === k.ziel ? 'richtig' : 'falsch'; }); });
     } finally { weg(...tore); }
-    await b.durchTor?.(nr, kennung.indexOf(k.ziel)); if ((fehler || a.hilfeBenutzt === 3) && !neu) l.push({ k, nr, neu: true }); else fertig++; await a.weiter(!l.length && !d.regel && d.knopf || 'Weiter');
+    await b.durchTor?.(nr, kennung.indexOf(k.ziel)); const hilfeTor = a.hilfeBenutzt === 3;
+    if (k.beweis) { const q = k.beweis; a.auftrag(q.frage); a.hilfe(d.hilfeBeweis.map((h: string) => fuellen(h, { richtig: q.richtig })), () => platz.querySelector('[data-antwort=richtig]')?.classList.add('tippHier')); const w = a.auswahl(q.richtig, q.falsch, q.lob, platz); platz.querySelector('.optionen')!.classList.add('saetze'); fehler += (await w).fehler; b.karteFertig?.(nr); }
+    if ((fehler || hilfeTor) && !neu) l.push({ k, nr, neu: true }); else fertig++; await a.weiter(!l.length && !d.regel && d.knopf || 'Weiter');
   }
-  stand.innerHTML = `<b>${gesamt} von ${gesamt}</b> geschafft`; karte.innerHTML = ''; if (d.regel) { a.auftrag('Geschafft!'); merksatz(a, d.regel); await a.weiter(d.knopf ?? 'Weiter'); } a.schliessen();
+  stand.innerHTML = `<b>${gesamt} von ${gesamt}</b> geschafft`; karte.innerHTML = platz.innerHTML = ''; if (d.regel) { a.auftrag('Geschafft!'); merksatz(a, d.regel); await a.weiter(d.knopf ?? 'Weiter'); } a.schliessen();
 }
 
 /** Orte in der Welt absuchen. Jeder Fund bringt einen Satz mit. */

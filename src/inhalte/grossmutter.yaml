@@ -1,0 +1,110 @@
+# Vertiefung zu Station 3: In Großmutters Haus liegt ein Bericht neben einem Märchenanfang.
+# Freiwilliger Besuch nach der Rettung des Waldwegs. Belohnung: goldene Seite 8, ein Reittier und eine Haube.
+# art „stellen“: Der Text ist in Stücke geteilt. richtig = Nummern der Stücke, die man antippen soll.
+seite: 8   # Nummer der goldenen Seite, steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird.
+knopf: "👵 Mit der Großmutter sprechen"
+ablauf:
+  - - { art: dialog, inhalt: einleitung }
+    - { art: lesen, inhalt: blaetter }
+    - { art: auswahl, inhalt: welcher }
+    - { art: stellen, inhalt: bericht }
+    - { art: stellen, inhalt: maerchen }
+    - { art: auswahl, inhalt: warum }
+    - { art: umschreiben, inhalt: umschreiben }
+einleitung:
+  - { wer: Großmutter, text: "Schön, dass du kommst! Der Wolf hat meine Papiere durchwühlt. Nun liegen hier zwei Blätter, und auf beiden steht etwas über ein Wildschwein." }
+  - { wer: Großmutter, text: "Nur eines davon ist der Anfang eines Märchens. Hilfst du mir, die Blätter auseinanderzuhalten?" }
+blaetter:
+  auftrag: "Lies beide Blätter genau. Achte auf Zeit und Ort."
+  text:
+    - "**Das glatte Blatt:** Kiel. Am Dienstag, dem 4. März 2025, lief um 7.45 Uhr ein Wildschwein durch die Gartenstraße. Vor dem Haus Nummer 12 fraß es alle Blumen. Die Försterin Karin Petersen brachte das Tier zurück in den Wald."
+    - "**Das vergilbte Blatt:** Vor langer Zeit lebte am Rand eines tiefen Waldes ein armer Köhler mit seinen drei Töchtern. Eines Abends klopfte ein Wildschwein an seine Tür. „Lass mich ein“, sprach es, „dann will ich dir dein Glück zeigen.“"
+welcher:
+  frage: "Welches Blatt ist kein Märchen?"
+  richtig: "Das glatte Blatt, denn dort stehen Datum, Uhrzeit und Straße."
+  falsch:
+    - { form: "Das glatte Blatt, denn dort kommt ein Tier vor.", grund: "Das Blatt stimmt, aber die Begründung nicht: Das Wildschwein kommt auf beiden Blättern vor." }
+    - { form: "Das vergilbte Blatt, denn dort steht nicht, wann es geschah.", grund: "Umgekehrt! Gerade die offene Zeit ist typisch für ein Märchen." }
+  hilfe:
+    - "Vergleiche nur zwei Dinge: Wann geschieht es? Und wo?"
+    - "Ein Bericht nennt Zeit und Ort genau, damit man alles nachprüfen kann. Beispiel: „am 2. Mai in Husum“."
+    - "Richtig ist das glatte Blatt. Datum, Uhrzeit und Straße stehen nie in einem Märchen, wohl aber in einem Bericht."
+  lob: "Richtig, und gut begründet! Dieser Text ist ein Bericht."
+bericht:
+  auftrag: "Das ist der Bericht. Tippe alle vier Stellen an, die genau sagen, wann oder wo es geschah."
+  stand: "{n} von {alle} Stellen gefunden"
+  stuecke: ["Kiel.", "Am Dienstag, dem 4. März 2025,", "lief", "um 7.45 Uhr", "ein Wildschwein", "durch die Gartenstraße.", "Die Försterin Karin Petersen", "brachte das Tier zurück", "in den Wald."]
+  richtig: [1, 2, 4, 6]
+  gruende:
+    - "Eine Stadt mit ihrem Namen: Das ist ein genauer Ort."
+    - "Tag, Monat und Jahr: genauer geht es kaum."
+    - "„lief“ sagt, was das Tier tat. Gesucht sind Zeit und Ort."
+    - "Sogar die Uhrzeit steht da!"
+    - "Hier steht, wer lief. Gesucht sind Zeit und Ort."
+    - "Der Name der Straße: Diesen Ort könntest du auf einem Stadtplan finden."
+    - "Vor- und Nachname sind genau. Sie sagen aber, wer es war, nicht wann oder wo."
+    - "Hier steht, was die Försterin tat. Gesucht sind Zeit und Ort."
+    - "Das ist zwar ein Ort, aber ohne Namen. Gesucht sind genaue Angaben."
+  hilfe:
+    - "Frage bei jedem Stück: Könnte ich das im Kalender oder auf einer Karte finden?"
+    - "Genau ist zum Beispiel „am 1. Juni in Lübeck“. Ungenau ist „eines Tages am Meer“."
+    - "Richtig ist diese Stelle: „{stelle}“"
+  fertig: "Alle vier gefunden! So genau muss ein Bericht sein."
+maerchen:
+  auftrag: "Das ist der Märchenanfang. Tippe alle drei Stellen an, an denen Zeit oder Ort offen bleibt."
+  stand: "{n} von {alle} Stellen gefunden"
+  stuecke: ["Vor langer Zeit", "lebte", "am Rand eines tiefen Waldes", "ein armer Köhler", "mit seinen drei Töchtern.", "Eines Abends", "klopfte ein Wildschwein", "an seine Tür.", "„Lass mich ein“, sprach es."]
+  richtig: [1, 3, 6]
+  gruende:
+    - "Vor langer Zeit: Niemand weiß, wie viele Jahre das her ist."
+    - "„lebte“ sagt, was der Köhler tat. Gesucht sind Zeit und Ort."
+    - "Welcher Wald? Das bleibt offen."
+    - "Hier steht, wer dort lebte. Er hat nicht einmal einen Namen."
+    - "Die Drei ist eine Märchenzahl. Gesucht sind aber Zeit und Ort."
+    - "Eines Abends: Das könnte jeder Abend gewesen sein."
+    - "Hier steht, was geschah. Gesucht sind Zeit und Ort."
+    - "Das Schwein klopft an eine ganz bestimmte Tür, nämlich an die des Köhlers."
+    - "Ein sprechendes Tier ist typisch für ein Märchen. Gesucht sind aber Zeit und Ort."
+  hilfe:
+    - "Welche Stellen sagen etwas über Zeit oder Ort, ohne genau zu werden?"
+    - "Offen bleibt zum Beispiel „einst“ oder „in einem fernen Land“. Genau wäre „1812 in Kassel“."
+    - "Richtig ist diese Stelle: „{stelle}“"
+  fertig: "Alle drei gefunden! Zeit und Ort bleiben offen."
+warum:
+  frage: "Warum nennt ein Märchen Zeit und Ort nicht genau?"
+  richtig: "So könnte es überall und zu jeder Zeit geschehen sein."
+  falsch:
+    - { form: "Die Erzähler haben vergessen, es dazuzuschreiben.", grund: "Vergessen haben sie es nicht. Fast alle Märchen machen es so, also steckt eine Absicht dahinter." }
+    - { form: "Dann merkt niemand, dass das Märchen gelogen ist.", grund: "Ein Märchen will niemanden täuschen. Jeder weiß, dass es erfunden ist." }
+  hilfe:
+    - "Wie stellst du dir den „tiefen Wald“ vor? Sieht er für alle gleich aus?"
+    - "Was offen bleibt, malt sich jeder selbst aus. Beispiel: Bei „ein Schloss“ denkt jeder an ein anderes."
+    - "Richtig ist: Es könnte überall und zu jeder Zeit geschehen sein. Darum passt das Märchen zu allen, die es hören."
+  lob: "Genau. Darum können wir uns das Märchen selbst ausmalen."
+  regel: "Ein Bericht nennt Zeit und Ort genau. Ein Märchen lässt sie offen."
+umschreiben:
+  auftrag: "Verwandle den Satz aus dem Bericht in einen Märchensatz. Welche Fassung passt?"
+  stand: "Satz {n} von {alle}"
+  hilfe:
+    - "Prüfe alle drei Angaben: Zeit, Ort und Name. Ist noch etwas zu genau?"
+    - "Aus „am 5. Juli“ wird „eines Tages“, aus „in Flensburg“ wird „in einer fernen Stadt“, aus „Bäcker Hansen“ wird „ein Bäcker“."
+    - "Richtig ist: „{richtig}“ {lob}"
+  saetze:
+    - satz: "Am Montag ging Frau Jansen in den Stadtpark."
+      richtig: "Eines Tages ging eine alte Frau in einen dunklen Wald."
+      falsch:
+        - { form: "Eines Tages ging Frau Jansen in einen dunklen Wald.", grund: "Zeit und Ort sind jetzt offen. Der Nachname klingt aber noch nach Bericht." }
+        - { form: "Am Montag ging eine alte Frau in einen dunklen Wald.", grund: "Fast! Aber „am Montag“ ist noch zu genau." }
+      lob: "Zeit, Ort und Figur klingen jetzt nach Märchen."
+    - satz: "Um 9 Uhr fand Paul Lorenzen auf dem Marktplatz in Eutin einen goldenen Ring."
+      richtig: "Einst fand ein armer Junge am Wegrand einen goldenen Ring."
+      falsch:
+        - { form: "Einst fand ein armer Junge auf dem Marktplatz in Eutin einen goldenen Ring.", grund: "Der Ort hat noch einen genauen Namen. Den verrät ein Märchen nicht." }
+        - { form: "Um 9 Uhr fand ein armer Junge am Wegrand einen goldenen Ring.", grund: "Die Uhrzeit ist zu genau für ein Märchen." }
+      lob: "Nur der goldene Ring durfte bleiben. Er passt wunderbar ins Märchen."
+  fertig: "So kannst du auch dein eigenes Märchen beginnen."
+dank: "Du liest so genau wie eine Försterin Spuren! Übrigens: Der Wolf hat sich entschuldigt. Zur Strafe trägt er ab heute Kinder durch den Wald."
+nochmal: "Schön, dass du mich wieder besuchst! Möchtest du die beiden Blätter noch einmal untersuchen?"
+goldseite:
+  titel: "Bericht oder Märchen?"
+  text: "Achte auf **Zeit und Ort**. Steht dort „am 4. März in Kiel“, ist es ein Bericht. Steht dort „eines Tages in einem tiefen Wald“, ist es wohl ein Märchen."

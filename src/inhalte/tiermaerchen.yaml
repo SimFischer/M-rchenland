@@ -493,3 +493,79 @@ tiere:
       titel: "Glück ist mehr als Gold"
       text: "Die meisten Märchenhelden werden am Ende reich. „Hans im Glück“ dreht das um: Hans verliert alles und ist trotzdem glücklich."
     dank: "Muh, sehr gut! Hans hat damals ein paar Sachen bei mir vergessen. Die sollst du haben."
+
+  eule:
+    wer: Eule
+    knopf: "🦉 Mit der Eule sprechen"
+    seite: 9
+    titel: "Der Zaunkönig"
+    gruss:
+      - "Schuhu! Ich schlafe gar nicht, ich habe nur ein Auge zugemacht."
+      - "Vor langer Zeit hat meine Urahnin eine Nachtwache verschlafen. Darüber lachen die Vögel bis heute."
+    angebot: "Die Eule erzählt dir, wie das geschah. Danach stellt sie dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Einst wollten die Vögel einen König haben."
+          - "Sie beschlossen: Wer am höchsten fliegen kann, soll es werden."
+          - "An einem schönen Maimorgen stieg die ganze Schar in die Luft."
+          - "Einer nach dem anderen wurde müde, bis nur noch der Adler hoch oben am Himmel schwebte."
+        - - "In seinem Brustgefieder aber hatte sich ein winziger Vogel versteckt, der noch keinen Namen hatte."
+          - "Als der Adler nicht mehr höher konnte, schlüpfte der Kleine heraus und flog noch ein Stück weiter."
+          - "„König bün ick! König bün ick!“, rief er."
+      - - - "Die anderen Vögel waren empört."
+          - "„Das war keine Kunst, das war eine List!“, schimpften sie."
+          - "Also stellten sie eine neue Bedingung: König sollte nun sein, wer am tiefsten in die Erde käme."
+          - "Wieder war der Kleine der Beste, denn er schlüpfte in ein Mauseloch und rief von unten: „König bün ick!“"
+        - - "Da wurden die Vögel so zornig, dass sie ihn in dem Loch gefangen halten wollten."
+          - "Die Eule sollte die ganze Nacht davor Wache halten."
+          - "Weil sie müde war, schloss sie ein Auge und ließ das andere offen."
+      - - - "Nach einer Weile wollte sie die Augen wechseln."
+          - "Sie machte das eine zu, vergaß aber, das andere zu öffnen."
+          - "Bald schlief sie fest, und der Kleine huschte davon."
+        - - "Seitdem zeigt sich die Eule am Tag nicht mehr, denn sie fürchtet den Spott der anderen Vögel."
+          - "Auch der kleine Vogel ist vorsichtig geworden und schlüpft lieber durch Hecken und Zäune."
+          - "Nur wenn er sich ganz sicher fühlt, ruft er noch: „König bün ick!“"
+          - "Darum nennen ihn alle den Zaunkönig."
+    fragen:
+      - frage: "Warum kam der kleine Vogel höher hinauf als der starke Adler?"
+        stelle: "Wo ist der Kleine auf der ersten Seite, während alle anderen fliegen?"
+        richtig: "Er hatte sich tragen lassen und deshalb noch Kraft."
+        falsch:
+          - { form: "Kleine Vögel können höher fliegen als große.", grund: "Das Gegenteil steht im Text: Alle anderen gaben vor dem Adler auf." }
+          - { form: "Der Adler ließ ihn aus Freundschaft gewinnen.", grund: "Davon steht nichts im Text. Der Adler ahnte nicht, wen er da trug." }
+        lob: "Genau. Während der Adler sich anstrengte, ruhte sich der Kleine aus."
+        nochmal:
+          frage: "Warum wollten die Vögel den Sieger nicht anerkennen?"
+          stelle: "Was schimpfen die Vögel zu Beginn der zweiten Seite?"
+          richtig: "Er hatte mit einem Trick gewonnen und nicht aus eigener Kraft."
+          falsch:
+            - { form: "Er war vor allen anderen losgeflogen.", grund: "Alle stiegen gemeinsam auf. Der Kleine hatte sich dabei versteckt." }
+            - { form: "Ein König muss einen Namen haben.", grund: "Dass er keinen Namen hatte, stimmt. Die Vögel ärgerten sich aber über etwas anderes." }
+          lob: "Richtig. Sie nannten es eine List."
+      - frage: "Was will dieses Märchen erklären?"
+        stelle: "Achte auf der dritten Seite auf die Wörter „seitdem“ und „darum“."
+        richtig: "Warum Eulen nachts unterwegs sind und der Zaunkönig so heißt."
+        falsch:
+          - { form: "Wie die Vögel das Fliegen lernten.", grund: "Fliegen konnten sie schon zu Beginn. Lies noch einmal den Schluss." }
+          - { form: "Warum der Adler der König der Vögel ist.", grund: "Im Märchen wird der Adler gerade nicht König. Lies noch einmal den Schluss." }
+        lob: "Sehr gut. Die Wörter „seitdem“ und „darum“ verraten, dass hier etwas erklärt wird."
+        nochmal:
+          frage: "Warum versteckt sich die Eule am Tag?"
+          stelle: "Was ist in der Nacht vor dem Mauseloch geschehen?"
+          richtig: "Sie hat ihre Wache verschlafen und fürchtet, ausgelacht zu werden."
+          falsch:
+            - { form: "Sie muss noch immer das Mauseloch bewachen.", grund: "Der Gefangene ist längst entkommen. Es gibt nichts mehr zu bewachen." }
+            - { form: "Sie will selbst Königin werden.", grund: "Davon steht nichts im Text. Achte auf das Wort „Spott“." }
+          lob: "Richtig. So erklärt das Märchen, warum man Eulen am Tag kaum sieht."
+      - frage: "Tippe einen Satz an, der belegt: Die Vögel änderten einfach die Regeln, nachdem der Kleine gewonnen hatte."
+        belegSeite: 2
+        richtig: [3]
+        lob: "Das ist ein guter Beleg. Achte auf die Wörter „neue Bedingung“."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Die Eule schlief nicht mit Absicht ein."
+          belegSeite: 3
+          richtig: [2]
+          lob: "Richtig. Das Wort „vergaß“ beweist, dass es ein Versehen war."
+    goldseite:
+      titel: "Märchen, die etwas erklären"
+      text: "Manche Märchen erzählen, warum etwas so ist, wie es ist: warum Eulen nachts fliegen oder woher der Zaunkönig seinen Namen hat. Wahr ist das nicht, aber schön ausgedacht."
+    dank: "Schuhu, du hast wirklich beide Augen offen gehalten! Aus den schönsten Federn meiner Freunde habe ich etwas für dich gebunden."

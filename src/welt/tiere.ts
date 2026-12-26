@@ -62,6 +62,7 @@ export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anba
   schimmel: { farben: { Main: '#efeae0', Main_Dark: '#cfc7bd', Main_Light: '#fbf8f2', Hair: '#c9bfae', Muzzle: '#b59d90', Hooves: '#7d6f60' }, anbau: [...LOCKEN('#ddd3c2', '#bfb3a0')] },
   einhorn: { farben: { Main: '#fbf9ff', Main_Dark: '#dcd6ea', Main_Light: '#ffffff', Hair: '#e2bd6a', Muzzle: '#dcb9bd', Hooves: '#d9ab45' }, anbau: [...LOCKEN('#f0d288', '#d6a94e'), ...HORN] },
   fuchs: { farben: {}, anbau: [POLSTER(2.36, .5, '#355c7d', '#e4b64c')] },
+  wolf: { farben: { Main: '#5b585d', Main_Light: '#98928a', Nose: '#1d1a1c', Eyes_Black: '#d8a62c' }, anbau: [POLSTER(2.36, .5, '#a8332f', '#f4f1e6')] },
   esel: { farben: {}, anbau: [POLSTER(2.88, .65, '#5f7d4a', '#e4b64c')] },
   hirsch: { farben: {}, anbau: [POLSTER(3.2, .7, '#7a2f38', '#e4b64c', -.35), { an: [0, 3.1, 1.7], teile: [{ g: ring(1, .11, Math.PI * 2, 22), f: '#f0c65a', f2: '#b98526', p: [0, 3.2, 1.72], r: [.75, 0, 0], s: [.5, .62, .6] }] }] },
   geissenmutter: ziegenFell('#b9ada0', '#6d5f55', '#ddd3c6', '#a83f38', true),
@@ -75,7 +76,7 @@ const ZAEUME: Record<string, Anbau[]> = { leder: ZAUM('#6a3d20', '#c9a24a'), glo
 const fellDaten = (k: string) => { const [f, s, z] = k.split('+'), e = FELLE[f]; return e && { farben: e.farben, anbau: [...e.anbau, ...(SAETTEL[s] ?? []), ...(ZAEUME[z] ?? [])] }; };
 /** Tiere, die einen tragen. sitz = Höhe der Sitzfläche und knochen = Höhe des Rückenknochens im Modell, vorn und hint = Stellung der Beine. */
 export const REITTIER: Record<string, { art: string; mass: number; sitz: number; knochen: number; vorn: number; hint: number; rueck: number; zurueck?: number }> = {
-  pferd: { art: 'pferd', mass: .47, sitz: 3.56, knochen: 2.75, vorn: 1.4, hint: -1.8, rueck: -.46 }, hirsch: { art: 'hirsch', mass: .52, sitz: 3.18, knochen: 2.38, vorn: 1.19, hint: -1.51, rueck: -.42, zurueck: .35 }, esel: { art: 'esel', mass: .55, sitz: 2.84, knochen: 2.2, vorn: 1.1, hint: -1.47, rueck: -.42 }, fuchs: { art: 'fuchs', mass: .68, sitz: 2.36, knochen: 1.86, vorn: 1.19, hint: -.89, rueck: -.5 },
+  pferd: { art: 'pferd', mass: .47, sitz: 3.56, knochen: 2.75, vorn: 1.4, hint: -1.8, rueck: -.46 }, hirsch: { art: 'hirsch', mass: .52, sitz: 3.18, knochen: 2.38, vorn: 1.19, hint: -1.51, rueck: -.42, zurueck: .35 }, esel: { art: 'esel', mass: .55, sitz: 2.84, knochen: 2.2, vorn: 1.1, hint: -1.47, rueck: -.42 }, fuchs: { art: 'fuchs', mass: .68, sitz: 2.36, knochen: 1.86, vorn: 1.19, hint: -.89, rueck: -.5 }, wolf: { art: 'wolf', mass: .72, sitz: 2.36, knochen: 1.86, vorn: 1.19, hint: -.89, rueck: -.5 },
 };
 export const reittier = (fell: string) => REITTIER[fell] ?? REITTIER.pferd;
 const TIERART: Record<string, { mass: number; schatten: number; hoehe: number; modell?: string; kopf?: number }> = {

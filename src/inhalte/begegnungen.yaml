@@ -1,37 +1,98 @@
 # Figuren am Weg. Höchstens drei kurze Sätze pro Sprechblase.
 igel:
-  start:
-    - "Ick bün all hier! Das heißt: Ich bin schon da. Ich bin der Igel, und ich begleite dich."
-    - "Der Vergessensfluch hat alle Märchen verblassen lassen. Nur wer weiß, wie Märchen gemacht sind, kann sie retten."
-    - "Tippe auf den Boden, wohin du gehen willst. Mit einem Finger drehst du die Kamera. Folge dem goldenen Lichtfaden zum Brunnen!"
+  # Zu Beginn stellt sich der Igel vor und spielt sein Märchen vor: „Der Hase und der Igel“,
+  # eigene Kurzfassung nach den Brüdern Grimm. Dort ist es auf Plattdeutsch aufgeschrieben.
+  maerchen:
+    titel: "Der Hase und der Igel"
+    nochmal: "Soll ich dir noch einmal erzählen, wie ich den Hasen besiegt habe?"
+    ja: "Ja, erzähl!"
+    nein: "Später"
+    # Der Igel empfängt das Kind nach dem Flug durch das Buch und bittet um Hilfe.
+    bitte:
+      - "Ick bün all hier! Willkommen im Märchenreich. Du bist mitten durch das Buch zu uns geflogen, und du hast sogar deine Farben noch!"
+      - "Bei uns ist alles grau. Der Vergessensfluch hat den Märchen ihre Sprache gestohlen: ihre Verben, ihre Reihenfolge, sogar ihre Geheimnisse. Ohne Sprache verblasst ein Märchen."
+      - "Wer weiß, wie Märchen gemacht sind, kann ihnen die Sprache zurückgeben. Dann kehren auch die Farben zurück. Hilfst du uns?"
+    zusage: "Ja, ich helfe euch!"
+    gruss:
+      - "Ich wusste es! Ich bin übrigens der Igel. „Ick bün all hier“ ist Plattdeutsch und heißt: „Ich bin schon da.“"
+      - "So sprach man früher überall bei uns im Norden. Darum ist auch mein Märchen auf Plattdeutsch aufgeschrieben."
+      - "Du wirst dich noch wundern: Wohin du auch läufst, ich bin immer schon da. Der Hase wunderte sich auch. Pass gut auf, wie das kam!"
+    wette:
+      - "Eines Morgens lachte der Hase über meine krummen Beine. Das ärgerte mich sehr. „Wetten, dass ich schneller laufe als du?“, sagte ich."
+      - "Der Hase schlug sofort ein. Jeder sollte in seiner eigenen Ackerfurche laufen. Auf die Plätze, fertig, los!"
+    erster:
+      - "Ich lief nur drei Schritte und duckte mich. Doch als der Hase am Ziel ankam, rief es dort: „Ick bün all hier!“"
+    zweiter:
+      - "„Noch einmal!“, schrie der Hase und sauste zurück. Aber auch am Start rief es: „Ick bün all hier!“"
+    letzter:
+      - "Dreiundsiebzigmal rannte er hin und her. Beim vierundsiebzigsten Mal konnte er nicht mehr und fiel um."
+    rufe: { spott: "Haha, diese Beine!", da: "Ick bün all hier!", muede: "Ich kann nicht mehr …" }
+    frage:
+      frage: "Der Igel lief nur drei Schritte. Wie konnte er trotzdem an beiden Enden zuerst da sein?"
+      richtig: "Am anderen Ende wartete seine Frau. Sie sieht genauso aus wie er."
+      falsch:
+        - { form: "Er kannte eine Abkürzung durch das Feld.", grund: "Er lief ja nur drei Schritte und duckte sich dann. Wer stand also am anderen Ende auf?" }
+        - { form: "Er ist in Wirklichkeit schneller als der Hase.", grund: "Mit seinen kurzen Beinen? Der Igel siegte nicht mit Schnelligkeit, sondern mit einer List." }
+      hilfe:
+        - "Vergleiche den Igel am Start mit dem Igel am Ziel. Fällt dir etwas auf?"
+        - "Im Märchen siegt oft der Kluge über den Starken. Beispiel: Der gestiefelte Kater überlistet einen Zauberer."
+        - "Es waren zwei Igel! Am anderen Ende wartete seine Frau, und sie sieht genauso aus wie er."
+      lob: "Durchschaut! Der Hase hat es bis heute nicht gemerkt."
+    geheimnis:
+      - "Pst, verrate es nicht dem Hasen! Meine Frau, unsere Kinder und ich stehen im ganzen Märchenland am Weg. Darum ist immer schon einer von uns da."
+    # Danach zeigt der Igel, wie man sich bewegt (Übung in drei Schritten).
+    uebung: "Jetzt bist du dran! Meine Frau wartet noch am anderen Ende der Strecke. Geh doch zu ihr und sag ihr Guten Tag."
+    schritte:
+      umsehen: "<b>👆 Umsehen:</b> Zieh mit einem Finger über das Bild."
+      laufen: "<b>👣 Laufen:</b> Tippe auf den Boden. Geh zur Igelfrau!"
+      ansprechen: "<b>💬 Ansprechen:</b> Tippe unten auf den Knopf."
+    frau: ["Ick bün all hier! Ich bin die Igelfrau aus dem Märchen. Das Laufen klappt ja schon prima.", "Siehst du die goldenen Lichter? Dieser Lichtfaden führt dich immer zum nächsten Ort. Und im Buch 📖 oben links findest du Karte, Truhe und alles, was du gelernt hast.", "Nun aber los! Am Brunnen sitzt ein Froschkönig, dem die Verben fehlen."]
+    frauKnopf: "🦔 Mit der Igelfrau sprechen"
+    # Nur auf der gemalten 2D-Karte
+    flach: "Tippe auf der Karte an, wohin du reisen willst. Fang am Brunnen an! Dort sitzt ein Froschkönig, dem die Verben fehlen."
+  # Wer an welchem Posten steht. Ohne Eintrag ist es der Igel selbst.
+  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind }
   brunnen:
-    - "Ick bün all hier! Na, da staunst du."
+    - "Ick bün all hier! Nein, Mama ist nicht gerannt. Ich bin das älteste Igelkind."
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
   brunnenFertig:
     - "Prima gemacht! Sieh dir an, wie bunt es ist."
     - "Auf der Wiese steht ein Pferd, das niemandem vertraut. Sprich mit ihm! Vielleicht werdet ihr Freunde."
     - "Hinter der Brücke steht eine Mühle. Dort gibt es viel zu entdecken. Auch andere Tiere im Tal kennen Märchen. Wer sie findet, wird belohnt."
   muehle:
-    - "Ick bün all hier! Neben dem Weg sitzen Aschenputtels Tauben. Bei ihnen kannst du eine goldene Buchseite gewinnen."
+    - "Ick bün all hier! Ich bin das jüngste Igelkind und darf heute zum ersten Mal am Weg stehen."
+    - "Neben dem Weg sitzen Aschenputtels Tauben. Bei ihnen kannst du eine goldene Buchseite gewinnen."
     - "Und die Tür der Mühle steht offen! Geh hinein. Drinnen sucht jemand seine Stiefel."
   tor:
-    - "Ick bün all hier! Hinter diesem Tor liegt der Ziegenhof."
+    - "Ick bün all hier! Bin ich nun der Igel oder seine Frau? Der Hase hat es nie herausgefunden."
+    - "Hinter diesem Tor liegt der Ziegenhof."
     - "Dort hat der Fluch ein ganzes Märchen durcheinandergeworfen. Die Geißenmutter wartet schon auf dich."
   torFertig:
     - "Ick bün all hier! Den Ziegenhof hast du schon gerettet."
     - "Geh ruhig noch einmal hindurch. Die Geißlein toben dort auf der Wiese."
   hof:
-    - "Ick bün all hier! Schneller als du, wie immer."
+    - "Ick bün all hier! Mama sagt, das ist unser Familienspruch."
     - "Sieben Geißlein haben sich hier versteckt. Geh zur Geißenmutter, sie steht mitten auf dem Hof."
   hofFertig:
     - "Prima gemacht! Schau, wie die Geißlein toben."
     - "Im Geißenhaus steht ein berühmter Uhrenkasten. Klopf doch einmal an die Tür."
   wald:
-    - "Ick bün all hier! Dieses Tor führt in den Tiefen Wald."
+    - "Ick bün all hier! Mein Mann steht schon auf der anderen Seite. Dieses Tor führt in den Tiefen Wald."
     - "Es öffnet sich noch nicht. Rette zuerst den Ziegenhof."
   waldFertig:
+    - "Ick bün all hier! Und drüben wartet schon mein Mann. Das Tor zum Tiefen Wald ist offen."
+    - "Bleib auf dem Weg, und glaub nicht alles, was man dir dort erzählt."
+  waldrand:
+    - "Ick bün all hier! Hat meine Frau dich am Tor gegrüßt? Im Wald sehe ich nachts am besten."
+    - "An der Wegkreuzung wartet Rotkäppchen. Folge dem Lichtfaden, dann verläufst du dich nicht."
+  waldrandFertig:
+    - "Prima gemacht! Der Wolf hat ausgelogen."
+    - "Großmutters Haus steht jetzt offen. Und auf dem Baumstumpf am Weg sitzt eine Eule, die ein Märchen kennt."
+  waldende:
+    - "Ick bün all hier! Papa sagt, ich darf nicht weiter hinein. Geh erst zu Rotkäppchen, es braucht dich."
+  waldendeFertig:
     - "Ick bün all hier! Aber weiter geht es heute nicht."
-    - "Hinter diesem Tor liegt der Tiefe Wald. Er wird gerade noch gemalt."
+    - "Hinter diesen Stämmen riecht es nach Lebkuchen. Der Weg dorthin wird gerade noch gemalt."
     - "Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
@@ -44,6 +105,7 @@ igel:
 # Ruf aus der Mühle, wenn man sich der Tür nähert
 muehlenruf: "Miau! Wo sind nur meine Stiefel?"
 # Nur auf der gemalten 2D-Karte, solange der Brunnen nicht gerettet ist
+waldGrau: "Rette zuerst den Waldweg. Danach habe ich Zeit für dich."
 tiereGrau: "Alles ist so grau. Rette erst den Brunnen, dann fällt mir mein Märchen wieder ein."
 
 tauben:
@@ -104,6 +166,20 @@ entdeckungen:
   uhrenkasten: { wer: Uhrenkasten, text: "Tick, tack! In mir saß das jüngste Geißlein und hielt den Atem an. Der Wolf suchte überall, nur bei mir nicht." }
   schuesseln: { wer: Tisch, text: "Auf mir stehen sieben Schüsseln, für jedes Geißlein eine. Die Mutter zählt sie jeden Abend zweimal." }
   fensterbrett: { wer: Fensterbrett, text: "Siehst du den weißen Abdruck? Hier legte der Wolf seine Pfote hin. Das Mehl darauf hatte er vom Müller." }
+  # Im Tiefen Wald
+  waldtorZu: { wer: Waldtor, text: "Knarz! Ich öffne mich erst, wenn der Ziegenhof gerettet ist." }
+  waldschild: { wer: Wegweiser, text: "Auf einem Brett steht „Zur Großmutter“. Auf dem anderen steht nur: „Weiter hinein, wer sich traut“." }
+  spuren: { wer: Spuren am Boden, text: "Hier ist jemand mit großen Pfoten gelaufen, immer geradeaus zu Großmutters Haus. Wer hatte es da wohl so eilig?" }
+  blumen: { wer: Waldblumen, text: "Hier pflückte Rotkäppchen seinen Strauß. Es dachte an die Freude der Großmutter und vergaß darüber die Zeit." }
+  jahresringe: { wer: Alter Baumstumpf, text: "Zähl meine Ringe! Es sind genau hundert. Hundert ist eine Märchenzahl." }
+  pilzkreis: { wer: Pilzkreis, text: "Diese Pilze wachsen im Kreis. Früher glaubten die Leute, hier hätten nachts Feen getanzt." }
+  kruemel: { wer: Brotkrumen, text: "Jemand hat eine Spur aus Brot gestreut. Leider haben die Vögel schon die Hälfte aufgepickt." }
+  euleSchlaeft: { wer: Eule, text: "Schuhu … Ohne Farben sieht der Tag aus wie die Nacht. Weck mich, wenn der Wald gerettet ist." }
+  haustuerWald: { wer: Haustür, text: "Von innen hört man ein leises Klopfen. Es kommt aus einem Schrank! Rotkäppchen weiß bestimmt, was hier los ist." }
+  # In Großmutters Haus
+  schrank: { wer: Kleiderschrank, text: "In mir war Großmutter eingesperrt. Damit ihr nicht langweilig wurde, erzählte sie den Mänteln Märchen." }
+  bett: { wer: Bett, text: "Auf dem Kissen liegen graue Haare. Die sind viel zu borstig für eine Großmutter." }
+  korb: { wer: Körbchen, text: "Kuchen und Wein von Rotkäppchens Mutter! Ein Stück fehlt schon. An der Gabel klebt ein roter Faden." }
   # In der Mühle
   mahlstein: { wer: Mahlstein, text: "Klipp, klapp! Früher trieb der Bach das Rad an, und ich mahlte das Korn. Jetzt drehe ich mich endlich wieder." }
   kornsack: { wer: Kornsack, text: "In mir steckte Korn für hundert Brote. Dann kam der Fluch, und alle vergaßen das Backen." }

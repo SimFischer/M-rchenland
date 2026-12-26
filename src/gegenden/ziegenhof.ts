@@ -16,7 +16,7 @@ async function bauen() {
   // Der Rand des Kessels
   for (let i = 0; i < 48; i++) { const w = i / 48 * Math.PI * 2, x = Math.cos(w) * HOF.rand, z = Math.sin(w) * HOF.rand + HOF.mitte.y; p.kasten(x, hofHoehe(x, z), z, .5, 12, 2.9, { d: -w }); }
   p.kasten(0, 2, 31.4, 14, 8, .5); p.kasten(32.4, 2, 2, .5, 8, 14); p.fertig();
-  g.eingaenge = { tal: { x: 1.1, z: 21.5, blick: Math.PI }, ziegenhof: { x: .8, z: 9.7, blick: Math.PI }, haus: { x: HOF.haus.x, z: HOF.haus.y + 3.6, blick: 0 }, weide: { x: -5, z: 13, blick: 2.2 } };
+  g.eingaenge = { tal: { x: 1.1, z: 21.5, blick: Math.PI }, ziegenhof: { x: .8, z: 9.7, blick: Math.PI }, haus: { x: HOF.haus.x, z: HOF.haus.y + 3.6, blick: 0 }, weide: { x: -5, z: 13, blick: 2.2 }, wald: { x: 22.6, z: 1.6, blick: -Math.PI / 2 } };
   g.aktualisieren = (k, dt) => t.aktualisieren(k, dt); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; t.leben.visible = v > 0; }; return g;
 }
 function beleben(g: Gegend, l: Leitung) {
@@ -26,6 +26,7 @@ function beleben(g: Gegend, l: Leitung) {
   igelAufstellen(g, l, [['hof', -2.8, 19.5, .5], ['wald', 27.2, 5.2, -1.2]]); pferdZiel(g, l);
   ziel('ziegenhof', HOF.mutter.x, HOF.mutter.y, () => bunt() ? '🐐 Zur Geißenmutter' : '🐐 Mit der Geißenmutter sprechen', 3.2, 1.6, .9, () => l.erleben(() => besuchen(hof), () => stationEnde(hof)));
   ziel('zumTal', HOF.tal.x, HOF.tal.y - .8, '🚪 Zurück zu den Talwiesen', 3, 2, 1.6, () => l.reisen('tal', 'tor'));
+  const waldZu = l.entdeckung(() => E.waldtorZu); ziel('zumWald', HOF.wald.x - .8, HOF.wald.y, () => bunt() ? '🌲 In den Tiefen Wald gehen' : '🚪 Am Waldtor rütteln', 3, 2, 1.6, () => bunt() ? l.reisen('wald', 'hof') : waldZu());
   const zu = l.entdeckung(() => E.haustuer); ziel('haus', HOF.haus.x, HOF.haus.y + 2.2, () => bunt() ? '🚪 Ins Geißenhaus gehen' : '🚪 An der Haustür klopfen', 2.4, 1.2, 1.2, () => bunt() ? l.reisen('geissenhaus', 'tuer') : zu());
   ziel('huehner', -4.8, 4.6, '🐔 In den Hühnerstall schauen', 2.4, 1, .8, l.entdeckung(() => E.huhn), bunt); ziel('hofbrunnen', 0, 0, '🪣 In den Brunnen schauen', 2.5, 1, 1, l.entdeckung(() => E.hofbrunnen), bunt); ziel('heu', 0, -4.6, '🌾 Am Heu schnuppern', 2.7, 1.3, 1, l.entdeckung(() => E.heu), bunt);
   g.physik.fertig();

@@ -12,6 +12,9 @@ export const stufe = (a: number, b: number, x: number) => { const t = Math.min(1
 
 export const ORTE = { start: new THREE.Vector2(-8, 62), brunnen: new THREE.Vector2(0, 2), muehle: new THREE.Vector2(35, -45), tor: new THREE.Vector2(-16, -80), bruecke: new THREE.Vector2(21.5, -27) };
 export const kurve = (p: number[][], n: number) => new THREE.CatmullRomCurve3(p.map(([x, z]) => new THREE.Vector3(x, 0, z))).getSpacedPoints(n).map(v => new THREE.Vector2(v.x, v.z));
+/** Der kleine Acker neben dem Start: Hier liefen der Hase und der Igel um die Wette. Ringsum bleibt die Sicht frei. */
+export const RENNACKER = { x0: -2.6, x1: 9, z0: 53.6, z1: 58.4 }, amRennacker = (x: number, z: number, rand = 0) => x > RENNACKER.x0 - rand && x < RENNACKER.x1 + rand && z > RENNACKER.z0 - rand && z < RENNACKER.z1 + rand;
+const freieSicht = (x: number, z: number) => x > -6.5 && x < 13 && z > 49.5 && z < 77;
 export const WEG = kurve([[-8, 66], [-6, 56], [4, 44], [9, 32], [3, 20], [-1, 11], [6, 7], [11, -3], [18, -14], [21, -23], [22, -31], [21, -39], [10, -49], [-2, -56], [-10, -68], [-16, -80], [-18, -92]], 170);
 export const BACH = kurve([[-120, -8], [-85, -20], [-50, -14], [-22, -25], [4, -30], [21.5, -27], [30, -31], [36.6, -38.4], [39.6, -44.7], [42.6, -50.9], [49, -53.5], [60, -45], [75, -28], [120, -40]], 190);
 /** Weg von der Brücke zur Mühlentür. */
@@ -121,6 +124,7 @@ export async function talBauen(basis: string): Promise<Tal> {
     const k = j * n1 + i, x = -GR / 2 + i * GR / N, z = -GR / 2 + j * GR / N; pos.set([x, feld[k], z], k * 3); uv.set([x / 9, z / 9], k * 2);
     c.copy(f1).lerp(f2, rausch(x * .06, z * .06)).lerp(f3, rausch(x * .02 + 9, z * .02) * .7);
     if (x < -30 && x > -62 && z > 4 && z < 34) c.lerp(acker, .75 * (Math.sin(x * 2.4) > 0 ? 1 : .72));
+    if (amRennacker(x, z, .4)) c.lerp(acker, .85);
     c.lerp(sand, 1 - stufe(1.5, 4.2, abstand(BACH, x, z)));
     c.lerp(weg, (1 - stufe(.9, 2.6, Math.min(abstand(WEG, x, z), abstand(MUEHLWEG, x, z) + .25) + (rausch(x * .5, z * .5) - .5) * 1.1)) * .95); c.lerp(weg, (1 - stufe(3.6, 5.6, Math.hypot(x, z - 2) + rausch(x * .7, z * .7))) * .8);
     col.set([c.r, c.g, c.b], k * 3);
@@ -138,6 +142,8 @@ export async function talBauen(basis: string): Promise<Tal> {
     const x = (zufall() - .5) * 230, z = (zufall() - .5) * 230, r = Math.hypot(x * .95, (z + 8) * .82), hain = rausch(x * .05 + 20, z * .05); if (!frei(x, z, 4.5) || (r < 70 && hain < .66) || r > 112 || baeume.some(b => (b.x - x) ** 2 + (b.z - z) ** 2 < 11)) continue;
     const art = r > 84 ? (zufall() < .7 ? 2 + (zufall() * 2 | 0) : zufall() * 2 | 0) : (zufall() < .8 ? zufall() * 2 | 0 : 3); baeume.push({ x, z, y: hoehe(x, z) - .1, g: .85 + zufall() * .6, d: zufall() * 7, art });
   }
+  baeume.splice(0, baeume.length, ...baeume.filter(b => !freieSicht(b.x, b.z)));
+  { const l: Teil[] = []; for (let r = 0; r < 7; r++) for (let i = 0; i < 12; i++) { const z = RENNACKER.z0 + .3 + r * .7, x = RENNACKER.x0 + .5 + i * .96; l.push({ g: kugel(.6, 9, 6), f: r % 2 ? '#a8794f' : '#9c6e47', f2: '#6f4b30', p: [x, hoehe(x, z) - .03, z], s: [1.1, .26, .38] }); } const m = new THREE.Mesh(bauen(l), farbMat()); m.receiveShadow = true; G.add(m); }
   const linde: Baum = { x: -6.2, z: -4.4, y: hoehe(-6.2, -4.4) - .1, g: 1.45, d: 1, art: 0 }; baeume.push(linde); // Die alte Linde am Brunnen
   for (const b of baeume) hindernisse.push({ x: b.x, z: b.z, r: .55 * b.g });
   const NAH = 24, arten = [laubbaum(1), laubbaum(2), tanne(3), tanne(4)].map(g => { const m = new THREE.InstancedMesh(g, farbMat({ wind: .008 }), 340); m.castShadow = true; m.frustumCulled = false; G.add(m); return [m]; });
@@ -159,7 +165,7 @@ export async function talBauen(basis: string): Promise<Tal> {
   const kacheln: { m: THREE.InstancedMesh; voll: number }[] = [];
   const streuen = (name: string | THREE.BufferGeometry, anzahl: number, g0: number, g1: number, wahl: (x: number, z: number) => boolean, kachel = 40, hindernis = 0, duenn = true) => {
     const plaetze = new Map<string, THREE.Matrix4[]>(); let n = 0;
-    for (let i = 0; i < anzahl * 9 && n < anzahl; i++) { const x = (zufall() - .5) * 170, z = (zufall() - .5) * 184 - 4; if (!wahl(x, z)) continue; n++; const g = g0 + zufall() * (g1 - g0); const y = hoehe(x, z) - .03; const k = `${Math.floor(x / kachel)},${Math.floor(z / kachel)}`; const l = plaetze.get(k) ?? []; l.push(matrix({ x, y, z, g, d: zufall() * 7 }).clone()); plaetze.set(k, l); if (hindernis) hindernisse.push({ x, z, r: hindernis * g }); }
+    for (let i = 0; i < anzahl * 9 && n < anzahl; i++) { const x = (zufall() - .5) * 170, z = (zufall() - .5) * 184 - 4; if (!wahl(x, z)) continue; n++; const g = g0 + zufall() * (g1 - g0), weg = hindernis || g > 1.36 ? freieSicht(x, z) : amRennacker(x, z); if (weg) { zufall(); continue; } const y = hoehe(x, z) - .03; const k = `${Math.floor(x / kachel)},${Math.floor(z / kachel)}`; const l = plaetze.get(k) ?? []; l.push(matrix({ x, y, z, g, d: zufall() * 7 }).clone()); plaetze.set(k, l); if (hindernis) hindernisse.push({ x, z, r: hindernis * g }); }
     for (const t of typeof name === 'string' ? nat(name).map(t => ({ geo: t.geo, stoff: stoff(t.mat) as THREE.Material })) : [{ geo: name, stoff: name.userData.gras ? grasStoff : buschStoff }]) for (const l of plaetze.values()) { const m = new THREE.InstancedMesh(t.geo, t.stoff, l.length); l.forEach((x, i) => m.setMatrixAt(i, x)); m.computeBoundingSphere(); G.add(m); if (duenn) kacheln.push({ m, voll: l.length }); }
   };
   const wiese = (x: number, z: number) => abstand(WEG, x, z) > 1.7 && abstand(MUEHLWEG, x, z) > 1.5 && abstand(BACH, x, z) > 3.4 && Math.hypot(x, z - 2) > 6 && Math.hypot(x - 35, z + 47) > 6.5 && !(x < -30 && x > -62 && z > 4 && z < 34);

@@ -1,5 +1,6 @@
 // Alle gebauten Stationen. Eine neue Station braucht: Inhaltsdatei, Bühne und einen Eintrag hier.
 import { brunnen } from './brunnen';
 import { ziegenhof } from './ziegenhof';
+import { waldweg } from './waldweg';
 import type { Station } from './station';
-export const BAUTEN: Station[] = [brunnen, ziegenhof];
+export const BAUTEN: Station[] = [brunnen, ziegenhof, waldweg];

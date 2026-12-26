@@ -1,7 +1,7 @@
 # Das verzauberte Märchenbuch
 
 Ein stummes 3D-Lernspiel zu Märchen für die 5. Klasse, gedacht für das iPad im Querformat.
-Stand: Station 1 (Der Froschkönig, Präteritum), Station 2 (Ziegenhof: Aufbau eines Märchens und Märchenzahlen), Talwiesen, Mühle und Geißenhaus.
+Stand: Einführung mit dem Igel (Der Hase und der Igel, Laufen lernen), Station 1 (Der Froschkönig, Präteritum), Station 2 (Ziegenhof: Aufbau eines Märchens und Märchenzahlen), Station 3 (Waldweg: Zeit und Ort, Gut und Böse), Talwiesen, Mühle, Geißenhaus, Tiefer Wald und Großmutters Haus. Die Einführung steht in `begegnungen.yaml` unter `igel > maerchen`, die Vertiefung zu Station 3 in `grossmutter.yaml`.
 Tiere und Figuren erzählen ihre Märchen und stellen dazu Fragen (Leseverstehen). Damit schaltet man Reittiere, Sättel, Zaumzeug, Kleider und Hüte frei.
 
 - Keine Anmeldung, keine Namen, keine Datensammlung. Der Spielstand bleibt auf dem Gerät.

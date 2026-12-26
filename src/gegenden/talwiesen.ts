@@ -45,7 +45,7 @@ function beleben(g: Gegend, l: Leitung) {
   for (const s of BAUTEN) if (s.gegend === g.id) g.aufraeumer.push(buehneAnmelden(s.id, s.buehne(w, g)));
   l.tauben.anmelden(g); g.fadenZiel = () => !bunt() ? ORTE.brunnen : !spiel.stand.gesehen.includes('tauben') ? new THREE.Vector2(TAUBEN_ORT.x, TAUBEN_ORT.z) : ORTE.tor;
   // Der Igel ist immer schon da
-  igelAufstellen(g, l, [['start', -4.6, 58.5, 1.2], ['brunnen', -3.4, 9.2, .5], ['muehle', 25.6, -36, -.5], ['tor', -12.6, -75.6, .6]]);
+  igelAufstellen(g, l, [['start', -1.8, 56.4, -.75], ['brunnen', -3.4, 9.2, .5], ['muehle', 25.6, -36, -.5], ['tor', -12.6, -75.6, .6]]);
   const brunnen = BAUTEN[0]; ziel('brunnen', 2.9, 6.4, () => bunt() ? '👑 Am Brunnen' : '👑 Mit der Prinzessin sprechen', 3.4, 1.7, .9, () => l.erleben(() => besuchen(brunnen), () => stationEnde(brunnen)));
   ziel('tauben', TAUBEN_ORT.x, TAUBEN_ORT.z, '🕊️ Zu den Tauben', 3.6, 2.2, .5, () => l.erleben(() => l.tauben.besuch(), () => l.tauben.ende()));
   tiereAufstellen(g, l); pferdZiel(g, l);

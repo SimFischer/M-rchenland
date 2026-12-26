@@ -66,3 +66,6 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 .aufgabe { box-shadow: 0 0 0 16px #5b241c, 0 0 0 18px #3a1711; }
 
 .pferdbild canvas{width:100%;max-width:118px;border-radius:10px;display:block;margin:0 auto 3px}
+
+/* Tafel für die ersten Schritte */
+.tafel { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 9; padding: 12px 24px; font-size: 23px; max-width: min(620px, 62vw); text-align: center; pointer-events: none; } .tafel.neu { animation: tafel .5s; } @keyframes tafel { 0% { transform: translateX(-50%) scale(.85); } 60% { transform: translateX(-50%) scale(1.06); } }
