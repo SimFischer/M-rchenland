@@ -1,4 +1,5 @@
 // Dornröschens Schloss: Türme mit geschwungenen Dächern, Spitzbogenfenster, Rosenfenster und Freitreppe. Die Vorderseite zeigt nach +z, die Tür liegt bei z = 0.
+import { ROSENFARBEN, rosenTeile } from './rosen';
 import * as THREE from 'three';
 import { bauen, drehform, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { farbMat } from './material';
@@ -25,11 +26,12 @@ export function turm(l: Teil[], licht: Teil[], x: number, z: number, r: number, 
   spitze(l, x, d + dach - .05, z, Math.max(.7, Math.min(1.3, r * .5)), fahne); for (const y of reihen) for (const a of winkel) fenster(l, licht, rund(x, z, r * 1.0, a, y0 + y), a, Math.min(1.15, .5 + r * .22));
 }
 const giebel = (l: Teil[], x: number, y: number, z: number, b: number, h: number, t: number) => { l.push({ g: new THREE.CylinderGeometry(1, 1, t, 3).rotateX(-pi / 2), f: STEIN, f2: '#e6cdb8', p: [x, y + h / 3, z], s: [b / 1.732, h / 1.5, 1] }); const w = Math.atan2(h, b / 2), L = Math.hypot(h, b / 2) + .5; for (const s of [-1, 1]) l.push({ g: kasten(L, .26, t + .7), f: DACH[0], f2: DACH[1], p: [x + s * (b / 4 + .05), y + h / 2 + .12, z], r: [0, 0, -s * w] }, { g: kasten(L, .16, .16), f: GOLD, f2: GOLD2, p: [x + s * (b / 4 + .05), y + h / 2 + .24, z + t / 2 + .36], r: [0, 0, -s * w] }); };
-const rosenbusch = (l: Teil[], p: P3, i: number, g = 1) => { l.push({ g: new THREE.IcosahedronGeometry(.34 * g, 0), f: ['#6f9a4c', '#83ab58', '#5c8a45'][i % 3], f2: '#3d6a3a', p, r: [i, i * 1.7, 0] }); if (i % 2) l.push({ g: new THREE.IcosahedronGeometry(.16 * g, 0), f: ['#f0728c', '#fff0ea', '#e2475f'][i % 3], f2: '#b8324f', p: [p[0], p[1] + .06, p[2] + .26 * g] }); };
+const rosenbusch = (l: Teil[], p: P3, i: number, g = 1) => { l.push({ g: new THREE.IcosahedronGeometry(.34 * g, 0), f: ['#6f9a4c', '#83ab58', '#5c8a45'][i % 3], f2: '#3d6a3a', p, r: [i, i * 1.7, 0] }); if (i % 2) l.push(...rosenTeile([p[0], p[1] + .06, p[2] + .3 * g], [Math.sin(i) * .3, .2, 1], .19 * g, ROSENFARBEN[i % 3], { fein: false, blatt: false })); };
 /** Freitreppe: fünf Stufen, je .2 hoch. */
 export const TREPPE = { stufen: 5, hoch: .2, tief: .42 };
-export function schlossfassade() {
-  const G = new THREE.Group(), l: Teil[] = [], w: Teil[] = [];
+/** Alle Bauteile: l = Mauern und Dächer, w = leuchtende Fenster, t = Tür. */
+export function schlossTeile() {
+  const l: Teil[] = [], w: Teil[] = [];
   // Flügel und Mittelbau
   l.push({ g: kasten(20, 9, 6), f: STEIN, f2: STEIN2, p: [0, 4.5, -3.6] }, { g: kasten(20.4, .36, 6.4), f: SIMS, f2: SIMS2, p: [0, 5, -3.6] }, { g: kasten(20.5, .45, 6.5), f: SIMS, f2: SIMS2, p: [0, 9.1, -3.6] }, { g: kasten(20.3, .8, 6.3), f: SIMS2, f2: '#b39a86', p: [0, .2, -3.6] });
   for (const s of [-1, 1]) l.push({ g: kasten(20.4, .3, 5), f: DACH[0], f2: DACH[1], p: [0, 11, -3.6 + s * 1.75], r: [s * .86, 0, 0] }); l.push({ g: kasten(20.4, .2, .2), f: GOLD, f2: GOLD2, p: [0, 12.85, -3.6] }); for (let i = 0; i < 21; i++) l.push({ g: kegel(.09, .5, 5), f: GOLD, f2: GOLD2, p: [-10 + i, 13.15, -3.6] });
@@ -39,7 +41,7 @@ export function schlossfassade() {
   for (let i = 0; i < 28; i++) { const a = i / 28 * pi * 2; l.push({ g: kugel(.13, 7, 5), f: i % 2 ? GOLD : SIMS, f2: GOLD2, p: [Math.sin(a) * 1.62, 7.75 + Math.cos(a) * 1.62, .06] }); } l.push({ g: ring(1.48, .1, pi * 2, 34), f: SIMS, p: [0, 7.75, .05] }, { g: ring(.42, .06, pi * 2, 18), f: GOLD, p: [0, 7.75, .1] }); for (let i = 0; i < 12; i++) { const a = i / 12 * pi * 2; l.push({ g: kasten(.06, 1.08, .06), f: GOLD, p: [Math.sin(a) * .94, 7.75 + Math.cos(a) * .94, .09], r: [0, 0, -a] }); w.push({ g: kugel(.3, 9, 6), f: ['#ff8aa0', '#ffd45e', '#8fd0ff'][i % 3], p: [Math.sin(a + .26) * .98, 7.75 + Math.cos(a + .26) * .98, .04], s: [.72, 1.45, .2], r: [0, 0, -a - .26] }); } w.push({ g: walze(.4, .4, .08, 18), f: '#fff3c4', p: [0, 7.75, .05], r: [pi / 2, 0, 0] }); fenster(l, w, [0, 11.6, .05], 0, .8);
   // Portal mit gestaffeltem Bogen und Flügeltür
   for (const [R, z, f] of [[1.72, .06, SIMS], [1.45, .02, SIMS2], [1.2, -.02, SIMS]] as [number, number, string][]) { l.push({ g: new THREE.TorusGeometry(R, .15, 7, 20, pi), f, f2: SIMS2, p: [0, 2.9, z] }, ...[-1, 1].map((s): Teil => ({ g: walze(.13, .15, 2.1, 10), f, f2: SIMS2, p: [s * R, 1.95, z] }))); } l.push({ g: kegel(2.3, 1.5, 3), f: SIMS, f2: SIMS2, p: [0, 5.0, .02], s: [1, 1, .08], r: [0, pi, 0] });
-  const tuer = new THREE.Mesh(bauen([...[-1, 1].flatMap((s): Teil[] => [...[0, 1, 2].map((i): Teil => ({ g: kasten(.34, 2 + Math.cos((i + .5) * .42) * 1.02, .12), f: i % 2 ? '#9a5f3c' : '#85502f', f2: '#5f3724', p: [s * (.19 + i * .35), .9 + (2 + Math.cos((i + .5) * .42) * 1.02) / 2, 0] })), ...[1.5, 2.5].map((y): Teil => ({ g: kasten(.85, .08, .05), f: GOLD, f2: GOLD2, p: [s * .55, y, .08] })), { g: ring(.13, .03, pi * 2, 14), f: GOLD, p: [s * .24, 2, .11] }, ...[0, 1, 2, 3, 4].map((i): Teil => ({ g: kugel(.07, 7, 5), f: '#f0728c', p: [s * .62 + Math.cos(i * 1.257) * .1, 2 + Math.sin(i * 1.257) * .1, .09], s: [1, 1, .5] }))])]), farbMat()); tuer.position.z = -.05; G.add(tuer);
+  const t: Teil[] = [...[-1, 1].flatMap((s): Teil[] => [...[0, 1, 2].map((i): Teil => ({ g: kasten(.34, 2 + Math.cos((i + .5) * .42) * 1.02, .12), f: i % 2 ? '#9a5f3c' : '#85502f', f2: '#5f3724', p: [s * (.19 + i * .35), .9 + (2 + Math.cos((i + .5) * .42) * 1.02) / 2, 0] })), ...[1.5, 2.5].map((y): Teil => ({ g: kasten(.85, .08, .05), f: GOLD, f2: GOLD2, p: [s * .55, y, .08] })), { g: ring(.13, .03, pi * 2, 14), f: GOLD, p: [s * .24, 2, .11] }, ...rosenTeile([s * .62, 2, .12], [0, 0, 1], .17, ROSENFARBEN[0])])];
   for (let i = 0; i < TREPPE.stufen; i++) { const n = TREPPE.stufen - i; l.push({ g: kasten(4.4 + i * .5, TREPPE.hoch, n ? 1.1 + i * TREPPE.tief : 1), f: SIMS, f2: '#c9b09a', p: [0, 1 - TREPPE.hoch * (i + .5), (1.1 + i * TREPPE.tief) / 2] }); } l.push({ g: kasten(3.2, 1, .6), f: SIMS2, p: [0, .5, -.1] });
   for (const s of [-1, 1]) { l.push({ g: kasten(.7, 1.5, 2.7), f: STEIN, f2: STEIN2, p: [s * 3.5, .75, 1.35] }, { g: kasten(.9, .16, 2.9), f: SIMS, p: [s * 3.5, 1.56, 1.35] }, { g: walze(.3, .18, .5, 12), f: SIMS, f2: SIMS2, p: [s * 3.5, 1.88, 2.3] }); for (let i = 0; i < 7; i++) rosenbusch(l, [s * 3.5 + Math.sin(i * 2.4) * .22, 2.2 + (i % 3) * .12, 2.3 + Math.cos(i * 2.4) * .22], i, .8); }
   // Schlanke Strebetürmchen neben dem Mittelbau, Ecktürme und dahinter der Bergfried
@@ -47,8 +49,13 @@ export function schlossfassade() {
   turm(l, w, 0, -9.6, 3.3, 23, 10.5, [15.2, 19.8], [-.7, 0, .7], '#e2475f'); turm(l, w, -5.8, -8.4, 1.75, 18.6, 7.2, [14.6], [-.3, .4], '#ffd45e'); turm(l, w, 6.6, -10, 2.1, 27.5, 8.6, [17, 21, 25], [-.4, .3], '#8fd0ff'); turm(l, w, 3.1, -7.2, .95, 5.4, 3.6, [3], [.3], '', 16.2); l.push({ g: kegel(1, 2.2, 14), f: STEIN2, f2: '#b39a86', p: [3.1, 15.2, -7.2], r: [pi, 0, 0] });
   // Kletterrosen
   for (const s of [-1, 1]) for (let i = 0; i < 46; i++) { const t = i / 46; rosenbusch(l, [s * (4.75 + Math.sin(i * 1.9) * .35 + t * t * 4.2), .3 + t * 5.6 + Math.sin(i * .8) * .25, -.42], i, 1.05); }
-  const m = new THREE.Mesh(bauen(l), farbMat()); m.castShadow = m.receiveShadow = true; G.add(m); const licht = farbMat({}, { emissive: '#ffb648', emissiveIntensity: .25 }) as THREE.MeshLambertMaterial; G.add(new THREE.Mesh(bauen(w), licht)); return { gruppe: G, licht, tuer };
+  return { l, w, t };
 }
+export function schlossfassade() {
+  const G = new THREE.Group(), { l, w, t } = schlossTeile(), tuer = new THREE.Mesh(bauen(t), farbMat()); tuer.position.z = -.05; G.add(tuer); const m = new THREE.Mesh(bauen(l), farbMat()); m.castShadow = m.receiveShadow = true; G.add(m); const licht = farbMat({}, { emissive: '#ffb648', emissiveIntensity: .25 }) as THREE.MeshLambertMaterial; G.add(new THREE.Mesh(bauen(w), licht)); return { gruppe: G, licht, tuer };
+}
+/** Dasselbe Schloss für den Horizont: ohne die kleinen Verzierungen, die man von weitem nicht sieht. */
+export function schlossVonFern() { const { l, w, t } = schlossTeile(), grob = l.filter(q => { q.g.computeBoundingSphere(); const s = typeof q.s === 'number' ? q.s : Math.max(...(q.s ?? [1])); return q.g.boundingSphere!.radius * s > .62; }); return bauen([...grob, ...w, ...t]); }
 /** Hofmauer mit Zinnen von a nach b. */
 export function mauer(l: Teil[], ax: number, az: number, bx: number, bz: number, h: number) {
   const L = Math.hypot(bx - ax, bz - az), a = Math.atan2(-(bz - az), bx - ax), x = (ax + bx) / 2, z = (az + bz) / 2; l.push({ g: kasten(L, h, .9), f: '#f1dcc6', f2: '#b89f90', p: [x, h / 2, z], r: [0, a, 0] }, { g: kasten(L, .24, 1.25), f: SIMS, f2: SIMS2, p: [x, h, z], r: [0, a, 0] }); const n = Math.floor(L / 1.25);

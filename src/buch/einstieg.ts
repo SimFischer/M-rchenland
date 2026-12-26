@@ -5,6 +5,7 @@ import { bauen, drehform, kasten, kegel, kugel, ring, walze } from '../welt/form
 import { rundTextur } from '../welt/tal';
 import { einstellungen } from '../kern/spielstand';
 import { buchbild } from './buchbilder';
+import { klappweltBauen, tunnelBauen, uFluch, wirbelBauen } from './klappwelt';
 import { el, wurzel } from '../ui/ui';
 
 const weich = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
@@ -38,7 +39,7 @@ function pergament(links: boolean, art: number, motiv = '', by = 0, bh = 0) {
 const gedreht = (t: THREE.Texture) => { t.center.set(.5, .5); t.rotation = Math.PI; return t; }, gespiegelt = (t: THREE.Texture) => { t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; return t; };
 export class Einstieg {
   szene = new THREE.Scene(); kamera = new THREE.PerspectiveCamera(42, 1, .05, 80); private uhr = new THREE.Timer(); private t = 0; private lauf = -1; private fertig: (() => void) | null = null; private kurz = false; private vorn!: THREE.PointLight; private ruecken!: THREE.Mesh; private papier!: HTMLCanvasElement; private ziel = new THREE.Vector3(0, .3, .1);
-  private deckel = new THREE.Group(); private schliesse = new THREE.Group(); private blaetter: THREE.Mesh[] = []; private flammen: THREE.Sprite[] = []; private lichter: THREE.PointLight[] = []; private schichten: { g: THREE.Group; ab: number; m: THREE.MeshLambertMaterial[]; bunt: THREE.Color[] }[] = [];
+  private deckel = new THREE.Group(); private schliesse = new THREE.Group(); private blaetter: THREE.Mesh[] = []; private flammen: THREE.Sprite[] = []; private lichter: THREE.PointLight[] = [];
   private tinte: ReturnType<typeof malflaeche>; private feder: THREE.Mesh; private blockL!: THREE.Mesh; private blockR!: THREE.Mesh; private staub: THREE.Points; private mess = { n: 0, t: 0, pr: 0 }; private getan = new Set<string>(); private ut: HTMLElement | null = null; private stern: THREE.Points;
   constructor(private r: THREE.WebGLRenderer) {
     const s = this.szene; s.background = new THREE.Color('#130a06'); s.fog = new THREE.Fog('#130a06', 9, 19); s.add(new THREE.HemisphereLight('#8a7bb0', '#4a2a14', .75));
@@ -65,30 +66,18 @@ export class Einstieg {
     const fs = new THREE.Shape(); fs.moveTo(0, 0); fs.quadraticCurveTo(.16, .5, .13, 1.15); fs.quadraticCurveTo(.08, 1.5, -.08, 1.62); fs.quadraticCurveTo(-.2, 1.1, -.12, .55); fs.lineTo(0, 0); this.feder = new THREE.Mesh(new THREE.ShapeGeometry(fs, 10), new THREE.MeshLambertMaterial({ color: '#fbf6ea', side: THREE.DoubleSide, emissive: '#6b5b3a', emissiveIntensity: .3 })); this.feder.rotation.set(-.55, .2, -.5); this.feder.position.set(3.35, .45, 1); this.feder.castShadow = true; s.add(this.feder);
     const sg = new THREE.BufferGeometry(), sp = new Float32Array(150 * 3); for (let i = 0; i < 150; i++) sp.set([(z() - .5) * 11, z() * 4.5, (z() - .5) * 8], i * 3); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); this.staub = new THREE.Points(sg, new THREE.PointsMaterial({ size: .045, map: rundTextur(), color: '#ffcf8a', transparent: true, opacity: .6, depthWrite: false, blending: THREE.AdditiveBlending })); s.add(this.staub);
     const st = new THREE.BufferGeometry(); st.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(120 * 3).fill(-50), 3)); this.stern = new THREE.Points(st, new THREE.PointsMaterial({ size: .12, map: rundTextur(), color: '#ffd873', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.stern.frustumCulled = false; s.add(this.stern);
-    this.papierwelt(); this.bildgroesse(); this.stellen(0);
+    this.welt.gruppe.position.x = this.wirbel.gruppe.position.x = -B / 2; this.wirbel.gruppe.position.z = .25; this.wirbel.gruppe.position.y = .46; s.add(this.welt.gruppe, this.wirbel.gruppe, this.tunnel.gruppe); this.bildgroesse(); this.stellen(0);
   }
-  private papierwelt() {
-    const f = (farbe: string, zpos: number, ab: number, male: (s: (p: number[][], rund?: boolean) => void) => void, extra = 0) => {
-      const g = new THREE.Group(), formen: THREE.Shape[] = []; male((p, rund) => { const sh = new THREE.Shape(); if (rund) sh.splineThru(p.map(q => new THREE.Vector2(q[0], q[1]))); else p.forEach((q, i) => i ? sh.lineTo(q[0], q[1]) : sh.moveTo(q[0], q[1])); formen.push(sh); });
-      const m = new THREE.MeshLambertMaterial({ color: farbe }), kante = new THREE.MeshLambertMaterial({ color: '#fbf1d8' }), me = new THREE.Mesh(new THREE.ExtrudeGeometry(formen, { depth: .03, bevelEnabled: false, curveSegments: 8 }), [m, kante]); me.castShadow = me.receiveShadow = true; g.add(me); g.position.set(-B / 2, .4 + extra, zpos); this.szene.add(g); this.schichten.push({ g, ab, m: [m], bunt: [new THREE.Color(farbe)] }); g.visible = false; return g;
-    };
-    const huegel = (y: number, a: number, k: number, br = 2.8) => (s: (p: number[][], r?: boolean) => void) => { const p: number[][] = [[-br, 0]]; for (let i = 0; i <= 14; i++) { const x = -br + i / 14 * br * 2; p.push([x, Math.max(.04, (y + Math.sin(x * 1.9 + k) * a) * (1 - Math.abs(x / br) ** 4 * .8))]); } p.push([br, 0]); s(p); };
-    const kreis = (x: number, y: number, r: number, n = 14) => Array.from({ length: n }, (_, i) => [x + Math.cos(i / n * 6.283) * r, y + Math.sin(i / n * 6.283) * r]);
-    f('#8fb7d6', -1.75, 0, huegel(1.25, .3, 1)); f('#9db8a0', -1.45, .25, huegel(.95, .25, 3));
-    f('#e8b95c', -1.2, .5, s => { const tu = (x: number, w: number, h: number) => { s([[x - w / 2, .55], [x + w / 2, .55], [x + w / 2, h], [x - w / 2, h]]); s([[x - w * .75, h], [x + w * .75, h], [x, h + w * 1.6]]); }; s([[-.62, .55], [.62, .55], [.62, 1.05], [-.62, 1.05]]); tu(0, .3, 1.75); tu(-.36, .22, 1.42); tu(.36, .22, 1.42); tu(-.68, .2, 1.15); tu(.68, .2, 1.15); });
-    f('#7fa84a', -.95, .75, huegel(.62, .14, 0)); f('#3f7a4c', -.6, 1, s => { for (const x of [-2.3, -1.95, -1.5, 1.35, 1.75, 2.2]) for (let i = 0; i < 3; i++) s([[x - .28 + i * .06, .1 + i * .26], [x + .28 - i * .06, .1 + i * .26], [x, .6 + i * .26]]); });
-    f('#c0583f', -.25, 1.25, s => { s([[1.2, 0], [1.85, 0], [1.85, .5], [1.2, .5]]); s([[1.08, .48], [1.97, .48], [1.52, .98]]); }); f('#9fc455', .1, 1.5, s => { huegel(.26, .07, 2, 2.75)(s); }); f('#7fb046', .3, 1.7, s => { for (const [x, r] of [[-1.7, .36], [-2.15, .28], [2.2, .32]]) { s([[x - .05, 0], [x + .05, 0], [x + .05, .5], [x - .05, .5]]); s(kreis(x, .68, r)); } });
-    f('#b9ac98', .7, 1.9, s => { s([[-.42, 0], [.42, 0], [.46, .34], [-.46, .34]]); }); f('#8fbf4f', 1.25, 2.1, huegel(.13, .05, 4, 2.7));
-  }
+  private welt = klappweltBauen(); private wirbel = wirbelBauen(); private tunnel = tunnelBauen(texte.tunnel); private blitz: HTMLElement | null = null;
   bildgroesse() { this.kamera.aspect = innerWidth / innerHeight; this.kamera.fov = this.kamera.aspect < 1.25 ? 52 : 42; this.kamera.updateProjectionMatrix(); }
   /** Startet die Fahrt ins Buch. kurz = Rückkehr in ein schon begonnenes Spiel. */
   oeffnen(kurz: boolean): Promise<void> { this.kurz = kurz; this.lauf = 0; return new Promise(ok => { this.fertig = ok; }); }
-  private schluss() { if (!this.fertig) return; const f = this.fertig; this.fertig = null; this.ut?.remove(); f(); }
+  private schluss() { if (!this.fertig) return; const f = this.fertig; this.fertig = null; this.ut?.remove(); const b = this.blitz; if (b) { b.style.opacity = '1'; setTimeout(() => b.remove(), 740); } f(); }
   private einmal(n: string, wann: boolean, f: () => void) { if (wann && !this.getan.has(n)) { this.getan.add(n); f(); } }
   private sagen(i: number) { this.ut?.remove(); this.ut = el('div', 'untertitel', texte.einstieg[i], wurzel); }
   private blatt(m: THREE.Mesh, p: number, y0: number, y1: number) { m.visible = p > 0 && p < 1; if (!m.visible) return; const a = m.geometry.attributes.position as THREE.BufferAttribute, q = weich(p), w = q * Math.PI, bieg = Math.sin(p * Math.PI) * 1.25; let x = 0, y = y0 + (y1 - y0) * q; const n = 22, ds = B / n, xs = [x], ys = [y]; for (let i = 1; i <= n; i++) { const s = i / n, v = Math.min(Math.PI, Math.max(0, w - bieg * (1 - s) * (1 - q) * .5 + bieg * (s - .4) * (.5 - q))); x += Math.cos(v) * ds; y += Math.sin(v) * ds; xs.push(x); ys.push(Math.max(y, .12)); } for (let j = 0; j < 2; j++) for (let i = 0; i <= n; i++) { a.setX(j * (n + 1) + i, xs[i]); a.setY(j * (n + 1) + i, ys[i]); } a.needsUpdate = true; m.geometry.computeVertexNormals(); }
   private stellen(t: number) {
-    // t in Sekunden: 0–1,4 Schließe · 1,2–4 Deckel · 3,2–8 Blättern · 8–12 Tinte · 11–21 Papierwelt und Fluch · 26–32 Eintauchen
+    // t in Sekunden: 0–1,4 Schließe · 1,2–4 Deckel · 3,2–8 Blättern · 8–12 Tinte · 11–21 kleine Welt und Fluch · 26,5–29,8 aufsteigen · bis 31,3 Sturz ins Buch · bis 33,4 Tunnel aus Wörtern
     const e = this.einmal.bind(this), L = this.lauf >= 0;
     this.schliesse.rotation.z = -feder((t - .5) / .9) * 2.1; this.schliesse.position.x = B / 2 + .2 + weich((t - .5) / .8) * .12;
     const auf = weich((t - 1.4) / 2.5); this.deckel.rotation.z = auf * Math.PI; this.deckel.position.y = .62 - auf * .57; this.ruecken.scale.y = 1 - auf * .85; this.ruecken.position.y = .33 - auf * .27; this.vorn.intensity = 7 + weich((t - 12) / 2.5) * 30; 
@@ -96,22 +85,26 @@ export class Einstieg {
     if (L && t > 8 && t < 12.6) { const p = weich((t - 8.2) / 3.4), c = this.tinte.g; c.save(); c.beginPath(); c.rect(70, 300, 40 + p * 560, 160); c.clip(); c.fillStyle = '#3a2010'; c.font = '700 84px Almendra'; c.textAlign = 'left'; if (!this.getan.has('klar' + Math.floor(p * 60))) { this.getan.add('klar' + Math.floor(p * 60)); c.drawImage(this.papier, 60, 300, 600, 165, 60, 300, 600, 165); c.fillStyle = '#3a2010'; c.fillText(texte.tinte, 92, 410, 540); this.tinte.t.needsUpdate = true; } c.restore(); const x = -B / 2 + (70 + 40 + p * 540) / 720 * B; this.feder.position.lerpVectors(new THREE.Vector3(3.35, .45, 1), new THREE.Vector3(x, .42 + Math.abs(Math.sin(t * 13)) * .03, (410 / 984 - .5) * T + Math.sin(t * 17) * .05), weich((t - 7.7) / .7)); e('tinte', true, () => this.sagen(0)); }
     if (t >= 12.6) this.feder.position.lerp(new THREE.Vector3(3.35, .45, 1), .06);
     if (t > 12 && !this.getan.has('weg')) { this.getan.add('weg'); }
-    const klapp = t - 12.3; for (const s of this.schichten) { const p = (klapp - s.ab * .95) / 1.1; s.g.visible = p > 0; s.g.rotation.x = -Math.PI / 2 * (1 - feder(p)); s.g.position.y = this.blockR.scale.y + .1; } if (L) { e('f', t > 16.2, () => this.sagen(1)); e('w', t > 21.5, () => this.sagen(2)); e('t', t > 26.6, () => this.sagen(3)); }
-    const fluch = weich((t - 17.4) / 3.2); for (const s of this.schichten) s.m.forEach((m, i) => { const b = s.bunt[i], l = (b.r * .3 + b.g * .59 + b.b * .11) * .9 + .1; m.color.copy(b).lerp(new THREE.Color(l, l * .97, l * .92), fluch); });
+    const klapp = t - 12.3; const W = this.welt; W.gruppe.visible = klapp > 0; W.gruppe.position.y = this.blockR.scale.y + .1; W.karte.opacity = weich(klapp / 1.4); for (const s of W.schichten) { const p = (klapp - .3 - s.ab * 1.25) / 1.3; s.g.visible = p > 0; const q = feder(p); s.g.scale.set(s.hoch * (.6 + .4 * weich(p * 2)), Math.max(.001, s.hoch * q), s.hoch * (.6 + .4 * weich(p * 2))); } W.wolken.position.x = Math.sin(this.t * .25) * .09; if (L) { e('f', t > 16.2, () => this.sagen(1)); e('w', t > 21.5, () => this.sagen(2)); e('t', t > 26.6, () => this.sagen(3)); }
+    const fluch = weich((t - 17.4) / 3.2); uFluch.value = fluch; W.glas.emissiveIntensity = .9 * (1 - fluch);
     const st = this.stern.geometry.attributes.position as THREE.BufferAttribute; for (let i = 0; i < 120; i++) { const p = ((klapp * .28 + i / 120) % 1), an = klapp > 0 && t < 17.5 || t > 22; st.setXYZ(i, -B / 2 + Math.cos(i * 2.4 + t * .7) * (2.6 - p * 1.6), an ? .4 + p * 2.8 : -50, Math.sin(i * 2.4 + t * .7) * (1.9 - p)); } st.needsUpdate = true;
     // Kamera
-    const P = [[0, .0, 4.6, 5.6, .0, .3, .15], [4, -1, 5.4, 5, -1.1, .3, .1], [8, -1.0, 4.6, 3.9, -.9, .3, -.1], [12, -1.3, 4.0, 5.0, -1.45, .4, 0], [16, -1.5, 2.3, 5.2, -1.5, .8, -.4], [21, -1.9, 1.7, 4.4, -1.5, .9, -.7], [26.5, -1.5, 1.35, 3.6, -1.5, .95, -1], [31.5, -1.5, 1.05, .5, -1.5, 1.25, -1.6]]; let i = 0; while (i < P.length - 2 && t > P[i + 1][0]) i++; const q = weich((t - P[i][0]) / (P[i + 1][0] - P[i][0])), m = (k: number) => P[i][k] + (P[i + 1][k] - P[i][k]) * q; const weit = this.kamera.aspect < 1.25 ? 1.15 : 1;
+    const P = [[0, .0, 4.6, 5.6, .0, .3, .15], [4, -1, 5.4, 5, -1.1, .3, .1], [8, -1.0, 4.6, 3.9, -.9, .3, -.1], [12, -1.3, 4.0, 5.0, -1.45, .4, 0], [16, -1.5, 2.5, 5.0, -1.5, 1.25, -.6], [21, -2.0, 1.75, 4.3, -1.5, 1.35, -.9], [26.5, -1.5, 1.7, 4.0, -1.5, 1.45, -1], [29.3, -1.5, 6.6, 2.3, -1.5, .3, .0], [29.9, -1.5, 6.8, 2.1, -1.5, .3, .1]]; if (einstellungen.ruhig) P.length = 7; let i = 0; while (i < P.length - 2 && t > P[i + 1][0]) i++; const q = weich((t - P[i][0]) / (P[i + 1][0] - P[i][0])), m = (k: number) => P[i][k] + (P[i + 1][k] - P[i][k]) * q; const weit = this.kamera.aspect < 1.25 ? 1.15 : 1;
     this.kamera.position.set(m(1) + Math.sin(this.t * .3) * .06, m(2) * weit, m(3) * weit); this.kamera.lookAt(this.ziel.set(m(4), m(5), m(6)));
+    // Eintauchen: Der Wirbel öffnet sich, die Kamera stürzt von oben hinein und fliegt durch die Wörter.
+    const zart = einstellungen.ruhig, hell = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a))); this.wirbel.setzen(weich((t - 27.4) / 2), this.t);
+    if (!zart && t > 29.9 && t < 31.3) { const k = ((t - 29.9) / 1.4) ** 2.6; this.kamera.position.lerp(new THREE.Vector3(-1.5, .7, .3), k); this.ziel.lerp(new THREE.Vector3(-1.5, .2, .22), k); this.kamera.lookAt(this.ziel); this.kamera.rotateZ(k * .9); }
+    if (!zart && t >= 31.3) this.tunnel.setzen(t - 31.3, this.kamera);
+    if (L && t > 27) { this.blitz ??= el('div', 'schleier', '', wurzel); this.blitz.style.opacity = String(zart ? hell(28, 29) : t < 31.3 ? hell(31, 31.28) : Math.max(1 - hell(31.3, 31.75), hell(32.85, 33.3))); }
   }
   /** Senkt die Auflösung stufenweise, wenn das Gerät weniger als 34 Bilder/s schafft. */
   private anpassen(roh: number) { const m = this.mess; if (roh > .4) return; m.n++; m.t += roh; if (m.t < 1) return; const fps = m.n / m.t; m.n = m.t = 0; m.pr ||= this.r.getPixelRatio(); if (fps < 34 && m.pr > .65) { m.pr = Math.max(.65, m.pr * .8); this.r.setPixelRatio(m.pr); this.r.setSize(innerWidth, innerHeight, false); } }
   bild() {
     this.uhr.update(); const roh = this.uhr.getDelta(), dt = Math.min(.2, roh); this.anpassen(roh); this.t += dt;
-    if (this.lauf >= 0 && this.fertig) { this.lauf += dt * (einstellungen.ruhig ? 1.3 : 1) * (this.kurz ? (this.lauf < 8 ? 2 : 1) : 1); if (this.kurz && this.lauf > 8 && this.lauf < 26) { this.lauf = 26; this.getan.add('tinte'); this.getan.add('f'); this.getan.add('w'); this.getan.add('t'); } if (this.lauf > 31.2) this.schluss(); }
+    if (this.lauf >= 0 && this.fertig) { this.lauf += dt * (einstellungen.ruhig ? 1.3 : 1) * (this.kurz ? (this.lauf < 8 ? 2 : 1) : 1); if (this.kurz && this.lauf > 8 && this.lauf < 26) { this.lauf = 26; this.getan.add('tinte'); this.getan.add('f'); this.getan.add('w'); this.getan.add('t'); } if (this.lauf > (einstellungen.ruhig ? 29.1 : 33.4)) this.schluss(); }
     this.stellen(Math.max(0, this.lauf)); const n = (k: number) => 1 + Math.sin(this.t * 9.3 + k * 2) * .06 + Math.sin(this.t * 23 + k) * .05 + Math.sin(this.t * 3.1 + k * 5) * .06; this.flammen.forEach((f, i) => { f.scale.set(.42 * n(i + 3), .7 * n(i), 1); }); this.lichter.forEach((l, i) => (l.intensity = l.userData.kraft * n(i))); this.staub.rotation.y = this.t * .02; this.staub.position.y = Math.sin(this.t * .2) * .2;
     this.r.render(this.szene, this.kamera);
   }
-  get nahAmEnde() { return this.lauf > 29.6; }
   aufraeumen() { this.szene.traverse(o => { const m = o as THREE.Mesh; m.geometry?.dispose?.(); for (const x of [m.material].flat()) { (x as THREE.MeshLambertMaterial)?.map?.dispose?.(); x?.dispose?.(); } }); }
 }
 let fb: THREE.Texture | null = null;

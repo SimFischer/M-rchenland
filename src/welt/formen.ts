@@ -15,12 +15,12 @@ export const drehform = (p: [number, number][], n = 18) => new THREE.LatheGeomet
 export function bauen(teile: Teil[]): THREE.BufferGeometry {
   const l = teile.map(t => {
     let g = t.g.index ? t.g.toNonIndexed() : t.g.clone();
-    for (const a of Object.keys(g.attributes)) if (!['position', 'normal'].includes(a)) g.deleteAttribute(a);
+    const hell = g.attributes.farbe; for (const a of Object.keys(g.attributes)) if (!['position', 'normal'].includes(a)) g.deleteAttribute(a);
     const s = typeof t.s === 'number' ? [t.s, t.s, t.s] : t.s ?? [1, 1, 1];
     g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3(...(t.p ?? [0, 0, 0])), new THREE.Quaternion().setFromEuler(new THREE.Euler(...(t.r ?? [0, 0, 0]))), new THREE.Vector3(...(s as V3))));
     const n = g.attributes.position.count, c = new Float32Array(n * 3), a = new THREE.Color(t.f), b = new THREE.Color(t.f2 ?? t.f), m = new THREE.Color();
     g.computeBoundingBox(); const y0 = g.boundingBox!.min.y, h = Math.max(1e-4, g.boundingBox!.max.y - y0);
-    for (let i = 0; i < n; i++) { m.copy(b).lerp(a, (g.attributes.position.getY(i) - y0) / h); c.set([m.r, m.g, m.b], i * 3); }
+    for (let i = 0; i < n; i++) { m.copy(b).lerp(a, hell ? hell.getX(i) : (g.attributes.position.getY(i) - y0) / h); c.set([m.r, m.g, m.b], i * 3); }
     g.setAttribute('color', new THREE.BufferAttribute(c, 3));
     return g;
   });

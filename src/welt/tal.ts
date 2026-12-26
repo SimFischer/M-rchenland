@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { bauen, drehform, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { platzFrei, talZauber, type Talzauber } from './talzauber';
 import { farbMat, malen, pinselTextur, u } from './material';
+import { schlossVonFern } from './schloss';
 
 let saat = 5; const zufall = () => (saat = (saat * 16807) % 2147483647) / 2147483647;
 const hash = (x: number, y: number) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -102,10 +103,9 @@ export function himmelBauen() {
 }
 /** Das Schloss in der Ferne, hinter der Dornenhecke. */
 export function schlossBauen() {
-  const ts: Teil[] = [], turm = (x: number, z: number, r: number, h: number) => ts.push({ g: walze(r, r * 1.08, h, 12), f: '#f3e3c3', f2: '#cbb796', p: [x, h / 2, z] }, { g: walze(r * 1.18, r * 1.1, h * .05, 12), f: '#dcc8a2', p: [x, h, z] }, { g: kegel(r * 1.35, h * .42, 12), f: '#6d83ab', f2: '#465b86', p: [x, h * 1.23, z] }, { g: kasten(r * .3, h * .07, r * 2.12), f: '#ffd98a', p: [x, h * .78, z] });
-  turm(0, 0, 4, 34); turm(-9, 3, 3.2, 25); turm(9, 3, 3.2, 27); turm(-17, 6, 2.8, 18); turm(17, 6, 2.8, 17); turm(5, -6, 2.4, 40); ts.push({ g: kasten(34, 11, 8), f: '#eddcb9', f2: '#c4ae8b', p: [0, 5.5, 4] }, { g: drehform([[60, -48], [44, -30], [33, -12], [27, -2], [.01, .5]], 26), f: '#93ad72', f2: '#5f8055' });
+  const ts: Teil[] = []; ts.push({ g: drehform([[60, -48], [44, -30], [33, -12], [27, -2], [.01, .5]], 26), f: '#93ad72', f2: '#5f8055' });
   for (let i = 0; i < 26; i++) ts.push({ g: new THREE.IcosahedronGeometry(3.4, 0), f: '#5c6f45', f2: '#36462f', p: [(i - 12.5) * 2.9, -1 + Math.sin(i * 1.7), 15 + Math.sin(i) * 1.5] });
-  return new THREE.Mesh(bauen(ts), farbMat());
+  return new THREE.Mesh(mergeGeometries([bauen(ts), schlossVonFern().scale(1.12, 1.12, 1.12).translate(0, 0, 8)])!, farbMat());
 }
 /** Steinernes Tor mit Holztür, 5 Meter hoch. */
 export function torBauen() { const pi = Math.PI, holz = '#8c5f38', holz2 = '#6a4427'; return new THREE.Mesh(bauen([...[-1, 1].flatMap((s): Teil[] => [{ g: walze(.55, .65, 4.2, 10), f: '#b9ac98', f2: '#8d8172', p: [s * 1.9, 2, 0] }, { g: walze(.75, .75, .3, 10), f: '#a1947f', p: [s * 1.9, 4.2, 0] }, { g: kegel(.8, 1, 10), f: '#a8584a', p: [s * 1.9, 4.85, 0] }]), { g: ring(1.9, .38, pi, 20), f: '#b9ac98', p: [0, 4, 0] }, ...Array.from({ length: 7 }, (_, i): Teil => ({ g: kasten(.4, 3.5 + Math.sin(i / 6 * pi) * 1.3, .14), f: i % 2 ? holz : holz2, p: [(i - 3) * .43, 1.85 + Math.sin(i / 6 * pi) * .65, 0] })), { g: ring(.16, .035), f: '#e4b64c', p: [.35, 2, .13] }]), farbMat()); }

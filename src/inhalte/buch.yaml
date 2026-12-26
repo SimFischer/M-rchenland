@@ -6,6 +6,8 @@ einstieg:
   - "Nur wer noch weiß, wie Märchen gemacht sind, kann sie zurückholen."
   - "Trau dich hinein!"
 tinte: "Es war einmal …"
+# Wörter, die beim Eintauchen ins Buch vorbeifliegen
+tunnel: ["Es war einmal", "Hokuspokus", "Zauberwald", "vor langer Zeit", "Königssohn", "Froschkönig", "sieben Geißlein", "Rapunzel", "Dornröschen", "hundert Jahre", "Spieglein, Spieglein", "Drachen", "und wenn sie nicht gestorben sind"]
 zauberspruch: "Schreibe deinen Zauberspruch ins Heft."
 zauberspruchErklaerung: "Mit diesen vier Wörtern kannst du auf jedem iPad weiterspielen."
 spruchFalsch: "Dieser Zauberspruch wirkt noch nicht. Prüfe jedes Wort und auch die Reihenfolge."

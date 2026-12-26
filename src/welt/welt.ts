@@ -20,7 +20,7 @@ export class Welt {
   get steuerbar() { return this.darf; } set steuerbar(an: boolean) { if (an && !this.darf && this.gegend) this.freistellen(); this.darf = an; }
   private laufWeg: THREE.Vector3[] = []; private versuche = 0; private suche: Generator<void, THREE.Vector3[]> | null = null; private wartendesZiel: Ziel | null = null; private stecken = 0;
   private winkel = 0; private neigung = .34; private kNah = new THREE.Vector3();
-  private fahrt: { von: THREE.Vector3; vz: THREE.Vector3; pos: THREE.Vector3; ziel: THREE.Vector3; t: number; d: number; fertig: () => void } | null = null;
+  private fahrt: { von: THREE.Vector3; vz: THREE.Vector3; pos: THREE.Vector3; ziel: THREE.Vector3; t: number; d: number; fertig: () => void; ueber?: THREE.Vector3 } | null = null;
   private fest: { pos: THREE.Vector3; ziel: THREE.Vector3 } | null = null; private blick = new THREE.Vector3();
   private versatz = 0; versatzZiel = 0; private sicht = innerWidth;
   /** Linker Rand der Fläche, die das Bild rechts verdeckt. Dahinter wird nichts gezeichnet. */
@@ -111,11 +111,11 @@ export class Welt {
     } return aus; }
   /** Holt die Kamera vor Wände und Decken, damit man nie hindurchsieht. */
   private kameraFrei(k: THREE.Vector3) { const p = this.spieler.position, kopf = new THREE.Vector3(p.x, p.y + 1.45, p.z), d = k.clone().sub(kopf), l = d.length(); if (l < .01) return; d.divideScalar(l); const t = this.gegend.physik.treffer(kopf, d, l + .35, 'sicht'); if (t !== null) k.copy(kopf).addScaledVector(d, Math.max(.25, t - .35)); }
-  kameraFahrt(pos: THREE.Vector3, ziel: THREE.Vector3, d = 1.6): Promise<void> { if (einstellungen.ruhig) d = .01; this.fahrt?.fertig(); return new Promise(fertig => { this.fahrt = { von: this.kamera.position.clone(), vz: this.blick.clone(), pos: pos.clone(), ziel: ziel.clone(), t: 0, d, fertig }; this.fest = { pos: pos.clone(), ziel: ziel.clone() }; }); }
+  kameraFahrt(pos: THREE.Vector3, ziel: THREE.Vector3, d = 1.6, ueber?: THREE.Vector3): Promise<void> { if (einstellungen.ruhig) d = .01; this.fahrt?.fertig(); return new Promise(fertig => { this.fahrt = { von: this.kamera.position.clone(), vz: this.blick.clone(), pos: pos.clone(), ziel: ziel.clone(), t: 0, d, fertig, ueber }; this.fest = { pos: pos.clone(), ziel: ziel.clone() }; }); }
   kameraFolgen() { this.fahrt?.fertig(); this.fahrt = null; this.fest = null; this.versatzZiel = 0; }
   private kameraBewegen(dt: number) {
     if (Math.abs(this.versatz - this.versatzZiel) > .0005) { this.versatz += (this.versatzZiel - this.versatz) * Math.min(1, dt * 5); this.versatzSetzen(); }
-    const f = this.fahrt; if (f) { f.t += dt / f.d; const t = weich(Math.min(1, f.t)); this.kamera.position.lerpVectors(f.von, f.pos, t); this.blick.lerpVectors(f.vz, f.ziel, t); this.kamera.lookAt(this.blick); if (f.t >= 1) { this.fahrt = null; f.fertig(); } return; }
+    const f = this.fahrt; if (f) { f.t += dt / f.d; const t = f.ueber ? weich(Math.min(1, f.t) ** .85) : weich(Math.min(1, f.t)); this.kamera.position.lerpVectors(f.von, f.pos, t); if (f.ueber) this.kamera.position.set(0, 0, 0).addScaledVector(f.von, (1 - t) ** 2).addScaledVector(f.ueber, 2 * t * (1 - t)).addScaledVector(f.pos, t * t); this.blick.lerpVectors(f.vz, f.ziel, t); this.kamera.lookAt(this.blick); if (f.t >= 1) { this.fahrt = null; f.fertig(); } return; }
     if (this.fest) { const t = u.uZeit.value, m = einstellungen.ruhig ? 0 : .05; this.kamera.position.set(this.fest.pos.x + Math.sin(t * .4) * m, this.fest.pos.y + Math.sin(t * .55) * m, this.fest.pos.z); this.blick.copy(this.fest.ziel); this.kamera.lookAt(this.blick); return; }
     this.kameraFolgeziel(this.kNah); const a = 1 - Math.exp(-dt * 5); this.kamera.position.lerp(this.kNah, a); this.kameraFrei(this.kamera.position); const p = this.spieler.position; this.blick.lerp(new THREE.Vector3(p.x, p.y + 1.35 + this.reiten.hoch * .75, p.z), 1 - Math.exp(-dt * 8)); this.kamera.lookAt(this.blick); if (this.darf) this.spieler.visible = this.kamera.position.distanceTo(this.blick) > .9;
   }
