@@ -15,7 +15,7 @@ gefundenAlle: "Das war das letzte Ding! Bring alle sieben zur Waldfee auf der Li
 gruss:
   - "Willkommen auf der Feenlichtung! Hierher findet nur, wer die Augen offen hält."
   - "Der Fluch hat sieben Dinge aus ihren Märchen gerissen. Sie liegen verstreut im Tiefen Wald und im Abendwald am Knusperhaus."
-  - "Bring sie mir, dann schicken wir sie zurück. Achte auf das goldene Glitzern!"
+  - "Bring sie mir, dann schicken wir sie zurück. Achte auf die goldenen Sterne!"
 zwischenstand: "Du hast {n} von 7 Dingen gefunden. Hier ist ein Hinweis: {wo}"
 alleDa:
   - "Du hast alle sieben gefunden! Nun müssen sie in ihre Märchen zurück."

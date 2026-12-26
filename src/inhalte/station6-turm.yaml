@@ -28,10 +28,10 @@ fluch:
 beleg:
   saetze: true # kleinere Schrift für lange Antworten
   frage: "Du behauptest: „In Rapunzels Märchen kommt eine Märchenzahl vor.“ Womit beweist du das?"
-  richtig: "Im Text steht: „Als Rapunzel zwölf Jahre alt war, schloss die Zauberin sie in einen Turm.“"
+  richtig: "Im Text steht: „Als Rapunzel zwölf Jahre alt war …“"
   falsch:
-    - { form: "In Märchen kommen oft besondere Zahlen vor.", grund: "Das stimmt, aber es gilt für Märchen allgemein. Ob es auch in diesem Text so ist, zeigt nur eine Stelle aus dem Text." }
-    - { form: "Das Märchen ist spannend, und ich mag es sehr.", grund: "Das ist deine Meinung. Sie beweist nichts über Zahlen im Text." }
+    - { form: "In Märchen kommen oft besondere Zahlen vor, das weiß doch jeder.", grund: "Das stimmt, aber es gilt für Märchen allgemein. Ob es auch in diesem Text so ist, zeigt nur eine Stelle aus dem Text." }
+    - { form: "Das Märchen ist sehr spannend, und ich mag die Stelle mit dem Turm.", grund: "Das ist deine Meinung. Sie beweist nichts über Zahlen im Text." }
     - { form: "Im Text steht: „Die Zauberin entdeckte es und trennte die beiden.“", grund: "Das ist zwar eine Textstelle, aber „die beiden“ sind einfach zwei Menschen. Eine Märchenzahl wie drei, sieben oder zwölf steht hier nicht." }
   hilfe:
     - "Denk an einen Detektiv. Er sagt nicht nur, wer der Täter ist. Was muss er vorzeigen?"
@@ -67,7 +67,7 @@ zopf: &zopf
       tipp: "Lies die Sätze leise vor. Welcher könnte der allererste Satz eines Märchens sein?"
       regel: "Märchen fangen oft mit denselben Worten an. Beispiele: „Vor langer Zeit lebte …“, „In alten Zeiten …“."
       lob: "„Es war einmal“ ist der bekannteste Märchenanfang."
-      nochmal: { richtig: "„Vor langer, langer Zeit lebte eine kluge Bauerntochter.“", falsch: [ { form: "„Am Ende heirateten die beiden und waren glücklich.“", grund: "So endet ein Märchen." }, { form: "„Gestern regnete es in Kiel den ganzen Tag.“", grund: "So könnte ein Wetterbericht beginnen, aber kein Märchen." } ], tipp: "Welcher Satz öffnet die Tür in eine längst vergangene Welt?", lob: "Auch „Vor langer, langer Zeit“ ist ein typischer Anfang." }
+      nochmal: { richtig: "„Vor langer, langer Zeit lebte eine kluge Bauerntochter.“", falsch: [ { form: "„Am Ende heirateten die beiden und waren glücklich.“", grund: "So endet ein Märchen." }, { form: "„Gestern regnete es in Kiel von morgens bis abends ohne Pause.“", grund: "So könnte ein Wetterbericht beginnen, aber kein Märchen." } ], tipp: "Welcher Satz öffnet die Tür in eine längst vergangene Welt?", lob: "Auch „Vor langer, langer Zeit“ ist ein typischer Anfang." }
     - merkmal: "Unbestimmte Zeit und unbestimmter Ort"
       zeichen: "🧭"
       erklaert: "Niemand kann genau sagen, wann und wo das Märchen spielt."
@@ -79,23 +79,23 @@ zopf: &zopf
       tipp: "Suche in jedem Satz eine Angabe zur Zeit und eine zum Ort. Könntest du sie in einen Kalender und auf einer Landkarte eintragen?"
       regel: "Unbestimmt heißt: Man erfährt es nur ungefähr. Beispiele: „an einem Wintertag“, „in einem fernen Königreich“."
       lob: "Welcher Abend? Welcher Wald? Das verrät das Märchen nicht."
-      nochmal: { richtig: "„An einem heißen Tag ruhte sie sich am Rand eines Brunnens aus.“", falsch: [ { form: "„Am 24. Juni 2024 fand in Husum ein Fest statt.“", grund: "Datum und Stadt sind genau genannt." }, { form: "„Das Mädchen weinte bitterlich.“", grund: "Weder Zeit noch Ort kommen vor." } ], tipp: "Welcher Satz nennt Zeit und Ort nur ungefähr?", lob: "Irgendein heißer Tag, irgendein Brunnen: Beides bleibt unbestimmt." }
+      nochmal: { richtig: "„An einem heißen Tag ruhte sie sich am Rand eines Brunnens aus.“", falsch: [ { form: "„Am 24. Juni 2024 fand in Husum ein großes Fest am Hafen statt.“", grund: "Datum und Stadt sind genau genannt." }, { form: "„Das Mädchen weinte bitterlich, denn es wusste keinen Rat mehr.“", grund: "Weder Zeit noch Ort kommen vor." } ], tipp: "Welcher Satz nennt Zeit und Ort nur ungefähr?", lob: "Irgendein heißer Tag, irgendein Brunnen: Beides bleibt unbestimmt." }
     - merkmal: "Typische Figuren, oft ohne Namen"
       zeichen: "👑"
       erklaert: "Im Märchen treten Könige, Müller, Hexen oder Stiefmütter auf."
-      richtig: "„Der König schickte seinen jüngsten Sohn hinaus, den alle nur Dummling nannten.“"
+      richtig: "„Der König hatte einen Sohn, den alle nur Dummling nannten.“"
       falsch:
         - { form: "„Frau Petra Lorenzen aus Husum arbeitet als Tierärztin.“", grund: "Sie hat einen Vor- und einen Nachnamen und einen heutigen Beruf. So stellt man jemanden in der Zeitung vor." }
-        - { form: "„Der Weg war steinig und wurde immer schmaler.“", grund: "Hier wird ein Weg beschrieben. Eine Figur kommt nicht vor." }
-        - { form: "„Um Mitternacht erlosch das letzte Licht.“", grund: "Der Satz sagt, wann etwas geschieht. Aber wer handelt? Eine Figur fehlt." }
+        - { form: "„Der Weg war steinig und wurde im dunklen Wald immer schmaler.“", grund: "Hier wird ein Weg beschrieben. Eine Figur kommt nicht vor." }
+        - { form: "„Um Mitternacht erlosch das letzte Licht, und alles wurde still.“", grund: "Der Satz sagt, wann etwas geschieht. Aber wer handelt? Eine Figur fehlt." }
       tipp: "Wer kommt in den Sätzen vor? Und wie werden diese Personen genannt?"
       regel: "Märchenfiguren heißen nach ihrem Stand, ihrem Beruf oder einem Merkmal. Beispiele: „die Müllerstochter“, „Schneewittchen“."
       lob: "Der König hat gar keinen Namen, und sein Sohn trägt nur einen Spitznamen."
-      nochmal: { richtig: "„Eine Stiefmutter hatte zwei Töchter, die waren stolz und böse.“", falsch: [ { form: "„Jonas Brandt spielt seit drei Jahren Handball.“", grund: "Vorname, Nachname und Hobby: Das ist ein Junge aus unserer Zeit." }, { form: "„Der Schnee fiel leise auf das Dach.“", grund: "Hier handelt keine Figur, es schneit nur." } ], tipp: "Wo findest du Figuren, die in vielen Märchen auftreten?", lob: "Die böse Stiefmutter ist eine typische Märchenfigur, und einen Namen erfahren wir nicht." }
+      nochmal: { richtig: "„Eine Stiefmutter hatte zwei Töchter, die waren stolz und böse.“", falsch: [ { form: "„Jonas Brandt aus Kiel spielt seit drei Jahren im Verein Handball.“", grund: "Vorname, Nachname und Hobby: Das ist ein Junge aus unserer Zeit." }, { form: "„Der Schnee fiel die ganze Nacht leise auf das Dach des Hauses.“", grund: "Hier handelt keine Figur, es schneit nur." } ], tipp: "Wo findest du Figuren, die in vielen Märchen auftreten?", lob: "Die böse Stiefmutter ist eine typische Märchenfigur, und einen Namen erfahren wir nicht." }
     - merkmal: "Märchenzahlen"
       zeichen: "🔢"
       erklaert: "Drei, sieben oder zwölf kommen in Märchen besonders oft vor."
-      richtig: "„Drei Tage ließ das Männchen der Königin Zeit, seinen Namen zu erraten.“"
+      richtig: "„Drei Tage gab das Männchen der Königin Zeit.“"
       falsch:
         - { form: "„Auf dem Wagen lagen viele Säcke voller Mehl.“", grund: "„Viele“ sagt nur, dass es eine Menge ist. Eine Zahl nennt der Satz nicht." }
         - { form: "„Eines Morgens ging Rotkäppchen in den Wald.“", grund: "In „eines“ steckt zwar „eins“, aber gemeint ist: an irgendeinem Morgen. Es wird nichts gezählt." }
@@ -103,7 +103,7 @@ zopf: &zopf
       tipp: "Nicht jede Zahl ist eine Märchenzahl. Welche Zahlen begegnen dir in Märchen immer wieder?"
       regel: "Typisch sind drei, sieben und zwölf. Beispiele: sieben Zwerge, drei Wünsche, zwölf Brüder."
       lob: "Drei Tage, drei Versuche: Die Drei ist die häufigste Märchenzahl."
-      nochmal: { richtig: "„Hinter den sieben Bergen stand ein kleines Haus.“", falsch: [ { form: "„Das Haus war klein und sehr alt.“", grund: "Hier wird nichts gezählt." }, { form: "„Das Freibad ist 50 Meter lang.“", grund: "Fünfzig Meter sind ein genaues Maß und keine Märchenzahl." } ], tipp: "Suche eine Zahl, die in vielen Märchen vorkommt.", lob: "Sieben Berge, sieben Zwerge, sieben Geißlein: Die Sieben ist eine Märchenzahl." }
+      nochmal: { richtig: "„Hinter den sieben Bergen stand ein kleines Haus.“", falsch: [ { form: "„Das Haus war klein und sehr alt, und das Dach war schief.“", grund: "Hier wird nichts gezählt." }, { form: "„Das Becken im Freibad ist genau 50 Meter lang.“", grund: "Fünfzig Meter sind ein genaues Maß und keine Märchenzahl." } ], tipp: "Suche eine Zahl, die in vielen Märchen vorkommt.", lob: "Sieben Berge, sieben Zwerge, sieben Geißlein: Die Sieben ist eine Märchenzahl." }
     - merkmal: "Fantastische Welt"
       zeichen: "✨"
       erklaert: "Im Märchen geschieht Wunderbares, und niemand staunt darüber."
@@ -115,7 +115,7 @@ zopf: &zopf
       tipp: "Prüfe bei jedem Satz: Könnte das in unserer Welt wirklich geschehen?"
       regel: "Zur fantastischen Welt gehören Zauber, Verwandlungen und sprechende Tiere. Beispiel: „Der Frosch wurde ein Königssohn.“"
       lob: "Ein Kater, der Stiefel trägt und spricht, und niemand wundert sich darüber!"
-      nochmal: { richtig: "„Kaum war der Topf leer, füllte er sich von selbst mit Brei.“", falsch: [ { form: "„Der Brei war so heiß wie Feuer.“", grund: "Das ist ein Vergleich. Sehr heißen Brei gibt es wirklich." }, { form: "„Die Köchin rührte den Brei um.“", grund: "Das kann jeden Tag in jeder Küche geschehen." } ], tipp: "Was davon wäre in deiner Küche unmöglich?", lob: "Ein Topf, der sich selbst füllt, ist verzaubert." }
+      nochmal: { richtig: "„Kaum war der Topf leer, füllte er sich von selbst mit Brei.“", falsch: [ { form: "„Der Brei war so heiß wie Feuer und musste erst abkühlen.“", grund: "Das ist ein Vergleich. Sehr heißen Brei gibt es wirklich." }, { form: "„Die Köchin rührte den Brei mit einem großen Holzlöffel um.“", grund: "Das kann jeden Tag in jeder Küche geschehen." } ], tipp: "Was davon wäre in deiner Küche unmöglich?", lob: "Ein Topf, der sich selbst füllt, ist verzaubert." }
     - merkmal: "Problem oder Konflikt"
       zeichen: "⚡"
       erklaert: "Die Hauptfigur gerät in Not oder in einen Streit."
@@ -136,7 +136,7 @@ zopf: &zopf
       tipp: "Wann ist das Mädchen in Not und weiß nicht weiter?"
       regel: "Ein Problem erkennst du daran, dass die Figur etwas nicht kann, etwas verliert oder bedroht wird. Beispiel: „Der Wolf stand vor der Tür.“"
       lob: "Eine Aufgabe, die niemand lösen kann: Das ist ein echtes Problem."
-      nochmal: { richtig: "„Da fiel ihr die goldene Kugel in den tiefen Brunnen.“", falsch: [ { form: "„Die Königstochter hatte eine goldene Kugel.“", grund: "Noch ist nichts verloren." }, { form: "„Der Brunnen lag unter einer alten Linde.“", grund: "Das beschreibt nur den Ort." } ], tipp: "In welchem Satz geht etwas schief?", lob: "Sie verliert, was ihr am liebsten ist, und kann es nicht selbst zurückholen." }
+      nochmal: { richtig: "„Da fiel ihr die goldene Kugel in den tiefen Brunnen.“", falsch: [ { form: "„Die Königstochter hatte eine goldene Kugel und spielte oft damit.“", grund: "Noch ist nichts verloren." }, { form: "„Der Brunnen lag unter einer alten Linde nahe beim Schloss.“", grund: "Das beschreibt nur den Ort." } ], tipp: "In welchem Satz geht etwas schief?", lob: "Sie verliert, was ihr am liebsten ist, und kann es nicht selbst zurückholen." }
     - merkmal: "Kampf zwischen Gut und Böse"
       zeichen: "⚖️"
       erklaert: "Gute und böse Figuren stehen einander gegenüber."
@@ -155,7 +155,7 @@ zopf: &zopf
       tipp: "Zu einem Kampf gehören zwei. In welchem Satz handeln beide Seiten?"
       regel: "Der Kampf muss keine Schlägerei sein. Oft kämpft List gegen Treue oder Gier gegen Güte. Beispiel: „Gretel überlistete die Hexe.“"
       lob: "Die Königin schadet, die Zwerge helfen: Böse und Gut in einem Satz."
-      nochmal: { richtig: "„Der Wolf wollte die Geißlein fressen, doch die Mutter befreite sie.“", falsch: [ { form: "„Der Wolf schlief unter einem Baum und schnarchte.“", grund: "Der Wolf ist zwar böse, aber gerade schläft er nur. Niemand stellt sich ihm entgegen." }, { form: "„Die Mutter ging in den Wald, um Futter zu holen.“", grund: "Hier kommt nur die gute Seite vor." } ], tipp: "Suche einen Satz mit einer guten und einer bösen Figur.", lob: "Der Wolf bedroht die Geißlein, und ihre Mutter rettet sie." }
+      nochmal: { richtig: "„Die Mutter befreite ihre Kinder vom bösen Wolf.“", falsch: [ { form: "„Der Wolf schlief unter einem Baum und schnarchte.“", grund: "Der Wolf ist zwar böse, aber gerade schläft er nur. Niemand stellt sich ihm entgegen." }, { form: "„Die Mutter ging in den Wald, um Futter zu holen.“", grund: "Hier kommt nur die gute Seite vor." } ], tipp: "Suche einen Satz mit einer guten und einer bösen Figur.", lob: "Der Wolf bedroht die Geißlein, und ihre Mutter rettet sie." }
     - merkmal: "Klare Struktur"
       zeichen: "🧱"
       erklaert: "Einleitung, Hauptteil und Schluss sind deutlich zu erkennen."
@@ -177,7 +177,7 @@ zopf: &zopf
       tipp: "Die Einleitung erzählt, wie es immer war. Wo geschieht zum ersten Mal etwas Besonderes?"
       regel: "Der Hauptteil beginnt meist mit dem Problem. Oft hilft ein Signal wie „eines Tages“, „da“ oder „plötzlich“."
       lob: "„Eines Tages aber“: Genau an dieser Naht beginnt der Hauptteil."
-      nochmal: { frage: "Mit welchem Satz beginnt hier der Schluss?", richtig: "„So kehrten Hänsel und Gretel heim, und alle Sorgen hatten ein Ende.“", falsch: [ { form: "„Hänsel und Gretel waren die Kinder eines Holzhackers.“", grund: "Hier werden die Figuren vorgestellt. Das gehört in die Einleitung." }, { form: "„Eines Morgens führte man sie tief in den Wald.“", grund: "Hier beginnt das Problem und damit der Hauptteil." } ], tipp: "Im Schluss ist das Problem gelöst.", lob: "Das Problem ist gelöst, und die Geschichte klingt aus. So erkennt man den Schluss." }
+      nochmal: { frage: "Mit welchem Satz beginnt hier der Schluss?", richtig: "„So kehrten Hänsel und Gretel heim, und alle Sorgen hatten ein Ende.“", falsch: [ { form: "„Hänsel und Gretel waren die Kinder eines Holzhackers.“", grund: "Hier werden die Figuren vorgestellt. Das gehört in die Einleitung." }, { form: "„Eines Morgens führte man die Kinder tief in den Wald hinein, bis zu einem Feuer.“", grund: "Hier beginnt das Problem und damit der Hauptteil." } ], tipp: "Im Schluss ist das Problem gelöst.", lob: "Das Problem ist gelöst, und die Geschichte klingt aus. So erkennt man den Schluss." }
     - merkmal: "Gutes Ende, oft mit einer Lehre"
       zeichen: "🌟"
       erklaert: "Das Gute wird belohnt, und oft kann man etwas daraus lernen."
@@ -196,7 +196,7 @@ zopf: &zopf
       tipp: "Wo wird jemand belohnt, und wo erfährst du auch, warum?"
       regel: "Die Lehre sagt, was man aus dem Märchen mitnehmen kann. Beispiel: „Was man verspricht, das muss man auch halten.“"
       lob: "Hier findest du beides: das gute Ende und die Lehre, die darin steckt."
-      nochmal: { richtig: "„Das geteilte Brot brachte ihr Glück, denn Güte kehrt zurück.“", falsch: [ { form: "„Sie teilte ihr Brot in zwei Stücke.“", grund: "Das ist eine gute Tat, aber noch nicht das Ende." }, { form: "„Hungrig saß sie am Wegrand.“", grund: "Hier ist die Not noch groß." } ], tipp: "Welcher Satz sagt, was man lernen kann?", lob: "Das Glück ist das gute Ende, und „Güte kehrt zurück“ ist die Lehre." }
+      nochmal: { richtig: "„Das geteilte Brot brachte ihr Glück, denn Güte kehrt zurück.“", falsch: [ { form: "„Sie teilte ihr Brot in zwei Stücke und gab eines davon dem Alten.“", grund: "Das ist eine gute Tat, aber noch nicht das Ende." }, { form: "„Hungrig saß sie am Wegrand und wartete auf den Morgen.“", grund: "Hier ist die Not noch groß." } ], tipp: "Welcher Satz sagt, was man lernen kann?", lob: "Das Glück ist das gute Ende, und „Güte kehrt zurück“ ist die Lehre." }
 
 oben:
   - { wer: Rapunzel, text: "Du bist oben! Alle neun Stufen halten. Zum ersten Mal kommt jemand zu mir, der Beweise mitbringt." }
@@ -204,15 +204,15 @@ oben:
 begruenden:
   saetze: true
   frage: "Merkmal: fantastische Welt. Textstelle: „Zwei Tränen fielen auf seine Augen, und da konnte er wieder sehen.“ Welche Begründung passt?"
-  richtig: "Tränen können in Wirklichkeit niemanden heilen. Hier wirkt ein Zauber."
+  richtig: "Tränen heilen in Wirklichkeit nicht. Hier wirkt ein Zauber."
   falsch:
     - { form: "Der Satz steht in einem Märchen, also ist er fantastisch.", grund: "Dann wäre jeder Satz im Märchen ein Beweis, sogar „Die Sonne schien“. Erkläre, was genau an dieser Stelle unmöglich ist." }
-    - { form: "Die Stelle ist sehr traurig, denn Rapunzel weint.", grund: "Das stimmt, aber Traurigkeit gibt es auch in Wirklichkeit. Was daran ist zauberhaft?" }
-    - { form: "Es kommt die Zahl Zwei vor.", grund: "Damit belegst du etwas über Zahlen. Gefragt ist aber nach der fantastischen Welt." }
+    - { form: "Die Stelle ist sehr traurig, denn Rapunzel weint um den Königssohn.", grund: "Das stimmt, aber Traurigkeit gibt es auch in Wirklichkeit. Was daran ist zauberhaft?" }
+    - { form: "Es kommt die Zahl Zwei vor, und Zahlen sind immer fantastisch.", grund: "Damit belegst du etwas über Zahlen. Gefragt ist aber nach der fantastischen Welt." }
   hilfe:
     - "Was an dieser Stelle könnte in unserer Welt nie geschehen?"
     - "Eine gute Begründung verbindet Merkmal und Textstelle. Beispiel: „Der Kater spricht. Das können Tiere in Wirklichkeit nicht.“"
-    - "Richtig ist: Tränen können in Wirklichkeit niemanden heilen. Hier wirkt ein Zauber."
+    - "Richtig ist: Tränen heilen in Wirklichkeit nicht. Hier wirkt ein Zauber."
   lob: "Du erklärst, was an der Stelle unmöglich ist. So überzeugst du jeden."
   regel: "Drei Schritte führen zum Beweis: **Merkmal** nennen, **Textstelle** zeigen, **Begründung** geben."
 

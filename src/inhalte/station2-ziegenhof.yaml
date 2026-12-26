@@ -3,10 +3,11 @@
 # hilfe: immer genau drei Stufen (1. Denkanstoß, 2. Regel mit Beispiel, 3. erklärte Lösung).
 
 # Der Ablauf: Abschnitte (nach jedem wird gespeichert) mit Schritten.
-# art: dialog, lesen, zuordnen, verstecke, ordnen, tippen, satzfinden
+# art: dialog, lesen, auswahl, zuordnen, verstecke, ordnen, tippen, satzfinden
 ablauf:
   - - { art: dialog, inhalt: ankommen }
     - { art: lesen, inhalt: maerchen }
+    - { art: auswahl, inhalt: list }
     - { art: dialog, inhalt: fluch }
     - { art: zuordnen, inhalt: verstehen, ansicht: tore }
   - - { art: verstecke, inhalt: suchen, ansicht: suchen }
@@ -22,16 +23,56 @@ ablauf:
 
 ankommen:
   - { wer: Geißenmutter, text: "Mäh! Ein Kind mit Farben! Hast du meine sieben Geißlein gesehen?" }
-  - { wer: Geißenmutter, text: "Du kennst doch unser Märchen? Ich erzähle es dir kurz." }
+  - { wer: Geißenmutter, text: "Der Vergessensfluch nagt an unserem Märchen. Noch weiß ich es, aber es verblasst schon. Lies es genau, damit du es dir für mich merkst!" }
+
+# Das Märchen auf sieben Seiten. bild = gemaltes Motiv aus buchbilder.ts.
+# Alles, was in den Aufgaben vorkommt, muss hier erzählt werden: raue Stimme, Kreide, schwarze Pfote, weiße Pfote, Uhrenkasten, Steine, Brunnen.
 maerchen:
   auftrag: "Das Märchen: Der Wolf und die sieben Geißlein"
-  text:
-    - "Es war einmal eine alte Geiß, die hatte sieben Geißlein. Eines Tages musste sie in den Wald, um Futter zu holen. „Nehmt euch vor dem Wolf in Acht!“, sagte sie. „Er verstellt sich gern.“"
-    - "Der Wolf wusste, dass die Geißlein nur ihrer Mutter öffneten. Darum versuchte er, so zu sprechen und so auszusehen wie sie. Schließlich fielen die Geißlein auf ihn herein."
-    - "Er war so gierig, dass er sie im Ganzen verschluckte. Nur das jüngste fand er nicht. Satt und müde legte er sich schlafen."
-    - "Als die Mutter heimkam, erzählte ihr das jüngste Geißlein alles. Im Bauch des Wolfs zappelte es noch! Da wusste sie, dass ihre Kinder lebten, und rettete sie."
+  seiten:
+    - bild: geissMutter
+      text:
+        - "Es war einmal eine alte Geiß, die hatte sieben Geißlein und liebte sie von Herzen. Eines Tages wollte sie im Wald Futter holen."
+        - "„Nehmt euch vor dem Wolf in Acht!“, sagte sie. „Er verstellt sich gern. Aber an seiner rauen Stimme und an seinen schwarzen Pfoten erkennt ihr ihn.“"
+    - bild: wolfTuer
+      text:
+        - "Es dauerte nicht lange, da klopfte es. „Macht auf, ihr lieben Kinder, eure Mutter ist da!“ Doch die Stimme klang rau."
+        - "„Du bist nicht unsere Mutter!“, riefen die Geißlein. „Sie hat eine feine Stimme. Du bist der Wolf!“"
+    - bild: wolfKreide
+      text:
+        - "Da kaufte sich der Wolf beim Krämer ein großes Stück Kreide. Er aß es auf, und davon wurde seine Stimme fein."
+        - "Nun klopfte er zum zweiten Mal und sprach ganz sanft. Aber er hatte seine schwarze Pfote ins Fenster gelegt. „Unsere Mutter hat keinen schwarzen Fuß!“, riefen die Geißlein. „Du bist der Wolf!“"
+    - bild: weissePfote
+      text:
+        - "Da ließ sich der Wolf vom Bäcker Teig auf die Pfote streichen. Der Müller musste weißes Mehl darüberstreuen."
+        - "Zum dritten Mal klopfte der Wolf. „Zeig uns erst deine Pfote!“, verlangten die Geißlein. Er legte sie ins Fenster, und sie war weiß. Auch die Stimme war fein. Da glaubten sie ihm und öffneten."
+    - bild: uhrenkasten
+      text:
+        - "Wer aber hereinkam, war der Wolf! Die Geißlein versteckten sich unter dem Tisch, im Bett und im Ofen."
+        - "Der Wolf fand eines nach dem anderen und verschluckte sie vor lauter Gier im Ganzen. Nur das jüngste entdeckte er nicht, denn es saß im Uhrenkasten. Satt und müde legte er sich schlafen."
+    - bild: wolfSteine
+      text:
+        - "Als die Mutter heimkam, erzählte ihr das jüngste Geißlein alles. Da sahen sie, dass es im Bauch des Wolfs noch zappelte! Schnell schnitt die Mutter ihn auf, und alle sechs sprangen gesund heraus."
+        - "„Holt schwere Steine!“, sagte sie. Damit füllten sie den Bauch, und die Mutter nähte ihn zu. Der Wolf merkte nichts davon."
+    - bild: wolfBrunnen
+      text:
+        - "Endlich erwachte der Wolf. Die Steine machten ihn durstig, und er schleppte sich zum Brunnen."
+        - "Als er sich über das Wasser beugte, zogen ihn die schweren Steine hinab. Die Geißlein aber tanzten mit ihrer Mutter vor Freude um den Brunnen."
+list:
+  frage: "Warum öffneten die Geißlein erst beim dritten Mal die Tür?"
+  saetze: true
+  richtig: "Weil nun beides passte: Die Stimme war fein, und die Pfote war weiß."
+  falsch:
+    - { form: "Weil ihre Mutter gesagt hatte, dass sie beim dritten Klopfen öffnen sollen.", grund: "Davon hat die Mutter nichts gesagt. Sie hat die Geißlein gewarnt: vor der rauen Stimme und den schwarzen Pfoten." }
+    - { form: "Weil der Wolf versprach, ihnen nichts zu tun.", grund: "Der Wolf gab gar nicht zu, dass er der Wolf ist. Er gab sich als jemand anderes aus." }
+    - { form: "Weil sie den Wolf diesmal nicht sehen konnten.", grund: "Sie sahen genau hin und verlangten sogar, seine Pfote zu sehen." }
+  lob: "Genau! Zuerst verriet ihn die raue Stimme, dann die schwarze Pfote. Nach jedem Versuch verbesserte er seine Täuschung."
+  hilfe:
+    - "Woran sollten die Geißlein den Wolf erkennen? Die Mutter nannte zwei Dinge."
+    - "Der Wolf änderte nach jedem Versuch etwas: zuerst mit Kreide, dann mit Teig und Mehl. Was war danach anders?"
+    - "Richtig ist: Stimme und Pfote waren nun beide so wie bei der Mutter. Darum fielen die Geißlein auf ihn herein."
 fluch:
-  - { wer: Geißenmutter, text: "Dann kam der Vergessensfluch. Nun ist unser Märchen in sieben Sätze zerfallen, und niemand weiß mehr, was zuerst geschah." }
+  - { wer: Geißenmutter, text: "Ach, jetzt ist es passiert! Der Fluch hat unser Märchen in sieben Sätze zerrissen, und ich bringe alles durcheinander." }
   - { wer: Geißenmutter, text: "Meine Kinder haben sich vor Schreck versteckt. Jedes hat einen Satz mitgenommen. Hilfst du mir?" }
 
 # zuordnen: ziele sind die drei Tore von links nach rechts. ziel einer Karte = Kennung des Tores.
@@ -58,6 +99,16 @@ verstehen:
 # verstecke: satz = Nummer des Satzes unter „ordnen“ (1 bis 7). Ohne satz ist das Versteck leer.
 # Die Reihenfolge der Orte gehört zur Welt und darf sich nicht ändern.
 suchen:
+  # nah: Texte für die 3D-Welt. Dort schaut man jedes Versteck aus der Nähe an. runde = Reihenfolge des Rundgangs.
+  nah:
+    auftrag: "Wo stecken die sieben Geißlein? Geh von Versteck zu Versteck und beobachte genau: Bewegt sich etwas?"
+    drehen: "Wische, um dich umzuschauen."
+    weiter: "Weitersuchen"
+    runde: [Fass, Heuwagen, Holzstoß, Bank, Strohballen, Wäschekorb, Hühnerstall, Busch, Brunnen]
+    hilfe:
+      - "Warte an jedem Versteck einen Augenblick. Kein Geißlein kann lange stillhalten."
+      - "Drehe die Kamera mit dem Finger, und hole das Versteck mit ＋ näher heran. Mit den Pfeilen gehst du zum nächsten."
+      - "Beim Versteck „{ort}“ lugt ein Geißlein hervor. Suche dort!"
   auftrag: "Wo stecken die sieben Geißlein? Schau genau hin und tippe auf ein Versteck."
   stand: "{n} von 7 Geißlein gefunden"
   hilfe:
@@ -99,8 +150,8 @@ ordnen:
     - { text: "Er machte seine Stimme mit Kreide fein, aber die Geißlein sahen seine schwarze Pfote.", zufrueh: "Zuerst musste seine raue Stimme den Wolf verraten. Erst danach holte er die Kreide.", lob: "Das war sein zweiter Versuch." }
     - { text: "Mit einer weißen Pfote täuschte er sie, und sie öffneten die Tür.", zufrueh: "Vorher sahen die Geißlein noch seine schwarze Pfote. Erst danach färbte er sie weiß.", lob: "Beim dritten Versuch gelang ihm die List." }
     - { text: "Der Wolf verschlang sechs Geißlein, nur das jüngste blieb im Uhrenkasten verborgen.", zufrueh: "Der Wolf war noch nicht im Haus. Zuerst musste ihm jemand die Tür öffnen.", lob: "Das ist die schlimmste und spannendste Stelle." }
-    - { text: "Die Mutter befreite ihre Kinder aus dem Bauch des schlafenden Wolfs.", zufrueh: "Noch hatte der Wolf niemanden gefressen. Die Rettung kam später.", lob: "Zum Glück lebten sie alle noch." }
-    - { text: "Der Wolf fiel, den Bauch voller Steine, in den Brunnen, und alle waren froh.", zufrueh: "Die Steine kamen erst in den Bauch, als die Geißlein befreit waren.", lob: "So nahm das Märchen ein gutes Ende." }
+    - { text: "Als der Wolf schlief, befreite die Mutter ihre Kinder, und sie füllten seinen Bauch mit schweren Steinen.", zufrueh: "Noch hatte der Wolf niemanden gefressen. Die Rettung kam später.", lob: "Zum Glück lebten sie alle noch. Und der Wolf merkte nichts von den Steinen." }
+    - { text: "Der Wolf erwachte durstig, doch am Brunnen zogen ihn die Steine ins Wasser, und alle waren froh.", zufrueh: "Welche Steine? Zuerst mussten sie in den Bauch des Wolfs kommen. Das geschah, als die Geißlein befreit wurden.", lob: "Die Steine waren so schwer, dass er sich nicht halten konnte. So nahm das Märchen ein gutes Ende." }
 
 tore:
   einleitung: "Jedes Geißlein trägt seinen Satz. Führe es durch das richtige Tor."
@@ -121,8 +172,8 @@ tore:
     - { text: "Er machte seine Stimme mit Kreide fein, aber die Geißlein sahen seine schwarze Pfote.", ziel: hauptteil, grund: "Der zweite Versuch: Es wird spannender." }
     - { text: "Mit einer weißen Pfote täuschte er sie, und sie öffneten die Tür.", ziel: hauptteil, grund: "Der dritte Versuch gelingt. Die Gefahr ist jetzt ganz nah." }
     - { text: "Der Wolf verschlang sechs Geißlein, nur das jüngste blieb im Uhrenkasten verborgen.", ziel: hauptteil, grund: "Das ist der Höhepunkt. Er gehört noch zum Hauptteil." }
-    - { text: "Die Mutter befreite ihre Kinder aus dem Bauch des schlafenden Wolfs.", ziel: schluss, grund: "Mit der Rettung löst sich das Problem." }
-    - { text: "Der Wolf fiel, den Bauch voller Steine, in den Brunnen, und alle waren froh.", ziel: schluss, grund: "Das Böse ist besiegt, und alles ist gut." }
+    - { text: "Als der Wolf schlief, befreite die Mutter ihre Kinder, und sie füllten seinen Bauch mit schweren Steinen.", ziel: schluss, grund: "Mit der Rettung löst sich das Problem." }
+    - { text: "Der Wolf erwachte durstig, doch am Brunnen zogen ihn die Steine ins Wasser, und alle waren froh.", ziel: schluss, grund: "Das Böse ist besiegt, und alles ist gut." }
   regel: "Der Hauptteil ist meistens am längsten. Dort steigt die Spannung bis zum Höhepunkt."
 
 zahlen:
@@ -243,7 +294,7 @@ zusatz:
   lob: { wer: Geißenmutter, text: "Mäh, wie klug! Dieser Stern gehört dir." }
 
 # Kurze Rufe in den gespielten Szenen
-rufe: { klopfen: "Poch, poch!", schlafen: "Zzz …", platsch: "Platsch!", raetsel: "Was ist das?" }
+rufe: { klopfen: "Poch, poch!", schlafen: "Zzz …", platsch: "Platsch!", durst: "Hab ich einen Durst!", raetsel: "Was ist das?" }
 
 verwandeln:
   - { wer: Jüngstes Geißlein, text: "Mäh! Jetzt weiß ich wieder alles. Kommt heraus, der Wolf ist fort!" }

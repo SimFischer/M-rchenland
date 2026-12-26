@@ -74,8 +74,8 @@ warum:
   frage: "Warum nennt ein Märchen Zeit und Ort nicht genau?"
   richtig: "So könnte es überall und zu jeder Zeit geschehen sein."
   falsch:
-    - { form: "Die Erzähler haben vergessen, es dazuzuschreiben.", grund: "Vergessen haben sie es nicht. Fast alle Märchen machen es so, also steckt eine Absicht dahinter." }
-    - { form: "Dann merkt niemand, dass das Märchen gelogen ist.", grund: "Ein Märchen will niemanden täuschen. Jeder weiß, dass es erfunden ist." }
+    - { form: "Die Erzähler haben beides vergessen und nie nachgetragen.", grund: "Vergessen haben sie es nicht. Fast alle Märchen machen es so, also steckt eine Absicht dahinter." }
+    - { form: "So merkt niemand, dass das ganze Märchen nur gelogen ist.", grund: "Ein Märchen will niemanden täuschen. Jeder weiß, dass es erfunden ist." }
   hilfe:
     - "Wie stellst du dir den „tiefen Wald“ vor? Sieht er für alle gleich aus?"
     - "Was offen bleibt, malt sich jeder selbst aus. Beispiel: Bei „ein Schloss“ denkt jeder an ein anderes."

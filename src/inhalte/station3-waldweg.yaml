@@ -57,7 +57,7 @@ wolf:
       urteil: "Prüfe es am Anfang von „Rotkäppchen“: „Es war einmal …“ Welches Jahr ist das?"
       tipp: "Mit welchen drei Wörtern beginnen viele Märchen? Was erfährst du dadurch über die Zeit?"
       regel: "Märchen lassen offen, wann etwas geschah. Beispiele sind: „vor langer Zeit“, „eines Tages“."
-      richtig: "„Es war einmal“ sagt nur, dass es früher war. Ein Jahr steht dort nicht."
+      richtig: "„Es war einmal“ nennt kein Jahr, nur eine ferne Zeit."
       falsch:
         - { form: "Märchen sind so alt, dass alle das Jahr vergessen haben.", grund: "Niemand hat es vergessen. Märchen lassen die Zeit mit Absicht offen." }
         - { form: "In Märchen stehen nur Tag und Monat, aber kein Jahr.", grund: "Auch ein Datum wie „3. Mai“ wäre eine genaue Angabe. Die gibt es im Märchen nicht." }
@@ -68,19 +68,19 @@ wolf:
         urteil: "Lies noch einmal in Gedanken nach: „Eines Morgens …“ Ist das genau?"
         tipp: "Welches Wort steht im Märchen: ein Wochentag oder „eines Morgens“?"
         regel: "„Eines Morgens“ kann jeder Morgen sein. Genau wäre zum Beispiel „am 2. Juni um acht Uhr“."
-        richtig: "Dort steht „eines Morgens“. Das kann jeder Morgen gewesen sein."
+        richtig: "„Eines Morgens“ kann jeder Morgen gewesen sein."
         falsch:
-          - { form: "Rotkäppchen ging erst am Abend los.", grund: "Es ging am Morgen los. Es geht aber darum, wie genau die Zeit angegeben ist." }
+          - { form: "Rotkäppchen ging in Wirklichkeit erst am Abend los.", grund: "Es ging am Morgen los. Es geht aber darum, wie genau die Zeit angegeben ist." }
         lob: "Richtig. „Eines Morgens“ ist eine typische Zeitangabe im Märchen."
     - text: "Märchen spielen oft an Orten ohne genauen Namen, etwa in einem tiefen Wald."
       stimmt: true
       urteil: "Hier sagt er ausnahmsweise die Wahrheit. Oder weißt du, wie Rotkäppchens Wald heißt?"
       tipp: "Wo wohnt Rotkäppchens Großmutter? Könntest du den Ort auf einer Landkarte finden?"
       regel: "Märchenorte haben oft keinen Namen. Beispiele sind: „in einem Schloss“, „hinter den sieben Bergen“."
-      richtig: "Rotkäppchens Wald hat keinen Namen. Er könnte überall liegen."
+      richtig: "Rotkäppchens Wald hat keinen Namen und könnte überall sein."
       falsch:
-        - { form: "Jedes Märchen spielt in einem Wald.", grund: "„Jedes“ ist zu viel gesagt. Außerdem geht es hier um den Namen des Ortes." }
-        - { form: "Früher hatten Wälder noch keine Namen.", grund: "Doch, auch früher hatten Wälder Namen. Das Märchen nennt sie nur nicht." }
+        - { form: "Jedes Märchen spielt in einem Wald und nie an einem anderen Ort.", grund: "„Jedes“ ist zu viel gesagt. Außerdem geht es hier um den Namen des Ortes." }
+        - { form: "Früher hatten Wälder noch keine Namen, das kam erst später.", grund: "Doch, auch früher hatten Wälder Namen. Das Märchen nennt sie nur nicht." }
       lob: "Gut geprüft! Weil der Ort offen bleibt, kannst du ihn dir selbst ausmalen."
       nochmal:
         text: "„Hinter den sieben Bergen“ ist ein typischer Ort im Märchen."
@@ -88,19 +88,19 @@ wolf:
         urteil: "Das stimmt. Dort wohnen die sieben Zwerge, aber auf keiner Landkarte findest du sie."
         tipp: "Welche Berge sind gemeint? Verrät das Märchen ihre Namen?"
         regel: "Ein typischer Märchenort klingt geheimnisvoll und bleibt ungenau. Beispiel: „in einem tiefen Wald“."
-        richtig: "Der Ort klingt geheimnisvoll, und niemand erfährt, wo er genau liegt."
+        richtig: "Niemand erfährt, wo dieser geheimnisvolle Ort liegt."
         falsch:
-          - { form: "Sieben Berge gibt es nur im Märchen.", grund: "Sieben Berge gibt es auch in Wirklichkeit. Typisch ist, dass ihre Lage offen bleibt." }
+          - { form: "Sieben Berge nebeneinander gibt es nur im Märchen.", grund: "Sieben Berge gibt es auch in Wirklichkeit. Typisch ist, dass ihre Lage offen bleibt." }
         lob: "Richtig, und eine Märchenzahl steckt auch noch darin."
     - text: "Gut und Böse kann man in Märchen kaum unterscheiden."
       stimmt: false
       urteil: "Das hätte der Wolf wohl gern! Wer ist denn in „Rotkäppchen“ gut und wer böse?"
       tipp: "Vergleiche, was Rotkäppchen tut und was der Wolf tut."
       regel: "Märchenfiguren sind meistens ganz gut oder ganz böse. Beispiel: Gretel ist mutig, die Hexe ist grausam."
-      richtig: "Der Wolf täuscht und verschlingt andere, der Jäger rettet sie. Das ist eindeutig."
+      richtig: "Der Wolf schadet anderen, der Jäger rettet sie."
       falsch:
         - { form: "Böse Figuren sind hässlich, daran erkennt man sie sofort.", grund: "Vorsicht! Die böse Königin in „Schneewittchen“ ist sehr schön. Achte auf das, was eine Figur tut." }
-        - { form: "In Märchen gibt es nur gute Figuren.", grund: "Dann gäbe es gar keine Gefahr. Denk an den Wolf und an die Hexe." }
+        - { form: "In Märchen gibt es nur gute Figuren, auch der Wolf ist gut.", grund: "Dann gäbe es gar keine Gefahr. Denk an den Wolf und an die Hexe." }
       lob: "Widerlegt! An ihren Taten erkennst du, wer gut und wer böse ist."
       nochmal:
         text: "In „Hänsel und Gretel“ weiß man nie, ob die Hexe gut oder böse ist."
@@ -108,7 +108,7 @@ wolf:
         urteil: "Was hat die Hexe mit Hänsel vor? Danach ist es eindeutig."
         tipp: "Was tut die Hexe, nachdem sie die Kinder ins Haus gelockt hat?"
         regel: "Achte auf die Taten: Wer anderen schadet, ist im Märchen die böse Figur. Beispiel: der Wolf."
-        richtig: "Sie sperrt Hänsel ein und will ihn fressen. Also ist sie böse."
+        richtig: "Sie will Hänsel fressen. Also ist sie böse."
         falsch:
           - { form: "Sie wohnt allein im Wald. Also ist sie böse.", grund: "Rotkäppchens Großmutter wohnt auch allein im Wald und ist gut. Es kommt auf die Taten an." }
         lob: "Richtig begründet, nämlich mit ihren Taten."
@@ -117,10 +117,10 @@ wolf:
       urteil: "Diesmal sagt er die Wahrheit. Er spricht ja gerade mit dir!"
       tipp: "Wer hat Rotkäppchen im Wald angesprochen?"
       regel: "Im Märchen geschieht Wunderbares, und niemand staunt darüber. Beispiel: Ein Frosch verlangt ein Versprechen."
-      richtig: "Der Wolf redet mit Rotkäppchen, und es wundert sich nicht einmal darüber."
+      richtig: "Der Wolf spricht, und Rotkäppchen wundert sich nicht."
       falsch:
-        - { form: "In jedem Märchen spricht mindestens ein Tier.", grund: "„In jedem“ stimmt nicht. In „Rumpelstilzchen“ zum Beispiel spricht kein Tier." }
-        - { form: "Wölfe konnten früher wirklich sprechen.", grund: "Nein, das ist erfunden. Sprechende Tiere sind ein Wunder des Märchens." }
+        - { form: "In jedem Märchen spricht mindestens ein Tier mit den Menschen.", grund: "„In jedem“ stimmt nicht. In „Rumpelstilzchen“ zum Beispiel spricht kein Tier." }
+        - { form: "Wölfe konnten früher wirklich sprechen, heute nicht mehr.", grund: "Nein, das ist erfunden. Sprechende Tiere sind ein Wunder des Märchens." }
       lob: "Richtig! Da hat er sich beinahe selbst verraten."
       nochmal:
         text: "Wenn im Märchen ein Tier spricht, erschrecken alle und laufen davon."
@@ -128,7 +128,7 @@ wolf:
         urteil: "Lief Rotkäppchen davon, als der Wolf es ansprach?"
         tipp: "Wie antwortete Rotkäppchen dem Wolf?"
         regel: "Wunder sind im Märchen selbstverständlich. Beispiel: Die Königstochter unterhält sich mit einem Frosch."
-        richtig: "Rotkäppchen antwortete dem Wolf ganz ruhig, als wäre es selbstverständlich."
+        richtig: "Rotkäppchen antwortete dem Wolf ganz selbstverständlich."
         falsch:
           - { form: "Tiere sprechen im Märchen nur, wenn niemand zuhört.", grund: "Im Gegenteil: Der Wolf spricht direkt mit Rotkäppchen." }
         lob: "Genau. Wunder gehören im Märchen einfach dazu."
@@ -137,10 +137,10 @@ wolf:
       urteil: "Genau das sollst du ihm glauben! Wie geht „Rotkäppchen“ denn aus?"
       tipp: "Denk an den Schluss von drei Märchen. Wem geht es dort gut?"
       regel: "Im Märchen siegt meistens das Gute. Beispiel: Hänsel und Gretel entkommen der Hexe und finden nach Hause."
-      richtig: "Rotkäppchen und die Großmutter werden gerettet, und der Wolf verliert."
+      richtig: "Die Guten werden gerettet, und der Wolf verliert."
       falsch:
-        - { form: "In jedem Märchen kommt am Ende ein Jäger.", grund: "Der Jäger hilft in „Rotkäppchen“. In anderen Märchen siegt das Gute auf andere Weise." }
-        - { form: "Im Märchen verliert am Ende niemand.", grund: "Doch, das Böse verliert. Denk an den Wolf im Brunnen." }
+        - { form: "In jedem Märchen kommt am Ende ein Jäger und hilft allen.", grund: "Der Jäger hilft in „Rotkäppchen“. In anderen Märchen siegt das Gute auf andere Weise." }
+        - { form: "Im Märchen verliert am Ende niemand, auch nicht der Wolf.", grund: "Doch, das Böse verliert. Denk an den Wolf im Brunnen." }
       lob: "Widerlegt! Das war seine wichtigste Lüge."
       nochmal:
         text: "Im Märchen wird Gutes meistens belohnt und Böses bestraft."
@@ -148,7 +148,7 @@ wolf:
         urteil: "Das stimmt. Denk an Aschenputtel oder an die Hexe."
         tipp: "Was geschieht am Ende mit Aschenputtel? Und was mit der Hexe?"
         regel: "Viele Märchen gehen gerecht aus. Beispiel: Der Wolf fällt in den Brunnen, und die Geißlein sind frei."
-        richtig: "Aschenputtel findet sein Glück, und die Hexe landet in ihrem eigenen Ofen."
+        richtig: "Aschenputtel wird glücklich, die Hexe wird bestraft."
         falsch:
           - { form: "Alle guten Figuren werden am Ende Königin oder König.", grund: "„Alle“ stimmt nicht. Rotkäppchen geht am Ende einfach fröhlich nach Hause." }
         lob: "Richtig, mit zwei guten Beispielen belegt."
@@ -157,10 +157,10 @@ wolf:
       urteil: "Wie heißt Rotkäppchen denn mit Nachnamen? Und der Wolf?"
       tipp: "Zähle Märchenfiguren auf. Bei wie vielen kennst du einen Nachnamen?"
       regel: "Viele Figuren heißen nach ihrem Beruf oder nach einem Merkmal. Beispiele sind: „der Jäger“, „Dornröschen“."
-      richtig: "Rotkäppchen heißt nach seiner Mütze, und der Jäger heißt nur „der Jäger“."
+      richtig: "Rotkäppchen heißt nach der Mütze, der Jäger nach dem Beruf."
       falsch:
-        - { form: "Im Märchen hat überhaupt niemand einen Namen.", grund: "Einige haben einen Vornamen, zum Beispiel Hänsel und Gretel. Nur der Nachname fehlt." }
-        - { form: "Den Nachnamen erfährt man erst am Schluss.", grund: "Auch am Schluss steht dort kein Nachname. Er ist für das Märchen nicht wichtig." }
+        - { form: "Im Märchen hat überhaupt niemand einen Namen, auch Hänsel nicht.", grund: "Einige haben einen Vornamen, zum Beispiel Hänsel und Gretel. Nur der Nachname fehlt." }
+        - { form: "Den Nachnamen erfährt man erst am Schluss des Märchens.", grund: "Auch am Schluss steht dort kein Nachname. Er ist für das Märchen nicht wichtig." }
       lob: "Widerlegt! Der Name verrät im Märchen oft das Wichtigste über eine Figur."
       nochmal:
         text: "Viele Märchenfiguren heißen nach dem, was sie sind oder tragen."
@@ -168,9 +168,9 @@ wolf:
         urteil: "Das stimmt. Überlege, woher Rotkäppchen seinen Namen hat."
         tipp: "Woran denkst du bei dem Namen „Rotkäppchen“? Und bei „Müllerstochter“?"
         regel: "Ein Märchenname beschreibt oft ein Merkmal. Beispiel: „Schneewittchen“ hat eine Haut so weiß wie Schnee."
-        richtig: "Rotkäppchen trägt ein rotes Käppchen, und die Müllerstochter ist die Tochter eines Müllers."
+        richtig: "Der Name sagt nur, was die Figur trägt oder ist."
         falsch:
-          - { form: "Alle Märchenfiguren heißen nach einer Farbe.", grund: "„Alle“ stimmt nicht. Nach einer Farbe heißen nur wenige." }
+          - { form: "Alle Märchenfiguren heißen nach einer schönen Farbe.", grund: "„Alle“ stimmt nicht. Nach einer Farbe heißen nur wenige." }
         lob: "Richtig. Solche Namen kannst du auch selbst erfinden."
   fertig: "Entlarvt! Die ganze Verkleidung liegt am Boden."
   regel: "Zeit und Ort bleiben im Märchen offen. Gut und Böse sind klar getrennt, und meistens siegt das Gute."
@@ -225,7 +225,7 @@ lichtung:
       grund: "Heinrich hält immer zu seinem Herrn."
       beweis:
         frage: "Woran erkennst du seine wichtigste Eigenschaft?"
-        richtig: "Er ist treu, denn aus Kummer um seinen Herrn trug er eiserne Bänder um das Herz."
+        richtig: "Er ist treu, denn er litt sehr um seinen Herrn."
         falsch:
           - { form: "Er ist stark, denn er kann eine Kutsche lenken.", grund: "Kutschen lenken kann mancher. Für das Märchen ist etwas anderes wichtig: Was fühlt er für seinen Herrn?" }
           - { form: "Er ist ängstlich, denn er fürchtet sich vor dem Zauber.", grund: "Davon steht nichts im Märchen. Seine Bänder springen vor Freude." }
@@ -235,9 +235,9 @@ lichtung:
       grund: "Die Hexe sperrt Hänsel ein und will ihn fressen."
       beweis:
         frage: "Zuerst bewirtet sie die Kinder freundlich. Was beweist das?"
-        richtig: "Sie ist heuchlerisch, denn sie tut nur so, als wäre sie nett."
+        richtig: "Sie ist heuchlerisch, denn sie spielt die Nette nur."
         falsch:
-          - { form: "Sie ist eigentlich gutherzig.", grund: "Sie füttert die Kinder nicht aus Güte. Sie hat etwas Schlimmes mit ihnen vor." }
+          - { form: "Sie ist eigentlich gutherzig, denn sie gibt den Kindern Essen.", grund: "Sie füttert die Kinder nicht aus Güte. Sie hat etwas Schlimmes mit ihnen vor." }
           - { form: "Sie ist böse, weil sie alt ist und rote Augen hat.", grund: "Aussehen und Alter beweisen nichts. Achte auf das, was sie tut." }
         lob: "Sehr gut durchschaut! Heuchler spielen anderen etwas vor, genau wie der Wolf."
     - text: "**Aschenputtel** aus dem gleichnamigen Märchen"
@@ -245,20 +245,20 @@ lichtung:
       grund: "Aschenputtel schadet niemandem, obwohl man es schlecht behandelt."
       beweis:
         frage: "Welche Begründung überzeugt?"
-        richtig: "Es bleibt gutherzig, obwohl die Stiefschwestern so gemein sind."
+        richtig: "Es bleibt freundlich, obwohl andere gemein sind."
         falsch:
           - { form: "Es ist gut, weil es am Ende ein schönes Kleid trägt.", grund: "Das Kleid ist nur das Äußere. Gut war Aschenputtel schon in seinem grauen Kittel." }
-          - { form: "Es ist gut, weil es arm ist.", grund: "Armut allein beweist nichts. Wichtig ist, wie sich Aschenputtel verhält." }
+          - { form: "Es ist gut, weil es arm ist und schwer arbeiten muss.", grund: "Armut allein beweist nichts. Wichtig ist, wie sich Aschenputtel verhält." }
         lob: "Richtig. Dafür wird Aschenputtel am Ende belohnt."
     - text: "**Der Wolf** aus „Der Wolf und die sieben Geißlein“"
       ziel: dunkel
       grund: "Der Wolf verschlingt sechs Geißlein."
       beweis:
         frage: "Was haben dieser Wolf und Rotkäppchens Wolf gemeinsam?"
-        richtig: "Beide sind hinterlistig, denn sie verstellen sich, um andere zu täuschen."
+        richtig: "Beide sind hinterlistig, denn sie täuschen andere."
         falsch:
-          - { form: "Beide sind böse, weil alle Wölfe böse sind.", grund: "Echte Wölfe sind nicht böse. Im Märchen zeigen erst die Taten, wer böse ist." }
-          - { form: "Beide sind dumm, denn sie werden sofort erkannt.", grund: "Sofort erkannt werden sie nicht. Beide haben mit ihrer List zuerst sogar Erfolg." }
+          - { form: "Beide sind böse, weil alle Wölfe auf der Welt böse sind.", grund: "Echte Wölfe sind nicht böse. Im Märchen zeigen erst die Taten, wer böse ist." }
+          - { form: "Beide sind dumm, denn sie werden immer sofort erkannt.", grund: "Sofort erkannt werden sie nicht. Beide haben mit ihrer List zuerst sogar Erfolg." }
         lob: "Stark verglichen! Die Verkleidung ist die Lieblingslist der Märchenwölfe."
   regel: "Gute Figuren sind zum Beispiel mutig, treu oder hilfsbereit. Böse sind neidisch, gierig oder hinterlistig. Das erkennst du an ihren Taten, nicht am Aussehen."
 
@@ -288,30 +288,30 @@ zusatz:
       urteil: "Findest du eine schöne Figur, die böse ist? Dann ist er widerlegt."
       tipp: "Denk an einen Spiegel, der immer die Wahrheit sagt."
       regel: "Ein einziges Gegenbeispiel genügt. Beispiel: „Alle Märchen spielen im Winter“ widerlegt „Rotkäppchen“ mit seinen Blumen."
-      richtig: "Die Königin in „Schneewittchen“ ist schön und trotzdem böse."
+      richtig: "Schneewittchens Stiefmutter ist schön und böse."
       falsch:
-        - { form: "Aschenputtel ist am Ende schön und gut.", grund: "Das ist ein Beispiel für seine Behauptung. Du brauchst aber ein Gegenbeispiel." }
-        - { form: "Im Märchen ist niemand schön.", grund: "Doch, viele Figuren sind schön. Suche eine, die trotzdem böse ist." }
+        - { form: "Aschenputtel ist am Ende schön und bleibt trotzdem gut.", grund: "Das ist ein Beispiel für seine Behauptung. Du brauchst aber ein Gegenbeispiel." }
+        - { form: "Im Märchen ist niemand schön, nicht einmal die Prinzessin.", grund: "Doch, viele Figuren sind schön. Suche eine, die trotzdem böse ist." }
       lob: "Ein perfektes Gegenbeispiel!"
     - text: "Kommt in einer Geschichte ein Wald vor, dann ist sie ein Märchen."
       stimmt: false
       urteil: "Auch ein Zeitungsbericht kann von einem Wald erzählen. Ist er dann ein Märchen?"
       tipp: "Könnte auch ein Sachtext von einem Wald handeln?"
       regel: "Ein Merkmal allein genügt nicht. Beispiel: Auch in einem Tierlexikon steht etwas über Frösche."
-      richtig: "Auch ein Bericht kann im Wald spielen. Erst mehrere Merkmale zusammen machen ein Märchen aus."
+      richtig: "Ein Merkmal reicht nicht. Auch ein Bericht kann im Wald spielen."
       falsch:
-        - { form: "In Märchen kommen gar keine Wälder vor.", grund: "Doch, sogar sehr oft. Trotzdem ist seine Folgerung falsch." }
-        - { form: "Märchen spielen immer in Schlössern.", grund: "„Immer“ stimmt nicht, und die Behauptung widerlegst du damit auch nicht." }
+        - { form: "In Märchen kommen gar keine Wälder vor, sondern nur Wiesen und Schlösser.", grund: "Doch, sogar sehr oft. Trotzdem ist seine Folgerung falsch." }
+        - { form: "Märchen spielen immer in Schlössern, niemals draußen in der Natur.", grund: "„Immer“ stimmt nicht, und die Behauptung widerlegst du damit auch nicht." }
       lob: "Klug gedacht! Ein Merkmal allein ist noch kein Beweis."
     - text: "Im Märchen wundert sich niemand über Wunder."
       stimmt: true
       urteil: "Das stimmt tatsächlich. Rotkäppchen staunt über das große Maul, aber nicht darüber, dass der Wolf spricht."
       tipp: "Worüber wundert sich Rotkäppchen beim Wolf und worüber nicht?"
       regel: "Wunderbares ist im Märchen selbstverständlich. Beispiel: Die Zwerge besitzen ein Haus, und niemand fragt nach."
-      richtig: "Rotkäppchen spricht mit dem Wolf, als wäre das ganz alltäglich."
+      richtig: "Rotkäppchen findet einen sprechenden Wolf ganz normal."
       falsch:
-        - { form: "Im Märchen geschehen gar keine Wunder.", grund: "Es geschehen sehr viele: Tiere sprechen, und Menschen werden verzaubert." }
-        - { form: "Wunder geschehen im Märchen nur nachts.", grund: "Der Wolf spricht am hellen Tag. Außerdem passt das nicht zur Behauptung." }
+        - { form: "Im Märchen geschehen gar keine Wunder, alles ist erklärbar.", grund: "Es geschehen sehr viele: Tiere sprechen, und Menschen werden verzaubert." }
+        - { form: "Wunder geschehen im Märchen nur nachts, wenn alle schlafen.", grund: "Der Wolf spricht am hellen Tag. Außerdem passt das nicht zur Behauptung." }
       lob: "Genau beobachtet! Daran erkennt man Märchen sehr gut."
     - text: "Ein Märchen ist gelogen, denn nichts davon ist wirklich geschehen."
       stimmt: false

@@ -122,7 +122,10 @@ export class Tier extends Figur {
     if (geht) { this.ruhig = 'Idle'; this.stehtNoch = 4; } else if ((this.stehtNoch -= dt) < 0) { const l = ['Idle', S.Idle_2 && 'Idle_2', this.grast && S.Eating && 'Eating'].filter((x): x is string => !!x); this.ruhig = this.ruhig === 'Idle' ? l[1 + Math.floor(Math.random() * (l.length - 1))] ?? 'Idle' : 'Idle'; this.stehtNoch = S[this.ruhig].getClip().duration * (this.ruhig === 'Eating' ? 2 : 1.5); }
     for (const n in S) { const z = this.haltung ? (n === this.haltung ? 1 : 0) : n === 'Walk' ? (geht ? 1 - gal : 0) : n === 'Gallop' ? (geht ? gal : 0) : !geht && n === this.ruhig ? 1 : 0, w = this.gewicht[n] += (z - this.gewicht[n]) * Math.min(1, dt * (geht || this.gewicht.Gallop > .05 ? 9 : 3.5)); S[n].enabled = w > .004; S[n].weight = w; }
     if (S.Walk) S.Walk.timeScale = THREE.MathUtils.clamp(t / (SCHRITT * this.mass), .5, 2.3); if (S.Gallop) S.Gallop.timeScale = THREE.MathUtils.clamp(t / (GALOPP * this.mass), .75, 1.6);
+    // Der Mixer schreibt nur, was sich ändert. Darum zuerst die eigene Drehung vom letzten Bild zurücknehmen, sonst dreht sich der Kopf immer weiter.
+    for (const [b, q] of this.rein) b.quaternion.copy(q);
     this.mix.update(dt);
+    for (const n of ['Neck1', 'Neck2', 'Neck3', 'Head']) { const b = this.knochen[n]; if (b) { const q = this.rein.get(b); if (q) q.copy(b.quaternion); else this.rein.set(b, b.quaternion.clone()); } }
     if (this.blickZiel && !geht && this.ruhig === 'Idle' && !this.haltung && this.knochen.Head) { const l = this.worldToLocal(this.blickZiel.clone()), w = Math.atan2(l.x, l.z); this.wendung += (THREE.MathUtils.clamp(Math.abs(w) < 2.2 ? w : 0, -.9, .9) - this.wendung) * Math.min(1, dt * 3); } else this.wendung *= 1 - Math.min(1, dt * 4);
     if (Math.abs(this.wendung) > .01) for (const n of ['Neck1', 'Neck2', 'Neck3']) { const b = this.knochen[n]; if (b) { b.parent!.getWorldQuaternion(q1).invert(); q2.setFromAxisAngle(achse.set(0, 1, 0).applyQuaternion(q1), this.wendung / 3); b.quaternion.premultiply(q2); } }
     // Sprechen: der Kopf nickt. Jubeln: Bocksprünge.
@@ -130,7 +133,7 @@ export class Tier extends Figur {
     if (this.jubel > 0) { this.jubel -= dt; this.leib.position.y = this.jubel > 0 ? Math.abs(Math.sin(this.zeit * 7)) * .32 : 0; }
     this.bewegung?.(this, dt);
   }
-  private wendung = 0;
+  private wendung = 0; private rein = new Map<THREE.Object3D, THREE.Quaternion>();
   aufraeumen() { this.mix.stopAllAction(); this.leib.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) (o as THREE.SkinnedMesh).skeleton.dispose(); }); const s = this.children[0] as THREE.Mesh; s.geometry.dispose(); (s.material as THREE.Material).dispose(); this.removeFromParent(); }
 }
 const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), achse = new THREE.Vector3();

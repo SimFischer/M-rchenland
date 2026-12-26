@@ -17,6 +17,8 @@ export interface Buehne {
   // Dinge zum Aussuchen (am Brunnen: goldene Kugeln)
   kugeln?(n: number, weg: number[]): void; kugelWo?(i: number): Punkt; heben?(i: number): void; befreit?(i: number): Promise<void>; zurueck?(i: number): void;
   // Verstecke zum Absuchen, Tore zum Zuordnen, Szenen zu geordneten Sätzen (Ziegenhof)
+  /** Fliegt nah an Versteck i heran. Danach kann man die Kamera drehen und mit versteckZoom näher holen. */
+  versteckNah?(i: number): Promise<void>; versteckZoom?(f: number): void;
   versteckWo?(i: number): Punkt; verstecke?(offen: number[]): void; gefunden?(i: number, satz: number | null): Promise<void>;
   torWo?(i: number): Punkt; durchTor?(karte: number, tor: number): Promise<void>; torZu?(tor: number): void; szene?(i: number): Promise<void>;
   // Figuren vor dem Zuordnen zeigen, Verkleidung des Wolfs (Waldweg)

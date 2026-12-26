@@ -1,6 +1,6 @@
 // Bausteine rund um den Aufbau: Verstecke absuchen, Sätze ordnen, Karten Toren zuordnen, Stellen im Text finden.
 import { merken, spiel } from '../kern/spielstand';
-import { Aufgabe, el, fuellen, knopf, mischen, mitWoerter, offen, schild, warte, weg } from '../ui/ui';
+import { Aufgabe, el, fuellen, knopf, mischen, mitWoerter, offen, schild, warte, weg, wurzel } from '../ui/ui';
 import type { Kontext } from './bausteine';
 
 const merksatz = (a: Aufgabe, regel?: string) => { if (regel) el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(regel)}`, a.inhalt); };
@@ -29,7 +29,26 @@ export async function verstecke(d: any, { id, b, schritt }: Kontext) {
   const a = new Aufgabe(d.auftrag), stand = el('p', 'stand', '', a.inhalt), neu = el('div', 'geschichte', '', a.inhalt), g = el('div', 'geschichte', '', a.inhalt); const da = () => O.map((_, i) => i).filter(i => O[i].satz && war(i));
   const zeigen = (jetzt = -1) => { stand.innerHTML = `<b>${fuellen(d.stand, { n: String(da().length) })}</b>`; neu.innerHTML = jetzt >= 0 ? `<p class="jetzt">${mitWoerter(saetze[O[jetzt].satz - 1].text)}</p>` : ''; g.innerHTML = da().filter(i => i !== jetzt).map(i => `<p class="alt">${mitWoerter(saetze[O[i].satz - 1].text)}</p>`).join(''); a.inhalt.scrollTop = 0; };
   zeigen();
-  while (da().length < ziel) {
+  // In der 3D-Welt geht man von Versteck zu Versteck und schaut es sich aus der Nähe an.
+  if (b.versteckNah) {
+    a.auftrag(d.nah.auftrag); const RUNDE: number[] = d.nah.runde.map((x: string) => O.findIndex(o => o.name === x)), panel = () => a.e.getBoundingClientRect().left, leiste = el('div', 'suchleiste', '', wurzel), zoom = el('div', 'zoomleiste', '', wurzel); let ort = RUNDE.find(i => !war(i))!;
+    for (const [t, f, n] of [['＋', .8, 'Näher heran'], ['−', 1.25, 'Weiter weg']] as [string, number, string][]) knopf(t, '', () => b.versteckZoom?.(f), zoom).setAttribute('aria-label', n);
+    const naechstes = (s: number) => { let k = RUNDE.indexOf(ort); do k = (k + s + RUNDE.length) % RUNDE.length; while (war(RUNDE[k])); return RUNDE[k]; };
+    try {
+      while (da().length < ziel) {
+        const frei = O.map((_, i) => i).filter(i => !war(i)); leiste.style.width = panel() + 'px'; leiste.innerHTML = ''; b.verstecke?.(frei); await b.versteckNah(ort); const tipp = O[ort].satz ? ort : RUNDE.find(i => !war(i) && O[i].satz)!;
+        const wahl = await offen<string>(ok => {
+          el('div', 'suchtext', fuellen(d.nah.drehen, { ort: O[ort].name }), leiste); const links = knopf('◀', 'rund', () => ok('links'), leiste), mitte = knopf(`🔎 ${O[ort].name} absuchen`, 'haupt', () => ok('suchen'), leiste), rechts = knopf('▶', 'rund', () => ok('rechts'), leiste);
+          links.setAttribute('aria-label', 'Vorheriges Versteck'); rechts.setAttribute('aria-label', 'Nächstes Versteck'); links.dataset.suche = 'links'; rechts.dataset.suche = 'rechts'; mitte.dataset.suche = O[ort].satz ? 'richtig' : 'leer'; mitte.dataset.kugel = O[ort].name;
+          a.hilfe(d.nah.hilfe.map((h: string) => fuellen(h, { ort: O[tipp].name })), () => { if (tipp === ort) mitte.classList.add('tippHier'); else ok('zu'); });
+        });
+        if (wahl === 'zu') { ort = tipp; continue; } if (wahl !== 'suchen') { a.melden('', 'gut'); ort = naechstes(wahl === 'links' ? -1 : 1); continue; }
+        leiste.innerHTML = ''; const i = ort; merken.gesehen(merk(i)); await b.gefunden?.(i, O[i].satz ? O[i].satz - 1 : null); zeigen(O[i].satz ? i : -1); a.melden(O[i].satz ? O[i].fund : O[i].leer, O[i].satz ? 'gut' : 'hilfe');
+        if (da().length < ziel) { ort = naechstes(1); await a.weiter(d.nah.weiter); }
+      }
+    } finally { leiste.remove(); zoom.remove(); }
+    await warte(1.6); await b.ansicht(schritt.ansicht ?? 'suchen', true);
+  } else while (da().length < ziel) {
     const frei = O.map((_, i) => i).filter(i => !war(i)), tipp = frei.find(i => O[i].satz)!, s = new Map<number, HTMLElement>(); b.verstecke?.(frei); a.hilfe(d.hilfe.map((h: string) => fuellen(h, { ort: O[tipp].name })), () => s.get(tipp)?.classList.add('tippHier'));
     const i = await offen<number>(ok => { for (const i of frei) { const e = schild(`🔎 ${O[i].name}`, 'kugelschild versteck', b.versteckWo!(i), () => ok(i)); e.dataset.kugel = O[i].name; s.set(i, e); } }).finally(() => weg(...s.values()));
     merken.gesehen(merk(i)); await b.gefunden?.(i, O[i].satz ? O[i].satz - 1 : null); zeigen(O[i].satz ? i : -1); a.melden(O[i].satz ? O[i].fund : O[i].leer, O[i].satz ? 'gut' : 'hilfe');

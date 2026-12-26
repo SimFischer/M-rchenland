@@ -2,7 +2,8 @@
 // Alle benutzen dieselbe Pergamentfläche (Aufgabe) mit Hilfen, Rückmeldung und Pause.
 import { merken, spiel } from '../kern/spielstand';
 import { sortieren } from '../ui/sortieren';
-import { Aufgabe, el, fuellen, mitWoerter, offen, schild, sprich, tippSatz, warte, weg, type Zeile } from '../ui/ui';
+import { Aufgabe, el, fuellen, knopf, mitWoerter, offen, schild, sprich, tippSatz, warte, weg, type Zeile } from '../ui/ui';
+import { motivBild } from '../buch/buchbilder';
 import type { Buehne, Schritt } from './station';
 
 import { ordnen, satzfinden, verstecke, zuordnen } from './bausteine-ordnen';
@@ -22,7 +23,15 @@ const dialog: Baustein = async (d, { b, schritt, gerettet }) => {
 };
 /** Ein Text zum Lesen. */
 const lesen: Baustein = async (d, { b, schritt }) => {
-  await b.ansicht(schritt.ansicht ?? 'erzaehlen', true); const a = new Aufgabe(d.auftrag); a.fuss.replaceChildren(); a.inhalt.innerHTML = d.text.map((t: string) => `<p>${mitWoerter(t)}</p>`).join(''); await a.weiter(); a.schliessen();
+  await b.ansicht(schritt.ansicht ?? 'erzaehlen', true); const a = new Aufgabe(d.auftrag); a.fuss.replaceChildren();
+  if (d.seiten) { // ein längeres Märchen: Seite für Seite, mit Bild und zum Zurückblättern
+    for (let i = 0; i < d.seiten.length;) {
+      const q = d.seiten[i]; a.fuss.replaceChildren(); a.inhalt.innerHTML = ''; const bild = el('div', 'maerchenbild', '', a.inhalt); bild.append(motivBild(q.bild)); a.inhalt.insertAdjacentHTML('beforeend', q.text.map((t: string) => `<p>${mitWoerter(t)}</p>`).join('')); a.inhalt.scrollTop = 0;
+      i = await offen<number>(ok => { if (i) knopf('◀ Zurück', '', () => ok(i - 1), a.fuss); el('span', 'seitenzahl', `Seite ${i + 1} von ${d.seiten.length}`, a.fuss); const v = knopf('Weiter', 'haupt', () => ok(i + 1), a.fuss); v.dataset.weiter = ''; v.focus({ preventScroll: true }); });
+    }
+    a.schliessen(); return;
+  }
+  a.inhalt.innerHTML = d.text.map((t: string) => `<p>${mitWoerter(t)}</p>`).join(''); await a.weiter(); a.schliessen();
 };
 /** Eine Frage mit mehreren Antworten, danach eine Merkregel. */
 const auswahl: Baustein = async (d, { b, schritt }) => {

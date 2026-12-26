@@ -31,8 +31,8 @@ igel:
       frage: "Der Igel lief nur drei Schritte. Wie konnte er trotzdem an beiden Enden zuerst da sein?"
       richtig: "Am anderen Ende wartete seine Frau. Sie sieht genauso aus wie er."
       falsch:
-        - { form: "Er kannte eine Abkürzung durch das Feld.", grund: "Er lief ja nur drei Schritte und duckte sich dann. Wer stand also am anderen Ende auf?" }
-        - { form: "Er ist in Wirklichkeit schneller als der Hase.", grund: "Mit seinen kurzen Beinen? Der Igel siegte nicht mit Schnelligkeit, sondern mit einer List." }
+        - { form: "Er kannte eine Abkürzung durch das Feld, die der Hase nicht sah.", grund: "Er lief ja nur drei Schritte und duckte sich dann. Wer stand also am anderen Ende auf?" }
+        - { form: "Er hat lange geübt und ist wirklich schneller als der Hase geworden.", grund: "Mit seinen kurzen Beinen? Der Igel siegte nicht mit Schnelligkeit, sondern mit einer List." }
       hilfe:
         - "Vergleiche den Igel am Start mit dem Igel am Ziel. Fällt dir etwas auf?"
         - "Im Märchen siegt oft der Kluge über den Starken. Beispiel: Der gestiefelte Kater überlistet einen Zauberer."

@@ -95,7 +95,7 @@ tiere:
           richtig: "Es war zu alt für die Arbeit auf dem Feld."
           falsch:
             - { form: "Es war ihm in den Wald davongelaufen.", grund: "Umgekehrt: In den Wald ging es erst, nachdem der Bauer es fortgeschickt hatte." }
-            - { form: "Es hatte ihm schlecht gedient.", grund: "Das Gegenteil steht im ersten Satz: Es hatte ihm viele Jahre lang treu gedient." }
+            - { form: "Es hatte ihm sein Leben lang schlecht gedient.", grund: "Das Gegenteil steht im ersten Satz: Es hatte ihm viele Jahre lang treu gedient." }
           lob: "Richtig. Es konnte den Pflug nicht mehr ziehen."
       - frage: "Was meint das Pferd mit dem Satz: „Geiz und Treue wohnen nicht im selben Haus“?"
         stelle: "Was sagt das Pferd direkt danach über seinen Herrn?"
@@ -107,10 +107,10 @@ tiere:
         nochmal:
           frage: "Mit welcher List fing der Fuchs den Löwen?"
           stelle: "Was verspricht der Fuchs dem Löwen auf der zweiten Seite, und was tut er wirklich?"
-          richtig: "Er versprach ihm bequeme Beute und fesselte ihn dabei."
+          richtig: "Er versprach ihm Beute und fesselte ihn dabei."
           falsch:
             - { form: "Er lockte ihn auf den Hof des Bauern.", grund: "Zum Hof kam der Löwe erst, als das Pferd ihn dorthin zog." }
-            - { form: "Er band ihn im Schlaf fest.", grund: "Der Löwe schlief nicht. Er hielt freiwillig still, weil er an die Beute dachte." }
+            - { form: "Er band ihn fest, als er unter einem Baum schlief.", grund: "Der Löwe schlief nicht. Er hielt freiwillig still, weil er an die Beute dachte." }
           lob: "Richtig. Der Löwe dachte nur an die Beute und merkte zu spät, was geschah."
       - frage: "Tippe einen Satz an, der belegt: Der Bauer änderte seine Meinung über das Pferd."
         belegSeite: 3
@@ -158,7 +158,7 @@ tiere:
     fragen:
       - frage: "Warum erwachten die Wachen im Schloss?"
         stelle: "Was tut der Königssohn am Ende der zweiten Seite, obwohl der Fuchs ihn warnt?"
-        richtig: "Der Königssohn setzte den Vogel in den goldenen Käfig."
+        richtig: "Der Königssohn nahm den goldenen Käfig."
         falsch:
           - { form: "Der Fuchs bellte vor dem Schlosstor.", grund: "Der Fuchs hatte den Königssohn gewarnt. Laut wurde ein anderes Tier." }
           - { form: "Der Königssohn stahl goldene Äpfel.", grund: "Die Äpfel stahl der Vogel, und zwar im Garten des Königs." }
@@ -166,22 +166,22 @@ tiere:
         nochmal:
           frage: "Warum nahm der Königssohn nicht den Holzkäfig?"
           stelle: "Was denkt der Königssohn, als er die beiden Käfige sieht?"
-          richtig: "Er fand ihn für den Vogel nicht schön genug."
+          richtig: "Er fand ihn nicht schön genug."
           falsch:
-            - { form: "Der Holzkäfig war zerbrochen.", grund: "Davon steht nichts im Text. Es ging dem Königssohn um das Aussehen." }
+            - { form: "Der Holzkäfig war auf dem Weg zerbrochen.", grund: "Davon steht nichts im Text. Es ging dem Königssohn um das Aussehen." }
             - { form: "Der Fuchs hatte ihm davon abgeraten.", grund: "Umgekehrt: Der Fuchs hatte ihm genau zu diesem Käfig geraten." }
           lob: "Richtig. Der schöne Schein war ihm wichtiger als der gute Rat."
       - frage: "Warum war das schlichte Wirtshaus die bessere Wahl?"
         stelle: "Was geschieht mit den älteren Brüdern im hellen Wirtshaus?"
-        richtig: "Dort lenkte den Königssohn nichts von seinem Ziel ab."
+        richtig: "Dort lenkte ihn nichts von seinem Ziel ab."
         falsch:
           - { form: "Dort wartete der goldene Vogel auf ihn.", grund: "Den Vogel fand er erst später in einem Schloss." }
-          - { form: "Dort war das Essen besser.", grund: "Vom Essen steht nichts im Text. Vergleiche, was den Brüdern geschah." }
+          - { form: "Dort war das Essen besser und das Bett viel weicher.", grund: "Vom Essen steht nichts im Text. Vergleiche, was den Brüdern geschah." }
         lob: "Sehr gut erschlossen. Das steht nicht wörtlich da, folgt aber aus dem Text."
         nochmal:
           frage: "Warum hörten die älteren Brüder nicht auf den Fuchs?"
           stelle: "Suche auf der ersten Seite den Satz, der mit „Doch“ beginnt."
-          richtig: "Sie nahmen ihn nicht ernst, weil er ein Tier war."
+          richtig: "Sie nahmen das Tier nicht ernst."
           falsch:
             - { form: "Sie hatten seinen Rat nicht verstanden.", grund: "Der Rat war klar. Sie wollten sich nur nichts sagen lassen." }
             - { form: "Sie hatten Angst vor dem dunklen Wald.", grund: "Von Angst steht nichts im Text. Es ging um ihren Stolz." }
@@ -242,14 +242,14 @@ tiere:
         nochmal:
           frage: "Was wäre geschehen, wenn Brüderchen schon aus der ersten Quelle getrunken hätte?"
           stelle: "Was sagt die Stimme im Rauschen der ersten Quelle?"
-          richtig: "Er wäre ein Tiger geworden und hätte Schwesterchen bedroht."
+          richtig: "Er wäre ein gefährlicher Tiger geworden."
           falsch:
             - { form: "Er wäre ein Reh geworden und fortgelaufen.", grund: "Das bewirkte erst die dritte Quelle." }
-            - { form: "Er hätte nur seinen Durst gestillt.", grund: "Die Hexe hatte alle Quellen verwünscht, auch die erste." }
+            - { form: "Er hätte nur seinen Durst gestillt und wäre weitergegangen.", grund: "Die Hexe hatte alle Quellen verwünscht, auch die erste." }
           lob: "Richtig. Schwesterchens Warnung hatte also einen guten Grund."
       - frage: "Was verrät Schwesterchens Antwort an den König?"
         stelle: "Was hat Schwesterchen dem Reh auf der zweiten Seite versprochen?"
-        richtig: "Sie hält ihr Versprechen, auch wenn sie Königin werden kann."
+        richtig: "Sie hält ihr Versprechen an das Reh."
         falsch:
           - { form: "Sie möchte den König lieber nicht heiraten.", grund: "Sie sagt Ja. Sie stellt aber eine Bedingung." }
           - { form: "Sie fürchtet sich allein vor den Jägern.", grund: "Von Angst spricht sie nicht. Überlege, warum ihr das Reh so wichtig ist." }
@@ -260,7 +260,7 @@ tiere:
           richtig: "Das Reh führte ihn hin, ohne es zu wollen."
           falsch:
             - { form: "Schwesterchen rief im Wald um Hilfe.", grund: "Davon steht nichts im Text. Der König folgte jemandem." }
-            - { form: "Die Hexe zeigte ihm den Weg.", grund: "Die Hexe gönnte Schwesterchen das Glück gerade nicht." }
+            - { form: "Die Hexe zeigte ihm heimlich den Weg dorthin.", grund: "Die Hexe gönnte Schwesterchen das Glück gerade nicht." }
           lob: "Richtig. Weil es so gern um die Wette sprang, folgte ihm der König bis zum Häuschen."
       - frage: "Tippe einen Satz an, der erklärt, warum das Wasser im Wald gefährlich war."
         belegSeite: 1
@@ -308,7 +308,7 @@ tiere:
     fragen:
       - frage: "Warum versteckte der Kater die alten Kleider des Müllersohns?"
         stelle: "Für wen hält der König den Müllersohn?"
-        richtig: "Der König sollte nicht merken, wie arm sein Herr war."
+        richtig: "Der König sollte die Armut nicht bemerken."
         falsch:
           - { form: "Ein Dieb sollte sie nicht finden.", grund: "Den Dieb gab es gar nicht. Der Kater hatte ihn nur erfunden." }
           - { form: "Er wollte dem Müllersohn einen Streich spielen.", grund: "Der Kater wollte seinem Herrn helfen. Überlege, was der König glauben sollte." }
@@ -316,7 +316,7 @@ tiere:
         nochmal:
           frage: "Warum nannte der Kater seinen Herrn einen Grafen?"
           stelle: "Was denkt der König am Ende der zweiten Seite über den Absender der Rebhühner?"
-          richtig: "Der König sollte ihn für einen vornehmen Mann halten."
+          richtig: "Der König sollte ihn für vornehm halten."
           falsch:
             - { form: "Der Müllersohn war in Wahrheit ein Graf.", grund: "Nein, er war der jüngste Sohn eines Müllers und besaß nur den Kater." }
             - { form: "Der König hatte ihn zum Grafen ernannt.", grund: "Davon steht nichts im Text. Der Kater dachte sich den Titel aus." }
@@ -331,7 +331,7 @@ tiere:
         nochmal:
           frage: "Warum sagte der Kater zum Zauberer: „Unmöglich!“?"
           stelle: "Was macht der Kater, sobald der Zauberer eine Maus ist?"
-          richtig: "Er wollte ihn dazu bringen, eine Maus zu werden."
+          richtig: "Er wollte ihn zur Maus werden lassen."
           falsch:
             - { form: "Er kannte sich mit Zauberei nicht aus.", grund: "Er tat nur so. Sein Plan ging genau auf." }
             - { form: "Er hatte Mitleid mit dem Zauberer.", grund: "Nein, er wollte ihn überlisten und fing ihn sofort." }
@@ -395,7 +395,7 @@ tiere:
           lob: "Richtig. Aus „Kikeriki!“ machte der Räuber in seiner Angst einen ganzen Satz."
       - frage: "Warum konnten die Tiere die Räuber vertreiben, obwohl sie alt und schwach waren?"
         stelle: "Was tun die Tiere auf der zweiten Seite alle zugleich?"
-        richtig: "Zusammen wirkten sie groß, laut und unheimlich."
+        richtig: "Zusammen wirkten sie unheimlich."
         falsch:
           - { form: "Sie waren stärker, als sie dachten.", grund: "Von besonderer Kraft steht nichts im Text. Die Räuber täuschten sich." }
           - { form: "Die Räuber hatten Mitleid mit ihnen.", grund: "Die Räuber flohen aus Angst, nicht aus Mitleid." }
@@ -452,10 +452,10 @@ tiere:
     fragen:
       - frage: "Warum gab Hans den Goldklumpen her?"
         stelle: "Wie geht es Hans auf dem Heimweg, bevor der Reiter kommt?"
-        richtig: "Das Gold war ihm lästig, und Reiten erschien ihm bequem."
+        richtig: "Das Gold war ihm zu schwer und lästig."
         falsch:
           - { form: "Das Pferd war mehr wert als das Gold.", grund: "Umgekehrt: Der Goldklumpen war viel mehr wert. Daran dachte Hans nicht." }
-          - { form: "Der Reiter drohte ihm.", grund: "Davon steht nichts im Text. Hans schwärmte selbst vom Reiten." }
+          - { form: "Der Reiter drohte ihm mit seiner Peitsche.", grund: "Davon steht nichts im Text. Hans schwärmte selbst vom Reiten." }
         lob: "Genau. Hans dachte nicht an den Wert, sondern an das Gewicht."
         nochmal:
           frage: "Warum wollte Hans das Pferd nicht behalten?"
@@ -467,7 +467,7 @@ tiere:
           lob: "Richtig. Danach erschien ihm eine gemütliche Kuh besser."
       - frage: "Warum ist Hans am Ende glücklich, obwohl er nichts mehr besitzt?"
         stelle: "Was haben der Goldklumpen und der Schleifstein gemeinsam?"
-        richtig: "Er fühlt sich frei, weil er nichts mehr tragen muss."
+        richtig: "Er muss nichts mehr tragen."
         falsch:
           - { form: "Er weiß, wo er den Stein wiederfindet.", grund: "Der Stein liegt im tiefen Wasser, und Hans freut sich gerade darüber." }
           - { form: "Er hat das Gold heimlich behalten.", grund: "Das Gold bekam der Reiter. Hans hat wirklich leere Hände." }
@@ -528,7 +528,7 @@ tiere:
     fragen:
       - frage: "Warum kam der kleine Vogel höher hinauf als der starke Adler?"
         stelle: "Wo ist der Kleine auf der ersten Seite, während alle anderen fliegen?"
-        richtig: "Er hatte sich tragen lassen und deshalb noch Kraft."
+        richtig: "Er hatte sich vom Adler tragen lassen."
         falsch:
           - { form: "Kleine Vögel können höher fliegen als große.", grund: "Das Gegenteil steht im Text: Alle anderen gaben vor dem Adler auf." }
           - { form: "Der Adler ließ ihn aus Freundschaft gewinnen.", grund: "Davon steht nichts im Text. Der Adler ahnte nicht, wen er da trug." }
@@ -536,14 +536,14 @@ tiere:
         nochmal:
           frage: "Warum wollten die Vögel den Sieger nicht anerkennen?"
           stelle: "Was schimpfen die Vögel zu Beginn der zweiten Seite?"
-          richtig: "Er hatte mit einem Trick gewonnen und nicht aus eigener Kraft."
+          richtig: "Er hatte nur mit einem Trick gewonnen."
           falsch:
             - { form: "Er war vor allen anderen losgeflogen.", grund: "Alle stiegen gemeinsam auf. Der Kleine hatte sich dabei versteckt." }
-            - { form: "Ein König muss einen Namen haben.", grund: "Dass er keinen Namen hatte, stimmt. Die Vögel ärgerten sich aber über etwas anderes." }
+            - { form: "Ein König muss einen eigenen Namen haben.", grund: "Dass er keinen Namen hatte, stimmt. Die Vögel ärgerten sich aber über etwas anderes." }
           lob: "Richtig. Sie nannten es eine List."
       - frage: "Was will dieses Märchen erklären?"
         stelle: "Achte auf der dritten Seite auf die Wörter „seitdem“ und „darum“."
-        richtig: "Warum Eulen nachts unterwegs sind und der Zaunkönig so heißt."
+        richtig: "Warum die Eule nachts fliegt."
         falsch:
           - { form: "Wie die Vögel das Fliegen lernten.", grund: "Fliegen konnten sie schon zu Beginn. Lies noch einmal den Schluss." }
           - { form: "Warum der Adler der König der Vögel ist.", grund: "Im Märchen wird der Adler gerade nicht König. Lies noch einmal den Schluss." }
@@ -551,10 +551,10 @@ tiere:
         nochmal:
           frage: "Warum versteckt sich die Eule am Tag?"
           stelle: "Was ist in der Nacht vor dem Mauseloch geschehen?"
-          richtig: "Sie hat ihre Wache verschlafen und fürchtet, ausgelacht zu werden."
+          richtig: "Sie schämt sich, weil sie eingeschlafen ist."
           falsch:
             - { form: "Sie muss noch immer das Mauseloch bewachen.", grund: "Der Gefangene ist längst entkommen. Es gibt nichts mehr zu bewachen." }
-            - { form: "Sie will selbst Königin werden.", grund: "Davon steht nichts im Text. Achte auf das Wort „Spott“." }
+            - { form: "Sie will bei Nacht selbst Königin der Vögel werden.", grund: "Davon steht nichts im Text. Achte auf das Wort „Spott“." }
           lob: "Richtig. So erklärt das Märchen, warum man Eulen am Tag kaum sieht."
       - frage: "Tippe einen Satz an, der belegt: Die Vögel änderten einfach die Regeln, nachdem der Kleine gewonnen hatte."
         belegSeite: 2
@@ -604,7 +604,7 @@ tiere:
     fragen:
       - frage: "Warum verlangte die Stiefmutter ausgerechnet Erdbeeren?"
         stelle: "Zu welcher Jahreszeit schickt sie das Mädchen los, und was hat es an?"
-        richtig: "Sie stellte dem Mädchen absichtlich eine unlösbare Aufgabe."
+        richtig: "Sie wollte, dass das Mädchen scheitert."
         falsch:
           - { form: "Sie hatte großen Appetit auf Erdbeeren.", grund: "Erdbeeren wachsen im Winter nicht, das wusste auch die Stiefmutter. Achte außerdem auf das Kleid." }
           - { form: "Sie kannte die Erdbeeren hinter dem Häuschen.", grund: "Davon steht nichts im Text. Erst das Mädchen entdeckt sie unter dem Schnee." }
@@ -612,14 +612,14 @@ tiere:
         nochmal:
           frage: "Was verrät das Kleid aus Papier über die Stiefmutter?"
           stelle: "Was erfährst du im zweiten Satz über ihre Gefühle?"
-          richtig: "Es war ihr gleichgültig, ob das Mädchen im Schnee fror."
+          richtig: "Das Mädchen war ihr gleichgültig."
           falsch:
             - { form: "Sie konnte besonders gut basteln.", grund: "Darum geht es nicht. Überlege, wie warm Papier mitten im Winter ist." }
             - { form: "Sie besaß selbst keine warmen Kleider.", grund: "Ihre eigene Tochter geht später in einem warmen Pelz in den Wald." }
           lob: "Richtig. Aus Neid schickte sie das Mädchen fast ohne Schutz in die Kälte."
       - frage: "Warum sprach die Stiefschwester im Bett der Königin kein einziges Wort?"
         stelle: "Welche Folgen hatte ihr Benehmen im Häuschen? Lies den letzten Satz der zweiten Seite."
-        richtig: "Eine Kröte wäre ihr aus dem Mund gesprungen und hätte sie verraten."
+        richtig: "Eine Kröte hätte sie verraten."
         falsch:
           - { form: "Sie schämte sich für den Betrug.", grund: "Von Reue steht nichts im Text. Überlege, was seit dem Besuch im Häuschen geschieht, wenn sie spricht." }
           - { form: "Sie hatte im Schnee ihre Stimme verloren.", grund: "Im Häuschen ruft sie sogar sehr frech. Überlege, was seitdem bei jedem Wort geschieht." }
@@ -627,9 +627,9 @@ tiere:
         nochmal:
           frage: "Woran hätte der König seine echte Frau sofort erkannt, wenn sie gesprochen hätte?"
           stelle: "Welche drei Geschenke der Männlein nennt die zweite Seite?"
-          richtig: "Bei jedem Wort fiel ihr ein Goldstück aus dem Mund."
+          richtig: "Bei jedem Wort fiel ein Goldstück."
           falsch:
-            - { form: "Sie erzählte immer von Erdbeeren.", grund: "Davon steht nichts im Text. Suche nach den Geschenken der Männlein." }
+            - { form: "Sie erzählte ihm immer von den roten Erdbeeren.", grund: "Davon steht nichts im Text. Suche nach den Geschenken der Männlein." }
             - { form: "Sie konnte wie eine Ente schnattern.", grund: "Eine Ente wurde sie erst im Fluss. Gemeint ist ein Geschenk, das sie vorher bekam." }
           lob: "Richtig. Darum durfte die falsche Königin auf keinen Fall den Mund aufmachen."
       - frage: "Tippe einen Satz an, der belegt: Das Mädchen war großzügig, obwohl es selbst fast nichts hatte."

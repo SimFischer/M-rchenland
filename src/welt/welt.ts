@@ -112,6 +112,8 @@ export class Welt {
   /** Holt die Kamera vor Wände und Decken, damit man nie hindurchsieht. */
   private kameraFrei(k: THREE.Vector3) { const p = this.spieler.position, kopf = new THREE.Vector3(p.x, p.y + 1.45, p.z), d = k.clone().sub(kopf), l = d.length(); if (l < .01) return; d.divideScalar(l); const t = this.gegend.physik.treffer(kopf, d, l + .35, 'sicht'); if (t !== null) k.copy(kopf).addScaledVector(d, Math.max(.25, t - .35)); }
   kameraFahrt(pos: THREE.Vector3, ziel: THREE.Vector3, d = 1.6, ueber?: THREE.Vector3): Promise<void> { if (einstellungen.ruhig) d = .01; this.fahrt?.fertig(); return new Promise(fertig => { this.fahrt = { von: this.kamera.position.clone(), vz: this.blick.clone(), pos: pos.clone(), ziel: ziel.clone(), t: 0, d, fertig, ueber }; this.fest = { pos: pos.clone(), ziel: ziel.clone() }; }); }
+  /** Setzt die feste Kamera ohne Fahrt, zum Beispiel beim Drehen mit dem Finger. */
+  kameraStellen(pos: THREE.Vector3, ziel: THREE.Vector3) { this.fahrt?.fertig(); this.fahrt = null; this.fest = { pos: pos.clone(), ziel: ziel.clone() }; }
   kameraFolgen() { this.fahrt?.fertig(); this.fahrt = null; this.fest = null; this.versatzZiel = 0; }
   private kameraBewegen(dt: number) {
     if (Math.abs(this.versatz - this.versatzZiel) > .0005) { this.versatz += (this.versatzZiel - this.versatz) * Math.min(1, dt * 5); this.versatzSetzen(); }

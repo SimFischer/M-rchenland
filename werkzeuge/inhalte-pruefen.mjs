@@ -19,6 +19,8 @@ export function inhaltLesen(text, id) {
     if ('hilfe' in o) pruefe(Array.isArray(o.hilfe) && o.hilfe.length === 3, `${weg}: „hilfe“ braucht genau drei Stufen.`);
     if ('falsch' in o && 'richtig' in o && Array.isArray(o.falsch)) {
       pruefe(o.falsch.length >= 1, `${weg}: Es fehlen falsche Antworten.`);
+      const laengste = Math.max(...o.falsch.map(x => (x.form ?? '').length));
+      if (typeof o.richtig === 'string' && o.richtig.length > 22) pruefe(o.richtig.length <= laengste * 1.15, `${weg}: Die richtige Antwort „${o.richtig}“ ist deutlich länger als alle falschen und lässt sich dadurch erraten.`);
       for (const x of o.falsch) { pruefe(x.form !== o.richtig, `${weg}: „${x.form}“ steht als richtig UND als falsch da.`); pruefe(x.grund, `${weg}: Bei „${x.form}“ fehlt die Begründung.`); }
     }
     if (typeof o.satz === 'string' && 'richtig' in o && !weg.startsWith('umschreiben') && !(weg.startsWith('zusatz') && d.zusatz.art === 'umschreiben')) pruefe(o.satz.includes('___'), `${weg}: Im Satz fehlt die Lücke ___.`);

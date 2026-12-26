@@ -94,3 +94,10 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 
 .start p.neuefassung { margin: 0; color: #3a2415; text-shadow: none; padding: 8px 18px; border-radius: 14px; font-size: 18px; }
 .start .fach { display: flex; flex-direction: column; align-items: center; gap: 8px; } .start .fach > .klein { font-size: 16px; min-height: 44px; padding: 6px 16px; }
+
+.maerchenbild { text-align: center; margin-bottom: 10px; } .maerchenbild canvas { width: auto; max-width: 100%; height: 24vh; border-radius: 14px; border: 3px solid #c9a04c; box-shadow: 0 4px 12px #0003; }
+.seitenzahl { align-self: center; margin: 0 auto; font-size: 18px; opacity: .8; }
+.suchleiste { position: absolute; left: 0; bottom: 20px; z-index: 12; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; pointer-events: none !important; } .suchleiste > * { pointer-events: auto; } .suchleiste button { min-height: 56px; } .suchleiste .rund { width: 60px; height: 60px; border-radius: 50%; padding: 0; font-size: 24px; }
+.suchleiste .suchtext { flex-basis: 100%; width: fit-content; text-align: center; font-weight: 700; font-size: 18px; color: #fff8e6; text-shadow: 0 1px 4px #000, 0 0 8px #000a; pointer-events: none; }
+.zoomleiste { position: absolute; left: 14px; top: 34%; z-index: 12; display: grid; gap: 10px; } .zoomleiste button { width: 56px; height: 56px; border-radius: 50%; padding: 0; font-size: 28px; }
+.papier, .papier * { scrollbar-width: thin; scrollbar-color: #c9a04c transparent; }

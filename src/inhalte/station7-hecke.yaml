@@ -28,11 +28,11 @@ fluch:
 wirkung:
   saetze: true
   frage: "In der Hecke raschelt ein Satz: „Die Königstochter nahm ihr Handy und rief die Polizei.“ Warum stört er in einem Märchen?"
-  richtig: "Er holt uns aus der fernen Märchenwelt zurück in unsere eigene Zeit."
+  richtig: "Er holt uns aus der Märchenwelt in unsere Zeit zurück."
   falsch:
-    - { form: "Er steht in der falschen Zeitform.", grund: "Prüfe die Verben: „nahm“ und „rief“ stehen im Präteritum. Die Zeitform ist also richtig." }
+    - { form: "Er steht in der falschen Zeitform, nämlich im Präsens.", grund: "Prüfe die Verben: „nahm“ und „rief“ stehen im Präteritum. Die Zeitform ist also richtig." }
     - { form: "Im Märchen darf eine Königstochter nicht um Hilfe bitten.", grund: "Doch, das kommt sogar oft vor. Am Brunnen bittet eine Königstochter den Frosch um Hilfe." }
-    - { form: "Der Satz ist zu lang für ein Märchen.", grund: "Er ist kurz und leicht zu verstehen. Märchensätze sind manchmal viel länger." }
+    - { form: "Der Satz ist zu lang, denn Märchen haben nur kurze Sätze.", grund: "Er ist kurz und leicht zu verstehen. Märchensätze sind manchmal viel länger." }
   hilfe:
     - "Welche Wörter in diesem Satz hätte vor dreihundert Jahren niemand verstanden?"
     - "Ein Märchen spielt in einer fernen, unbestimmten Zeit. Ein Gegenstand wie ein Fernseher zerstört diese Vorstellung sofort."
@@ -89,7 +89,7 @@ hecke:
         - wort: "Spindel"
           passt: true
           bedeutung: "Eine Spindel ist ein spitzer Holzstab. Beim Spinnen wickelt sich der Faden darauf."
-          nochmal: { frage: "Woran sticht sich Dornröschen, bevor es einschläft?", richtig: "an der Spindel, auf die man beim Spinnen den Faden wickelt", falsch: [ { form: "an der Nadel einer Nähmaschine", grund: "Nähmaschinen gab es damals noch nicht. Die alte Frau im Turm spinnt einen Faden." }, { form: "an einem Dorn der Hecke", grund: "Die Hecke wächst erst, nachdem Dornröschen eingeschlafen ist." } ], tipp: "Was tut die alte Frau oben im Turm?", lob: "Die Spindel gehört zu Dornröschen wie der gläserne Schuh zu Aschenputtel." }
+          nochmal: { frage: "Woran sticht sich Dornröschen, bevor es einschläft?", richtig: "an der Spindel, auf die man den Faden wickelt", falsch: [ { form: "an der Nadel einer alten Nähmaschine im Turm", grund: "Nähmaschinen gab es damals noch nicht. Die alte Frau im Turm spinnt einen Faden." }, { form: "an einem Dorn der Hecke, die um das Schloss wuchs", grund: "Die Hecke wächst erst, nachdem Dornröschen eingeschlafen ist." } ], tipp: "Was tut die alte Frau oben im Turm?", lob: "Die Spindel gehört zu Dornröschen wie der gläserne Schuh zu Aschenputtel." }
         - wort: "Am 12. Mai 2019"
           art: zeit
           warum: "Tag, Monat und Jahr sind genau angegeben. So steht es in einem Kalender."
@@ -110,7 +110,7 @@ hecke:
         - wort: "Königstochter"
           passt: true
           bedeutung: "So heißt im Märchen oft die Tochter eines Königs. „Prinzessin“ bedeutet dasselbe, klingt aber jünger."
-          nochmal: { frage: "Was ist eine Königstochter?", richtig: "die Tochter eines Königs, also eine Prinzessin", falsch: [ { form: "die Frau eines Königs", grund: "Die Frau eines Königs heißt Königin." }, { form: "eine Dienerin am Königshof", grund: "Eine Dienerin nennt man im Märchen Magd oder Kammerfrau." } ], tipp: "Zerlege das Wort in seine beiden Teile.", lob: "Das zusammengesetzte Wort erklärt sich selbst: die Tochter eines Königs." }
+          nochmal: { frage: "Was ist eine Königstochter?", richtig: "die Tochter eines Königs", falsch: [ { form: "die Frau eines Königs", grund: "Die Frau eines Königs heißt Königin." }, { form: "eine Dienerin am Königshof", grund: "Eine Dienerin nennt man im Märchen Magd oder Kammerfrau." } ], tipp: "Zerlege das Wort in seine beiden Teile.", lob: "Das zusammengesetzte Wort erklärt sich selbst: die Tochter eines Königs." }
         - wort: "chillte"
           art: alltag
           warum: "Das Wort kommt aus dem Englischen. Man benutzt es nur, wenn man locker mit Freunden spricht."
@@ -138,7 +138,7 @@ hecke:
         - wort: "Gemach"
           passt: true
           bedeutung: "Ein Gemach ist ein vornehmes Zimmer in einem Schloss."
-          nochmal: { frage: "Die Königin zieht sich in ihr Gemach zurück. Wo ist sie?", richtig: "in einem vornehmen Zimmer", falsch: [ { form: "in einer Kutsche", grund: "Eine Kutsche fährt. Ein Gemach gehört zum Schloss." }, { form: "in einem Kräutergarten", grund: "Ein Gemach hat Wände und eine Tür. Es liegt nicht im Freien." } ], tipp: "Dorthin zieht man sich zurück, um allein zu sein oder zu schlafen.", lob: "Ein Gemach ist ein vornehmer Raum, zum Beispiel ein Schlafgemach." }
+          nochmal: { frage: "Die Königin zieht sich in ihr Gemach zurück. Wo ist sie?", richtig: "in einem feinen Zimmer", falsch: [ { form: "in einer goldenen Kutsche", grund: "Eine Kutsche fährt. Ein Gemach gehört zum Schloss." }, { form: "in einem Kräutergarten", grund: "Ein Gemach hat Wände und eine Tür. Es liegt nicht im Freien." } ], tipp: "Dorthin zieht man sich zurück, um allein zu sein oder zu schlafen.", lob: "Ein Gemach ist ein vornehmer Raum, zum Beispiel ein Schlafgemach." }
     - woerter:
         - wort: "Supermarkt"
           art: ort
@@ -159,7 +159,7 @@ hecke:
         - wort: "Gesinde"
           passt: true
           bedeutung: "Zum Gesinde gehörten alle, die auf einem Hof oder Schloss dienten: Mägde, Knechte und Köche."
-          nochmal: { frage: "„Auch das Gesinde schlief ein.“ Wer schlief ein?", richtig: "die Mägde, Knechte und Köche", falsch: [ { form: "die Kinder des Königs", grund: "Die Kinder gehören zur Königsfamilie. Das Gesinde arbeitet für sie." }, { form: "die Tiere im Stall", grund: "Das Gesinde besteht aus Menschen, die im Schloss arbeiten." } ], tipp: "Gesucht sind Menschen, die für den König arbeiten.", lob: "Das Gesinde hielt das ganze Schloss am Laufen." }
+          nochmal: { frage: "„Auch das Gesinde schlief ein.“ Wer schlief ein?", richtig: "die Mägde, Knechte und Köche", falsch: [ { form: "die Kinder des Königs", grund: "Die Kinder gehören zur Königsfamilie. Das Gesinde arbeitet für sie." }, { form: "die Tiere im Stall und auf dem Hof", grund: "Das Gesinde besteht aus Menschen, die im Schloss arbeiten." } ], tipp: "Gesucht sind Menschen, die für den König arbeiten.", lob: "Das Gesinde hielt das ganze Schloss am Laufen." }
         - wort: "Polizei"
           art: ort
           warum: "Eine Polizei mit Uniform und Blaulicht gehört in unsere Zeit."
@@ -176,7 +176,7 @@ hecke:
         - wort: "hundert Jahre"
           passt: true
           bedeutung: "Die Zahl steht hier für eine sehr lange Zeit. Kein Datum verrät, wann sie beginnt oder endet."
-          nochmal: { frage: "„Am 12. Mai 2019“ passt nicht ins Märchen, „hundert Jahre“ aber schon. Warum?", richtig: "„Hundert Jahre“ nennt nur eine sehr lange Dauer, aber kein Datum.", falsch: [ { form: "Weil Zahlen als Wort geschrieben immer erlaubt sind.", grund: "Auf die Schreibweise kommt es nicht an. Auch „am zwölften Mai“ wäre zu genau." }, { form: "Weil hundert eine kleine Zahl ist.", grund: "Hundert Jahre sind länger als fast jedes Menschenleben." } ], tipp: "Könntest du die hundert Jahre in einen Kalender eintragen?", lob: "Niemand erfährt, wann die hundert Jahre angefangen haben." }
+          nochmal: { frage: "„Am 12. Mai 2019“ passt nicht ins Märchen, „hundert Jahre“ aber schon. Warum?", richtig: "Weil es nur eine lange Dauer nennt, aber kein Datum.", falsch: [ { form: "Weil Zahlen als Wort geschrieben immer erlaubt sind.", grund: "Auf die Schreibweise kommt es nicht an. Auch „am zwölften Mai“ wäre zu genau." }, { form: "Weil hundert eine kleine Zahl ist und nicht auffällt.", grund: "Hundert Jahre sind länger als fast jedes Menschenleben." } ], tipp: "Könntest du die hundert Jahre in einen Kalender eintragen?", lob: "Niemand erfährt, wann die hundert Jahre angefangen haben." }
         - wort: "zehn Kilometer"
           art: mass
           warum: "In Kilometern misst man bei uns erst seit rund 150 Jahren. Außerdem ist die Angabe sehr genau."
@@ -204,7 +204,7 @@ hecke:
         - wort: "Herold"
           passt: true
           bedeutung: "Ein Herold ritt durch das Land und rief laut aus, was der König verkünden wollte."
-          nochmal: { frage: "Was tat ein Herold?", richtig: "Er verkündete laut die Nachrichten des Königs.", falsch: [ { form: "Er kochte das Essen für den Hofstaat.", grund: "Dafür war der Koch zuständig." }, { form: "Er bewachte nachts das Schlosstor.", grund: "Das taten die Wachen." } ], tipp: "Wie erfuhren die Menschen früher Neuigkeiten, als es noch keine Nachrichten im Fernsehen gab?", lob: "Der Herold war das Nachrichtenprogramm des Königs." }
+          nochmal: { frage: "Was tat ein Herold?", richtig: "Er verkündete laut die Nachrichten des Königs.", falsch: [ { form: "Er kochte das Essen für den Hofstaat.", grund: "Dafür war der Koch zuständig." }, { form: "Er bewachte nachts mit einer Lanze das Schlosstor.", grund: "Das taten die Wachen." } ], tipp: "Wie erfuhren die Menschen früher Neuigkeiten, als es noch keine Nachrichten im Fernsehen gab?", lob: "Der Herold war das Nachrichtenprogramm des Königs." }
 
 gedicht:
   - { wer: Königssohn, text: "Die Hecke wird weicher! Ich habe selbst einen Märchensatz gedichtet, um ihr zu helfen. Hörst du ihn dir an?" }

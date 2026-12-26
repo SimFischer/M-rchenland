@@ -30,17 +30,17 @@ raetsel:
   - frage: "Ein König hat nur zwölf goldene Teller, aber in seinem Reich leben dreizehn weise Frauen. Warum ist die Zahl Dreizehn hier wichtig?"
     richtig: "Eine wird nicht eingeladen, und daraus entsteht das Unglück."
     falsch:
-      - { form: "Der König kann nicht bis dreizehn zählen.", grund: "Doch, er weiß genau, dass ein Teller fehlt. Und was macht er mit der dreizehnten?" }
-      - { form: "Dreizehn ist einfach eine große Zahl.", grund: "Es geht nicht um die Größe. Vergleiche die Teller mit den Gästen: Was geht nicht auf?" }
-      - { form: "Dreizehn Frauen helfen mehr als zwölf.", grund: "Rechne nach: Für wie viele Frauen reichen die Teller? Und wie fühlt sich die, die übrig bleibt?" }
+      - { form: "Der König kann nicht bis dreizehn zählen und verrechnet sich dabei.", grund: "Doch, er weiß genau, dass ein Teller fehlt. Und was macht er mit der dreizehnten?" }
+      - { form: "Dreizehn ist einfach eine große Zahl, mehr steckt nicht dahinter.", grund: "Es geht nicht um die Größe. Vergleiche die Teller mit den Gästen: Was geht nicht auf?" }
+      - { form: "Dreizehn Frauen helfen mehr als zwölf, darum geht alles gut.", grund: "Rechne nach: Für wie viele Frauen reichen die Teller? Und wie fühlt sich die, die übrig bleibt?" }
     hilfe: ["Verteile die Teller in Gedanken. Was fällt dir auf?", "Zwölf gilt im Märchen als vollständige Zahl. Kommt eine dazu, gerät alles aus dem Gleichgewicht. Auch das Jahr hat zwölf Monate.", "Richtig ist: Eine wird nicht eingeladen, und daraus entsteht das Unglück. So beginnt „Dornröschen“."]
     lob: "So beginnt das Unglück in „Dornröschen“. Ihr Schloss liegt gleich hinter dem Berg!"
   - frage: "Welche Aufgabe hat die Zahl in diesem Satz? „Zweimal klopfte sie vergebens, beim dritten Mal sprang die Tür auf.“"
     richtig: "Sie macht die Stelle spannend, bis endlich etwas geschieht."
     falsch:
-      - { form: "Sie sagt genau, wie spät es ist.", grund: "Eine Uhrzeit steht hier nicht. Gezählt wird, wie oft sie klopft." }
-      - { form: "Sie zeigt, wie stark die Figur ist.", grund: "Kraft braucht man zum Klopfen kaum. Achte darauf, was beim ersten, zweiten und dritten Mal geschieht." }
-      - { form: "Sie hat gar keine Aufgabe.", grund: "Lies den Satz einmal ohne die Zahlen. Fehlt dann nicht etwas?" }
+      - { form: "Sie sagt genau, wie spät es ist und wann alle schlafen gehen.", grund: "Eine Uhrzeit steht hier nicht. Gezählt wird, wie oft sie klopft." }
+      - { form: "Sie zeigt, wie stark die Figur ist und was sie alles tragen kann.", grund: "Kraft braucht man zum Klopfen kaum. Achte darauf, was beim ersten, zweiten und dritten Mal geschieht." }
+      - { form: "Sie hat gar keine Aufgabe, man könnte sie einfach weglassen.", grund: "Lies den Satz einmal ohne die Zahlen. Fehlt dann nicht etwas?" }
     hilfe: ["Was denkst du nach dem ersten Klopfen? Und nach dem zweiten?", "Wiederholungen steigern die Spannung: Man wartet darauf, dass sich endlich etwas ändert. Beispiel: Dreimal klopft der Wolf bei den Geißlein.", "Richtig ist: Die Zahl macht die Stelle spannend, bis endlich etwas geschieht."]
     lob: "Diesen Kniff kannst du in deinem eigenen Märchen auch benutzen!"
 schluss: "Glück auf, du Zahlenkenner! Nimm unsere Mütze und die Grubenlampe. Und wenn du ein Märchen schreibst, gib ihm eine Zahl, die funkelt!"

@@ -12,10 +12,10 @@ einleitung:
   - { wer: Gretel, text: "Ich habe eine Idee. Wenn wir sie gut erzählen, wird sie wahr! Hilf mir dabei." }
 list:
   frage: "Die Hexe befiehlt: „Kriech in den Ofen und sieh nach, ob er heiß ist!“ Was ist hier die klügste List?"
-  richtig: "Gretel tut so, als wüsste sie nicht, wie das geht. Dann muss die Hexe es ihr vormachen."
+  richtig: "Gretel stellt sich dumm, damit die Hexe es ihr vormachen muss."
   falsch:
-    - { form: "Gretel weigert sich und schimpft laut mit der Hexe.", grund: "Mutig wäre das. Aber die Hexe ist stärker und würde nur wütend werden. Eine List ist etwas anderes." }
-    - { form: "Gretel kriecht in den Ofen und wartet auf Hilfe.", grund: "Genau das will die Hexe! Gretel darf nicht selbst in den Ofen." }
+    - { form: "Gretel weigert sich und schimpft so laut, dass die Hexe Angst bekommt.", grund: "Mutig wäre das. Aber die Hexe ist stärker und würde nur wütend werden. Eine List ist etwas anderes." }
+    - { form: "Gretel kriecht in den Ofen und wartet dort, bis Hänsel sie befreit.", grund: "Genau das will die Hexe! Gretel darf nicht selbst in den Ofen." }
   hilfe:
     - "Die Hexe ist stärker als Gretel. Womit kann Gretel trotzdem gewinnen?"
     - "Bei einer List glaubt der Gegner etwas Falsches. Beispiel: Der Igel ließ den Hasen glauben, er sei schneller."
@@ -70,10 +70,10 @@ absatz:
   zusehen: "Vorhang auf!"
 mittel:
   frage: "Warum ist dein Absatz spannend, obwohl fast jeder weiß, wie das Märchen ausgeht?"
-  richtig: "Man sieht, hört und fühlt mit Gretel mit und erfährt erst am Höhepunkt, ob die List gelingt."
+  richtig: "Man fühlt mit Gretel mit und erfährt erst spät, ob die List gelingt."
   falsch:
-    - { form: "Es kommt sehr oft das Wort „spannend“ vor.", grund: "Schau nach: Das Wort kommt kein einziges Mal vor. Spannung entsteht anders." }
-    - { form: "Jeder Satz beginnt mit „Plötzlich“.", grund: "Nein, deine Sätze beginnen alle verschieden. Zu oft benutzt, überrascht „Plötzlich“ niemanden mehr." }
+    - { form: "Das Wort „spannend“ kommt sehr oft vor, damit es alle merken.", grund: "Schau nach: Das Wort kommt kein einziges Mal vor. Spannung entsteht anders." }
+    - { form: "Jeder Satz beginnt mit „Plötzlich“, und deshalb geschieht ganz viel.", grund: "Nein, deine Sätze beginnen alle verschieden. Zu oft benutzt, überrascht „Plötzlich“ niemanden mehr." }
   hilfe:
     - "Denke an deine fünf Bausteine. Was hat dir jeder gezeigt?"
     - "Spannung entsteht, wenn man mitfühlt und noch nicht alles weiß. Beispiel: „Etwas kratzte an der Tür.“"
