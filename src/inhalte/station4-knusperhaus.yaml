@@ -1,0 +1,209 @@
+# Station 4: Am Knusperhaus (Hänsel und Gretel). Thema: abwechslungsreiche Satzanfänge.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: dialog, inhalt: fluch }
+    - { art: zuordnen, inhalt: koerbe, ansicht: koerbe }
+  - - { art: dialog, inhalt: vorSteinen, ansicht: steine }
+    - { art: steine, inhalt: steine, ansicht: steine }
+  - - { art: dialog, inhalt: vorUmstellen, ansicht: krumen }
+    - { art: umstellen, inhalt: umstellen, ansicht: krumen }
+
+ankommen:
+  - { wer: Gretel, text: "Psst! Wir sind Hänsel und Gretel. Wir finden nicht mehr nach Hause." }
+  - { wer: Hänsel, text: "Dabei hatte ich doch Kieselsteine gestreut! Aber sie leuchten nicht mehr. Lies unser Märchen, dann verstehst du es." }
+maerchen:
+  auftrag: "Das Märchen: Hänsel und Gretel"
+  text:
+    - "Es waren einmal zwei Geschwister, die hießen Hänsel und Gretel. Im Land herrschte eine große Hungersnot, und bald war kein Brot mehr im Haus. Da überredete die Stiefmutter den Vater, die Kinder im Wald zurückzulassen."
+    - "Beim ersten Mal streute Hänsel Kieselsteine und fand den Weg nach Hause. Beim zweiten Mal hatte er nur Brot. Die Krümel aber pickten die Vögel auf."
+    - "Hungrig irrten die Kinder umher, bis sie ein Haus aus Brot und Kuchen fanden. Darin wohnte eine Hexe. Sie sperrte Hänsel ein, denn sie wollte ihn fressen."
+    - "Doch Gretel überlistete die Hexe und befreite ihren Bruder. Mit den Perlen und Edelsteinen der Hexe kehrten sie heim. Der Vater weinte vor Freude, und niemand musste mehr hungern."
+fluch:
+  - { wer: Hänsel, text: "Jeder Kieselstein war ein Satzanfang. Der Vergessensfluch hat sie alle gelöscht. Hör dir an, was von unserer Geschichte übrig ist!" }
+  - { wer: Gretel, text: "Und dann gingen wir los. Und dann kam der Wald. Und dann wurde es dunkel. Und dann … Da schläft ja sogar die Eule ein!" }
+  - { wer: Hänsel, text: "Ein paar Kieselsteine habe ich wiedergefunden. Sortieren wir sie zuerst! Dann wissen wir, was jeder Satzanfang kann." }
+
+koerbe:
+  einleitung: "Auf jedem Stein steht ein Satzanfang."
+  auftrag: "Welche Frage beantwortet dieser Satzanfang?"
+  ziele: { wann: "🕰️ Wann?", wo: "🧭 Wo?", wie: "🎭 Wie?" }
+  nicht:
+    wann: "Auf den linken Baumstumpf gehören Zeitangaben. Sagt dir dieser Satzanfang etwas über die Zeit?"
+    wo: "Auf den mittleren Baumstumpf gehören Orte. Könntest du dort hingehen?"
+    wie: "Auf den rechten Baumstumpf gehört, wie jemand etwas tut oder wie er sich dabei fühlt."
+  hilfe:
+    - "Ergänze einen kurzen Satz: „… ging Gretel weiter.“ Was erfährst du durch den Anfang?"
+    - "Frage wie ein Detektiv: Wann? Wo? Wie? Beispiel: „Am Abend“ antwortet auf „Wann?“, „am Bach“ auf „Wo?“ und „leise“ auf „Wie?“."
+    - "Richtig ist „{ziel}“. {grund}"
+  karten:
+    - { text: "**Am nächsten Morgen** …", ziel: wann, grund: "Der Satzanfang nennt eine Tageszeit." }
+    - { text: "**Tief im Wald** …", ziel: wo, grund: "Der Satzanfang nennt einen Ort." }
+    - { text: "**Vorsichtig** …", ziel: wie, grund: "Der Satzanfang beschreibt, wie jemand etwas tut." }
+    - { text: "**Kurz darauf** …", ziel: wann, grund: "Der Satzanfang sagt, dass nur wenig Zeit vergangen ist." }
+    - { text: "**Voller Freude** …", ziel: wie, grund: "Der Satzanfang verrät, wie sich jemand fühlt." }
+    - { text: "**Hinter dem Haus** …", ziel: wo, grund: "Der Satzanfang nennt einen Ort." }
+    - { text: "**Heimlich** …", ziel: wie, grund: "Der Satzanfang beschreibt, wie jemand etwas tut, nämlich so, dass es keiner merkt." }
+    - { text: "**Schließlich** …", ziel: wann, grund: "Der Satzanfang sagt, dass etwas erst nach längerer Zeit geschieht." }
+  regel: "Ein guter Satzanfang sagt, **wann**, **wo** oder **wie** etwas geschieht. „Und dann“ verrät fast nichts."
+
+vorSteinen:
+  - { wer: Hänsel, text: "Jetzt legen wir den Rückweg! Ersetze in jedem Satz „Und dann“ durch einen besseren Anfang. Passt er, dann leuchtet der Stein." }
+  - { wer: Gretel, text: "Oft passen mehrere Steine. Passt einer nicht, wird er zu Brot, und der Vogel holt ihn sich." }
+
+# Kieselsteine legen. "passt" nennt alle erlaubten Anfänge: Es dürfen mehrere sein.
+# "sagt" erklärt, was ein Anfang bedeutet. "braucht" erklärt, was der Satz verlangt. Bei einem Fehler erscheint beides zusammen.
+steine:
+  auftrag: "Welcher Satzanfang passt?"
+  stand: "Stein {n} von {alle}"
+  standNochmal: "Ein Satz zum Üben"
+  doppelt: "Inhaltlich passt das. Aber mit „{anfang}“ begann schon der letzte Satz. Wechsle ab!"
+  lob: "Der Stein leuchtet! {sagt}"
+  mehrere: "Auch möglich: {andere}."
+  hilfe:
+    - "{braucht}"
+    - "Lies den ganzen Satz mit dem neuen Anfang leise vor. Beispiel: „Plötzlich schlief er tief“ passt nicht, „Plötzlich klopfte es“ schon."
+    - "Richtig ist zum Beispiel: „{richtig}“"
+  anfaenge:
+    morgen: { text: "Am nächsten Morgen", sagt: "„Am nächsten Morgen“ sagt, dass eine Nacht vergangen ist." }
+    ploetzlich: { text: "Plötzlich", sagt: "„Plötzlich“ kündigt eine Überraschung an." }
+    kurz: { text: "Kurz darauf", sagt: "„Kurz darauf“ sagt, dass wenig Zeit vergangen ist." }
+    tief: { text: "Tief im Wald", sagt: "„Tief im Wald“ nennt einen Ort weit weg von zu Hause." }
+    vorsichtig: { text: "Vorsichtig", sagt: "„Vorsichtig“ beschreibt, dass jemand gut aufpasst." }
+    schliesslich: { text: "Schließlich", sagt: "„Schließlich“ steht am Ende, wenn etwas lange gedauert hat." }
+    heimlich: { text: "Heimlich", sagt: "„Heimlich“ sagt, dass es niemand merken soll." }
+    freude: { text: "Voller Freude", sagt: "„Voller Freude“ beschreibt, dass jemand glücklich ist." }
+  saetze:
+    - davor: "Am Abend hörte Hänsel, wie die Stiefmutter sagte: „Wir haben nicht genug Brot. Wir lassen die Kinder im Wald zurück.“"
+      satz: "___ brach die ganze Familie auf, als die Sonne gerade aufging."
+      passt: [morgen]
+      braucht: "Zwischen dem Abend und dem Sonnenaufgang liegt eine ganze Nacht. Gesucht ist ein Anfang, der das sagt."
+    - davor: "In der Nacht hatte Hänsel seine Taschen mit weißen Kieselsteinen gefüllt."
+      satz: "___ ließ er unterwegs einen Stein nach dem anderen fallen, ohne dass der Vater etwas merkte."
+      passt: [heimlich, vorsichtig, kurz]
+      braucht: "Sie sind gerade erst losgegangen, und der Vater soll nichts merken. Wann oder wie lässt Hänsel die Steine fallen?"
+    - davor: "Sie wanderten immer weiter, bis kein Weg mehr zu sehen war."
+      satz: "___ brannte ein großes Feuer, und dort ließen die Eltern die Kinder allein."
+      passt: [tief, kurz, schliesslich]
+      braucht: "Es ist noch derselbe Tag, und der Vater hat das Feuer selbst angezündet. Wo oder wann brennt es?"
+    - davor: "Hänsel und Gretel warteten, bis es dunkel wurde."
+      satz: "___ knackte hinter ihnen ein Ast, und die Kinder fuhren erschrocken herum."
+      passt: [ploetzlich, kurz, tief]
+      braucht: "Die Kinder erschrecken in der Dunkelheit. Ein Ast hat keine Gefühle und keine Absicht. Und darauf gewartet haben die beiden bestimmt nicht."
+    - davor: "Es war nur ein Reh. Da ging der Mond auf, und alle Kieselsteine glänzten wie Silber."
+      satz: "___ setzten die Kinder einen Fuß vor den anderen, denn der Boden war voller Wurzeln."
+      passt: [vorsichtig, kurz, tief]
+      braucht: "Es ist mitten in der Nacht, der Weg beginnt erst, und über Wurzeln stolpert man leicht. Wie, wann oder wo gehen die Kinder?"
+    - davor: "So folgten sie den Kieselsteinen die ganze Nacht."
+      satz: "___ sahen sie nach der langen Wanderung das Dach ihres Hauses."
+      passt: [schliesslich, morgen, freude, ploetzlich]
+      braucht: "Die Nacht ist vorbei, und der lange Weg hat ein Ende. Die Kinder haben ihr Zuhause wiedergefunden."
+    - davor: "Der Vater hatte vor Kummer kein Auge zugetan."
+      satz: "___ lief er ihnen entgegen und schloss sie in die Arme."
+      passt: [freude, kurz, ploetzlich, schliesslich]
+      braucht: "Es ist noch derselbe Morgen, und alle dürfen es sehen. Was fühlt der Vater, oder wann läuft er los?"
+  # Wer einen falschen Stein gelegt hat, übt am Ende mit einem ähnlichen Satz.
+  ueben:
+    - davor: "Gretel legte sich ins Moos und schlief die ganze Nacht."
+      satz: "___ weckte sie ein Sonnenstrahl."
+      passt: [morgen, schliesslich]
+      braucht: "Gretel hat die ganze Nacht geschlafen, und nun scheint die Sonne. Wie viel Zeit ist vergangen?"
+    - davor: "Die Hexe schnarchte in ihrem Stuhl."
+      satz: "___ schlich Gretel auf Zehenspitzen an ihr vorbei."
+      passt: [vorsichtig, heimlich, kurz]
+      braucht: "Die Hexe darf nicht aufwachen. Wie schleicht Gretel, oder wann tut sie es?"
+    - davor: "Im Wald war es ganz still."
+      satz: "___ flatterte ein großer Vogel direkt vor Hänsels Nase auf."
+      passt: [ploetzlich, kurz, tief]
+      braucht: "Eben war es noch still. Dass der Vogel auffliegt, ist eine Überraschung und keine Absicht der Kinder."
+  fertig: "Alle Steine leuchten! Lies die Geschichte noch einmal im Zusammenhang."
+  regel: "Der Satzanfang muss zum Inhalt passen, und er sollte sich von Satz zu Satz ändern."
+
+vorUmstellen:
+  - { wer: Hänsel, text: "Beim zweiten Mal war die Haustür verschlossen, und ich kam nicht an die Kieselsteine heran. Ich hatte nur ein Stück Brot." }
+  - { wer: Gretel, text: "Diese Sätze fangen alle mit einer Person oder einem Ding an. Du brauchst aber gar keine neuen Wörter. Stell die Sätze einfach um!" }
+
+# Umstellen: "teile" sind die Satzglieder, das Verb steht an zweiter Stelle. "neu" nennt zu jedem erlaubten Satzglied den fertigen Satz (Nummer: Satz).
+# "gruende" nennt für alle anderen Satzglieder den Grund, warum sie hier nicht passen.
+umstellen:
+  auftrag: "Welcher Teil soll nach vorn? Suche einen, der sagt, wann, wo oder wie etwas geschieht."
+  stand: "Satz {n} von {alle}"
+  hilfe:
+    - "Frage bei jedem Teil: Sagt er, wann, wo oder wie etwas geschieht?"
+    - "Beispiel: „Hänsel schlief am Abend ein.“ Stell „am Abend“ nach vorn: „Am Abend schlief Hänsel ein.“ Das Verb bleibt an der zweiten Stelle."
+    - "Stell zum Beispiel „{teil}“ nach vorn: „{richtig}“"
+  saetze:
+    - teile: ["Die Eltern", "führten", "die Kinder", "am dritten Tag", "noch tiefer in den Wald"]
+      neu: { 4: "Am dritten Tag führten die Eltern die Kinder noch tiefer in den Wald.", 5: "Noch tiefer in den Wald führten die Eltern die Kinder am dritten Tag." }
+      gruende: { 1: "Damit beginnt der Satz schon. Suche einen anderen Teil.", 2: "Mit dem Verb am Anfang wird daraus eine Frage: „Führten die Eltern …?“", 3: "Das ginge, aber es sagt nur, wen die Eltern führten. Gesucht ist wann, wo oder wie." }
+      lob: "Das Verb „führten“ ist an der zweiten Stelle geblieben."
+    - teile: ["Hänsel", "zerbröckelte", "heimlich", "sein Brot", "in der Tasche"]
+      neu: { 3: "Heimlich zerbröckelte Hänsel sein Brot in der Tasche.", 5: "In der Tasche zerbröckelte Hänsel heimlich sein Brot." }
+      gruende: { 1: "Damit beginnt der Satz schon. Suche einen anderen Teil.", 2: "Mit dem Verb am Anfang wird daraus eine Frage: „Zerbröckelte Hänsel …?“", 4: "Das ginge, aber es sagt nur, was er zerbröckelte. Gesucht ist wann, wo oder wie." }
+      lob: "Schon klingt der Satz geheimnisvoller."
+    - teile: ["Die Vögel", "pickten", "in der Dämmerung", "gierig", "alle Krümel", "auf"]
+      neu: { 3: "In der Dämmerung pickten die Vögel gierig alle Krümel auf.", 4: "Gierig pickten die Vögel in der Dämmerung alle Krümel auf." }
+      gruende: { 1: "Damit beginnt der Satz schon. Suche einen anderen Teil.", 2: "Mit dem Verb am Anfang wird daraus eine Frage: „Pickten die Vögel …?“", 5: "Das ginge, aber es sagt nur, was die Vögel aufpickten. Gesucht ist wann, wo oder wie.", 6: "„auf“ gehört zum Verb „aufpicken“. Es bleibt am Ende des Satzes." }
+      lob: "Das Verb heißt „aufpicken“. Seine beiden Teile rahmen den Satz ein: „pickten … auf“."
+    - teile: ["Die Kinder", "irrten", "drei Tage lang", "hungrig", "durch den Wald"]
+      neu: { 3: "Drei Tage lang irrten die Kinder hungrig durch den Wald.", 4: "Hungrig irrten die Kinder drei Tage lang durch den Wald.", 5: "Durch den Wald irrten die Kinder drei Tage lang hungrig." }
+      gruende: { 1: "Damit beginnt der Satz schon. Suche einen anderen Teil.", 2: "Mit dem Verb am Anfang wird daraus eine Frage: „Irrten die Kinder …?“" }
+      lob: "Was vorn steht, bekommt besonders viel Gewicht."
+    - teile: ["Ein Haus aus Lebkuchen", "stand", "auf einmal", "zwischen den Bäumen"]
+      neu: { 3: "Auf einmal stand ein Haus aus Lebkuchen zwischen den Bäumen.", 4: "Zwischen den Bäumen stand auf einmal ein Haus aus Lebkuchen." }
+      gruende: { 1: "Damit beginnt der Satz schon. Wenn das Haus zuerst genannt wird, ist die Überraschung weg.", 2: "Mit dem Verb am Anfang wird daraus eine Frage: „Stand ein Haus …?“" }
+      lob: "Jetzt erfährt man erst später im Satz, was dort steht. Das ist spannend!"
+  fertig: "So klingt der zweite Teil der Geschichte jetzt:"
+  regel: "Beim Umstellen wandert ein Satzglied nach vorn. Das **Verb** bleibt immer an der **zweiten Stelle**."
+
+# Kurze Rufe über den Figuren
+rufe: { brot: "Pick, pick!", krumen: "Unsere Krümel!", haus: "Riecht es hier nach Lebkuchen?", knabbern: "Mmh, das Dach schmeckt!", tuer: "Rumms!" }
+
+verwandeln:
+  - { wer: Gretel, text: "Hänsel, sieh nur! Die ganze Geschichte leuchtet wieder." }
+nachher:
+  - { wer: Hexe, text: "Knusper, knusper, knäuschen, wer knuspert an meinem Häuschen?" }
+  - { wer: Gretel, text: "Der Wind, der Wind, das himmlische Kind! … Oh nein, sie hat Hänsel gepackt!" }
+  - { wer: Gretel, text: "Ich muss ihm hinterher. Komm ins Knusperhaus und hilf mir! Allein fällt mir keine List ein." }
+
+seite:
+  titel: "Abwechslungsreiche Satzanfänge"
+  merkregel:
+    - "**Wann?** Am nächsten Morgen, kurz darauf, schließlich"
+    - "**Überraschung:** Plötzlich, auf einmal, kaum"
+    - "**Wo?** Tief im Wald, hinter dem Haus, vor dem Ofen"
+    - "**Wie?** Vorsichtig, heimlich, voller Freude, zitternd"
+    - "**Umstellen:** Hol ein Satzglied nach vorn. Das Verb bleibt an der zweiten Stelle."
+    - "**Wechseln:** Beginne nie zwei Sätze hintereinander gleich."
+
+zusatz:
+  art: umschreiben
+  ansicht: haus
+  angebot: "Der weiße Vogel hat drei schwierige Sätze vom Knusperhaus mitgebracht. Findest du jeweils die beste Fassung? Die Aufgabe ist freiwillig."
+  auftrag: "Welche Fassung ist die beste?"
+  stand: "Satz {n} von {alle}"
+  hilfe:
+    - "Prüfe drei Dinge: Steht das Verb richtig? Steht alles im Präteritum? Bleibt es spannend?"
+    - "Beispiel: „Als es dunkel wurde, zündete sie ein Licht an.“ Nach dem Komma folgt sofort das Verb „zündete“."
+    - "Richtig ist: „{richtig}“ {lob}"
+  saetze:
+    - satz: "Die Tür ging auf. Die Tür knarrte. Die Hexe stand dort."
+      richtig: "Knarrend ging die Tür auf, und eine alte Frau lächelte die Kinder an."
+      falsch:
+        - { form: "Knarrend die Tür ging auf, und eine alte Frau lächelte die Kinder an.", grund: "Das Verb muss an der zweiten Stelle stehen: „Knarrend ging die Tür auf“." }
+        - { form: "Knarrend öffnete die böse Hexe, die Kinder fraß, die Tür.", grund: "Hier ist das Geheimnis sofort verraten. Spannender ist es, wenn die Kinder noch nichts ahnen." }
+      lob: "Man hört die Tür, und niemand ahnt, wer die Frau wirklich ist."
+    - satz: "Hänsel aß ein Stück vom Dach. Hänsel hörte eine Stimme."
+      richtig: "Während Hänsel ein Stück vom Dach aß, hörte er plötzlich eine feine Stimme."
+      falsch:
+        - { form: "Während Hänsel ein Stück vom Dach aß, er hörte plötzlich eine feine Stimme.", grund: "Nach dem Nebensatz folgt sofort das Verb: „hörte er“." }
+        - { form: "Während Hänsel ein Stück vom Dach isst, hörte er plötzlich eine feine Stimme.", grund: "„isst“ steht im Präsens. Im Märchen heißt es „aß“." }
+      lob: "Zwei gleiche Anfänge sind zu einem spannenden Satz geworden."
+    - satz: "Die Kinder waren müde. Die Kinder schliefen ein."
+      richtig: "Müde von der langen Wanderung schliefen die Kinder ein."
+      falsch:
+        - { form: "Müde von der langen Wanderung die Kinder schliefen ein.", grund: "Der ganze Anfang bis „Wanderung“ zählt als erste Stelle. Danach muss das Verb kommen." }
+        - { form: "Und dann waren die Kinder müde, und dann schliefen sie ein.", grund: "Da ist er wieder, der langweilige Anfang! „Und dann“ wollten wir loswerden." }
+      lob: "Auch mehrere Wörter zusammen können an der ersten Stelle stehen."
+  fertig: "So klingen Sätze, die man gern weiterliest."
+  lob: { wer: Gretel, text: "Solche Sätze würde sogar die Hexe gern lesen. Hier ist dein Stern!" }

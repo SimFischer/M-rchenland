@@ -1,0 +1,90 @@
+# Vertiefung zu Station 4: Im Knusperhaus überlistet Gretel die Hexe. Die Kinder bauen einen spannenden Absatz.
+seite: 10   # Nummer der goldenen Seite, steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird.
+knopf: "👧 Mit Gretel flüstern"
+ablauf:
+  - - { art: dialog, inhalt: einleitung }
+    - { art: auswahl, inhalt: list }
+    - { art: absatz, inhalt: absatz }
+    - { art: auswahl, inhalt: mittel }
+einleitung:
+  - { wer: Hexe, text: "Gretel, du faules Ding! Heiz den Ofen an! Heute backen wir Brot." }
+  - { wer: Gretel, text: "Sie lügt! Ich habe gesehen, wie sie Hänsels Finger befühlt hat. Zum Glück sieht sie schlecht, und er hält ihr immer nur einen Knochen hin." }
+  - { wer: Gretel, text: "Ich habe eine Idee. Wenn wir sie gut erzählen, wird sie wahr! Hilf mir dabei." }
+list:
+  frage: "Die Hexe befiehlt: „Kriech in den Ofen und sieh nach, ob er heiß ist!“ Was ist hier die klügste List?"
+  richtig: "Gretel tut so, als wüsste sie nicht, wie das geht. Dann muss die Hexe es ihr vormachen."
+  falsch:
+    - { form: "Gretel weigert sich und schimpft laut mit der Hexe.", grund: "Mutig wäre das. Aber die Hexe ist stärker und würde nur wütend werden. Eine List ist etwas anderes." }
+    - { form: "Gretel kriecht in den Ofen und wartet auf Hilfe.", grund: "Genau das will die Hexe! Gretel darf nicht selbst in den Ofen." }
+  hilfe:
+    - "Die Hexe ist stärker als Gretel. Womit kann Gretel trotzdem gewinnen?"
+    - "Bei einer List glaubt der Gegner etwas Falsches. Beispiel: Der Igel ließ den Hasen glauben, er sei schneller."
+    - "Richtig ist: Gretel stellt sich dumm. Dann beugt sich die Hexe selbst in den Ofen."
+  lob: "Genau. Die Hexe hält Gretel für dumm, und das ist ihr Fehler."
+# Bausteine mit "lob" sind gut (es dürfen mehrere sein), Bausteine mit "grund" passen nicht.
+absatz:
+  auftrag: "Baue einen spannenden Absatz. Wähle zu jeder Stelle einen guten Baustein."
+  stand: "Baustein {n} von {alle}: {name}"
+  weiterer: "Du kannst auch einen anderen guten Baustein wählen."
+  hilfe:
+    - "{tipp}"
+    - "{regel}"
+    - "Gut ist zum Beispiel: „{richtig}“"
+  teile:
+    - name: Einstieg
+      tipp: "Womit siehst oder hörst du die Küche der Hexe vor dir?"
+      regel: "Ein guter Einstieg zeigt etwas, das man sehen, hören oder riechen kann. Beispiel: „Draußen heulte der Wind ums Dach.“"
+      wahl:
+        - { text: "Im Ofen knisterte schon das Feuer, als die Hexe nach Gretel rief.", lob: "Man hört das Feuer und ahnt die Gefahr." }
+        - { text: "Rot flackerte das Feuer im Ofen, und die Hexe rieb sich die Hände.", lob: "Man sieht das Feuer, und die Hände der Hexe verraten ihre bösen Pläne." }
+        - { text: "Und dann war der Ofen heiß und die Hexe war auch da.", grund: "„Und dann“ ist ein müder Anfang. Außerdem kann man sich nichts genau vorstellen." }
+    - name: Gefühl
+      tipp: "Woran merkt man, dass jemand Angst hat? Achte auf den Körper."
+      regel: "Zeige ein Gefühl, statt es nur zu nennen. Statt „Er war froh“ schreibst du: „Er hüpfte und lachte.“"
+      wahl:
+        - { text: "Gretels Herz klopfte bis zum Hals, aber sie ließ sich nichts anmerken.", lob: "Wir spüren Gretels Angst und auch ihren Mut." }
+        - { text: "Gretels Knie zitterten, doch sie dachte fest an ihren Bruder.", lob: "Wir sehen die Angst und verstehen, warum sie trotzdem mutig ist." }
+        - { text: "Gretel hatte Angst.", grund: "Das Gefühl wird nur genannt. Zeige es! Was tut ihr Herz, was tun ihre Knie?" }
+    - name: List
+      tipp: "Gretel stellt sich dumm. Was könnte sie dabei sagen?"
+      regel: "Wörtliche Rede macht eine Szene lebendig. Beispiel: „Wer ist da?“, flüsterte er."
+      wahl:
+        - { text: "„Wie komme ich denn da hinein?“, fragte sie und machte große Augen.", lob: "Die wörtliche Rede macht die List lebendig." }
+        - { text: "„Das verstehe ich nicht“, sagte sie leise. „Zeigst du es mir?“", lob: "Mit wenigen Worten lockt sie die Hexe zum Ofen." }
+        - { text: "Gretel hatte eine List und besiegte damit die Hexe.", grund: "Damit ist alles schon verraten! Der Höhepunkt soll doch erst noch kommen." }
+    - name: Höhepunkt
+      tipp: "Jetzt geht alles ganz schnell. Und welche Zeitform braucht das Märchen?"
+      regel: "Am Höhepunkt helfen starke Verben und ein überraschender Satzanfang. Beispiel: „Blitzschnell sprang der Frosch ins Wasser.“"
+      wahl:
+        - { text: "Kaum beugte sich die Hexe vor, gab Gretel ihr einen kräftigen Stoß und schlug die Tür zu.", lob: "Alles geschieht in einem Atemzug. So klingt ein Höhepunkt!" }
+        - { text: "Blitzschnell stieß Gretel die Hexe hinein und schob den eisernen Riegel vor.", lob: "Ein schneller Anfang und starke Verben: So klingt ein Höhepunkt!" }
+        - { text: "Plötzlich stößt Gretel die Hexe hinein und schiebt den Riegel vor.", grund: "Der Anfang ist spannend. Aber „stößt“ und „schiebt“ stehen im Präsens. Ein Märchen steht im Präteritum." }
+    - name: Schluss
+      tipp: "Die Gefahr ist vorbei. Für wen hat Gretel das alles getan?"
+      regel: "Nach dem Höhepunkt löst sich die Spannung. Zeige, was sich verändert hat. Beispiel: „Da lachte das ganze Dorf wieder.“"
+      wahl:
+        - { text: "Einen Augenblick war es ganz still. Schnell lief sie zu ihrem Bruder und rief: „Wir sind frei!“", lob: "Zuerst Stille, dann Jubel: Die Spannung löst sich." }
+        - { text: "Endlich konnte sie den Käfig öffnen, und die Geschwister fielen sich um den Hals.", lob: "„Endlich“ zeigt, wie lange beide darauf gewartet haben." }
+        - { text: "Das war das Ende, und mehr weiß ich nicht.", grund: "So bleibt der Leser allein zurück. Was wird aus Hänsel?" }
+  fertig: "Dein Absatz ist fertig. Lies ihn und sieh dabei zu, wie er wahr wird!"
+  zusehen: "Vorhang auf!"
+mittel:
+  frage: "Warum ist dein Absatz spannend, obwohl fast jeder weiß, wie das Märchen ausgeht?"
+  richtig: "Man sieht, hört und fühlt mit Gretel mit und erfährt erst am Höhepunkt, ob die List gelingt."
+  falsch:
+    - { form: "Es kommt sehr oft das Wort „spannend“ vor.", grund: "Schau nach: Das Wort kommt kein einziges Mal vor. Spannung entsteht anders." }
+    - { form: "Jeder Satz beginnt mit „Plötzlich“.", grund: "Nein, deine Sätze beginnen alle verschieden. Zu oft benutzt, überrascht „Plötzlich“ niemanden mehr." }
+  hilfe:
+    - "Denke an deine fünf Bausteine. Was hat dir jeder gezeigt?"
+    - "Spannung entsteht, wenn man mitfühlt und noch nicht alles weiß. Beispiel: „Etwas kratzte an der Tür.“"
+    - "Richtig ist: Man fühlt mit, und die Lösung kommt erst am Höhepunkt."
+  lob: "Ja! Diese Mittel kannst du auch in deinem eigenen Märchen benutzen."
+  regel: "Spannend wird es mit Geräuschen und Bildern, gezeigten Gefühlen, wörtlicher Rede und wechselnden Satzanfängen."
+dank:
+  - { wer: Hänsel, text: "Gretel, du bist die Klügste von allen! Und du auch." }
+  - { wer: Gretel, text: "In der Truhe der Hexe lagen Perlen und Edelsteine. Eine Krone davon ist für dich. Mit dem Rest wird bei uns zu Hause nie wieder jemand hungern." }
+rufe: { dumm: "Dumme Gans! So geht das!", zu: "Rumms!" }
+nochmal: "Möchtest du den spannenden Absatz noch einmal bauen? Es gibt viele gute Lösungen."
+goldseite:
+  titel: "So wird es spannend"
+  text: "**Sinne:** Was hört, sieht oder riecht man? **Gefühle zeigen:** Herzklopfen statt „Angst“. **Wörtliche Rede:** Lass Figuren sprechen. **Höhepunkt:** Verrate die Lösung nicht zu früh."

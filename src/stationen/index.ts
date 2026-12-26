@@ -2,5 +2,6 @@
 import { brunnen } from './brunnen';
 import { ziegenhof } from './ziegenhof';
 import { waldweg } from './waldweg';
+import { knusperhaus } from './knusperhaus';
 import type { Station } from './station';
-export const BAUTEN: Station[] = [brunnen, ziegenhof, waldweg];
+export const BAUTEN: Station[] = [brunnen, ziegenhof, waldweg, knusperhaus];

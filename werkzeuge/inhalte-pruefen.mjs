@@ -19,17 +19,20 @@ export function inhaltLesen(text, id) {
       pruefe(o.falsch.length >= 1, `${weg}: Es fehlen falsche Antworten.`);
       for (const x of o.falsch) { pruefe(x.form !== o.richtig, `${weg}: „${x.form}“ steht als richtig UND als falsch da.`); pruefe(x.grund, `${weg}: Bei „${x.form}“ fehlt die Begründung.`); }
     }
-    if (typeof o.satz === 'string' && 'richtig' in o && !weg.startsWith('umschreiben')) pruefe(o.satz.includes('___'), `${weg}: Im Satz fehlt die Lücke ___.`);
+    if (typeof o.satz === 'string' && 'richtig' in o && !weg.startsWith('umschreiben') && !(weg.startsWith('zusatz') && d.zusatz.art === 'umschreiben')) pruefe(o.satz.includes('___'), `${weg}: Im Satz fehlt die Lücke ___.`);
     if (Array.isArray(o.karten)) for (const k of o.karten) { pruefe(o.ziele?.[k.ziel], `${weg}: Das Ziel „${k.ziel}“ bei „${k.text}“ gibt es nicht.`); pruefe(Object.keys(o.ziele).every(z => o.nicht?.[z]), `${weg}: Unter „nicht“ fehlt die Rückmeldung zu einem Ziel.`); pruefe(k.grund, `${weg}: Bei „${k.text}“ fehlt die Begründung.`); }
     if (Array.isArray(o.behauptungen)) for (const x of o.behauptungen) for (const q of [x, x.nochmal]) if (q) pruefe(typeof q.stimmt === 'boolean' && q.urteil && q.tipp && q.regel && q.lob && q.falsch, `${weg}: Bei „${q.text}“ fehlt „stimmt“, „urteil“, „tipp“, „regel“, „lob“ oder „falsch“.`);
     if (Array.isArray(o.stuecke) && o.auftrag) pruefe(o.gruende?.length === o.stuecke.length && o.gruende.every(Boolean) && o.richtig.every(n => n >= 1 && n <= o.stuecke.length), `${weg}: Zu jedem Stück gehört eine Rückmeldung.`);
     else if (Array.isArray(o.gruende)) pruefe(o.gruende.every((g, i) => g || i === o.richtig - 1), `${weg}: Zu einer falschen Stelle fehlt die Rückmeldung.`);
     if (Array.isArray(o.saetze) && 'auftragWeiter' in o) o.saetze.forEach((s, i) => pruefe(s.lob && (s.zufrueh || i === 0), `${weg}: Bei Satz ${i + 1} fehlt „lob“ oder „zufrueh“.`));
+    if (o.anfaenge) for (const [i, s] of [...o.saetze, ...o.ueben].entries()) { pruefe(s.satz?.startsWith('___') && s.davor && s.braucht, `${weg}: Bei Satz ${i + 1} fehlt „davor“, „braucht“ oder die Lücke am Anfang.`); pruefe(s.passt?.every(k => o.anfaenge[k]), `${weg}: Bei Satz ${i + 1} nennt „passt“ einen unbekannten Anfang.`); }
+    if (Array.isArray(o.teile) && o.neu) { const n = o.teile.length; pruefe(Array.from({ length: n }, (_, i) => i + 1).every(i => !o.neu[i] !== !o.gruende[i]), `${weg}: Jeder Teil braucht entweder „neu“ oder „gruende“.`); for (const [i, t] of Object.entries(o.neu)) { const w = x => x.toLowerCase().match(/[\p{L}]+/gu).sort().join(' '); pruefe(t.toLowerCase().startsWith(o.teile[i - 1].toLowerCase() + ' ' + o.teile[1]), `${weg}: „${t}“ beginnt nicht mit dem Teil und dem Verb.`); pruefe(w(t) === w(o.teile.join(' ')), `${weg}: „${t}“ hat andere Wörter als der Ausgangssatz.`); } }
+    if (Array.isArray(o.wahl) && o.tipp) pruefe(o.regel && o.wahl.some(x => x.lob) && o.wahl.every(x => !x.lob !== !x.grund), `${weg}: Jeder Baustein braucht „lob“ oder „grund“.`);
     for (const k of Object.keys(o)) lauf(o[k], weg ? `${weg} > ${k}` : k);
   };
   lauf(d, '');
   if (d?.ablauf) {
-    const arten = ['dialog', 'lesen', 'auswahl', 'luecken', 'sortieren', 'tippen', 'umformen', 'fehlertext', 'zuordnen', 'verstecke', 'ordnen', 'satzfinden', 'behauptungen', 'stellen', 'umschreiben'];
+    const arten = ['dialog', 'lesen', 'auswahl', 'luecken', 'sortieren', 'tippen', 'umformen', 'fehlertext', 'zuordnen', 'verstecke', 'ordnen', 'satzfinden', 'behauptungen', 'stellen', 'umschreiben', 'steine', 'umstellen', 'absatz'];
     d.ablauf.forEach((teil, i) => teil.forEach((s, k) => {
       const wo = `ablauf, Abschnitt ${i + 1}, Schritt ${k + 1}`; pruefe(arten.includes(s.art), `${wo}: „${s.art}“ gibt es nicht. Möglich sind: ${arten.join(', ')}.`);
       pruefe(String(s.inhalt).split('.').reduce((o, n) => o?.[n], d) !== undefined, `${wo}: Der Textblock „${s.inhalt}“ fehlt.`);

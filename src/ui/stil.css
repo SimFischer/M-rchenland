@@ -69,3 +69,7 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 
 /* Tafel für die ersten Schritte */
 .tafel { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 9; padding: 12px 24px; font-size: 23px; max-width: min(620px, 62vw); text-align: center; pointer-events: none; } .tafel.neu { animation: tafel .5s; } @keyframes tafel { 0% { transform: translateX(-50%) scale(.85); } 60% { transform: translateX(-50%) scale(1.06); } }
+
+/* Kieselsteine mit Satzanfängen: zwei nebeneinander */
+.optionen.anfaenge { margin-bottom: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .optionen.anfaenge button { font-size: 18px; border-radius: 26px; padding: 8px 10px; min-width: 0; } .geschichte s { color: #9a6a5c; text-decoration-thickness: 2px; }
+@media (max-height: 760px) { .optionen.anfaenge { grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; } .optionen.anfaenge button { padding: 3px 6px; font-size: 16px; line-height: 1.15; min-height: 50px; } }

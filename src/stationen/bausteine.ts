@@ -6,6 +6,7 @@ import { Aufgabe, el, fuellen, mitWoerter, offen, schild, sprich, tippSatz, wart
 import type { Buehne, Schritt } from './station';
 
 import { ordnen, satzfinden, verstecke, zuordnen } from './bausteine-ordnen';
+import { absatz, steine, umstellen } from './bausteine-erzaehlen';
 import { behauptungen, stellen, umschreiben } from './bausteine-urteilen';
 export interface Kontext { id: string; b: Buehne; schritt: Schritt; gerettet: boolean }
 type Baustein = (d: any, k: Kontext) => Promise<void>;
@@ -72,4 +73,4 @@ const fehlertext: Baustein = async (z, { b, schritt }) => {
   for (let n = 0; n < z.fehler.length; n++) { a.hilfe(z.hilfe); if (!dran.length) await offen<void>(ok => { melde = ok; }); const { f, k } = dran.shift()!; a.melden('', 'gut'); k.classList.add('tippHier'); platz.innerHTML = `<p><b>${f.wort}</b> ist falsch. Wie heißt es richtig?</p>`; a.inhalt.scrollTop = 0; a.hilfe(z.hilfeForm.map((h: string) => fuellen(h, { wort: f.wort, richtig: f.richtig })), zeigAntwort(platz)); await a.auswahl(f.richtig, f.falsch, `Richtig: ${f.richtig}.`, platz); k.textContent = f.richtig; k.classList.remove('tippHier'); k.classList.add('richtig'); await warte(.5); platz.innerHTML = ''; beschaeftigt = false; }
   await a.weiter(z.knopf ?? 'Weiter'); a.schliessen();
 };
-export const BAUSTEINE: Record<string, Baustein> = { dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben };
+export const BAUSTEINE: Record<string, Baustein> = { dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben, steine, umstellen, absatz };

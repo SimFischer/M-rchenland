@@ -21,6 +21,8 @@ export interface Buehne {
   torWo?(i: number): Punkt; durchTor?(karte: number, tor: number): Promise<void>; torZu?(tor: number): void; szene?(i: number): Promise<void>;
   // Figuren vor dem Zuordnen zeigen, Verkleidung des Wolfs (Waldweg)
   karteZeigen?(i: number): Promise<void>; karteFertig?(i: number): void; verkleidung?(gefallen: number): void; entlarvt?(i: number): Promise<void>; wahr?(): Promise<void>;
+  // Kieselsteine leuchten lassen oder als Brot verfüttern (Knusperhaus)
+  steineBisher?(n: number): void; stein?(i: number, gut: boolean): Promise<void>;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

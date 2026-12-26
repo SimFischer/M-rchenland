@@ -70,7 +70,7 @@ export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anba
   grau: { farben: { Main: '#4c4a4e', Main_Light: '#8d877f', Nose: '#1d1a1c', Eyes_Black: '#d8a62c' }, anbau: [] },
 };
 /** Ausrüstung für Pferde. Kennungen wie in inhalte/geschenke.yaml. */
-const SAETTEL: Record<string, Anbau[]> = { rot: SATTEL('#b5473c', '#e4b64c'), blau: SATTEL('#3b5fa3', '#dfe3ea'), gold: SATTEL('#e4b64c', '#fff3c4') };
+const SAETTEL: Record<string, Anbau[]> = { rot: SATTEL('#b5473c', '#e4b64c'), blau: SATTEL('#3b5fa3', '#dfe3ea'), gold: SATTEL('#e4b64c', '#fff3c4'), lebkuchen: SATTEL('#b8733f', '#fffaf2') };
 const ZAEUME: Record<string, Anbau[]> = { leder: ZAUM('#6a3d20', '#c9a24a'), gloecke: ZAUM('#a8332f', '#f0c65a', true), goldzaum: ZAUM('#e0b040', '#c8443c') };
 /** Fell mit Ausrüstung, zum Beispiel „braun+rot+leder“. */
 const fellDaten = (k: string) => { const [f, s, z] = k.split('+'), e = FELLE[f]; return e && { farben: e.farben, anbau: [...e.anbau, ...(SAETTEL[s] ?? []), ...(ZAEUME[z] ?? [])] }; };

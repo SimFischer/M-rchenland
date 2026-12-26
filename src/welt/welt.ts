@@ -27,7 +27,7 @@ export class Welt {
   verdecktAb: () => number = () => innerWidth; private anker = new Map<HTMLElement, () => THREE.Vector3 | null>();
   knueppel = { x: 0, y: 0 }; /** Rechter Joystick: dreht die Kamera. */ umsehen = { x: 0, y: 0 }; private umgesehen = 0; private stufe = 3; private messZeit = 0; private bilder = 0; private ruhigBis = 4; private wechsel = 0;
   private marke: THREE.Mesh; private faden: THREE.Points; private funken: THREE.Points; private funkenDaten: { v: THREE.Vector3; l: number }[] = []; private funkenN = 0;
-  private uhr = new THREE.Timer(); sonne = new THREE.DirectionalLight('#ffd9a0', 2.9); private himmelslicht = new THREE.HemisphereLight('#dbe8ff', '#c4a66c', 2.15); naechstes: Ziel | null = null; beiNaehe: (z: Ziel | null) => void = () => {};
+  private uhr = new THREE.Timer(); sonne = new THREE.DirectionalLight('#ffd9a0', 2.9); himmelslicht = new THREE.HemisphereLight('#dbe8ff', '#c4a66c', 2.15); naechstes: Ziel | null = null; beiNaehe: (z: Ziel | null) => void = () => {};
 
   constructor(public r: THREE.WebGLRenderer, public flaeche: HTMLCanvasElement) {
     this.szene.fog = new THREE.Fog('#f3dfc0', 70, 400);
