@@ -7,6 +7,7 @@
 | Ultimate Animated Animals (Pferd, Esel, Kuh, Reh, Hirsch, Fuchs, Wolf) in `public/modelle/tiere.glb` | Quaternius, quaternius.com | CC0 1.0 |
 | Fantasy Props MegaKit, Standard (Möbel, Geschirr, Bücher, Vorräte) in `public/modelle/moebel.glb` | Quaternius, quaternius.com | CC0 1.0 |
 | KayKit Adventurers 2.0 und Character Animations 1.1, Free (Körper, Köpfe und Bewegungen der Märchenfiguren) in `public/modelle/figuren.glb` | Kay Lousberg, kaylousberg.itch.io | CC0 1.0 |
+| KayKit Fantasy Weapons Bits 1.0, Free (Zauberstab, Schwert, Holzschwert und Holzschild) in `public/modelle/figuren.glb` | Kay Lousberg, kaylousberg.itch.io | CC0 1.0 |
 | Schrift Andika | SIL International | SIL Open Font License 1.1 |
 | Schrift Almendra | Ana Sanfelippo | SIL Open Font License 1.1 |
 | three.js | three.js-Autoren | MIT |

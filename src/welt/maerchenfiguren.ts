@@ -5,13 +5,13 @@ import type { Bauplan, Wahl } from './modellfigur';
 const pi = Math.PI, GOLD = '#ffd45e', GOLD2 = '#c98a1e';
 
 /** Rock mit weichen Falten. unten/oben = Höhe, weit = Radius am Saum. */
-function rockForm(oben: number, unten: number, eng: number, weit: number, falten: number, tiefe: number): THREE.BufferGeometry {
+export function rockForm(oben: number, unten: number, eng: number, weit: number, falten: number, tiefe: number): THREE.BufferGeometry {
   const g = new THREE.CylinderGeometry(1, 1, 1, falten * 6, 9, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = .5 - p.getY(i), w = Math.atan2(p.getX(i), p.getZ(i)), r = (eng + (weit - eng) * Math.pow(t, .72)) * (1 + Math.cos(w * falten) * tiefe * t); p.setXYZ(i, Math.sin(w) * r, oben + (unten - oben) * t, Math.cos(w) * r * .94); }
   g.computeVertexNormals(); return g;
 }
 /** Freundliche Augenbrauen statt der strengen aus dem Modell. */
-const brauen = (f: string, y = 1.79): Teil[] => [-1, 1].map((s): Teil => ({ g: kapsel(.022, .11), f, p: [s * .21, y, .425], r: [-.12, s * .45, pi / 2 - s * .22] }));
-const gesicht = (wange = '#f29a86'): Teil[] => [...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.085, 12, 8), f: wange, p: [s * .285, 1.475, .355], s: [1, .62, .3], r: [0, s * .62, 0] }, { g: kugel(.022, 8, 6), f: '#ffffff', p: [s * .195 + .022, 1.655, .452] }]), { g: new THREE.TorusGeometry(.07, .012, 6, 14, pi * .7), f: '#a8463a', p: [0, 1.455, .462], r: [-.05, 0, pi * 1.15] }];
+export const brauen = (f: string, y = 1.79): Teil[] => [-1, 1].map((s): Teil => ({ g: kapsel(.022, .11), f, p: [s * .21, y, .425], r: [-.12, s * .45, pi / 2 - s * .07] }));
+export const gesicht = (wange = '#f29a86'): Teil[] => [...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.085, 12, 8), f: wange, p: [s * .285, 1.475, .355], s: [1, .62, .3], r: [0, s * .62, 0] }, { g: kugel(.022, 8, 6), f: '#ffffff', p: [s * .195 + .022, 1.655, .431] }]), { g: new THREE.TorusGeometry(.07, .012, 6, 14, pi * .7), f: '#a8463a', p: [0, 1.455, .462], r: [-.05, 0, pi * 1.15] }];
 const kopfFrau = (haar: string): Wahl => ({ nimm: 'frau', ohne: [4, 5, 11, 12], glatt: [8, 9, 10], farben: { '#0': haar, '#1': haar, '#2': haar } });
 const robe = (kleid: string, saum: string, guertel: string): Wahl[] => [{ nimm: 'robe', ohne: [], farben: { lila: kleid, grau: saum, braun: guertel, gruen: guertel, '#1': GOLD, '#2': GOLD } }, ...['L', 'R'].map((s): Wahl => ({ nimm: 'robe' + s, farben: { lila: kleid, grau: saum } }))];
 export const kronenTeile = (y: number, r = .27, stein = ['#e0405a', '#58b0e0']): Teil[] => [{ g: walze(r * 1.06, r, .13, 24), f: GOLD, f2: GOLD2, p: [0, y, -.04], r: [-.1, 0, 0] }, { g: ring(r * 1.03, .022), f: '#ffe89a', p: [0, y - .06, -.035], r: [pi / 2 - .1, 0, 0] }, ...Array.from({ length: 8 }, (_, i) => i * pi / 4).flatMap((w, i): Teil[] => [{ g: kegel(.062, .19, 8), f: '#ffe07a', f2: GOLD, p: [Math.sin(w) * r, y + .13, Math.cos(w) * r - .05] }, { g: kugel(.032, 10, 8), f: '#fff3c0', p: [Math.sin(w) * r, y + .235, Math.cos(w) * r - .055] }, { g: new THREE.OctahedronGeometry(.036, 0), f: stein[i % 2], p: [Math.sin(w) * r * 1.07, y - .005, Math.cos(w) * r * 1.07 - .04] }])];

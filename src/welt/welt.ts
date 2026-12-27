@@ -1,7 +1,8 @@
 // Verbindet alles in 3D: Bild, Licht, Kamera, Laufen, Farbwelle, Lichtfaden, Qualitätsstufen.
 import * as THREE from 'three';
 import { einstellungen } from '../kern/spielstand';
-import { Figur, kind } from './figuren';
+import type { ModellFigur } from './modellfigur';
+import { spielfigur } from './spielfigur';
 import { type Gegend, type Ziel } from './gegend';
 import { u } from './material';
 import { Reiten } from './reiten';
@@ -11,7 +12,7 @@ const weich = (t: number) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
 const STUFEN = [{ pr: .75, gras: .3, schatten: 1024 }, { pr: 1, gras: .45, schatten: 2048 }, { pr: 1.25, gras: .65, schatten: 2048 }, { pr: 1.6, gras: 1, schatten: 2048 }, { pr: 2, gras: 1, schatten: 2048 }];
 
 export class Welt {
-  szene = new THREE.Scene(); kamera = new THREE.PerspectiveCamera(52, 1, .1, 900); spieler: Figur = kind();
+  szene = new THREE.Scene(); kamera = new THREE.PerspectiveCamera(52, 1, .1, 900); spieler = spielfigur();
   /** Die Gegend, in der man gerade ist. Immer nur eine. */
   gegend!: Gegend; proBild: ((dt: number) => void)[] = [];
   reiten = new Reiten(this); /** Läuft gerade eine Szene mit fester Kamera? */ get szeneLaeuft() { return !!this.fest; } beiZielwechsel() { this.naechstes = null; this.beiNaehe(null); }
@@ -59,8 +60,8 @@ export class Welt {
   /** Steht die Figur nach einer Szene in einem Hindernis, rückt sie an die nächste freie Stelle. */
   private freistellen() { const p = this.spieler.position, f = this.gegend.physik; if (!f.frei(p.x, p.y, p.z)) such: for (let r = .3; r < 4; r += .3) for (let i = 0; i < 12; i++) { const x = p.x + Math.sin(i * .5236) * r, z = p.z + Math.cos(i * .5236) * r, y = f.bodenUnter(x, p.y + 1.2, z, 4); if (y !== null && f.frei(x, y, z)) { p.set(x, y, z); break such; } } f.setzen(p); }
   /** Neue Kleidung: ersetzt die Spielfigur an derselben Stelle. */
-  spielerTauschen(n: Figur) { this.reiten.mitTausch(() => this.tauschen(n)); }
-  private tauschen(n: Figur) { const a = this.spieler; n.position.copy(a.position); n.rotation.copy(a.rotation); n.visible = a.visible; this.szene.remove(a); this.szene.add(n); this.spieler = n; }
+  spielerTauschen(n: ModellFigur) { this.reiten.mitTausch(() => this.tauschen(n)); }
+  private tauschen(n: ModellFigur) { const a = this.spieler; n.position.copy(a.position); n.rotation.copy(a.rotation); n.visible = a.visible; this.szene.remove(a); this.szene.add(n); this.spieler = n; }
 
   private strahl = new THREE.Raycaster();
   private boden(x: number, y: number): THREE.Vector3 | null { this.strahl.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -y / innerHeight * 2 + 1), this.kamera); const { origin: o, direction: d } = this.strahl.ray, t = this.gegend.physik.treffer(o, d, 80, 'boden'); return t === null ? null : d.clone().multiplyScalar(t).add(o); }

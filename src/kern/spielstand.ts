@@ -6,7 +6,7 @@ import { klasse } from './klasse';
 export interface StationInfo { id: string; nummer: number; an: boolean; gebaut: boolean; titel: string; maerchen: string; thema: string }
 export const STATIONEN: StationInfo[] = reihenfolge.stationen.map((s: StationInfo) => ({ ...s, an: s.an && klasse.an.includes(s.nummer) }));
 export const VERTIEFUNGEN: boolean = reihenfolge.vertiefungen && !klasse.kurz;
-export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string; licht?: string; pferd?: string; sattel?: string; zaum?: string }
+export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string; licht?: string; seite?: string; pferd?: string; sattel?: string; zaum?: string }
 /** Ein Baustein des eigenen Märchens: Bild und Stichwort. Bleibt nur auf diesem Gerät. */
 export interface Faden { z: string; t: string; eigen?: boolean }
 /** antworten: Stichwörter zu Rumpelstilzchens Rückfragen, „?“ heißt „überlege ich später“. */

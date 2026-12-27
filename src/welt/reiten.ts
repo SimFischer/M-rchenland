@@ -4,7 +4,7 @@ import type { Koerper } from './physik';
 import { REITTIER, reittier, Tier } from './tiere';
 import type { Welt } from './welt';
 
-const HUEFTE = .4, RITT = 7.6; // Höhe der Hüfte, Höchsttempo. Maße der Reittiere: tiere.ts
+const RITT = 7.6; // Höchsttempo. Maße der Reittiere: tiere.ts
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
 export class Reiten {
   pferd: Tier | null = null; sitzt = false; /** Ist das Pferd schon freigeschaltet? */ da = false; beiWechsel = () => {};
@@ -32,13 +32,13 @@ export class Reiten {
   }
   aufsteigen() {
     const w = this.w, s = w.spieler, p = this.pferd!; if (this.sitzt || !this.da) return; w.halt(); this.lauf = null; this.sperren(false); this.sitzt = true; const r = p.rotation.y; v1.set(p.position.x, p.position.y, p.position.z); this.von.copy(s.position).sub(v1).applyAxisAngle(achseY, -r);
-    s.position.copy(v1); s.rotation.y = r; s.children[0].visible = false; p.children[0].visible = true; s.add(p); p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); s.add(this.sitz); for (const n of ['koerper', 'beinL', 'beinR']) this.sitz.add(s.teile[n]); this.auf = 0; this.v = 0; w.gegend.physik.form(.6, .3); w.gegend.wege.leeren(); w.gegend.physik.setzen(s.position); w.beiZielwechsel(); this.beiWechsel();
+    s.position.copy(v1); s.rotation.y = r; s.children[0].visible = false; p.children[0].visible = true; s.add(p); p.position.set(0, 0, 0); p.rotation.set(0, 0, 0); s.add(this.sitz); this.sitz.add(s.leib); s.reitet = true; this.auf = 0; this.v = 0; w.gegend.physik.form(.6, .3); w.gegend.wege.leeren(); w.gegend.physik.setzen(s.position); w.beiZielwechsel(); this.beiWechsel();
   }
   absteigen() {
     const w = this.w, s = w.spieler, p = this.pferd; if (!this.sitzt || !p) return; w.halt(); this.loesen(); const r = s.rotation.y, o = s.position.clone(), f = w.gegend.physik; w.szene.add(p); p.position.copy(o); p.rotation.set(0, r, 0); p.tempo = 0; f.form(); w.gegend.wege.leeren(); this.sperren(true);
     for (const [q, l] of [[1.57, 1.15], [-1.57, 1.15], [0, 1.7], [2.4, 1.5], [-2.4, 1.5], [3.14, 2.4], [1.57, 2]] as const) { const x = o.x + Math.sin(r + q) * l, z = o.z + Math.cos(r + q) * l, y = f.bodenUnter(x, o.y + 1.2, z, 3); if (y !== null && y > -.7 && f.frei(x, y, z)) { s.position.set(x, y, z); break; } } f.setzen(s.position); w.beiZielwechsel(); this.beiWechsel();
   }
-  private loesen() { const s = this.w.spieler; this.sitzt = false; for (const n of ['koerper', 'beinL', 'beinR']) s.add(s.teile[n]); s.teile.beinL.rotation.set(0, 0, 0); s.teile.beinR.rotation.set(0, 0, 0); s.children[0].visible = true; this.sitz.removeFromParent(); s.tempo = 0; }
+  private loesen() { const s = this.w.spieler; this.sitzt = false; s.add(s.leib); s.reitet = false; s.children[0].visible = true; this.sitz.removeFromParent(); s.tempo = 0; }
   /** Vor einer Szene absteigen. Danach geht es mit „weiter“ wieder in den Sattel. */
   pause() { this.nochmal = this.sitzt; if (this.lauf) { this.lauf = null; this.sperren(true); } this.absteigen(); }
   weiter() { if (this.nochmal && this.pferd && this.pferd.position.distanceTo(this.w.spieler.position) < 8) this.aufsteigen(); this.nochmal = false; }
@@ -59,8 +59,7 @@ export class Reiten {
     }
     p.visible = true; p.blickZiel = null; p.grast = s.tempo < .1; p.tempo = s.tempo; p.ferne(0); p.leib.position.z = 0; this.kippen(p, s.rotation.y, s.position, dt); p.aktualisieren(dt);
     // Der Sitz folgt dem Rücken, so federt die Figur im Takt des Galopps mit.
-    s.updateMatrixWorld(true); const b = p.knochen.Torso2, t = Math.min(1, this.auf += dt * 2.6); b.getWorldPosition(v1); s.worldToLocal(v1); v2.set(0, v1.y + (this.form.sitz - this.form.knochen) * p.mass - HUEFTE, v1.z - .02 - (this.form.zurueck ?? 0) * p.mass); const e = t * t * (3 - 2 * t); this.sitz.position.lerpVectors(this.von, v2, e); this.sitz.position.y += Math.sin(e * Math.PI) * .45; this.sitz.rotation.x = (this.kippt * .6 + Math.min(.2, s.tempo * .026)) * e;
-    if (t > .35) { const T = s.teile, f = Math.min(1, s.tempo / 5), n = Math.sin(s.zeit * 11) * .05 * f; T.beinL.rotation.set(-.55 + n, 0, -.62); T.beinR.rotation.set(-.55 + n, 0, .62); T.koerper.position.y = T.koerper.userData.y ?? 0; if (s.jubel <= 0) { T.armL.rotation.x = -.85 + n * 2; T.armR.rotation.x = -.85 + n * 2; } }
+    s.updateMatrixWorld(true); const b = p.knochen.Torso2, t = Math.min(1, this.auf += dt * 2.6); b.getWorldPosition(v1); s.worldToLocal(v1); v2.set(0, v1.y + (this.form.sitz - this.form.knochen) * p.mass - s.huefte, v1.z - .02 - (this.form.zurueck ?? 0) * p.mass); const e = t * t * (3 - 2 * t); this.sitz.position.lerpVectors(this.von, v2, e); this.sitz.position.y += Math.sin(e * Math.PI) * .45; this.sitz.rotation.x = (this.kippt * .6 + Math.min(.2, s.tempo * .026)) * e;
   }
   private drehen(o: THREE.Object3D, ziel: number, k: number) { const d = ziel - o.rotation.y; o.rotation.y += Math.atan2(Math.sin(d), Math.cos(d)) * Math.min(1, k); }
   /** Vorder- und Hinterhufe stehen am Hang verschieden hoch: Der Körper kippt mit. */

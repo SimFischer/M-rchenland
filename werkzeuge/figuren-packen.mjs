@@ -1,11 +1,11 @@
 // Baut aus den KayKit-Paketen „Adventurers“ und „Character Animations“ (beide CC0) eine kleine GLB-Datei mit Körperteilen, einem Skelett und Bewegungen.
-// Aufruf: node werkzeuge/figuren-packen.mjs <Ordner Adventurers> <Ordner Character Animations>
+// Aufruf: node werkzeuge/figuren-packen.mjs <Ordner Adventurers> <Ordner Character Animations> <Ordner Fantasy Weapons Bits>
 // Jedes Körperteil ist ein Netz. _STUECK nummeriert seine zusammenhängenden Stücke (0 = größtes), damit das Spiel Haare, Brauen und so weiter einzeln färben oder weglassen kann.
 import { NodeIO, Document } from '@gltf-transform/core';
 import { prune, quantize, unpartition } from '@gltf-transform/functions';
 import sharp from 'sharp';
 import fs from 'node:fs';
-const [ADV, ANI] = process.argv.slice(2), ziel = 'public/modelle/figuren.glb', io = new NodeIO();
+const [ADV, ANI, WAF] = process.argv.slice(2), ziel = 'public/modelle/figuren.glb', io = new NodeIO();
 const TEILE = { Rogue: { Head: 'frau', Body: 'wams', ArmLeft: 'wamsL', ArmRight: 'wamsR', LegLeft: 'stiefelL', LegRight: 'stiefelR' }, Mage: { Head: 'frauZopf', Body: 'robe', ArmLeft: 'robeL', ArmRight: 'robeR', Hat: 'zauberhut', Cape: 'umhang' }, Ranger: { Head: 'mann' }, Barbarian: { Head: 'alter' }, Knight: { Head: 'ritterkopf', Body: 'ruestung', ArmLeft: 'ruestungL', ArmRight: 'ruestungR', LegLeft: 'ruestungBeinL', LegRight: 'ruestungBeinR', Helmet: 'helm' } };
 const BEWEGUNG = { General: { Idle_A: 6, Idle_B: 6, Interact: 12 }, MovementBasic: { Walking_A: 14, Running_A: 16 }, Simulation: { Cheering: 14, Waving: 10, Sit_Chair_Idle: 5, Sit_Floor_Idle: 5 } };
 const lin = v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
@@ -31,6 +31,11 @@ for (const [figur, teile] of Object.entries(TEILE)) {
     const prim = doc.createPrimitive().setIndices(acc('SCALAR', new Uint16Array(I))).setAttribute('POSITION', acc('VEC3', new Float32Array(pos))).setAttribute('NORMAL', acc('VEC3', new Float32Array(nor))).setAttribute('JOINTS_0', acc('VEC4', new Uint8Array(jo))).setAttribute('WEIGHTS_0', acc('VEC4', new Float32Array(we))).setAttribute('_FARBE', acc('VEC3', new Uint8Array(far))).setAttribute('_STUECK', acc('SCALAR', new Uint8Array(st)));
     szene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(prim)).setSkin(haut)); console.log(name, z, 'Ecken', rang.size, 'Stücke');
   }
+}
+for (const [datei, name] of Object.entries({ sword_B: 'schwert', sword_A: 'holzschwert', shield_A: 'schild', wand_A: 'stab' })) {
+  const R = (await io.read(`${WAF}/Assets/gltf/${datei}.gltf`)).getRoot(), [p] = R.listMeshes()[0].listPrimitives(), U = p.getAttribute('TEXCOORD_0'), { data, info } = await sharp(Buffer.from(R.listTextures()[0].getImage())).removeAlpha().raw().toBuffer({ resolveWithObject: true }), far = [];
+  for (let i = 0; i < U.getCount(); i++) { const [a, b] = U.getElement(i, []), o = (Math.min(info.height - 1, Math.floor((b % 1) * info.height)) * info.width + Math.min(info.width - 1, Math.floor((a % 1) * info.width))) * 3; far.push(...[0, 1, 2].map(k => Math.round(Math.sqrt(lin(data[o + k])) * 255))); }
+  szene.addChild(doc.createNode(name).setMesh(doc.createMesh(name).addPrimitive(doc.createPrimitive().setIndices(acc('SCALAR', new Uint16Array(p.getIndices().getArray()))).setAttribute('POSITION', acc('VEC3', new Float32Array(p.getAttribute('POSITION').getArray()))).setAttribute('NORMAL', acc('VEC3', new Float32Array(p.getAttribute('NORMAL').getArray()))).setAttribute('_FARBE', acc('VEC3', new Uint8Array(far)))))); console.log(name, U.getCount(), 'Ecken');
 }
 for (const [datei, liste] of Object.entries(BEWEGUNG)) {
   const R = (await io.read(`${ANI}/Animations/gltf/Rig_Medium/Rig_Medium_${datei}.glb`)).getRoot();

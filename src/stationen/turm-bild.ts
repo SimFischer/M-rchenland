@@ -4,6 +4,7 @@ import inhalt from '../inhalte/station6-turm.yaml';
 import { istFertig, STATIONEN } from '../kern/spielstand';
 import { warte } from '../ui/ui';
 import { koenigssohn, rapunzel } from '../welt/bergfiguren';
+import type { ModellFigur } from '../welt/modellfigur';
 import type { Figur } from '../welt/figuren';
 import type { Gegend } from '../welt/gegend';
 import { TURM } from '../welt/turm';
@@ -14,7 +15,7 @@ import type { Buehne } from './station';
 
 const pi = Math.PI, RUF = inhalt.rufe, { x: TX, y: TZ } = ZB.turm, KZ = TZ + TURM.zopf + .42, RADIUS = 128;
 export class Turm3D extends Buehne3D implements Buehne {
-  private zb: Zauberberge; readonly rapunzel: Figur; readonly sohn: Figur; private n = 0; private rutsch = 0; private klettert = false; private alteBewegung: Figur['bewegung']; private traeger: Figur | null = null; private unten = false;
+  private zb: Zauberberge; readonly rapunzel: Figur; readonly sohn: Figur; private n = 0; private rutsch = 0; private klettert = false; private traeger: ModellFigur | null = null; private unten = false;
   constructor(w: Welt, g: Gegend) {
     super(w, g, 'turm'); this.zb = g.gruppe.userData.berge; const y = this.sims(); this.rapunzel = g.figur(rapunzel(), TX - .45, TZ + 2.5, 0, y, false); this.rapunzel.userData.starr = true; this.sohn = g.figur(koenigssohn(), TX + 2.1, TZ + 4.4, -.6); this.sohn.userData.starr = true; g.aufraeumer.push(() => this.loslassen()); this.ruhe();
   }
@@ -23,8 +24,8 @@ export class Turm3D extends Buehne3D implements Buehne {
   private ruhe() { const fertig = istFertig(this.id); this.loslassen(); this.rapunzel.jubel = this.sohn.jubel = 0; this.hin(this.rapunzel, TX - .45, TZ + 2.5, .15, this.sims()); this.hin(this.sohn, TX + 2.1, TZ + 4.4, fertig ? .3 : -.6); this.unten = fertig; this.zb.turm.laenge(fertig ? 1 : 0); this.zb.turm.halten(fertig ? 9 : 0); this.n = 0; this.rutsch = 0; }
   /** Hier steht der Königssohn. */
   ort() { return this.sohn.position; }
-  private greifen() { const s = this.w.spieler; if (this.traeger === s) return; this.loslassen(); this.traeger = s; this.alteBewegung = s.bewegung; s.bewegung = (f, dt) => { this.alteBewegung?.(f, dt); const t = f.zeit * (this.klettert ? 7 : .8), k = this.klettert ? .5 : .06; f.teile.armL.rotation.x = -2.5 + Math.sin(t) * k; f.teile.armR.rotation.x = -2.5 - Math.sin(t) * k; f.teile.beinL.rotation.x = -.45 - Math.sin(t) * k; f.teile.beinR.rotation.x = -.15 + Math.sin(t) * k; }; }
-  private loslassen() { if (this.traeger) this.traeger.bewegung = this.alteBewegung; this.traeger = null; this.klettert = false; }
+  private greifen() { const s = this.w.spieler; if (this.traeger === s) return; this.loslassen(); this.traeger = s; s.pose = f => { const t = f.zeit * (this.klettert ? 7 : .8), k = this.klettert ? .5 : .06, n = Math.sin(t) * k; return [['upperarm.l', -2.5 + n, 0, 0], ['upperarm.r', -2.5 - n, 0, 0], ['upperleg.l', -.6 - n, 0, 0], ['lowerleg.l', .7, 0, 0], ['upperleg.r', -.3 + n, 0, 0], ['lowerleg.r', .7, 0, 0]]; }; }
+  private loslassen() { if (this.traeger) this.traeger.pose = null; this.traeger = null; this.klettert = false; }
   private hoeheVon(n: number) { return n ? this.fuss + TURM.stufe(n) - .1 : this.h(TX, KZ + .3); }
   private setzen(n: number) { const s = this.w.spieler; s.visible = true; s.tempo = 0; s.position.set(TX, this.hoeheVon(n), n ? KZ : KZ + .35); s.rotation.set(0, pi, 0); if (n) this.greifen(); else this.loslassen(); }
   private sicht(n: number, d: number) { const y = this.hoeheVon(n); return this.w.kameraFahrt(V(TX + 2.3, y + 1.9 + n * .06, KZ + 5.6), V(TX, y + 1.35 + n * .05, KZ - .5), d); }

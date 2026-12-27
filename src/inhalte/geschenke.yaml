@@ -1,5 +1,5 @@
 # Kleidertruhe der Spielfigur.
-# art: hut, kleid, pferd (Reittier), sattel oder zaum (nur für Pferde). aussehen: Kennung in welt/figuren.ts (nicht ändern).
+# art: hut, kleid, licht (in der Hand), seite (am Gürtel, nur Schmuck), pferd (Reittier), sattel oder zaum (nur für Pferde). aussehen: Kennung in welt/figuren.ts (nicht ändern).
 # braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1). Mit + gelten zwei Bedingungen zugleich.
 # Diese Bedingungen stecken im Zauberspruch und gelten deshalb auf jedem iPad.
 # Ausnahme: gesehen:… (z. B. gesehen:muehlwerk) merkt sich nur das Gerät, auf dem gespielt wurde.
@@ -7,13 +7,14 @@ frage: "Wer bist du in diesem Märchen?"
 hinweis: "Du kannst das später im Buch unter „Truhe“ ändern."
 maedchen: Mädchen
 junge: Junge
-truhe: "Zum Dank schenken dir die Märchenfiguren Kleider, Hüte und Reittiere. Tippe an, was dir gefällt."
+umdrehen: "🔄 Umdrehen"
+truhe: "Zum Dank schenken dir die Märchenfiguren Kleider, Schätze und Reittiere. Tippe an, was dir gefällt."
 stuecke:
   - { id: ohne, art: hut, name: Ohne Hut, zeichen: "–", braucht: start }
   - { id: strohhut, art: hut, name: Strohhut, zeichen: "👒", braucht: start }
   - { id: diadem, art: hut, name: Goldenes Diadem, zeichen: "💎", braucht: brunnen, wie: "Rette den Brunnen." }
   - { id: krone, art: hut, name: Krone des Froschkönigs, zeichen: "👑", braucht: brunnen, wie: "Rette den Brunnen." }
-  - { id: federhut, art: hut, name: Federhut, zeichen: "🪶", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
+  - { id: federhut, art: hut, name: Federhut, zeichen: "🦚", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: hoerner, art: hut, name: Geißleinmütze, zeichen: "🐐", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
   - { id: glueck, art: hut, name: Glückshut, zeichen: "🍀", braucht: "seite:6", wie: "Beantworte die Fragen der Kuh." }
   - { id: kaeppchen, art: hut, name: Rotes Käppchen, zeichen: "🔴", braucht: waldweg, wie: "Rette den Waldweg." }
@@ -42,8 +43,13 @@ stuecke:
   - { id: rosen, art: kleid, name: Rosengewand, zeichen: "🥀", braucht: hecke, wie: "Rette die Dornenhecke." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
-  - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
+  - { id: keine, art: licht, name: Leere Hände, zeichen: "–", braucht: start }
   - { id: laterne, art: licht, name: Glühwürmchenlaterne, zeichen: "🏮", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
+  - { id: zauberstab, art: licht, name: Zauberstab der Waldfee, zeichen: "⭐", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
+  # Schwerter sind nur Schmuck: Sie stecken fest am Gürtel und lassen sich nicht ziehen.
+  - { id: nichts, art: seite, name: Nichts am Gürtel, zeichen: "–", braucht: start }
+  - { id: schwert, art: seite, name: Schwert des Königssohns, zeichen: "🗡️", braucht: hecke, wie: "Rette die Dornenhecke." }
+  - { id: holzschwert, art: seite, name: Holzschwert und Holzschild, zeichen: "🛡️", braucht: "gesehen:schlosshof", wie: "Wecke alle im Schlosshof." }
   - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes auf der Wiese." }
   - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
   - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
@@ -133,16 +139,16 @@ schenken:
     wahl: [bluetenzopf, sohn]
   hecke:
     titel: "Ein Geschenk der weisen Frau"
-    text: "Aus den Rosen der Hecke habe ich einen Kranz und ein Gewand gezaubert. Kein einziger Dorn sitzt mehr daran. Was möchtest du tragen?"
-    wahl: [rosenkranz, rosen]
+    text: "Aus den Rosen der Hecke habe ich einen Kranz und ein Gewand gezaubert. Der Königssohn schenkt dir sein Schwert, denn die Hecke hat sich ohne einen einzigen Hieb geöffnet. Was möchtest du tragen?"
+    wahl: [rosenkranz, rosen, schwert]
   schloss:
     titel: "Ein Geschenk von Rumpelstilzchen"
     text: "Aus dem Gold deiner Ideen habe ich dir Königskleider gesponnen. Im Stall steht außerdem ein Einhorn, und in der Truhe liegt ein Königssattel. Möchtest du die Kleider anziehen?"
     wahl: [koenig]
   schlosshof:
     titel: "Ein Geschenk des Schlosskochs"
-    text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge findet, sie steht dir viel besser. Möchtest du sie aufsetzen?"
-    wahl: [kochmuetze]
+    text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge legt sein Holzschwert und seinen Holzschild dazu. Was möchtest du tragen?"
+    wahl: [kochmuetze, holzschwert]
   detektiv:
     titel: "Für Märchendetektive"
     text: "Wer so genau liest, braucht die richtige Mütze. Ich habe sie an meinen langen Abenden genäht. Möchtest du sie aufsetzen?"
@@ -169,6 +175,6 @@ schenken:
     wahl: [muellermuetze]
   waldfee:
     titel: "Ein Geschenk der Waldfee"
-    text: "In dieser Laterne wohnen Glühwürmchen. Sie begleiten dich durch das ganze Märchenland. Möchtest du sie gleich mitnehmen?"
-    wahl: [laterne]
+    text: "In dieser Laterne wohnen Glühwürmchen. Außerdem schenke ich dir einen Zauberstab, der beim Gehen Funken streut. Was möchtest du in der Hand tragen?"
+    wahl: [laterne, zauberstab]
   spaeter: "Später"
