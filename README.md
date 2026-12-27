@@ -38,6 +38,14 @@ Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung a
 - `src/welt/moebel.ts`: Möbel für Innenräume. `stelle(Name, x, y, z, Drehung, Größe)`, am Ende `fertig()`. Feste Körper dazu legt der Ort selbst an.
 - Die Stückliste der Möbel steht in `werkzeuge/modelle-packen.mjs`. Beispiel für den Aufruf: `node werkzeuge/modelle-packen.mjs - - <Ordner Fantasy Props/glTF>`.
 
+## Bonusspiel „Märchenwettstreit“
+Ein Kartenspiel mit den Figuren des Märchenlandes (`kartenspiel.html`). Der Eingang steht im Schloss an der Festtafel und erscheint, wenn das Schloss gerettet ist. Danach fragt es nach einem Zauberwort, das die Lehrkraft verrät, sobald der Entwurf im Heft steht.
+- Karten, Gegner, Fragen, Texte und das Zauberwort: `src/inhalte/kartenspiel.yaml`. Leeres Zauberwort (`""`) heißt: sofort offen.
+- `src/kartenspiel/regeln.ts`: Regeln und Computergegner ohne Bild. `sammlung.ts`: Karten, Päckchen, Sammelspruch aus sieben Wörtern. `figuren.ts`: welche Figur zu welcher Karte gehört. `tisch.ts`: das 3D-Bild. `spiel.ts`: Ablauf und Oberfläche.
+- Mit `kartenspiel.html?probe` startet es ohne Schloss und Zauberwort, dazu gibt es einen Knopf für alle Karten.
+- `npm run pruefen-karten` spielt 2000 Partien durch und prüft Regeln und Sammelspruch.
+- Ohne 3D-Grafik gibt es dieses Spiel nicht.
+
 ## Bauen
 `npm install`, dann `npm run dev` (Entwicklung), `npm run build` (fertige Fassung in `dist`), `npm run pruefen` (Speichercode testen).
 
