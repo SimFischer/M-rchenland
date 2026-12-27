@@ -5,7 +5,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "pruefen": "node werkzeuge/pruefe-code.mjs"
+    "pruefen": "node werkzeuge/pruefe-code.mjs",
+    "pruefen-karten": "node werkzeuge/pruefe-kartenspiel.mjs"
   },
   "keywords": [],
   "author": "",

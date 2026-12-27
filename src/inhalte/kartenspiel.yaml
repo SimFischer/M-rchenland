@@ -1,0 +1,150 @@
+# Bonusspiel „Märchenwettstreit“: Karten, Gegner, Fragen und Texte.
+# Texte, Kraft und Seltenheit lassen sich hier ändern. „id“ nicht ändern und die Reihenfolge der Karten beibehalten,
+# denn beides steckt im Sammelspruch. „merkmale“: tier, zauber, zahl, gut, boese (siehe unten).
+# Was eine Karte bewirkt, steht in src/kartenspiel/regeln.ts. „regel“ ist der Text, den die Kinder lesen.
+
+# Zauberwort, mit dem die Lehrkraft das Spiel freigibt, wenn der Entwurf im Heft steht. Leer ("") heißt: nach dem Schloss sofort offen.
+zauberwort: "FEDERKIEL"
+
+texte:
+  titel: "Der Märchenwettstreit"
+  einladung: "Das Märchenbuch ist gerettet. Zur Feier spielen alle Figuren um seine drei Seiten: Einleitung, Hauptteil und Schluss. Wer zwei Seiten gewinnt, ist Sieger."
+  gesperrtSchloss: "Rette zuerst das Schloss im Märchenbuch. Dann öffnet sich dieses Spiel."
+  gesperrtWort: "Dein Märchen steht im Heft? Dann verrät dir deine Lehrkraft das Zauberwort."
+  wortFalsch: "Das ist nicht das Zauberwort. Prüfe jeden Buchstaben."
+  spruch: "Schreibe diese sieben Wörter ins Heft. Damit holst du deine Sammlung auf jedes iPad. Nicht dabei sind dein Deck und deine goldenen Karten."
+  spruchFalsch: "Dieser Spruch passt nicht. Prüfe jedes Wort und die Reihenfolge."
+  sieg: "Gewonnen!"
+  niederlage: "Diesmal nimmt die Geschichte eine andere Wendung."
+  trost: "Auch fürs Mitspielen gibt es ein Märchenpäckchen. Probiere ein anderes Deck aus."
+  regeln:
+    - "Du und dein Gegenüber legt abwechselnd Karten, jeder **sechs**. Auf jede Buchseite passen drei Karten von dir."
+    - "Jede Karte hat **Märchenkraft** und eine eigene Regel. Tippe eine Karte an, um sie zu lesen, und dann auf die Seite, auf die sie soll."
+    - "Am Ende zählt jede Seite einzeln. Wer dort mehr Märchenkraft hat, gewinnt die Seite. Wer **zwei Seiten** gewinnt, ist Sieger. Bei Gleichstand gehört die Seite dir."
+    - "**Märchen-Bund:** Liegen Figuren aus demselben Märchen auf einer Seite, bekommt jede +1 für jede andere Figur aus ihrem Märchen. Rotkäppchen und der verkleidete Wolf passen also zusammen."
+    - "**Merkmal-Kombo:** Haben drei deiner Karten auf einer Seite dasselbe Märchenmerkmal, bekommst du eine Frage. Erkennst du das Merkmal, gibt es 3 Kraft dazu."
+    - "**Zauberfrage:** Einmal pro Spiel kannst du eine Frage beantworten. Ist sie richtig, bekommt deine nächste Karte 3 Kraft dazu."
+
+merkmale:
+  tier: { name: Sprechende Tiere, zeichen: "🐾" }
+  zauber: { name: Zauberei, zeichen: "✨" }
+  zahl: { name: Märchenzahlen, zeichen: "🔢" }
+  gut: { name: Das Gute, zeichen: "☀️" }
+  boese: { name: Das Böse, zeichen: "🌙" }
+
+seltenheiten:
+  gewoehnlich: { name: Gewöhnlich, zeichen: "●", gewicht: 60 }
+  selten: { name: Selten, zeichen: "◆", gewicht: 28 }
+  episch: { name: Episch, zeichen: "★", gewicht: 10 }
+  legendaer: { name: Legendär, zeichen: "♛", gewicht: 4 }
+
+seiten: [Einleitung, Hauptteil, Schluss]
+
+blaetter:
+  # Diese zehn Karten hat jedes Kind von Anfang an.
+  - { id: esel, name: Esel, maerchen: Die Bremer Stadtmusikanten, kraft: 2, stufe: gewoehnlich, start: true, merkmale: [tier, gut], regel: "Trägt die anderen: +2, sobald du nach ihm noch eine Karte auf diese Seite legst.", spruch: "„Etwas Besseres als den Tod findest du überall.“" }
+  - { id: hund, name: Hund, maerchen: Die Bremer Stadtmusikanten, kraft: 2, stufe: gewoehnlich, start: true, merkmale: [tier, gut], regel: "Wachsam: +1 für jede Karte, die gegenüber liegt.", spruch: "Zu alt zum Jagen, aber nicht zu alt für Musik." }
+  - { id: katze, name: Katze, maerchen: Die Bremer Stadtmusikanten, kraft: 2, stufe: gewoehnlich, start: true, merkmale: [tier, gut], regel: "+2 im Hauptteil.", spruch: "Ihre Augen leuchten wie glühende Kohlen." }
+  - { id: hahn, name: Hahn, maerchen: Die Bremer Stadtmusikanten, kraft: 2, stufe: gewoehnlich, start: true, merkmale: [tier, gut], regel: "Weckt alle auf: Deine anderen Tiere auf dieser Seite bekommen +1.", spruch: "„Kikeriki!“, ruft er von ganz oben." }
+  - { id: haensel, name: Hänsel, maerchen: Hänsel und Gretel, kraft: 2, stufe: gewoehnlich, start: true, merkmale: [gut], regel: "+2, wenn Gretel auf derselben Seite liegt.", spruch: "Er streut Kieselsteine auf den Weg." }
+  - { id: gretel, name: Gretel, maerchen: Hänsel und Gretel, kraft: 3, stufe: gewoehnlich, start: true, merkmale: [gut], regel: "+2, wenn gegenüber eine böse Figur liegt.", spruch: "Sie überlistet sogar die Hexe." }
+  - { id: taube, name: Taube, maerchen: Aschenputtel, kraft: 1, stufe: gewoehnlich, start: true, merkmale: [tier, gut], regel: "Deine anderen Karten auf dieser Seite bekommen +1.", spruch: "Die guten ins Töpfchen!" }
+  - { id: zwerg, name: Zwerg, maerchen: Schneewittchen, kraft: 3, stufe: gewoehnlich, start: true, merkmale: [zahl, gut], regel: "+1 für jede andere deiner Karten mit einer Märchenzahl, egal auf welcher Seite.", spruch: "Einer von sieben." }
+  - { id: rotkaeppchen, name: Rotkäppchen, maerchen: Rotkäppchen, kraft: 3, stufe: gewoehnlich, start: true, merkmale: [gut], regel: "+2 in der Einleitung.", spruch: "Sie geht fröhlich los und ahnt noch nichts." }
+  - { id: heinrich, name: Der treue Heinrich, maerchen: Der Froschkönig, kraft: 3, stufe: gewoehnlich, start: true, merkmale: [zahl, gut], regel: "+2 im Schluss.", spruch: "Drei eiserne Bänder springen von seinem Herzen." }
+  # Diese und alle folgenden Karten stecken in den Märchenpäckchen.
+  - { id: hase, name: Hase, maerchen: Der Hase und der Igel, kraft: 5, stufe: gewoehnlich, merkmale: [tier], regel: "Im Schluss ist er erschöpft und hat nur 2 Kraft.", spruch: "Er rennt und rennt und kommt nie zuerst an." }
+  - { id: hans, name: Hans im Glück, maerchen: Hans im Glück, kraft: 3, stufe: gewoehnlich, merkmale: [gut], regel: "Du ziehst sofort 1 Karte.", spruch: "Er tauscht und tauscht und freut sich jedes Mal." }
+  - { id: raeuber, name: Räuber, maerchen: Die Bremer Stadtmusikanten, kraft: 5, stufe: gewoehnlich, merkmale: [boese], regel: "−2, wenn gegenüber ein sprechendes Tier liegt.", spruch: "Beim ersten Kikeriki läuft er davon." }
+  - { id: geisslein, name: Das jüngste Geißlein, maerchen: Der Wolf und die sieben Geißlein, kraft: 4, stufe: gewoehnlich, merkmale: [tier, zahl, gut], regel: "Versteckt sich im Uhrenkasten: Niemand kann es schwächen.", spruch: "Das siebte findet der Wolf nicht." }
+  - { id: wolf, name: Der verkleidete Wolf, maerchen: Rotkäppchen, kraft: 2, stufe: selten, merkmale: [tier, boese], regel: "Verkleidet sich: Er wird so stark wie deine stärkste andere Karte auf dieser Seite.", spruch: "„Damit ich dich besser hören kann.“" }
+  - { id: schneiderlein, name: Das tapfere Schneiderlein, maerchen: Das tapfere Schneiderlein, kraft: 2, stufe: selten, merkmale: [zahl, gut], regel: "+2 für jede Karte, die gegenüber liegt.", spruch: "Sieben auf einen Streich!" }
+  - { id: grossmutter, name: Großmutter, maerchen: Rotkäppchen, kraft: 4, stufe: selten, merkmale: [gut], regel: "Dein Rotkäppchen bekommt +3, egal auf welcher Seite.", spruch: "Sie freut sich über Kuchen und Besuch." }
+  - { id: frosch, name: Froschkönig, maerchen: Der Froschkönig, kraft: 2, stufe: selten, merkmale: [tier, zauber], regel: "Nach zwei Runden verwandelt er sich in den Prinzen und hat 7 Kraft.", spruch: "Ein Versprechen muss man halten." }
+  - { id: aschenputtel, name: Aschenputtel, maerchen: Aschenputtel, kraft: 4, stufe: selten, merkmale: [gut, zauber], regel: "+3, wenn deine Taube auf dem Tisch liegt.", spruch: "Um Mitternacht muss sie fort." }
+  - { id: hexe, name: Hexe, maerchen: Hänsel und Gretel, kraft: 4, stufe: selten, merkmale: [zauber, boese], regel: "Die stärkste Karte gegenüber bekommt −3.", spruch: "„Knusper, knusper, knäuschen!“" }
+  - { id: kater, name: Der gestiefelte Kater, maerchen: Der gestiefelte Kater, kraft: 4, stufe: selten, merkmale: [tier, gut], regel: "Schlau: +3, solange du auf dieser Seite weniger Karten hast als dein Gegenüber.", spruch: "Ein Paar Stiefel, und er regelt den Rest." }
+  - { id: sterntaler, name: Sterntaler, maerchen: Die Sterntaler, kraft: 2, stufe: selten, merkmale: [zauber, gut], regel: "Verschenkt alles: Deine beiden anderen Seiten bekommen je +2.", spruch: "Wer teilt, dem fallen Sterne in den Schoß." }
+  - { id: holle, name: Frau Holle, maerchen: Frau Holle, kraft: 3, stufe: episch, merkmale: [zauber, gut], regel: "Goldregen: Deine anderen Karten auf dieser Seite bekommen +2.", spruch: "Fleiß wird bei ihr belohnt." }
+  - { id: dornroeschen, name: Dornröschen, maerchen: Dornröschen, kraft: 1, stufe: episch, merkmale: [zauber, zahl, gut], regel: "Schläft. Nach drei Runden erwacht sie und hat 9 Kraft.", spruch: "Hundert Jahre sind im Märchen schnell vorbei." }
+  - { id: rapunzel, name: Rapunzel, maerchen: Rapunzel, kraft: 5, stufe: episch, merkmale: [zauber, gut], regel: "Lässt ihren Zopf herab: Du ziehst sofort 2 Karten.", spruch: "Ihr Haar ist so lang wie der Turm hoch." }
+  - { id: koenigin, name: Die böse Königin, maerchen: Schneewittchen, kraft: 3, stufe: episch, merkmale: [zauber, boese], regel: "Ist immer um 1 stärker als die stärkste Karte gegenüber.", spruch: "„Spieglein, Spieglein an der Wand …“" }
+  - { id: riese, name: Riese, maerchen: Das tapfere Schneiderlein, kraft: 9, stufe: episch, merkmale: [boese], regel: "Macht sich breit: Deine anderen Karten auf dieser Seite bekommen −1.", spruch: "Stark ist er. Schlau ist er nicht." }
+  - { id: igel, name: Igel, maerchen: Der Hase und der Igel, kraft: 4, stufe: legendaer, merkmale: [tier, gut], regel: "„Ick bün all hier!“ Seine Frau erscheint mit 4 Kraft auf der nächsten freien Seite.", spruch: "Er gewinnt jedes Rennen, ohne zu laufen." }
+  - { id: rumpelstilzchen, name: Rumpelstilzchen, maerchen: Rumpelstilzchen, kraft: 4, stufe: legendaer, merkmale: [zauber, zahl, boese], regel: "Spinnt Stroh zu Gold: Die aufgedruckte Kraft deiner anderen Karten auf dieser Seite zählt doppelt.", spruch: "„Ach, wie gut, dass niemand weiß …“" }
+  - { id: du, name: Du selbst, maerchen: Dein eigenes Märchen, kraft: 5, stufe: legendaer, merkmale: [tier, zauber, zahl, gut, boese], regel: "Passt zu jeder Merkmal-Kombo. +1 für jedes andere Märchen, aus dem deine Karten auf dieser Seite stammen.", spruch: "Diese Geschichte schreibst du." }
+  # Neu: noch mehr Figuren aus den Märchen der Unterrichtseinheit. Neue Karten immer unten anfügen.
+  - { id: prinzessin, name: Die Königstochter, maerchen: Der Froschkönig, kraft: 3, stufe: gewoehnlich, merkmale: [gut], regel: "+2, wenn dein Froschkönig auf dem Tisch liegt, egal auf welcher Seite.", spruch: "Ihre goldene Kugel fiel in den Brunnen." }
+  - { id: ente, name: Die weiße Ente, maerchen: Hänsel und Gretel, kraft: 2, stufe: gewoehnlich, merkmale: [tier, gut], regel: "Hilft euch über das Wasser: Deine nächste Karte bekommt +2.", spruch: "Sie trägt die Kinder nacheinander hinüber." }
+  - { id: jaeger, name: Der Jäger, maerchen: Rotkäppchen, kraft: 4, stufe: gewoehnlich, merkmale: [gut], regel: "Beschützt deine anderen Karten auf dieser Seite: Niemand kann sie schwächen.", spruch: "Er hört das Schnarchen und schaut nach." }
+  - { id: koch, name: Der Schlosskoch, maerchen: Dornröschen, kraft: 3, stufe: gewoehnlich, merkmale: [gut], regel: "Das Fest: +2, wenn drei deiner Karten auf dieser Seite liegen.", spruch: "Sogar er schlief hundert Jahre, mitten in der Küche." }
+  - { id: koenigssohn, name: Der Königssohn, maerchen: Rapunzel, kraft: 4, stufe: gewoehnlich, merkmale: [gut], regel: "+2, wenn deine Rapunzel auf dem Tisch liegt, egal auf welcher Seite.", spruch: "„Rapunzel, Rapunzel, lass dein Haar herunter!“" }
+  - { id: koenig, name: Der goldgierige König, maerchen: Rumpelstilzchen, kraft: 6, stufe: gewoehnlich, merkmale: [boese], regel: "Will alles für sich: −1 für jede andere deiner Karten auf dieser Seite, die aus einem anderen Märchen stammt.", spruch: "Eine Kammer voll Gold ist ihm nicht genug." }
+  - { id: geissenmutter, name: Die alte Geiß, maerchen: Der Wolf und die sieben Geißlein, kraft: 4, stufe: selten, merkmale: [tier, gut], regel: "+2 für jede andere deiner Karten aus ihrem Märchen, egal auf welcher Seite.", spruch: "„Liebe Kinder, seid auf der Hut vor dem Wolf!“" }
+  - { id: kreidewolf, name: Der Kreidewolf, maerchen: Der Wolf und die sieben Geißlein, kraft: 5, stufe: selten, merkmale: [tier, boese], regel: "Täuscht mit feiner Stimme: Die schwächste Karte gegenüber bekommt −2.", spruch: "„Macht auf, ihr lieben Kinder!“" }
+  - { id: weisefrau, name: Die weise Frau, maerchen: Dornröschen, kraft: 3, stufe: episch, merkmale: [zauber, zahl, gut], regel: "Hat noch einen Wunsch frei: Deine schwächste andere Karte auf dieser Seite bekommt +4.", spruch: "Sie macht aus dem Tod einen tiefen Schlaf." }
+  - { id: rosenprinz, name: Der Prinz der Dornenhecke, maerchen: Dornröschen, kraft: 5, stufe: episch, merkmale: [zahl, gut], regel: "Weckt dein Dornröschen sofort, egal auf welcher Seite.", spruch: "Vor ihm werden die Dornen zu Rosen." }
+  - { id: muellerstochter, name: Die Müllerstochter, maerchen: Rumpelstilzchen, kraft: 2, stufe: episch, merkmale: [zahl, gut], regel: "Drei Nächte: Nach jeder Runde bekommt sie +2, höchstens dreimal.", spruch: "„Heißt du etwa Rumpelstilzchen?“" }
+  - { id: siebengeisslein, name: Die sieben Geißlein, maerchen: Der Wolf und die sieben Geißlein, kraft: 7, stufe: legendaer, merkmale: [tier, zahl, gut], regel: "Sieben auf einmal: Niemand kann sie schwächen. +2, wenn deine alte Geiß auf dem Tisch liegt.", spruch: "Unter dem Tisch, im Bett, im Ofen, im Uhrenkasten …" }
+  - { id: pyramide, name: Das große Konzert, maerchen: Die Bremer Stadtmusikanten, kraft: 6, stufe: legendaer, merkmale: [tier, gut], regel: "Iah, wau, miau, kikeriki! Jede Karte gegenüber bekommt −1.", spruch: "Vier Freunde, ein Turm und ein furchtbarer Lärm." }
+
+gegner:
+  - id: wolf
+    figur: wolf
+    name: Der verkleidete Wolf
+    sagt: "„Komm nur näher, mein Kind. Ich spiele ganz ehrlich!“"
+    tipp: "Er und Rotkäppchen stammen aus demselben Märchen. Zusammen sind sie stärker."
+    deck: [wolf, rotkaeppchen, hase, raeuber, hahn, esel, hund, katze, haensel, taube]
+    meister: [wolf, rotkaeppchen, grossmutter, kreidewolf, geissenmutter, geisslein, riese, koenigin, igel, hase]
+  - id: hexe
+    figur: hexe
+    name: Die Hexe
+    sagt: "„Knusper, knusper, knäuschen, wer spielt an meinem Häuschen?“"
+    tipp: "Sie schwächt deine stärkste Karte. Der Jäger beschützt davor."
+    deck: [hexe, haensel, gretel, raeuber, ente, hase, wolf, frosch, koenig, hase]
+    meister: [hexe, haensel, gretel, koenigin, sterntaler, rapunzel, koenigssohn, riese, schneiderlein, holle]
+  - id: rumpelstilzchen
+    figur: rumpelstilzchen
+    name: Rumpelstilzchen
+    sagt: "„Heute back ich, morgen brau ich, übermorgen gewinn ich dir alle Seiten ab!“"
+    tipp: "Er verdoppelt starke Karten. Lass ihm keine Seite allein."
+    deck: [rumpelstilzchen, koenig, zwerg, heinrich, schneiderlein, raeuber, hexe, riese, geisslein, frosch]
+    meister: [rumpelstilzchen, muellerstochter, koenig, dornroeschen, rosenprinz, weisefrau, riese, pyramide, hexe, rapunzel]
+
+schwierigkeit:
+  - { name: Lehrling, text: "Die Merkmale stehen auf deinen Karten." }
+  - { name: Geselle, text: "Die Merkmale sind verdeckt. Du musst sie wissen." }
+  - { name: Meister, text: "Merkmale verdeckt, und dein Gegenüber hat sein bestes Deck." }
+
+# Zauberfragen. Falsch beantwortete Fragen kommen später wieder.
+fragen:
+  - { thema: Präteritum, frage: "Welcher Satz steht richtig im Präteritum?", richtig: "Der Frosch versprach ihr Hilfe.", lob: "„Versprechen“ verändert den Stammvokal: versprach.", falsch: [{ form: "Der Frosch versprechte ihr Hilfe.", grund: "„Versprechen“ bekommt kein -te, es verändert den Stammvokal: versprach." }, { form: "Der Frosch verspricht ihr Hilfe.", grund: "Das ist Präsens. Märchen erzählt man im Präteritum: versprach." }] }
+  - { thema: Präteritum, frage: "Die Königstochter ___ die goldene Kugel in die Luft.", richtig: "warf", lob: "Werfen, warf, geworfen.", falsch: [{ form: "werfte", grund: "„Werfen“ verändert den Stammvokal: warf." }, { form: "wirft", grund: "Das ist Präsens. Gesucht ist das Präteritum: warf." }] }
+  - { thema: Präteritum, frage: "Welches Verb bekommt im Präteritum nur ein -te?", richtig: "klopfen", lob: "Klopfen, klopfte. Der Stammvokal bleibt gleich.", falsch: [{ form: "laufen", grund: "Laufen, lief: Hier ändert sich der Stammvokal." }, { form: "nehmen", grund: "Nehmen, nahm: Hier ändert sich der Stammvokal." }] }
+  - { thema: Präteritum, frage: "Wo darf in einem Märchen auch Präsens stehen?", richtig: "in der wörtlichen Rede", lob: "Genau: „Ich hole sie dir“, sagte der Frosch.", falsch: [{ form: "im ersten Satz des Märchens", grund: "Auch der Anfang steht im Präteritum: Es war einmal …" }, { form: "immer im Hauptteil", grund: "Auch der Hauptteil wird im Präteritum erzählt. Nur die wörtliche Rede darf im Präsens stehen." }] }
+  - { thema: Aufbau, frage: "Was erfährt man in der Einleitung?", richtig: "wer die Hauptfigur ist und wie sie lebt", lob: "Die Einleitung stellt Figur, Ort und Ausgangslage vor.", falsch: [{ form: "wie die schwerste Prüfung ausgegangen ist", grund: "Die Prüfungen gehören in den Hauptteil." }, { form: "welche Lehre das ganze Märchen hat", grund: "Die Lehre steht meist am Schluss." }] }
+  - { thema: Aufbau, frage: "Wohin gehört der Höhepunkt?", richtig: "in den Hauptteil", lob: "Im Hauptteil steigt die Spannung bis zum Höhepunkt.", falsch: [{ form: "in die Einleitung", grund: "Am Anfang lernen wir die Figuren erst kennen." }, { form: "in die Überschrift", grund: "Die Überschrift soll nur neugierig machen." }] }
+  - { thema: Aufbau, frage: "„Und wenn sie nicht gestorben sind, dann leben sie noch heute.“ Zu welchem Teil gehört das?", richtig: "Schluss", lob: "Das ist ein typischer Schlusssatz.", falsch: [{ form: "Einleitung", grund: "Eine typische Einleitung beginnt mit „Es war einmal …“." }, { form: "Hauptteil", grund: "Im Hauptteil ist noch nicht klar, wie es ausgeht." }] }
+  - { thema: Märchenzahlen, frage: "Wie viele Nächte spinnt Rumpelstilzchen Stroh zu Gold?", richtig: "drei", lob: "Drei Nächte, drei Kammern, drei Tage zum Raten.", falsch: [{ form: "sieben", grund: "Sieben sind es bei Zwergen und Geißlein. Hier sind es drei." }, { form: "hundert", grund: "Hundert Jahre schläft Dornröschen. Hier sind es drei." }] }
+  - { thema: Märchenzahlen, frage: "Welche Zahlen kommen in Märchen besonders oft vor?", richtig: "drei und sieben", lob: "Drei Wünsche, sieben Zwerge, sieben Geißlein.", falsch: [{ form: "vier und neun", grund: "Typische Märchenzahlen sind drei, sieben, zwölf und hundert." }, { form: "fünf und acht", grund: "Typische Märchenzahlen sind drei, sieben, zwölf und hundert." }] }
+  - { thema: Märchenzahlen, frage: "Wie lange schläft Dornröschen?", richtig: "hundert Jahre", lob: "Hundert ist auch eine Märchenzahl.", falsch: [{ form: "sieben Jahre", grund: "Es sind hundert Jahre." }, { form: "drei Nächte", grund: "Es sind hundert Jahre." }] }
+  - { thema: Zeit und Ort, frage: "Welcher Anfang passt zu einem Märchen?", richtig: "Vor langer Zeit stand ein Haus im Wald.", lob: "Zeit und Ort bleiben unbestimmt.", falsch: [{ form: "Am 3. Mai 2021 stand ich in Kiel.", grund: "Datum und Stadt sind zu genau. Im Märchen bleiben Zeit und Ort unbestimmt." }, { form: "Gestern um acht stand ich im Stau.", grund: "Uhrzeit und Stau passen in einen Bericht, nicht in ein Märchen." }] }
+  - { thema: Zeit und Ort, frage: "Welcher Ort ist typisch für ein Märchen?", richtig: "ein tiefer, dunkler Wald", lob: "Der Ort hat keinen genauen Namen.", falsch: [{ form: "die Bushaltestelle am Markt", grund: "Eine Bushaltestelle ist zu modern." }, { form: "die Stadt München im Juli", grund: "Ort und Zeit sind hier zu genau." }] }
+  - { thema: Gut und Böse, frage: "Was geschieht am Ende meistens mit dem Bösen?", richtig: "Es wird bestraft.", lob: "Das Gute wird belohnt, das Böse bestraft.", falsch: [{ form: "Es gewinnt.", grund: "Fast immer siegt am Ende das Gute." }, { form: "Es bleibt unentdeckt.", grund: "Im Märchen kommt das Böse ans Licht und wird bestraft." }] }
+  - { thema: Gut und Böse, frage: "Warum belohnt Frau Holle die Goldmarie?", richtig: "Sie war fleißig und hilfsbereit.", lob: "Gutes wird im Märchen belohnt.", falsch: [{ form: "Sie war die Tochter eines Königs.", grund: "Sie ist keine Königstochter. Belohnt wird ihr Fleiß." }, { form: "Sie hat das richtige Zauberwort erraten.", grund: "Ein Zauberwort gibt es hier nicht. Belohnt wird ihr Fleiß." }] }
+  - { thema: Merkmale, frage: "Ein Spiegel spricht mit der Königin. Welches Merkmal zeigt das?", richtig: "eine fantastische Welt", lob: "Sprechende Dinge gibt es nur in einer fantastischen Welt.", falsch: [{ form: "eine klare Struktur", grund: "Die Struktur meint Einleitung, Hauptteil und Schluss." }, { form: "eine Märchenzahl", grund: "Im Satz kommt keine besondere Zahl vor." }] }
+  - { thema: Merkmale, frage: "Was ist typisch für Märchenfiguren?", richtig: "Sie haben oft keinen richtigen Namen.", lob: "Oft heißen sie nur „der König“ oder „die Hexe“.", falsch: [{ form: "Sie haben immer Vor- und Nachnamen.", grund: "Nachnamen gibt es im Märchen fast nie." }, { form: "Sie leben alle in großen Städten.", grund: "Viele leben im Wald, im Dorf oder im Schloss." }] }
+  - { thema: Merkmale, frage: "Woran erkennt man eine Lehre?", richtig: "Man kann daraus etwas für sich lernen.", lob: "Zum Beispiel: Ein Versprechen muss man halten.", falsch: [{ form: "Sie steht immer in der Überschrift.", grund: "Die Lehre ergibt sich meist aus dem Schluss." }, { form: "Sie wird von einem Lehrer vorgelesen.", grund: "Mit Lehre ist gemeint, was man aus dem Märchen lernt." }] }
+  - { thema: Satzanfänge, frage: "Welcher Satzanfang erzeugt Spannung?", richtig: "Plötzlich", lob: "„Plötzlich knackte ein Ast.“ Da horcht man auf.", falsch: [{ form: "Und dann", grund: "„Und dann“ klingt schnell langweilig, wenn es oft vorkommt." }, { form: "Außerdem", grund: "„Außerdem“ zählt nur etwas auf." }] }
+  - { thema: Satzanfänge, frage: "Es ist Nacht, Gretel will nicht gehört werden. Was passt?", richtig: "Vorsichtig schlich sie zur Tür.", lob: "Der Satzanfang passt zum Inhalt.", falsch: [{ form: "Fröhlich schlich sie zur Tür.", grund: "Wer Angst hat, ist nicht fröhlich. Der Anfang muss zum Inhalt passen." }, { form: "Und dann schlich sie zur Tür.", grund: "Das geht spannender, zum Beispiel mit „Vorsichtig“." }] }
+  - { thema: Wörtliche Rede, frage: "Welcher Satz hat alle Zeichen richtig?", richtig: "Der Esel rief: „Komm mit uns!“", lob: "Doppelpunkt, Anführungszeichen unten, Satzzeichen, Anführungszeichen oben.", falsch: [{ form: "Der Esel rief, „Komm mit uns!“", grund: "Steht der Begleitsatz vorn, folgt ein Doppelpunkt." }, { form: "Der Esel rief: Komm mit uns!", grund: "Es fehlen die Anführungszeichen." }] }
+  - { thema: Wörtliche Rede, frage: "Welcher Satz hat alle Zeichen richtig?", richtig: "„Wohin geht ihr?“, fragte die Katze.", lob: "Nach der wörtlichen Rede steht ein Komma, auch nach dem Fragezeichen.", falsch: [{ form: "„Wohin geht ihr?“ fragte die Katze.", grund: "Vor dem Begleitsatz fehlt das Komma." }, { form: "„Wohin geht ihr“, fragte die Katze.", grund: "Es ist eine Frage. Das Fragezeichen fehlt." }] }
+  - { thema: Wörtliche Rede, frage: "Welches Redeverb passt? „Ich habe solche Angst“, ___ das Geißlein.", richtig: "flüsterte", lob: "Wer sich versteckt, flüstert.", falsch: [{ form: "prahlte", grund: "Prahlen heißt angeben. Das passt nicht zur Angst." }, { form: "jubelte", grund: "Wer Angst hat, jubelt nicht." }] }
+  - { thema: Märchensprache, frage: "Welches Wort passt nicht in ein Märchen?", richtig: "Handy", lob: "Handys gibt es im Märchen nicht. Ein Zauberspiegel passt besser.", falsch: [{ form: "Spindel", grund: "Die Spindel kommt bei Dornröschen vor. Sie passt." }, { form: "Gemach", grund: "Ein Gemach ist ein vornehmes Zimmer im Schloss. Das passt." }] }
+  - { thema: Märchensprache, frage: "Wie sagt man „Die Prinzessin chillte“ in Märchensprache?", richtig: "Die Königstochter ruhte.", lob: "Das klingt nach alter Zeit.", falsch: [{ form: "Die Königstochter hing ab.", grund: "„Abhängen“ ist Alltagssprache von heute." }, { form: "Die Prinzessin machte Pause.", grund: "Das ist richtig, klingt aber nicht nach Märchen." }] }
+  - { thema: Märchen kennen, frage: "Wie besiegen die alte Geiß und ihre Kinder den Wolf?", richtig: "Sie füllen seinen Bauch mit Steinen.", lob: "Mit den schweren Steinen fällt er in den Brunnen.", falsch: [{ form: "Sie sperren ihn in den Uhrenkasten.", grund: "Im Uhrenkasten versteckt sich das jüngste Geißlein." }, { form: "Sie erraten seinen geheimen Namen.", grund: "Den Namen errät man bei Rumpelstilzchen." }] }
+  - { thema: Märchen kennen, frage: "Womit macht der Wolf bei den sieben Geißlein seine Stimme fein?", richtig: "mit Kreide", lob: "Er frisst Kreide, damit er wie die Mutter klingt.", falsch: [{ form: "mit Honig", grund: "Es ist Kreide." }, { form: "mit Mehl", grund: "Mit Teig und Mehl macht er seine Pfote weiß. Für die Stimme frisst er Kreide." }] }
+  - { thema: Märchen kennen, frage: "Welche zwei Figuren gehören in dasselbe Märchen?", richtig: "die Müllerstochter und Rumpelstilzchen", lob: "Er spinnt für sie Stroh zu Gold.", falsch: [{ form: "das Geißlein und die Hexe aus dem Knusperhaus", grund: "Das Geißlein gehört zum Wolf, die Hexe zu Hänsel und Gretel." }, { form: "Rapunzel und der treue Heinrich", grund: "Heinrich gehört zum Froschkönig." }] }
+  - { thema: Märchen kennen, frage: "Welche zwei Figuren gehören in dasselbe Märchen?", richtig: "der treue Heinrich und die Königstochter", lob: "Beide kommen im Froschkönig vor.", falsch: [{ form: "das tapfere Schneiderlein und Dornröschen", grund: "Dornröschen gehört zu den weisen Frauen und zum Prinzen." }, { form: "Rotkäppchen und die weiße Ente", grund: "Die Ente hilft Hänsel und Gretel über das Wasser." }] }
+  - { thema: Märchen kennen, frage: "Womit vertreiben die Bremer Stadtmusikanten die Räuber?", richtig: "mit furchtbarem Lärm", lob: "Alle vier machen gleichzeitig Musik.", falsch: [{ form: "mit einem Zauberspruch", grund: "Zaubern können sie nicht. Sie schreien alle zugleich." }, { form: "mit schweren Steinen", grund: "Steine bekommt der Wolf bei den sieben Geißlein." }] }
+  - { thema: Märchen kennen, frage: "Was schenkt die letzte weise Frau dem Dornröschen?", richtig: "Schlaf statt Tod", lob: "Sie kann den Fluch nicht aufheben, aber mildern.", falsch: [{ form: "eine goldene Kugel", grund: "Die goldene Kugel gehört der Königstochter im Froschkönig." }, { form: "eine rote Kappe", grund: "Die rote Kappe schenkt die Großmutter ihrem Rotkäppchen." }] }
