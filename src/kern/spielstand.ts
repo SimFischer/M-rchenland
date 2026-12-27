@@ -1,10 +1,11 @@
 // Der ganze Spielzustand liegt hier. Alle anderen Dateien dürfen ihn nur lesen und ändern ihn über „merken“.
 import reihenfolge from '../inhalte/stationen.yaml';
 import { codeErzeugen, codeLesen } from './code';
+import { klasse } from './klasse';
 
 export interface StationInfo { id: string; nummer: number; an: boolean; gebaut: boolean; titel: string; maerchen: string; thema: string }
-export const STATIONEN: StationInfo[] = reihenfolge.stationen;
-export const VERTIEFUNGEN: boolean = reihenfolge.vertiefungen;
+export const STATIONEN: StationInfo[] = reihenfolge.stationen.map((s: StationInfo) => ({ ...s, an: s.an && klasse.an.includes(s.nummer) }));
+export const VERTIEFUNGEN: boolean = reihenfolge.vertiefungen && !klasse.kurz;
 export interface Aussehen { wer: '' | 'maedchen' | 'junge'; hut: string; kleid: string; licht?: string; pferd?: string; sattel?: string; zaum?: string }
 /** Ein Baustein des eigenen Märchens: Bild und Stichwort. Bleibt nur auf diesem Gerät. */
 export interface Faden { z: string; t: string; eigen?: boolean }
@@ -54,7 +55,12 @@ export const merken = {
 };
 export function neuBeginnen(i: number) { try { localStorage.removeItem(`maerchen.stand${i}`); } catch { /* ohne Speicher */ } if (i === intern.platz) { intern.stand = leer(); melden(); } }
 
-export const istFertig = (id: string) => spiel.stand.fertig.includes(id);
+const AUS = new Set(STATIONEN.filter(s => !s.an).map(s => s.id));
+/** Vom Kind selbst gerettet. */
+export const gerettet = (id: string) => spiel.stand.fertig.includes(id);
+/** Gerettet oder von der Lehrkraft ausgeschaltet. Beides heißt: Der Ort ist bunt und der Weg dahinter frei. */
+export const istFertig = (id: string) => gerettet(id) || AUS.has(id);
+export const wieVieleGerettet = (s: { fertig: readonly string[] }) => s.fertig.filter(id => !AUS.has(id)).length;
 export const meinCode = () => codeErzeugen({
   stationen: STATIONEN.filter(s => s.nummer <= 7 && istFertig(s.id)).reduce((b, s) => b | (1 << (s.nummer - 1)), 0),
   kammern: spiel.stand.kammern,

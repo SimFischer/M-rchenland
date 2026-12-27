@@ -27,7 +27,7 @@ export class Welt {
   private versatz = 0; versatzZiel = 0; private sicht = innerWidth;
   /** Linker Rand der Fläche, die das Bild rechts verdeckt. Dahinter wird nichts gezeichnet. */
   verdecktAb: () => number = () => innerWidth; private anker = new Map<HTMLElement, () => THREE.Vector3 | null>();
-  knueppel = { x: 0, y: 0 }; /** Rechter Joystick: dreht die Kamera. */ umsehen = { x: 0, y: 0 }; private umgesehen = 0; private stufe = 3; private messZeit = 0; private bilder = 0; private ruhigBis = 4; private wechsel = 0;
+  knueppel = { x: 0, y: 0 }; /** Rechter Joystick: dreht die Kamera. */ umsehen = { x: 0, y: 0 }; private umgesehen = 0; private stufe = 3; private messZeit = 0; private bilder = 0; private ruhigBis = 4; private wechsel = 0; private rucke = 0;
   private marke: THREE.Mesh; private faden: THREE.Points; private funken: THREE.Points; private funkenDaten: { v: THREE.Vector3; l: number }[] = []; private funkenN = 0;
   private uhr = new THREE.Timer(); sonne = new THREE.DirectionalLight('#ffd9a0', 2.9); himmelslicht = new THREE.HemisphereLight('#dbe8ff', '#c4a66c', 2.15); naechstes: Ziel | null = null; beiNaehe: (z: Ziel | null) => void = () => {};
 
@@ -42,7 +42,7 @@ export class Welt {
     this.eingaben(); this.groesse(); addEventListener('resize', () => this.groesse());
   }
   /** Wechselt in eine andere Gegend. Die alte wird vorher vollständig freigegeben. */
-  async betreten(bauen: () => Promise<Gegend>) { this.verlassen(); const g = await bauen(); this.gegend = g; this.szene.add(g.gruppe); const i = g.innen; this.himmelslicht.intensity = i ? 2.7 : 2.15; this.sonne.intensity = i ? 1.5 : 2.9; this.sonne.shadow.intensity = i ? 0 : .72; g.dichte?.(STUFEN[this.stufe].gras); this.neigung = g.kamera.neigung; return g; }
+  async betreten(bauen: () => Promise<Gegend>) { this.verlassen(); const g = await bauen(); this.gegend = g; this.bilder = this.messZeit = this.wechsel = this.rucke = 0; this.ruhigBis = 4; this.szene.add(g.gruppe); const i = g.innen; this.himmelslicht.intensity = i ? 2.7 : 2.15; this.sonne.intensity = i ? 1.5 : 2.9; this.sonne.shadow.intensity = i ? 0 : .72; g.dichte?.(STUFEN[this.stufe].gras); this.neigung = g.kamera.neigung; return g; }
   private verlassen() {
     const g = this.gegend as Gegend | undefined; if (g) this.reiten.verlassen(); this.naechstes = null; this.beiNaehe(null); this.halt(); if (!g) return;
     // Die übersetzten Malprogramme (wenige, klein) bleiben, sonst dauert jeder Wechsel viele Sekunden.
@@ -154,6 +154,8 @@ export class Welt {
   }
   bild() {
     this.uhr.update(); const roh = this.uhr.getDelta(), dt = Math.min(.06, roh); if (!this.bildAn || !this.gegend) return; const w = innerWidth, h = innerHeight, sicht = Math.min(w, Math.max(80, Math.ceil(this.verdecktAb()) + 28)); if (sicht !== this.sicht) { this.sicht = sicht; this.versatzSetzen(); } this.schritt(dt); if (!this.gegend) return; this.zeichnen(w, h);
+    // Ein einzelner langer Ruck, etwa beim Laden, sagt nichts über das Gerät.
+    if (roh > .25 && ++this.rucke < 3) { this.bilder = this.messZeit = 0; this.ruhigBis = Math.max(this.ruhigBis, 2); return; } if (roh <= .25) this.rucke = 0;
     this.bilder++; this.messZeit += roh; if (this.messZeit >= 1.5) { this.fps = this.bilder / this.messZeit; this.bilder = 0; this.messZeit = 0; this.ruhigBis -= 1.5; if (einstellungen.qualitaet === 'auto' && this.ruhigBis < 0 && !document.hidden) { if (this.fps < (this.stufe > 1 ? 42 : 32) && this.stufe > 0) { this.stufeSetzen(this.stufe - 1); this.ruhigBis = 4; this.wechsel++; } else if (this.fps > 57 && this.stufe < 3 && this.wechsel < 3) { this.stufeSetzen(this.stufe + 1); this.ruhigBis = 12; } } }
   }
   /** Zeichnet nur den Teil des Bildes, den man sieht. */

@@ -130,3 +130,4 @@ button.klein { min-height: 44px; padding: 4px 14px; font-size: 17px; }
 .band .belegtext{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}.band .belegtext button{margin:0;width:100%}
 .band .optionen button{min-width:0;overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:1100px){.band .optionen button{padding-left:10px;padding-right:10px;font-size:18px}}
+.klassenwahl{margin:14px 0 0;font-size:17px;opacity:.85}

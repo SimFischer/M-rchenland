@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { ZWERGE } from '../begegnungen/zwerge';
 import begegnungen from '../inhalte/begegnungen.yaml';
-import { istFertig, spiel, STATIONEN } from '../kern/spielstand';
+import { gerettet, istFertig, spiel, STATIONEN } from '../kern/spielstand';
 import { BAUTEN } from '../stationen';
 import { besuchen, buehneAnmelden, stationEnde } from '../stationen/ablauf';
 import type { Turm3D } from '../stationen/turm-bild';
@@ -23,7 +23,7 @@ async function bauenBerge() {
 }
 /** Der Spiegel zählt ehrlich auf, was schon gelingt und was noch offen ist. */
 function spiegelText() {
-  const S = begegnungen.zauberspiegel, da = STATIONEN.filter(s => istFertig(s.id)), stern = BAUTEN.filter(s => istFertig(s.id) && s.inhalt.zusatz && !spiel.stand.sterne.includes(s.id)), name = (id: string) => STATIONEN.find(s => s.id === id)!;
+  const S = begegnungen.zauberspiegel, da = STATIONEN.filter(s => gerettet(s.id)), stern = BAUTEN.filter(s => gerettet(s.id) && s.inhalt.zusatz && !spiel.stand.sterne.includes(s.id)), name = (id: string) => STATIONEN.find(s => s.id === id)!;
   return [{ wer: S.wer, text: S.gruss }, { wer: S.wer, text: fuellen(da.length ? S.kann : S.kannNichts, { liste: da.map(s => S.koennen[s.id]).join(', ').replace(/, ([^,]*)$/, ' und $1') }) }, { wer: S.wer, text: stern.length ? fuellen(S.offen, { ort: name(stern[0].id).titel }) : S.alles }];
 }
 function beleben(g: Gegend, l: Leitung) {

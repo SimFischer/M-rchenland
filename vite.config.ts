@@ -13,7 +13,7 @@ const inhalte = (): Plugin => ({
 
 export default defineConfig({
   base: '/M-rchenland/',
-  build: { target: 'es2020', chunkSizeWarningLimit: 1500 },
+  build: { target: 'es2020', chunkSizeWarningLimit: 1500, rollupOptions: { input: ['index.html', 'lehrkraft.html'] } },
   plugins: [inhalte(), VitePWA({
     registerType: 'autoUpdate',
     manifest: {

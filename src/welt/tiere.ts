@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { Figur, stoff } from './figuren';
-import { bauen, kegel, kugel, ring, walze, type Teil } from './formen';
+import { bauen, gleicheEcken, kegel, kugel, ring, walze, type Teil } from './formen';
 import { malen } from './material';
 
 type P3 = [number, number, number];
@@ -100,8 +100,9 @@ function netz(art: string, fell: string, m: THREE.SkinnedMesh) {
     const g = bauen(b.teile), v = g.attributes, s = p.length / 3; for (let i = 0; i < v.position.count; i++) { p.push(v.position.getX(i), v.position.getY(i), v.position.getZ(i)); nor.push(v.normal.getX(i), v.normal.getY(i), v.normal.getZ(i)); c.push(v.color.getX(i), v.color.getY(i), v.color.getZ(i)); const nah = einer < 0 ? naechster(0, v.position.getY(i) + (v.position.getZ(i) > 0 ? .12 : 0), v.position.getZ(i)) : einer; for (let j = 0; j < 4; j++) { si.push(si[nah * 4 + j]); sw.push(sw[nah * 4 + j]); } } for (const i of g.index!.array) { ix.push(s + i); if (!b.ohneKontur) ixK.push(s + i); } g.dispose();
   }
   const g = new THREE.BufferGeometry(), f = (l: number[], z: number) => new THREE.Float32BufferAttribute(l, z); g.setIndex(ix); g.setAttribute('position', f(p, 3)); g.setAttribute('normal', f(nor, 3)); g.setAttribute('color', f(c, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', f(sw, 4));
-  const rund = new Map<string, number[]>(), schl = (i: number) => `${p[i * 3].toFixed(3)},${p[i * 3 + 1].toFixed(3)},${p[i * 3 + 2].toFixed(3)}`; for (let i = 0; i < p.length / 3; i++) { const q = schl(i), s = rund.get(q) ?? [0, 0, 0]; for (let j = 0; j < 3; j++) s[j] += nor[i * 3 + j]; rund.set(q, s); }
-  const gl: number[] = []; for (let i = 0; i < p.length / 3; i++) { const s = rund.get(schl(i))!, l = Math.hypot(s[0], s[1], s[2]) || 1; gl.push(s[0] / l, s[1] / l, s[2] / l); } const o = new THREE.BufferGeometry(); o.setIndex(ixK); for (const q of ['position', 'skinIndex', 'skinWeight']) o.setAttribute(q, g.attributes[q]); o.setAttribute('normal', f(gl, 3)); e = [g, o]; netze.set(k, e); return e;
+  // Gleiche Orte teilen sich eine gemittelte Normale, dann reißt die Kontur nicht auf.
+  const { nummer } = gleicheEcken(Int32Array.from(p, v => Math.round(v * 1000)), 3), rund = new Float64Array(p.length), gl = new Float32Array(p.length); for (let i = 0; i < nor.length; i++) rund[nummer[i / 3 | 0] * 3 + i % 3] += nor[i];
+  for (let i = 0; i < p.length; i += 3) { const s = nummer[i / 3] * 3, l = Math.hypot(rund[s], rund[s + 1], rund[s + 2]) || 1; gl[i] = rund[s] / l; gl[i + 1] = rund[s + 1] / l; gl[i + 2] = rund[s + 2] / l; } const o = new THREE.BufferGeometry(); o.setIndex(ixK); for (const q of ['position', 'skinIndex', 'skinWeight']) o.setAttribute(q, g.attributes[q]); o.setAttribute('normal', new THREE.BufferAttribute(gl, 3)); e = [g, o]; netze.set(k, e); return e;
 }
 
 export class Tier extends Figur {
