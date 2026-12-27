@@ -15,7 +15,7 @@ type Lauf = { t: number; d: number; f: (t: number) => void; ok: () => void };
 interface Karte3 { g: THREE.Group; figur: THREE.Group; id: string; wach: boolean }
 
 function leinwand(b: number, h: number, malen: (c: CanvasRenderingContext2D) => void) { const f = document.createElement('canvas'); f.width = b; f.height = h; malen(f.getContext('2d')!); const t = new THREE.CanvasTexture(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
-const rund = (c: CanvasRenderingContext2D, x: number, y: number, b: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, b, h, r); };
+const rund = (c: CanvasRenderingContext2D, x: number, y: number, b: number, h: number, r: number) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + b, y, x + b, y + h, r); c.arcTo(x + b, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + b, y, r); c.closePath(); };
 const vorn: Record<string, THREE.Texture> = {}, hinten: Record<string, THREE.Texture> = {};
 function vorderseite(id: string, gold: boolean) {
   return vorn[id + gold] ??= leinwand(264, 360, c => { const k = K[id], [dunkel, hell] = TON[k.stufe]; c.fillStyle = gold ? '#f0c040' : dunkel; rund(c, 0, 0, 264, 360, 24); c.fill(); const v = c.createRadialGradient(132, 160, 20, 132, 180, 210); v.addColorStop(0, '#fffaf0'); v.addColorStop(1, hell); c.fillStyle = v; rund(c, 12, 12, 240, 336, 16); c.fill();

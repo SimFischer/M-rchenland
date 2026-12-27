@@ -37,8 +37,8 @@ function beleben(g: Gegend, l: Leitung) {
   ziel('wiege', SI.wiege.x, SI.wiege.z + 1, '👶 In die Wiege schauen', 2, .9, .9, schau(V(6.3, 1.85, -6), V(4.55, .7, -7.3), () => E.wiege)); ziel('loch', SI.loch.x, SI.loch.z + 1, '🕳️ In das Loch im Boden schauen', 2.1, 1.1, .5, schau(V(3.4, 2.4, -.2), V(5, .1, -2.7), () => E.loch));
   ziel('schmuck', SI.truhe.x - 1, SI.truhe.z - .7, '💍 Den Schmuck ansehen', 1.9, .9, .8, schau(V(6.25, 1.75, -6), V(7.75, .8, -6.85), () => E.schmuck, () => w.funkeln(V(7.7, 1.1, -6.9), 18, 1.3))); ziel('maerchenregal', SI.regal.x, SI.regal.z + 1, '📚 Das Märchenregal ansehen', 2, 1, 1.3, schau(V(5.4, 1.9, -6.4), V(6.6, 1.3, -9.4), () => fertig() ? E.maerchenregalVoll : E.maerchenregal));
   ziel('festtafel', SI.tafel.x - 1.6, SI.tafel.z, '🍰 Die Festtafel ansehen', 2, 1.3, 1, schau(V(3, 2.4, 6.2), V(6, .9, 4.1), () => fertig() ? E.festtafelFertig : E.festtafel)); ziel('nachtfenster', 7.9, 7.6, '🌟 Aus dem Fenster schauen', 2.1, 1.2, 2.4, schau(V(5, 2.2, 7.1), V(9, 3.2, 7.6), () => E.nachtfenster, () => w.funkeln(V(8.3, 3.6, 7.6), 40, 1.4)));
-  // Das Bonusspiel an der Festtafel. Es fragt selbst nach dem Zauberwort der Lehrkraft (inhalte/kartenspiel.yaml).
-  ziel('wettstreit', SI.tafel.x - 1.6, SI.tafel.z - 2, '🎴 Zum Märchenwettstreit', 2.2, 1.3, 1.1, () => { sichern(); location.href = `${import.meta.env.BASE_URL}kartenspiel.html?platz=${spiel.platz}`; }, fertig);
+  // Das Bonusspiel an der Festtafel. Es liegt am Ende der Tafel, damit der Igel nicht im Weg steht, und fragt selbst nach dem Zauberwort der Lehrkraft (inhalte/kartenspiel.yaml).
+  ziel('wettstreit', SI.tafel.x - 1.6, SI.tafel.z + 2.2, '🎴 Zum Märchenwettstreit', 2.2, 1.3, 1.1, () => { sichern(); location.href = `${import.meta.env.BASE_URL}kartenspiel.html?platz=${spiel.platz}`; }, fertig);
   void b; g.physik.fertig();
 }
 export const schloss: Bauplan = { bauen: bauenSaal, beleben };
