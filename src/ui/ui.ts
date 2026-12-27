@@ -24,7 +24,7 @@ document.addEventListener('click', e => { document.querySelector('.erklaerung')?
 
 // Schilder hängen an Punkten der 3D-Welt
 const schilder = new Map<HTMLElement, Punkt>();
-export function schild(text: string, klasse: string, wo: Punkt, tun?: () => void) { const b = tun ? knopf(text, 'schild ' + klasse, tun, wurzel) : el('div', 'schild ' + klasse, text, wurzel); schilder.set(b, wo); return b; }
+export function schild(text: string, klasse: string, wo: Punkt, tun?: () => void) { const b = tun ? knopf(text, 'schild ' + klasse, tun, wurzel) : el('div', 'schild ' + klasse, text, wurzel); schilder.set(b, wo); schilderSetzen(); return b; }
 export function weg(...l: (HTMLElement | null | undefined)[]) { for (const b of l) if (b) { schilder.delete(b); b.remove(); } }
 export function schilderSetzen() { const unten = bandHoehe(), rechts = unten ? innerWidth : document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth, tief = innerHeight - Math.max(0, unten); for (const [b, wo] of schilder) { const p = wo(); b.style.visibility = p && p.vorn !== false ? '' : 'hidden'; if (p) { const h = b.offsetWidth / 2 + 4; b.style.transform = `translate(-50%,-50%) translate(${Math.min(rechts - h - (rechts < innerWidth ? 18 : 4), Math.max(h, p.x)).toFixed(1)}px,${Math.min(tief - 30, Math.max(30, p.y)).toFixed(1)}px)`; } } }
 export function aufraeumen() { document.querySelectorAll<HTMLElement>('.aufgabe,.blase,.overlay.aufg').forEach(e => e.remove()); document.querySelectorAll<HTMLElement>('.schild').forEach(e => weg(e)); }
