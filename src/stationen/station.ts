@@ -31,6 +31,8 @@ export interface Buehne {
   stufe?(n: number, sofort: boolean): Promise<void> | void; rutscht?(): Promise<void> | void;
   /** Vier Wörter hängen in der Hecke: Platz für die Schilder, zurückwachsen, abfallen, aufblühen. n Ranken sind frei (Dornenhecke). */
   wortWo?(i: number): Punkt; ranke?(n: number, sofort: boolean): void; waechst?(i: number): void; geschnitten?(i: number): void; ersetzt?(i: number): void; rankeFertig?(n: number): Promise<void> | void;
+  /** Ein Goldfaden wird gesponnen, danach zeigt der Webstuhl den neuen Teppich (Schloss). */
+  faden?(z: string): Promise<void> | void; teppich?(): void; kammerFertig?(n: number): Promise<void> | void; fest?(): Promise<void> | void;
   // Freiwillige Extras
   paar?(an: boolean): void; farbe?(r: number): void; geschichte?(i: number, gelungen: boolean): Promise<void>; geschichteEnde?(): void;
 }

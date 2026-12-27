@@ -2,10 +2,13 @@
 import { warte, type Punkt } from '../ui/ui';
 import type { SortBuehne } from '../ui/sortieren';
 import type { Flach } from '../welt/flach';
+import { teppichMalen } from '../buch/wandteppich';
 import type { Buehne } from './station';
 export class FlachBuehne implements Buehne {
   constructor(private f: Flach, private id: string) {} private p = (x: number, y: number): Punkt => () => ({ x: x * innerWidth, y: y * innerHeight });
-  async ansicht(a: string, panel: boolean) { this.f.eng(panel); if (a !== 'hecke') this.weg(); } ende() { this.f.eng(false); this.weg(); }
+  async ansicht(a: string, panel: boolean) { this.f.eng(panel); if (a !== 'hecke') this.weg(); if (a === 'weben') this.teppich(); } ende() { this.f.eng(false); this.weg(); }
+  // Der Wandteppich der Märchenweberei
+  teppich() { this.weg(); const e = this.bild = document.createElement('div'); e.style.cssText = 'position:absolute;left:0;top:0;width:52%;height:100%;display:grid;place-items:center;pointer-events:none'; const c = teppichMalen(); c.style.cssText = 'width:88%;border-radius:6px;box-shadow:0 10px 30px #0006'; e.append(c); this.f.e.append(e); }
   // Gemalte Dornenranke hinter den Wörtern
   private bild?: HTMLElement; private weg() { this.bild?.remove(); this.bild = undefined; }
   ranke() {

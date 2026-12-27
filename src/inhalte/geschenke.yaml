@@ -40,14 +40,14 @@ stuecke:
   - { id: schneider, art: kleid, name: Weste mit Fliegengürtel, zeichen: "🧵", braucht: "gesehen:schneiderlein", wie: "Löse die Wörterrätsel des Schneiderleins." }
   - { id: sohn, art: kleid, name: Umhang des Königssohns, zeichen: "🌟", braucht: turm, wie: "Rette den Turm." }
   - { id: rosen, art: kleid, name: Rosengewand, zeichen: "🥀", braucht: hecke, wie: "Rette die Dornenhecke." }
-  - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
   - { id: keine, art: licht, name: Ohne Begleiter, zeichen: "–", braucht: start }
   - { id: laterne, art: licht, name: Glühwürmchenlaterne, zeichen: "🏮", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
   - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes auf der Wiese." }
   - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
   - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
-  - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   - { id: fuchs, art: pferd, name: Riesenfuchs, zeichen: "🦊", braucht: "seite:3", wie: "Beantworte die Fragen des Fuchses." }
   - { id: hirsch, art: pferd, name: Hirsch, zeichen: "🦌", braucht: "seite:4", wie: "Beantworte die Fragen des Rehs." }
   - { id: esel, art: pferd, name: Esel, zeichen: "🫏", braucht: "seite:7", wie: "Beantworte die Fragen des Esels." }
@@ -56,7 +56,7 @@ stuecke:
   - { id: blau, art: sattel, name: Samtsattel des Grafen, zeichen: "🔵", braucht: "seite:2+seite:5", wie: "Gewinne das Pferd und hilf dem Kater in der Mühle." }
   - { id: lebkuchen, art: sattel, name: Lebkuchensattel, zeichen: "🍪", braucht: "seite:2+seite:10", wie: "Gewinne das Pferd und hilf Gretel im Knusperhaus." }
   - { id: rosen, art: sattel, name: Rosensattel, zeichen: "🌹", braucht: "seite:2+hecke", wie: "Gewinne das Pferd und rette die Dornenhecke." }
-  - { id: gold, art: sattel, name: Königssattel, zeichen: "🟡", braucht: schloss, wie: "Rette das Schloss. Dieser Ort wird noch gemalt." }
+  - { id: gold, art: sattel, name: Königssattel, zeichen: "🟡", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   - { id: leder, art: zaum, name: Zaumzeug aus Leder, zeichen: "🟤", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
   - { id: gloecke, art: zaum, name: Zaumzeug mit Glöckchen, zeichen: "🔔", braucht: "seite:2+ziegenhof", wie: "Gewinne das Pferd und rette den Ziegenhof." }
   - { id: goldzaum, art: zaum, name: Goldenes Zaumzeug, zeichen: "✨", braucht: "seite:2+seite:6", wie: "Beantworte die Fragen des Pferdes und der Kuh." }
@@ -135,6 +135,10 @@ schenken:
     titel: "Ein Geschenk der weisen Frau"
     text: "Aus den Rosen der Hecke habe ich einen Kranz und ein Gewand gezaubert. Kein einziger Dorn sitzt mehr daran. Was möchtest du tragen?"
     wahl: [rosenkranz, rosen]
+  schloss:
+    titel: "Ein Geschenk von Rumpelstilzchen"
+    text: "Aus dem Gold deiner Ideen habe ich dir Königskleider gesponnen. Im Stall steht außerdem ein Einhorn, und in der Truhe liegt ein Königssattel. Möchtest du die Kleider anziehen?"
+    wahl: [koenig]
   schlosshof:
     titel: "Ein Geschenk des Schlosskochs"
     text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge findet, sie steht dir viel besser. Möchtest du sie aufsetzen?"

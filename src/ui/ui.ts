@@ -46,15 +46,16 @@ export async function waehlen(titel: string, text: string, knoepfe: [string, str
 
 /** Die Pergamentfläche rechts, mit Auftrag, Inhalt, Rückmeldung und drei Hilfestufen. */
 export class Aufgabe {
-  e: HTMLElement; inhalt: HTMLElement; fuss: HTMLElement; private kopf: HTMLElement; private meldeplatz: HTMLElement; private stufe = 0; private hilfen: string[] = []; private zeigen: () => void = () => {}; private hk: HTMLButtonElement; hilfeBenutzt = 0;
+  e: HTMLElement; inhalt: HTMLElement; fuss: HTMLElement; private kopf: HTMLElement; private meldeplatz: HTMLElement; private stufe = 0; private hilfen: string[] = []; private zeigen: () => void = () => {}; private stufen = ['Denkanstoß', 'Regel', 'Lösung']; private hk: HTMLButtonElement; hilfeBenutzt = 0;
   constructor(auftrag: string) {
     document.querySelectorAll('.aufgabe').forEach(x => x.remove()); this.e = el('section', 'aufgabe papier', '', wurzel); const k = el('div', 'kopf', '', this.e); this.kopf = el('p', 'auftrag', '', k);
     this.inhalt = el('div', 'inhalt', '', this.e); this.meldeplatz = el('div', '', '', this.e); this.meldeplatz.setAttribute('aria-live', 'polite'); this.fuss = el('div', 'fuss', '', this.e);
     this.hk = knopf('🦔 Hilfe', '', () => this.hilfeZeigen(), this.fuss); this.hk.dataset.hilfe = ''; this.auftrag(auftrag);
   }
   auftrag(t: string) { this.kopf.innerHTML = mitWoerter(t); }
-  hilfe(h: string[], zeigen: () => void = () => {}) { this.hilfen = h; this.zeigen = zeigen; this.stufe = 0; this.hilfeBenutzt = 0; this.hk.disabled = false; this.hk.textContent = '🦔 Hilfe'; }
-  private hilfeZeigen() { const i = Math.min(this.stufe, 2); this.melden(this.hilfen[i], 'hilfe', ['Denkanstoß', 'Regel', 'Lösung'][i]); this.stufe = Math.min(3, i + 1); this.hilfeBenutzt = Math.max(this.hilfeBenutzt, i + 1); if (i === 2) this.zeigen(); this.hk.textContent = i < 2 ? '🦔 Noch mehr Hilfe' : '🦔 Lösung zeigen'; }
+  /** letzte: Name der dritten Stufe. Wo es keine Lösung gibt, heißt sie „Beispiel“. */
+  hilfe(h: string[], zeigen: () => void = () => {}, letzte = 'Lösung') { this.stufen[2] = letzte; this.hilfen = h; this.zeigen = zeigen; this.stufe = 0; this.hilfeBenutzt = 0; this.hk.disabled = false; this.hk.textContent = '🦔 Hilfe'; }
+  private hilfeZeigen() { const i = Math.min(this.stufe, 2); this.melden(this.hilfen[i], 'hilfe', this.stufen[i]); this.stufe = Math.min(3, i + 1); this.hilfeBenutzt = Math.max(this.hilfeBenutzt, i + 1); if (i === 2) this.zeigen(); this.hk.textContent = i < 2 ? '🦔 Noch mehr Hilfe' : `🦔 ${this.stufen[2]} zeigen`; }
   melden(t: string, art: 'gut' | 'hm' | 'hilfe', titel = '') { this.meldeplatz.innerHTML = ''; if (!t) return; el('p', 'meldung ' + art, `${titel || (art === 'gut' ? '✓' : art === 'hm' ? '✗' : '') ? `<b>${titel ? titel + ':' : art === 'gut' ? '✓' : '✗'}</b> ` : ''}${mitWoerter(t)}`, this.meldeplatz); }
   weiter(t = 'Weiter') { return offen<void>(ok => { const b = knopf(t, 'haupt', () => { b.remove(); this.melden('', 'gut'); ok(); }, this.fuss); b.style.marginLeft = 'auto'; b.dataset.weiter = ''; b.focus({ preventScroll: true }); }); }
   /** Auswahl mit Begründung. Liefert, ob es Fehler gab. */

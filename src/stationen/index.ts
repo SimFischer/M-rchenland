@@ -6,5 +6,6 @@ import { knusperhaus } from './knusperhaus';
 import { raeuberhaus } from './raeuberhaus';
 import { turm } from './turm';
 import { hecke } from './hecke';
+import { schloss } from './schloss';
 import type { Station } from './station';
-export const BAUTEN: Station[] = [brunnen, ziegenhof, waldweg, knusperhaus, raeuberhaus, turm, hecke];
+export const BAUTEN: Station[] = [brunnen, ziegenhof, waldweg, knusperhaus, raeuberhaus, turm, hecke, schloss];

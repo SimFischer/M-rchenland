@@ -77,6 +77,8 @@ export const MOTIVE: Record<string, (g: G) => void> = {
     const klein = (x: number, y: number, f: string) => { kreis(g, f, x, y, 5.5, 3.6); g.fillStyle = f; for (const q of [-4, -1.5, 1.5, 4]) g.fillRect(x + q - .6, y, 1.3, 8); kreis(g, f, x + 6, y - 5, 3, 2.4); eck(g, f, x + 3, y, x + 6, y, x + 7, y - 5, x + 4.5, y - 5); eck(g, '#8a7358', x + 4.6, y - 7, x + 6, y - 7, x + 4, y - 11); }; for (const [x, y, i] of [[14, 82, 0], [30, 74, 1], [40, 86, 2], [110, 76, 0], [118, 87, 1], [100, 90, 2]]) klein(x, y, ['#fbf6ea', '#e9d3ae', '#cdb290'][i]);
   },
 };
+import { RUMPEL } from './rumpelbilder';
+Object.assign(MOTIVE, RUMPEL({ kreis, eck, himmel, boden }));
 /** Ein Motiv als weich vergrößertes Bild für eine Leseseite. */
 export function motivBild(motiv: string) { const c = document.createElement('canvas'); c.width = BW * 4; c.height = BH * 4; const g = c.getContext('2d')!; g.scale(4, 4); MOTIVE[motiv](g); return c; }
 /** Malt ein Motiv weich in das Feld (x, y, w, h). Die Ränder laufen ins Pergament aus. */

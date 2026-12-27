@@ -1,5 +1,6 @@
 // Spielt jede Station nach demselben Muster: Abschnitte, Verwandlung, Merkseite, Geschenk, Zauberspruch, Zusatzaufgabe.
 import { codeZeigen } from '../buch/menue';
+import { leereSeite, planGross } from '../buch/schreibplan';
 import { schenken } from '../buch/truhe';
 import { istFertig, merken, spiel, VERTIEFUNGEN } from '../kern/spielstand';
 import { setzeBeimSprechen, sprich, waehlen } from '../ui/ui';
@@ -26,8 +27,12 @@ export async function zusatz(s: Station, fragen = true) {
   const z = s.inhalt.zusatz; if (!z || fragen && await waehlen('Goldene Zusatzaufgabe', z.angebot, [['ja', 'Ja, gern!'], ['nein', 'Nein, danke']]) !== 'ja') return; const b = buehnen.get(s.id)!; setzeBeimSprechen(w => b.redet(w));
   await schrittSpielen(s, { art: z.art ?? 'fehlertext', inhalt: 'zusatz', ansicht: z.ansicht }, true); merken.stern(s.id); await b.ansicht('erzaehlen', false); await sprich(z.lob);
 }
+/** Das große Finale: Alle kommen zusammen, dann bleibt eine leere Seite für das eigene Märchen. */
+async function feiern(s: Station) {
+  const f = s.inhalt.finale, b = buehnen.get(s.id)!; setzeBeimSprechen(w => b.redet(w)); await b.ansicht('erzaehlen', false); await sprich(f.einladung); await b.fest?.(); await sprich(f.rede); await leereSeite(f.leereSeite, f.leererKnopf); await planGross();
+}
 /** Der ganze Besuch: beim ersten Mal mit Belohnungen, danach mit Auswahl. */
 export async function besuchen(s: Station) {
-  if (istFertig(s.id)) { const w = await waehlen(s.karte.text.replace(/^\S+ /, ''), 'Dieser Ort ist schon gerettet. Was möchtest du tun?', [...(!s.inhalt.zusatz || spiel.stand.sterne.includes(s.id) ? [] : [['stern', '⭐ Goldene Zusatzaufgabe'] as [string, string]]), ['noch', 'Noch einmal üben'], ['nein', 'Zurück']]); if (w === 'stern') await zusatz(s); if (w === 'noch') await spielen(s); return; }
-  await spielen(s); const m = s.inhalt.seite; await waehlen('Eine neue Seite für dein Buch', `<h3>${m.titel}</h3><ul class="regel" style="text-align:left">${m.merkregel.map(x => `<li>${x}</li>`).join('')}</ul>`, [['ok', 'Ins Buch legen']]); await schenken(s.id); await codeZeigen(); await zusatz(s);
+  if (istFertig(s.id)) { const w = await waehlen(s.karte.text.replace(/^\S+ /, ''), 'Dieser Ort ist schon gerettet. Was möchtest du tun?', [...(!s.inhalt.zusatz || spiel.stand.sterne.includes(s.id) ? [] : [['stern', '⭐ Goldene Zusatzaufgabe'] as [string, string]]), ...(s.inhalt.finale ? [['plan', '✍️ ' + s.inhalt.plan.titel], ['fest', s.inhalt.finale.auswahl]] as [string, string][] : []), ['noch', 'Noch einmal üben'], ['nein', 'Zurück']]); if (w === 'stern') await zusatz(s); if (w === 'noch') await spielen(s); if (w === 'plan') await planGross(); if (w === 'fest') await feiern(s); return; }
+  await spielen(s); const m = s.inhalt.seite; await waehlen('Eine neue Seite für dein Buch', `<h3>${m.titel}</h3><ul class="regel" style="text-align:left">${m.merkregel.map(x => `<li>${x}</li>`).join('')}</ul>`, [['ok', 'Ins Buch legen']]); await schenken(s.id); await codeZeigen(); await zusatz(s); if (s.inhalt.finale) await feiern(s);
 }

@@ -1,0 +1,533 @@
+# Station 8: Im Schloss (Rumpelstilzchen). Thema: der eigene Schreibplan.
+# Die Kurzfassung ist selbst geschrieben, nach den Brüdern Grimm. Alle Ideenkarten sind neu erfunden.
+# Die App bewertet keine Ideen. Sie zeigt nur, welcher Baustein noch fehlt.
+ablauf:
+  - - { art: dialog, inhalt: ankommen }
+    - { art: lesen, inhalt: maerchen }
+    - { art: auswahl, inhalt: versprechen }
+    - { art: dialog, inhalt: handel }
+    - { art: zuordnen, inhalt: kammern, ansicht: tore }
+  - - { art: dialog, inhalt: vorKammer1 }
+    - { art: weben, inhalt: kammer1, ansicht: weben }
+    - { art: rueckfragen, inhalt: fragen1, ansicht: weben }
+    - { art: heft, inhalt: heft1, ansicht: weben }
+  - - { art: dialog, inhalt: vorKammer2 }
+    - { art: weben, inhalt: kammer2, ansicht: weben }
+    - { art: rueckfragen, inhalt: fragen2, ansicht: weben }
+    - { art: heft, inhalt: heft2, ansicht: weben }
+  - - { art: dialog, inhalt: vorKammer3 }
+    - { art: weben, inhalt: kammer3, ansicht: weben }
+    - { art: rueckfragen, inhalt: fragen3, ansicht: weben }
+    - { art: dialog, inhalt: vorNamen }
+    - { art: ueberschrift, inhalt: ueberschrift, ansicht: weben }
+    - { art: heft, inhalt: heft3, ansicht: weben }
+
+ankommen:
+  - { wer: Männchen, text: "Halt! Wer stört mich beim Spinnen? Früher wurde unter meinen Händen jedes Stroh zu Gold. Heute bleibt es Stroh, so schnell ich auch trete." }
+  - { wer: Königin, text: "Hab keine Angst, er schimpft gern. Er und ich, wir kennen uns schon lange. Unser Märchen erklärt dir, warum er so schlecht gelaunt ist." }
+
+maerchen:
+  auftrag: "Das Märchen: Rumpelstilzchen"
+  seiten:
+    - bild: rumpelMueller
+      text:
+        - "Es war einmal ein armer Müller, der hatte eine kluge Tochter. Eines Tages kam er mit dem König ins Gespräch. Um Eindruck zu machen, prahlte er: „Meine Tochter kann Stroh zu Gold spinnen!“"
+        - "Das war gelogen. Doch der König liebte Gold über alles und ließ das Mädchen noch am selben Abend ins Schloss holen."
+    - bild: rumpelKammer
+      text:
+        - "Er führte es in eine Kammer voller Stroh. „Spinnst du das bis morgen früh nicht zu Gold, so musst du für immer im Kerker bleiben“, sprach er und schloss die Tür ab."
+        - "Die Müllerstochter weinte, denn niemand kann so etwas. Da sprang die Tür auf, und ein kleines Männchen trat herein. „Was gibst du mir, wenn ich es dir spinne?“, fragte es. Sie gab ihm ihr Halsband."
+    - bild: rumpelGold
+      text:
+        - "Schnurr, schnurr, schnurr, dreimal gezogen, und die Spule war voll. Am Morgen lag überall Gold. Der König staunte, doch sein Herz wurde nur noch gieriger."
+        - "Am zweiten Abend war die Kammer viel größer. Wieder kam das Männchen, und diesmal gab sie ihm ihren Ring."
+    - bild: rumpelRing
+      text:
+        - "Am dritten Abend war die Kammer am größten. „Gelingt es dir noch einmal, so sollst du meine Frau werden“, versprach der König."
+        - "Nun besaß die Müllerstochter nichts mehr, was sie dem Männchen geben konnte. „Dann versprich mir dein erstes Kind, wenn du Königin bist“, verlangte es. „Wer weiß, was bis dahin geschieht“, dachte sie in ihrer Not und versprach es."
+    - bild: rumpelKind
+      text:
+        - "Ein Jahr später bekam die Königin ein Kind. An das Männchen dachte sie längst nicht mehr. Da stand es plötzlich vor ihr und forderte seinen Lohn."
+        - "Sie bot ihm alle Schätze des Königreichs an. „Nein, etwas Lebendiges ist mir lieber“, antwortete es. Aber weil sie so bitterlich weinte, bekam es Mitleid: „Drei Tage gebe ich dir Zeit. Weißt du dann meinen Namen, so darfst du dein Kind behalten.“"
+    - bild: rumpelFeuer
+      text:
+        - "Zwei Tage lang riet die Königin alle Namen, die sie kannte. Jedes Mal lachte das Männchen: „So heiß ich nicht!“"
+        - "Am dritten Tag kam ein Bote zurück. „Hinter dem Wald sah ich ein kleines Haus“, erzählte er, „und davor hüpfte ein Männchen um ein Feuer und rief:"
+        - "‚Heute back ich, morgen brau ich, übermorgen hol ich der Königin ihr Kind. Ach, wie gut, dass niemand weiß, dass ich Rumpelstilzchen heiß!‘“"
+    - bild: rumpelName
+      text:
+        - "Bald darauf trat das Männchen ein. „Heißt du vielleicht Rumpelstilzchen?“, fragte die Königin. „Das hat dir der Teufel gesagt!“, schrie es und stampfte vor Zorn so fest auf, dass es tief im Boden versank."
+        - "Das Kind blieb bei seiner Mutter. Und die Königin gab nie wieder ein Versprechen, das sie nicht halten wollte."
+
+versprechen:
+  saetze: true
+  frage: "Warum verspricht die Müllerstochter dem Männchen etwas so Kostbares wie ihr erstes Kind?"
+  richtig: "Sie besitzt nichts mehr und glaubt, dass bis dahin noch viel geschehen kann."
+  falsch:
+    - { form: "Sie will unbedingt Königin werden und nimmt dafür jeden Preis in Kauf.", grund: "Vom Heiraten spricht nur der König. Lies noch einmal, was sie „in ihrer Not“ denkt." }
+    - { form: "Sie kennt seinen Namen und weiß deshalb, dass sie gewinnen wird.", grund: "Den Namen erfährt sie erst viel später, durch den Boten." }
+    - { form: "Sie vertraut dem Männchen, weil es ihr schon zweimal umsonst geholfen hat.", grund: "Umsonst war die Hilfe nie. Zuerst gab sie das Halsband her, dann den Ring." }
+  hilfe:
+    - "Lies die Seite mit der dritten Nacht: Was hat die Müllerstochter noch, und was denkt sie?"
+    - "In guten Märchen hat jede Tat einen Grund. Hier ist es die Not: Halsband und Ring sind schon weg, und am Morgen droht der Kerker."
+    - "Richtig ist: Sie besitzt nichts mehr und hofft, dass sie das Versprechen nie einlösen muss."
+  lob: "Genau. Die Not ist der Grund, und aus diesem Versprechen entsteht später das nächste Problem."
+  regel: "Frage bei jeder Figur: **Warum** tut sie das? Eine Tat ohne Grund glaubt dir niemand."
+
+handel:
+  - { wer: Rumpelstilzchen, text: "Tief im Boden versunken! In den Schlosskeller bin ich gefallen, mitten in die Rüben. Seitdem will niemand mehr einen Handel mit mir schließen." }
+  - { wer: Rumpelstilzchen, text: "Mein Rad steht still, seit der Vergessensfluch die alten Märchen auffrisst. Ich brauche etwas, das er nicht kennt: ein Märchen, das es noch nie gab!" }
+  - { wer: Königin, text: "Was noch niemand erzählt hat, kann auch niemand vergessen. Dagegen ist der Fluch machtlos." }
+  - { wer: Rumpelstilzchen, text: "Also ein neuer Handel! Du gibst mir deine Ideen, ich spinne sie zu Gold. Am Ende will ich nur eines wissen: den Namen deines Märchens." }
+
+kammern:
+  einleitung: "Drei Kammern hat das Schloss, wie im Märchen. In welche gehört dieser Teil von Rumpelstilzchens Geschichte?"
+  auftrag: "Tippe auf die passende Kammer."
+  ziele: { einleitung: "1. Kammer: Einleitung", hauptteil: "2. Kammer: Hauptteil", schluss: "3. Kammer: Schluss" }
+  nicht:
+    einleitung: "In der Einleitung lernt man Figuren und Ort kennen, und das Problem entsteht. Geschieht hier genau das?"
+    hauptteil: "Im Hauptteil kämpft die Hauptfigur mit dem Problem, und es wird immer spannender. Passt das hier?"
+    schluss: "Im Schluss ist das Problem gelöst. Ist es an dieser Stelle schon vorbei?"
+  hilfe:
+    - "Überlege: Steht das vor dem Problem, mittendrin oder nach der Lösung?"
+    - "Die Einleitung führt bis zum Problem. Der Hauptteil erzählt die Versuche bis zum Höhepunkt. Der Schluss zeigt, wie es allen danach geht."
+    - "Richtig ist „{ziel}“. {grund}"
+  karten:
+    - { text: "Ein armer Müller hat eine kluge Tochter.", ziel: einleitung, grund: "Hier lernen wir die Figuren und ihr Leben kennen." }
+    - { text: "Der Müller prahlt vor dem König: „Meine Tochter kann Stroh zu Gold spinnen!“", ziel: einleitung, grund: "Aus dieser Lüge entsteht das Problem. Damit endet die Einleitung." }
+    - { text: "Drei Nächte lang spinnt das Männchen, und jedes Mal verlangt es mehr dafür.", ziel: hauptteil, grund: "Dreimal geschieht das Gleiche, und jedes Mal wird es schlimmer. So wächst die Spannung." }
+    - { text: "Zwei Tage lang rät die Königin vergeblich.", ziel: hauptteil, grund: "Sie versucht, das Problem zu lösen, und scheitert noch." }
+    - { text: "Nur ein Tag bleibt noch, da kommt der Bote mit einer Nachricht zurück.", ziel: hauptteil, grund: "Kurz vor dem Höhepunkt gibt es wieder Hoffnung. Gelöst ist das Problem aber noch nicht." }
+    - { text: "Das Kind bleibt bei seiner Mutter, und das Männchen geht leer aus.", ziel: schluss, grund: "Das Problem ist gelöst. Wir erfahren, was aus Gut und Böse wird." }
+    - { text: "Die Königin gibt nie wieder ein leichtsinniges Versprechen.", ziel: schluss, grund: "Das ist die Lehre. Sie steht meist ganz am Ende." }
+  regel: "Ein **Schreibplan** folgt demselben Weg: erst Figuren, Ort und Problem, dann die Versuche bis zum Höhepunkt, zuletzt Lösung und Lehre."
+
+vorKammer1:
+  - { wer: Rumpelstilzchen, text: "Die erste Kammer ist offen! Jede Idee von dir wird ein goldener Faden. Der Webstuhl macht daraus einen Teppich, der dein Märchen in Bildern zeigt." }
+  - { wer: Königin, text: "Es gibt kein Richtig und kein Falsch, es ist ja deine Geschichte. Du darfst wählen, würfeln oder selbst etwas erfinden." }
+
+# Gemeinsame Beschriftungen der drei Kammern
+texte: &texte
+  wuerfeln: "🎲 Würfeln"
+  eigene: "🃏 Eigene Idee"
+  offen: "Noch offen"
+  nehmen: "Diesen Faden spinnen"
+  eigeneFrage: "Schreibe deine Idee in wenigen Wörtern auf."
+  eigeneHinweis: "Nur Stichwörter! Sie bleiben auf diesem iPad."
+  gewuerfelt: "Der Würfel hat entschieden. Gefällt dir das nicht? Dann würfle noch einmal oder wähle selbst."
+  nochEiner: "Noch {n} auswählen"
+  zuViele: "Mehr passen nicht auf die Spindel. Tippe zuerst eine Karte an, die du wieder abgeben willst."
+  gesponnen: "Schnurr, schnurr, schnurr: ein neuer Goldfaden!"
+  uebersicht: "Dein Teppich bis hierher. Tippe auf einen Baustein, wenn du ihn ändern möchtest."
+  fehlt: "fehlt noch"
+  fehltNoch: "Noch offen: {liste}. Du kannst das jetzt ergänzen oder später in deinem Heft."
+  alles: "In dieser Kammer fehlt kein Baustein mehr."
+  imHeft: "steht in deinem Heft"
+  weiter: "Kammer schließen"
+
+kammer1:
+  <<: *texte
+  nr: 1
+  titel: "Einleitung"
+  felder:
+    - id: figur
+      name: Hauptfigur
+      frage: "Wer ist die **Hauptfigur** deines Märchens?"
+      warum: "Mit ihr sollen alle mitfiebern."
+      hilfe:
+        - "Mit wem würdest du gern ein Abenteuer erleben? Denk an einen Beruf oder an ein besonderes Talent."
+        - "Märchenfiguren brauchen selten einen Namen. Oft genügt, was sie sind oder tun: der Müller, die Gänsemagd, der Schneider."
+        - "Ein Beispiel: In „Rumpelstilzchen“ ist es die kluge Tochter eines armen Müllers."
+      faeden:
+        - { z: "🧶", t: "eine junge Weberin", kurz: "Die Weberin" }
+        - { z: "🎻", t: "ein wandernder Geiger", kurz: "Der Geiger" }
+        - { z: "🧂", t: "die Tochter eines Salzhändlers", kurz: "Die Salzhändlerin" }
+        - { z: "🔔", t: "die Enkelin des Glöckners", kurz: "Die Enkelin des Glöckners" }
+        - { z: "🥨", t: "ein fröhlicher Bäckerlehrling", kurz: "Der Bäckerlehrling" }
+        - { z: "🐑", t: "ein Hirte, den alle belächeln", kurz: "Der belächelte Hirte" }
+    - id: eigenschaften
+      name: Eigenschaften
+      anzahl: 2
+      frage: "Welche **zwei Eigenschaften** hat deine Hauptfigur?"
+      warum: "Spannend wird es mit einer Stärke und einer Schwäche."
+      hilfe:
+        - "Was kann deine Figur gut, und was fällt ihr schwer?"
+        - "Eine Eigenschaft sollte später wichtig werden: Die Stärke hilft bei einer Prüfung, die Schwäche bringt Gefahr."
+        - "Ein Beispiel: Rumpelstilzchen ist geschickt, aber auch leichtsinnig. Deshalb ruft es seinen Namen laut am Feuer."
+      faeden:
+        - { z: "🦁", t: "mutig" }
+        - { z: "🔍", t: "neugierig" }
+        - { z: "🦊", t: "listig" }
+        - { z: "💛", t: "hilfsbereit" }
+        - { z: "⏳", t: "ungeduldig" }
+        - { z: "🐭", t: "schüchtern" }
+        - { z: "🎈", t: "leichtgläubig" }
+        - { z: "🐌", t: "trödelig" }
+    - id: ort
+      name: Ort
+      frage: "An welchem **Ort** beginnt dein Märchen?"
+      warum: "Ein besonderer Ort macht neugierig."
+      hilfe:
+        - "Schließe die Augen: Was sieht, hört und riecht deine Figur, wenn sie morgens vor die Tür tritt?"
+        - "Ein Märchenort hat keinen Namen auf der Landkarte. Dafür hat er etwas, das es sonst nirgends gibt."
+        - "Ein Beispiel: Die sieben Zwerge wohnen „hinter den sieben Bergen“. Wo das liegt, weiß niemand."
+      faeden:
+        - { z: "🌉", t: "eine Stadt aus lauter Brücken" }
+        - { z: "🏮", t: "ein Dorf, in dem tausend Laternen brennen" }
+        - { z: "🍏", t: "ein Obstgarten, in dem es nie Winter wird" }
+        - { z: "⛵", t: "ein Hafen, in dem nur nachts Schiffe anlegen" }
+        - { z: "🌵", t: "eine Oase hinter gläsernen Dünen" }
+        - { z: "🐚", t: "eine Insel auf dem Rücken einer Schildkröte" }
+    - id: lage
+      name: Ausgangslage
+      frage: "Wie lebt deine Hauptfigur, **bevor** das Problem auftaucht?"
+      warum: "Nur wer den Alltag kennt, merkt, was sich ändert."
+      hilfe:
+        - "Was macht deine Figur an einem ganz gewöhnlichen Tag? Ist sie zufrieden?"
+        - "Die Ausgangslage beschreibt den Zustand am Anfang. Sie enthält oft schon einen Wunsch oder ein Geheimnis."
+        - "Ein Beispiel: Der Müller ist arm und wäre gern ein wichtiger Mann. Deshalb prahlt er vor dem König."
+      faeden:
+        - { z: "🌾", t: "Alle arbeiten viel und sind zufrieden." }
+        - { z: "🤫", t: "Die Hauptfigur hütet ein Geheimnis." }
+        - { z: "🎉", t: "Das ganze Land bereitet ein Fest vor." }
+        - { z: "💭", t: "Die Hauptfigur träumt von der weiten Welt." }
+        - { z: "🧳", t: "Die Hauptfigur ist neu und kennt noch niemanden." }
+        - { z: "📦", t: "Auf dem Dachboden steht eine Kiste, die niemand öffnen darf." }
+    - id: problem
+      name: Problem
+      frage: "Welches **Problem** stört plötzlich alles?"
+      warum: "Ohne Problem gibt es nichts zu erzählen."
+      hilfe:
+        - "Was wäre für deine Figur an diesem Ort das Schlimmste, das geschehen könnte?"
+        - "Ein gutes Problem ist wichtig und lässt sich nicht sofort lösen. Es zwingt die Figur aufzubrechen."
+        - "Ein Beispiel: Die Müllerstochter soll in einer Nacht Stroh zu Gold spinnen. Das kann kein Mensch."
+      faeden:
+        - { z: "🌙", t: "Der Mond geht nicht mehr auf.", titel: "der verschwundene Mond" }
+        - { z: "🔥", t: "In allen Öfen erlischt das Feuer.", titel: "das erloschene Feuer" }
+        - { z: "🎵", t: "Jemand hat alle Lieder gestohlen.", titel: "die gestohlenen Lieder" }
+        - { z: "💤", t: "Niemand kann mehr träumen.", titel: "die verlorenen Träume" }
+        - { z: "👤", t: "Die Hauptfigur verliert ihren Schatten.", titel: "der verlorene Schatten" }
+        - { z: "🗝️", t: "Eine verbotene Tür steht auf einmal offen.", titel: "die verbotene Tür" }
+
+fragen1: &fragen
+  auftrag: "Rumpelstilzchen fragt nach"
+  hinweis: "Hier gibt es keine falsche Antwort. Deine Stichwörter helfen dir später beim Schreiben."
+  platz: "Ein paar Stichwörter (freiwillig)"
+  weiss: "Ich habe eine Idee"
+  spaeter: "Überlege ich später"
+  fragen:
+    - { id: f11, feld: eigenschaften, text: "Wann merkt man deiner Hauptfigur an, wie sie ist? Zeige es durch eine Tat.", ohne: "Woran merkt man, was für ein Mensch deine Hauptfigur ist?" }
+    - { id: f12, feld: problem, text: "Warum muss gerade deine Hauptfigur das Problem lösen und niemand sonst?", ohne: "Was könnte deine Hauptfigur zwingen, von zu Hause aufzubrechen?" }
+
+heft1: &heft
+  auftrag: "Schreibe die Bausteine der **{titel}** in dein Heft."
+  warum: "Der Zauberspruch merkt sich nur, welche Kammern fertig sind. Deine Ideen passen nicht hinein. Mit dem Heft kannst du auf jedem iPad weitermachen."
+  knopf: "Steht in meinem Heft"
+  nr: 1
+  titel: Einleitung
+
+vorKammer2:
+  - { wer: Rumpelstilzchen, text: "Hihi, mein Rad dreht sich wieder! Aber die zweite Kammer hat viel mehr Stroh. Hier wird es gefährlich für deine Hauptfigur." }
+  - { wer: Königin, text: "Mach es ihr ruhig schwer. Je schwerer die Prüfungen, desto mehr freuen sich alle über die Rettung." }
+
+kammer2:
+  <<: *texte
+  nr: 2
+  titel: "Hauptteil"
+  felder:
+    - id: gegner
+      name: Gegenspieler
+      frage: "Wer ist der **Gegenspieler**?"
+      warum: "Er will verhindern, dass das Problem gelöst wird."
+      hilfe:
+        - "Wer hat etwas davon, dass das Problem bestehen bleibt?"
+        - "Ein Gegenspieler braucht einen Grund: Neid, Gier, Angst oder Rache. Dann wirkt er echt."
+        - "Ein Beispiel: Der König im Märchen sperrt das Mädchen ein, weil er nie genug Gold bekommt."
+      faeden:
+        - { z: "❄️", t: "ein König, dessen Herz gefroren ist", kurz: "der gefrorene König" }
+        - { z: "🕷️", t: "die Spinnenfürstin", kurz: "die Spinnenfürstin" }
+        - { z: "🎩", t: "ein Händler, der Träume aufkauft", kurz: "der Traumhändler" }
+        - { z: "🌪️", t: "der Herr der Stürme", kurz: "der Herr der Stürme" }
+        - { z: "🎭", t: "eine Gräfin mit hundert Masken", kurz: "die Gräfin mit den hundert Masken" }
+        - { z: "🐍", t: "der Schlangenkönig", kurz: "der Schlangenkönig" }
+    - id: helfer
+      name: Helfer
+      frage: "Wer ist der **Helfer**?"
+      warum: "Allein kommt im Märchen kaum jemand ans Ziel."
+      hilfe:
+        - "Wem könnte deine Hauptfigur unterwegs begegnen? Was hat sie vorher Gutes für diesen Helfer getan?"
+        - "Im Märchen verdient man sich Hilfe, oft durch Freundlichkeit. Der Helfer nimmt der Hauptfigur aber nicht alles ab."
+        - "Ein Beispiel: Aschenputtel ist gut zu den Tauben. Deshalb helfen sie ihm, die Linsen zu verlesen."
+      faeden:
+        - { z: "🚣", t: "ein schweigsamer Fährmann" }
+        - { z: "🌳", t: "eine uralte Weide" }
+        - { z: "💨", t: "der Südwind" }
+        - { z: "🕯️", t: "ein Irrlicht, das den Weg kennt" }
+        - { z: "👻", t: "der Geist eines vergessenen Ritters" }
+        - { z: "🎪", t: "eine Seiltänzerin, die niemals fällt" }
+    - id: ding
+      name: Zauberding
+      frage: "Welches **Zauberding** bekommt deine Hauptfigur?"
+      warum: "Es kann etwas, das kein Mensch kann."
+      hilfe:
+        - "Welches alltägliche Ding wäre mit einem kleinen Zauber viel nützlicher?"
+        - "Ein Zauberding kann genau eine Sache und hat am besten eine Grenze. Könnte es alles, wäre das Märchen sofort vorbei."
+        - "Ein Beispiel: Der Spiegel der bösen Königin sagt immer die Wahrheit, auch wenn sie ihr nicht gefällt."
+      faeden:
+        - { z: "🗺️", t: "eine Landkarte, die sich selbst zeichnet" }
+        - { z: "👞", t: "Schuhe, die keine Spuren hinterlassen" }
+        - { z: "🧵", t: "ein Faden, der niemals reißt" }
+        - { z: "🎺", t: "ein Horn, das nur Freunde hören" }
+        - { z: "🧭", t: "ein Kompass, der zeigt, was man am meisten braucht" }
+        - { z: "🍯", t: "ein Honigtopf, der niemals leer wird" }
+    - id: zahl
+      name: Märchenzahl
+      frage: "Welche **Märchenzahl** kommt vor, und was zählt sie?"
+      warum: "Solche Zahlen klingen geheimnisvoll."
+      hilfe:
+        - "Was könnte es in deinem Märchen mehrmals geben: Tage, Türen, Geschwister, Glockenschläge?"
+        - "Im Märchen kommen drei, sieben, zwölf und dreizehn oft vor. Die Zahl Drei eignet sich gut für Prüfungen."
+        - "Ein Beispiel: Drei Nächte spinnt das Männchen, und drei Tage darf die Königin raten."
+      faeden:
+        - { z: "3", t: "drei Versuche" }
+        - { z: "7", t: "sieben Tagesreisen" }
+        - { z: "12", t: "zwölf Glockenschläge" }
+        - { z: "13", t: "dreizehn Türen, eine davon führt hinaus" }
+        - { z: "100", t: "hundert Stufen in die Tiefe" }
+        - { z: "7", t: "sieben Siegel an einem Brief" }
+    - id: pruefungen
+      name: Prüfungen
+      anzahl: 3
+      nummern: true
+      frage: "Welche **drei Prüfungen** muss deine Hauptfigur bestehen?"
+      warum: "Wähle die leichteste zuerst und die schwerste zuletzt."
+      hilfe:
+        - "Welche Prüfung passt zur Schwäche deiner Figur? Die fällt ihr besonders schwer."
+        - "Die Prüfungen sollen sich steigern. Bei der letzten steht am meisten auf dem Spiel."
+        - "Ein Beispiel: Die Kammer mit dem Stroh wird in jeder Nacht größer, und der Preis wird immer höher."
+      faeden:
+        - { z: "🤐", t: "einen ganzen Tag lang schweigen" }
+        - { z: "🧺", t: "Wasser in einem Korb tragen" }
+        - { z: "🌀", t: "durch ein Labyrinth aus Spiegeln finden" }
+        - { z: "🕯️", t: "eine Kerze durch den Sturm bringen" }
+        - { z: "⚪", t: "Salz und Schnee voneinander trennen" }
+        - { z: "🎁", t: "das Liebste verschenken" }
+        - { z: "👣", t: "über eine unsichtbare Brücke gehen" }
+        - { z: "🎭", t: "unter zwölf Masken das wahre Gesicht erkennen" }
+    - id: hoehepunkt
+      name: Höhepunkt
+      frage: "Was geschieht am **Höhepunkt**?"
+      warum: "An dieser Stelle halten alle den Atem an."
+      hilfe:
+        - "Wann ist die Gefahr am größten? Was könnte deine Hauptfigur genau dann verlieren?"
+        - "Am Höhepunkt entscheidet sich alles. Hier wird das Märchen langsam und genau erzählt, mit Gedanken und wörtlicher Rede."
+        - "Ein Beispiel: Der dritte Tag ist fast vorbei. Die Königin hat nur noch einen einzigen Namen, den sie nennen kann."
+      faeden:
+        - { z: "⚔️", t: "Die Hauptfigur steht dem Gegenspieler allein gegenüber." }
+        - { z: "💔", t: "Das Zauberding versagt im wichtigsten Augenblick." }
+        - { z: "⏰", t: "Der letzte Glockenschlag naht, und eine Prüfung fehlt noch." }
+        - { z: "🆘", t: "Der Helfer gerät selbst in Gefahr." }
+        - { z: "🚪", t: "Die Hauptfigur muss zwischen zwei Türen wählen." }
+        - { z: "😱", t: "Der Gegenspieler ist jemand, den die Hauptfigur kennt." }
+
+fragen2:
+  <<: *fragen
+  fragen:
+    - { id: f21, feld: helfer, text: "Warum hilft der Helfer deiner Hauptfigur?", ohne: "Wer könnte deiner Hauptfigur helfen, und warum sollte er das tun?" }
+    - { id: f22, feld: pruefungen, text: "Welche Prüfung ist die schwerste, und warum gerade diese?", ohne: "Woran könnte deine Hauptfigur beinahe scheitern?" }
+    - { id: f23, feld: gegner, text: "Was will der Gegenspieler eigentlich? Warum ist er so geworden?", ohne: "Wer hätte etwas davon, wenn deine Hauptfigur scheitert?" }
+
+heft2:
+  <<: *heft
+  nr: 2
+  titel: Hauptteil
+
+vorKammer3:
+  - { wer: Rumpelstilzchen, text: "Die dritte Kammer, die größte von allen! Jetzt bringst du dein Märchen zu einem guten Ende. Und ich spinne, bis die Spindel glüht." }
+  - { wer: Königin, text: "Lass am Ende keinen Faden lose hängen. Wer dein Märchen liest, will wissen, was aus allen geworden ist." }
+
+kammer3:
+  <<: *texte
+  nr: 3
+  titel: "Schluss"
+  felder:
+    - id: loesung
+      name: Lösung
+      frage: "Wie wird das **Problem gelöst**?"
+      warum: "Die Lösung soll zum Rest passen und nicht vom Himmel fallen."
+      hilfe:
+        - "Schau auf deinen Teppich: Was davon könnte bei der Lösung helfen? Eine Eigenschaft, der Helfer, das Zauberding?"
+        - "Die Hauptfigur soll selbst etwas dafür tun. Reiner Zufall enttäuscht alle, die mitgefiebert haben."
+        - "Ein Beispiel: Die Königin hat überall Boten ausgeschickt. Nur deshalb hört einer von ihnen den Namen."
+      faeden:
+        - { z: "💡", t: "Eine List führt zum Ziel." }
+        - { z: "💧", t: "Eine Träne bricht den Zauber." }
+        - { z: "🎁", t: "Die Hauptfigur gibt freiwillig etwas her." }
+        - { z: "🙌", t: "Alle halten zusammen und schaffen es gemeinsam." }
+        - { z: "🕳️", t: "Der Gegenspieler tappt in seine eigene Falle." }
+        - { z: "💬", t: "Ein ehrliches Wort verändert alles." }
+    - id: gutboese
+      name: Gut und Böse
+      frage: "Was geschieht am Ende mit **Gut und Böse**?"
+      warum: "Im Märchen bekommt jeder, was er verdient."
+      hilfe:
+        - "Was hat der Gegenspieler angerichtet? Was wäre dafür gerecht?"
+        - "Meist wird das Gute belohnt und das Böse bestraft. Du darfst aber auch jemanden bereuen lassen."
+        - "Ein Beispiel: Die Königin behält ihr Kind, und das Männchen geht leer aus."
+      faeden:
+        - { z: "🏆", t: "Das Gute wird belohnt, das Böse muss das Land verlassen." }
+        - { z: "🌱", t: "Der Gegenspieler bereut und bekommt eine zweite Chance." }
+        - { z: "🔨", t: "Der Gegenspieler muss alles wiedergutmachen." }
+        - { z: "🍞", t: "Die Hauptfigur teilt ihre Belohnung mit allen." }
+        - { z: "💨", t: "Der Gegenspieler verliert seine ganze Macht." }
+        - { z: "🎊", t: "Alle feiern, und auch der Helfer wird endlich froh." }
+    - id: lehre
+      name: Lehre
+      frage: "Welche **Lehre** bleibt?"
+      warum: "Das können alle aus deinem Märchen mitnehmen."
+      hilfe:
+        - "Was weiß deine Hauptfigur am Ende, das sie am Anfang noch nicht wusste?"
+        - "Die Lehre muss zu dem passen, was wirklich geschehen ist. Sie darf auch unausgesprochen bleiben."
+        - "Ein Beispiel: „Rumpelstilzchen“ warnt davor, zu prahlen oder leichtsinnig etwas zu versprechen."
+      faeden:
+        - { z: "🤞", t: "Ein Versprechen muss man halten." }
+        - { z: "🧠", t: "Klugheit ist stärker als Kraft." }
+        - { z: "🐜", t: "Auch wer klein ist, kann Großes schaffen." }
+        - { z: "🥧", t: "Wer teilt, hat am Ende mehr." }
+        - { z: "👀", t: "Man darf niemanden nach dem Aussehen beurteilen." }
+        - { z: "🤝", t: "Wahre Freunde erkennt man in der Not." }
+
+fragen3:
+  <<: *fragen
+  fragen:
+    - { id: f31, feld: loesung, text: "Was tut deine Hauptfigur selbst, damit alles gut wird?", ohne: "Wie könnte deine Hauptfigur das Problem aus eigener Kraft lösen?" }
+    - { id: f32, feld: lehre, text: "An welcher Stelle im Märchen lernt deine Hauptfigur das?", ohne: "Was hat sich am Ende verändert, verglichen mit dem Anfang?" }
+
+vorNamen:
+  - { wer: Rumpelstilzchen, text: "Fertig gesponnen! Nun das letzte Rätsel. Diesmal frage ich nicht, wie ich heiße, sondern wie dein Märchen heißt." }
+  - { wer: Rumpelstilzchen, text: "Lass mich raten! Heißt es „Das Rippenbiest im Rübenkeller“? Nein? Oder „Hammelswade und Schnürbein“? Auch nicht? Dann verrate es mir!" }
+
+ueberschrift:
+  auftrag: "Wie heißt dein Märchen?"
+  platz: "Überschrift"
+  leer: "Ein Name fehlt noch. Schreibe eine Überschrift in das Feld."
+  knopf: "Das ist der Name!"
+  bauarten: "So sind viele Märchentitel gebaut:"
+  arten:
+    - { name: "die Hauptfigur", beispiel: "Dornröschen" }
+    - { name: "Figur mit Merkmal", beispiel: "Der gestiefelte Kater" }
+    - { name: "zwei Figuren", beispiel: "Der Wolf und die sieben Geißlein" }
+    - { name: "ein Zauberding", beispiel: "Tischlein deck dich" }
+  vorschlag: "Zum Verändern:"
+  hilfe:
+    - "Was ist in deinem Märchen einmalig? Eine Figur, ein Ding oder ein Ort?"
+    - "Eine gute Überschrift macht neugierig, verrät aber das Ende nicht."
+    - "Verbinde zwei Bausteine mit „und“. Tippe einen Vorschlag an und verändere ihn, bis er dir gefällt."
+  danach: "„{titel}“! Das hätte ich in hundert Jahren nicht erraten."
+
+heft3:
+  <<: *heft
+  nr: 3
+  titel: Schluss
+  auftrag: "Schreibe die Überschrift und die Bausteine des **Schlusses** in dein Heft."
+  warum: "Dann hast du deinen ganzen Schreibplan beisammen, auch wenn das iPad einmal nicht da ist."
+
+verwandeln:
+  - { wer: Rumpelstilzchen, text: "Ein Märchen mit einem Namen, den der Fluch nicht kennt! Halt dich fest. Jetzt wird ALLES zu Gold!" }
+nachher:
+  - { wer: Rumpelstilzchen, text: "Hast du das gesehen? Sogar das letzte Hälmchen glänzt! So viel Gold gab es nicht einmal in der dritten Nacht." }
+  - { wer: Königin, text: "Und auf dem Webstuhl hängt dein Märchen. Danke! Ein Geschenk wartet auf dich, und danach ein Fest." }
+
+seite:
+  titel: "Der Schreibplan"
+  merkregel:
+    - "**Einleitung:** Wer? Wo? Wie lebt die Hauptfigur? Welches Problem entsteht?"
+    - "**Hauptteil:** Prüfungen, die immer schwerer werden, bis zum Höhepunkt."
+    - "**Schluss:** Lösung, Gut und Böse, Lehre. Kein Faden bleibt lose."
+    - "Frage bei jeder Tat: **Warum** geschieht das?"
+
+zusatz:
+  art: stellen
+  ansicht: weben
+  knopf: "⭐ Stern nehmen"
+  angebot: "Möchtest du eine goldene Zusatzaufgabe? Ein fremder Schreibplan hat lose Fäden. Sie ist knifflig und freiwillig."
+  auftrag: "Das ist der Schreibplan zu „Der Kerzenzieher und die Dunkelkönigin“. An fünf Stellen ist der Plan schwach. Tippe sie an."
+  stand: "{n} von {alle} gefunden"
+  fertig: "Alle fünf losen Fäden gefunden. So prüft man auch den eigenen Schreibplan!"
+  hilfe:
+    - "Frage bei jedem Baustein: Macht er das Märchen spannend, und gibt es einen Grund dafür?"
+    - "Achte auf vier Dinge: ein echtes Problem, einen Grund für die Hilfe, Prüfungen, die schwerer werden, und ein Ende, an dem nichts offenbleibt."
+    - "Eine schwache Stelle ist: {stelle}"
+  stuecke:
+    - "Hauptfigur: ein ängstlicher Kerzenzieher."
+    - "Ort: ein Palast aus Wachs."
+    - "Ausgangslage: Jeden Abend zündet er tausend Kerzen an."
+    - "Problem: Es geht ihm gut, und ihm fehlt nichts."
+    - "Gegenspieler: die Dunkelkönigin, die jedes Licht hasst, weil es ihr in den Augen brennt."
+    - "Helfer: ein Nachtfalter. Er kommt einfach so vorbei und hilft."
+    - "Zauberding: ein Docht, der niemals verlischt."
+    - "1. Prüfung: Er trägt eine Kerze durch den Sturm."
+    - "2. Prüfung: Er trägt sie unter einem Wasserfall hindurch."
+    - "3. Prüfung: Er stellt sie auf einen Tisch."
+    - "Höhepunkt: Er steht der Dunkelkönigin gegenüber, und sein Licht flackert."
+    - "Lösung: Da wacht er auf, denn alles war nur ein Traum."
+    - "Gut und Böse: Was aus der Dunkelkönigin wird, erfährt man nicht."
+    - "Lehre: Auch wer Angst hat, kann mutig sein."
+  richtig: [4, 6, 10, 12, 13]
+  gruende:
+    - "Dieser Baustein ist gut. Ein Ängstlicher muss sich überwinden, das macht neugierig."
+    - "Dieser Baustein ist gut. Ein Palast aus Wachs und viele Kerzen, das klingt gefährlich."
+    - "Dieser Baustein ist gut. So sieht der Alltag vor dem Problem aus."
+    - "Gefunden! Das ist kein Problem. Besser: „Eines Abends lässt sich keine einzige Kerze mehr anzünden.“"
+    - "Dieser Baustein ist gut. Die Dunkelkönigin hat sogar einen Grund für ihren Hass."
+    - "Gefunden! Es fehlt der Grund. Besser: „Er hat den Falter einmal aus dem heißen Wachs gerettet.“"
+    - "Dieser Baustein ist gut. Das Zauberding kann genau eine Sache."
+    - "Dieser Baustein ist gut. Die erste Prüfung ist schon schwierig, lässt aber noch Platz für mehr."
+    - "Dieser Baustein ist gut. Unter Wasser ist es noch schwerer als im Sturm."
+    - "Gefunden! Die letzte Prüfung ist die leichteste. Sie sollte die schwerste sein."
+    - "Dieser Baustein ist gut. Alles steht auf dem Spiel."
+    - "Gefunden! Dann war die ganze Mühe umsonst. Besser löst er das Problem selbst, zum Beispiel mit seinem Docht."
+    - "Gefunden! Hier bleibt ein Faden lose. Alle wollen wissen, was aus ihr geworden ist."
+    - "Dieser Baustein ist gut. Die Lehre passt zum ängstlichen Kerzenzieher."
+  lob: { wer: Rumpelstilzchen, text: "Potztausend, dir entgeht kein loser Faden! Prüfe deinen eigenen Plan genauso streng, dann wird er Gold wert." }
+
+# Die Buchseite „Mein Schreibplan“. Sie bleibt beim Schreiben sichtbar.
+plan:
+  titel: "Mein Schreibplan"
+  ohneTitel: "Noch ohne Überschrift"
+  leer: "Noch leer. Im Schloss entsteht hier der Plan für dein eigenes Märchen."
+  heft: "Diese Bausteine stehen in deinem Heft."
+  fehlt: "fehlt noch"
+  gross: "Zum Schreiben groß anzeigen"
+  fertig: "Zurück ins Märchenland"
+  anfaengeTitel: "Satzanfänge"
+  offen: "Darüber wolltest du noch nachdenken:"
+  kammern:
+    - { titel: Einleitung, beginne: ["Vor langer Zeit lebte …", "Jeden Morgen …", "Eines Tages aber …"] }
+    - { titel: Hauptteil, beginne: ["Unterwegs begegnete …", "Kaum war das geschafft, …", "Als die Not am größten war, …"] }
+    - { titel: Schluss, beginne: ["Da endlich …", "Von diesem Tag an …", "Und wenn sie nicht gestorben sind, …"] }
+  erinnerung:
+    - "**Präteritum:** Schreibe „sie ging“ und „er rief“, nicht „sie geht“ und „er ruft“."
+    - "**Wörtliche Rede:** „Wer bist du?“, fragte der Wächter. Er sagte: „Komm herein!“"
+  neu:
+    titel: "Ein neues Märchen?"
+    text: "Auf dem Webstuhl hängt schon dein Märchen. Möchtest du es weiterweben oder ein ganz neues beginnen? Beim Neubeginn verschwinden die alten Fäden von diesem iPad."
+    weiter: "Weiterweben"
+    neu: "Neu beginnen"
+
+# Das große Finale
+finale:
+  auswahl: "🎉 Das Fest noch einmal feiern"
+  einladung:
+    - { wer: Rumpelstilzchen, text: "Hörst du die Schritte im Hof? Da kommen sie alle! Die Brunnenleute, die Geißen, die Musikanten und sogar die Bergleute." }
+  rede:
+    - { wer: Königin, text: "Seht euch um! Kein Grau mehr, im ganzen Land nicht. Der Vergessensfluch ist gebrochen, denn ein Kind hat uns zugehört." }
+    - { wer: Igel, text: "Ick bün all hier! Und diesmal war ich wirklich nicht schneller. Du hast jeden Weg selbst geschafft, vom Brunnen bis hierher." }
+    - { wer: Rumpelstilzchen, text: "Nur eine Seite im großen Buch ist noch leer. Sie wartet auf dein Märchen!" }
+  leereSeite: "Dein Märchen fehlt noch. Nimm dein Heft und schreibe."
+  leererKnopf: "Meinen Schreibplan aufschlagen"
+
+rufe:
+  schnurr: "Schnurr, schnurr!"
+  gold: "Gold!"
+  hoch: "Hurra!"

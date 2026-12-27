@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { hofWach, SCHLOSSHOF, type Hofort } from '../begegnungen/schlosshof';
 import begegnungen from '../inhalte/begegnungen.yaml';
-import { istFertig } from '../kern/spielstand';
+import { istFertig, merken, spiel } from '../kern/spielstand';
 import { BAUTEN } from '../stationen';
 import { besuchen, buehneAnmelden, stationEnde } from '../stationen/ablauf';
 import { Buehne3D, V } from '../stationen/buehne3d';
@@ -15,6 +15,7 @@ import { dornroeschen, koch, koenig, koenigsmutter, kuechenjunge, schlaeft } fro
 import { farbMat, u } from '../welt/material';
 import { hund } from '../welt/musikanten';
 import { hofGelaende, hofHoehe, HOFWEG, schlosshofBauen, SH, type Schlosshof } from '../welt/schlosshof';
+import { sterntaler } from '../welt/schlossfiguren';
 import { Tier } from '../welt/tiere';
 import type { Welt } from '../welt/welt';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
@@ -26,7 +27,7 @@ async function bauenHof() {
   // Unsichtbare Grenzen: links und rechts vom Weg, hinter dem Eingang und zwischen Hecke und Mauer
   for (const q of HOFWEG) if (q.y > 9 && q.y < 61) for (const s of [-1, 1]) p.kasten(q.x + s * 15, h(q.x + s * 15, q.y), q.y, .5, 12, .8); p.kasten(-10, 4, 60, 17, 8, .5); for (const s of [-1, 1]) p.kasten(s * 14.6, 3, 5, .5, 6, 4.5);
   const k = p.kasten(0, 2, SH.hecke + .3, 2.8, 3, 1.7), koerper = { an: true, schalten(an: boolean) { if (an !== this.an) { this.an = an; p.schalten(k, an); g.wege.leeren(); } } }; g.gruppe.userData.heckenkoerper = koerper; p.fertig();
-  g.kamera = { abstand: 5.8, neigung: .24 }; g.eingaenge = { berge: { x: -9.4, z: 51.6, blick: 2.75 }, hecke: { x: -.6, z: 15.4, blick: pi }, hof: { x: 0, z: -2, blick: pi }, weide: { x: -7.4, z: 54.6, blick: pi } };
+  g.kamera = { abstand: 5.8, neigung: .24 }; g.eingaenge = { berge: { x: -9.4, z: 51.6, blick: 2.75 }, hecke: { x: -.6, z: 15.4, blick: pi }, hof: { x: 0, z: -2, blick: pi }, schlosstuer: { x: 0, z: -26.4, blick: 0 }, weide: { x: -7.4, z: 54.6, blick: pi } };
   g.aktualisieren = (c, dt) => t.aktualisieren(c, dt); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; }; return g;
 }
 /** Wer im Schlosshof schläft, in der Reihenfolge des Erwachens. Die Zahlen sind Kamera und Blickpunkt. */
@@ -87,7 +88,10 @@ function beleben(g: Gegend, l: Leitung) {
   // Bei den Brüdern Grimm schlafen sogar die Fliegen an der Wand.
   { const x = -SH.breit + .52, z = -16.7, l2: Teil[] = [{ g: kugel(.1, 12, 9), f: '#3f3a52', f2: '#26222f', p: [.06, 0, 0], s: [.75, 1.4, .9] }, { g: kugel(.075, 12, 9), f: '#4a4560', p: [.07, .17, 0] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.036, 9, 7), f: '#c8443c', p: [.1, .2, s * .045] }, { g: kugel(.1, 10, 7), f: '#cfe6f2', f2: '#9fc0d4', p: [.12, -.06, s * .07], s: [.12, 1.5, .6], r: [s * .3, 0, 0] }, ...[-1, 0, 1].map((k): Teil => ({ g: kapsel(.009, .16), f: '#26222f', p: [.03, k * .07, s * .13], r: [pi / 2 + k * .4 * s, 0, 0] }))])]; const m = new THREE.Mesh(bauen(l2), farbMat()); m.position.set(x, 1.7, z); m.scale.setScalar(1.35); g.gruppe.add(m); g.proBild.push(() => { m.rotation.x = hofWach() ? Math.sin(performance.now() / 260) * .12 : .3; });
     ziel('fliege', x + .8, z, '🪰 Die Fliege an der Wand ansehen', 2, .8, 1.7, schau(V(x + 2.2, 1.9, z + .9), V(x, 1.65, z), () => {}, () => hofWach() ? E.fliegeWach : E.fliege), bunt, 0); }
-  ziel('schlosstuer', 0, SH.schloss + 2.8, '🗝️ Durch das Schlüsselloch schauen', 3, 1.6, 2, schau(V(1.6, 2.6, SH.schloss + 5), V(0, 2.2, SH.schloss), async () => { w.funkeln(V(0, 2, SH.schloss + .4), 40, 1.2); await warte(.4); }, () => E.schlosstuer), bunt);
+  const durchsSchluesselloch = schau(V(1.6, 2.6, SH.schloss + 5), V(0, 2.2, SH.schloss), async () => { w.funkeln(V(0, 2, SH.schloss + .4), 40, 1.2); await warte(.4); }, () => E.schlosstuer);
+  ziel('schlosstuer', 0, SH.schloss + 2.8, '👑 Ins Schloss gehen', 3, 1.6, 2, () => { if (spiel.stand.gesehen.includes('schluesselloch')) return l.reisen('schloss', 'tor'); merken.gesehen('schluesselloch'); durchsSchluesselloch(); }, bunt);
+  // In der Sternennacht vor dem Schloss: das Sterntaler-Mädchen
+  { const st = g.figur(sterntaler(), -3.5, -23.2, .5), p = V(-3.5, 0, -23.2); st.userData.starr = true; ziel('sterntaler', -3.5, -23.2, '🌠 Mit dem Sterntaler-Mädchen sprechen', 3, 1.2, 1.1, () => l.erleben(async () => { w.steuerbar = false; w.halt(); st.redet = 4; w.spieler.visible = false; await w.kameraFahrt(V(-1.9, 1.6, -20.1), V(-3.4, 1.3, -23.2), 1.2); for (let i = 0; i < 9; i++) setTimeout(() => w.funkeln(p.clone().add(V((i % 3 - 1) * .8, 3.4 - i * .25, .3)), 16, .9), i * 160); st.jubel = 1.6; await sprich(E.sterntaler, 'Aha!'); }), bunt); }
   g.proBild.push(() => sh.zauber(bunt())); g.physik.fertig();
 }
 export const schlosshof: Bauplan = { bauen: bauenHof, beleben };

@@ -51,7 +51,7 @@ igel:
     # Nur auf der gemalten 2D-Karte
     flach: "Tippe auf der Karte an, wohin du reisen willst. Fang am Brunnen an! Dort sitzt ein Froschkönig, dem die Verben fehlen."
   # Wer an welchem Posten steht. Ohne Eintrag ist es der Igel selbst.
-  werIstDa: { brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind, zauberberge: Igelfrau, bergende: Igelkind, dornenweg: Igelfrau, schlosstor: Igelkind }
+  werIstDa: { saal: Igel, brunnen: Igelkind, muehle: Igelkind, hof: Igelkind, wald: Igelfrau, waldende: Igelkind, knusperwald: Igelfrau, knusperende: Igelkind, raeuberwald: Igelfrau, raeuberende: Igelkind, zauberberge: Igelfrau, bergende: Igelkind, dornenweg: Igelfrau, schlosstor: Igelkind }
   brunnen:
     - "Ick bün all hier! Nein, Mama ist nicht gerannt. Ich bin das älteste Igelkind."
     - "Dort sitzen die Königstochter und der Frosch. Geh zu ihnen, sie brauchen dich."
@@ -137,7 +137,17 @@ igel:
     - "Geh in den Schlosshof! Dort schläft sogar das Wasser im Brunnen."
   schlosstor:
     - "Ick bün all hier! Hinter dieser Tür liegt das Schloss. Ein Männchen spinnt dort Stroh zu Gold, und niemand darf seinen Namen kennen."
-    - "Die Räume dahinter werden gerade noch gemalt. Schreibe dir deinen Zauberspruch ins Heft. Dann kannst du später weiterspielen."
+    - "Schreibe dir vorher deinen Zauberspruch ins Heft. Drinnen brauchst du es sowieso, denn dort entsteht dein eigenes Märchen."
+  schlosstorFertig:
+    - "Ick bün all hier! Und du auch. Vom Brunnen bis ins Schloss, den ganzen langen Weg!"
+    - "Jetzt gibt es nur noch eins zu tun: Nimm dein Heft und schreibe."
+  schlossZu:
+    - "Ick bün all hier! Aber die Dornenhecke versperrt noch den Weg zum Schloss. Hilf zuerst dem Königssohn."
+  saal:
+    - "Ick bün all hier! Siehst du das große Spinnrad? Dort steht das Männchen, vor dem alle Angst haben. Hab keine, es braucht dich."
+    - "Schau dich ruhig um. In diesem Saal erzählt fast jedes Ding ein Stück von seinem Märchen."
+  saalFertig:
+    - "Ick bün all hier! Was für ein Fest! Ich habe drei Stück Torte gegessen, eins für jede Kammer."
   # Nach der Rückkehr: {geschafft} wird durch die geretteten Orte ersetzt.
   zurueck:
     - "Ick bün all hier! Schön, dass du wieder da bist. Gerettet hast du schon: {geschafft}."
@@ -281,6 +291,24 @@ entdeckungen:
   fliege: { wer: Fliege an der Wand, text: "Bei den Brüdern Grimm schlafen sogar die Fliegen an der Wand. Diese hier hält sich mit allen sechs Beinen fest." }
   fliegeWach: { wer: Fliege an der Wand, text: "Sie putzt sich die Flügel und tut so, als hätte sie nie geschlafen." }
   schlosstuer: { wer: Schlosstür, text: "Hinter der Tür surrt es leise wie ein Spinnrad. Durch das Schlüsselloch schimmert etwas Goldenes." }
+  sterntaler:
+    - { wer: Sterntaler-Mädchen, text: "Ich hatte nur noch mein Kleid und ein Stück Brot. Das Brot gab ich einem Hungrigen, und meine Mütze schenkte ich einem Kind, das fror." }
+    - { wer: Sterntaler-Mädchen, text: "Ein Kind nach dem anderen kam zu mir und fror. Zuletzt gab ich sogar mein Hemd her. Da fielen die Sterne vom Himmel und wurden lauter blanke Taler." }
+    - { wer: Sterntaler-Mädchen, text: "Heute Nacht leuchten sie für dich. Du hast den Märchen viel geschenkt. Geh hinein, eines fehlt noch: deines!" }
+  # Im großen Saal des Schlosses
+  webstuhl: { wer: Webstuhl, text: "Der Rahmen ist gespannt, aber noch fehlen alle Bilder. Hier entsteht der Teppich zu deinem eigenen Märchen." }
+  kammer1: { wer: Erste Kammer, text: "Hier liegt schon ganz schön viel Stroh. Für die Müllerstochter sah es am ersten Abend genauso aus." }
+  kammer2: { wer: Zweite Kammer, text: "Noch mehr Stroh als nebenan! Im Märchen wird jede Aufgabe schwerer als die vorige." }
+  kammer3: { wer: Dritte Kammer, text: "Ein Berg aus Stroh, fast bis zur Decke. Hier hatte die Müllerstochter nichts mehr, was sie geben konnte." }
+  kammerGold: { wer: Goldene Kammer, text: "Aus deinen Ideen ist echtes Märchengold geworden. Es wird nicht weniger, wenn man es teilt." }
+  wiege: { wer: Wiege, text: "Das Kind der Königin schläft tief und fest. Rumpelstilzchen schaukelt es heimlich, wenn niemand hinsieht." }
+  loch: { wer: Loch im Boden, text: "Hier ist Rumpelstilzchen vor Zorn im Boden versunken. Unten liegt der Rübenkeller. Mit der Leiter kam es wieder herauf." }
+  schmuck: { wer: Schmuck, text: "Neben der Truhe liegen ein Halsband und ein Ring auf rotem Samt. Rumpelstilzchen hat der Königin beides zurückgegeben. Gold hat es selbst genug." }
+  maerchenregal: { wer: Märchenregal, text: "Hier stehen alle Märchen, die du gerettet hast. Eine Lücke ist noch frei. Sie ist genau so breit wie dein Heft." }
+  maerchenregalVoll: { wer: Märchenregal, text: "Die Lücke ist immer noch frei. Rumpelstilzchen staubt sie jeden Abend ab, damit dein Heft hineinpasst." }
+  festtafel: { wer: Festtafel, text: "Die Torte ist fertig, die Teller stehen bereit. Gefeiert wird aber erst, wenn der Fluch gebrochen ist." }
+  festtafelFertig: { wer: Festtafel, text: "Von der Torte fehlt schon ein Stück. Am Rand sind winzige Fingerabdrücke zu sehen." }
+  nachtfenster: { wer: Fenster, text: "Von hier oben siehst du das ganze Märchenland. Überall, wo du gewesen bist, brennt jetzt ein Licht." }
   # In Rapunzels Turmzimmer
   seidenleiter: { wer: Seidenleiter, text: "Bei jedem Besuch brachte der Königssohn einen Strang Seide mit. Daraus flocht Rapunzel heimlich eine Leiter. Sie wollte sich selbst befreien." }
   schere: { wer: Kamm und Schere, text: "Mit dieser Schere schnitt die Zauberin im Zorn den Zopf ab. Seit du die Merkmale bewiesen hast, ist er wieder ganz." }
