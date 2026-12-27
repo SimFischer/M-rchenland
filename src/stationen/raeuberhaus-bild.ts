@@ -1,4 +1,5 @@
 // Was man bei Station 5 sieht: Mit jedem gelösten Satz klettert ein Tier auf das nächste. Danach das große Konzert und die Flucht der Räuber.
+import { raeuber } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import inhalt from '../inhalte/station5-raeuberhaus.yaml';
 import { istFertig } from '../kern/spielstand';
@@ -6,7 +7,7 @@ import { warte } from '../ui/ui';
 import { type Figur } from '../welt/figuren';
 import { ring } from '../welt/formen';
 import type { Gegend } from '../welt/gegend';
-import { esel, hahn, hund, katze, note, raeuber, RUECKEN } from '../welt/musikanten';
+import { esel, hahn, hund, katze, note, RUECKEN } from '../welt/musikanten';
 import { RHAUS } from '../welt/raeuberhaus';
 import { RW, type Raeuberwald } from '../welt/raeuberwald';
 import type { Welt } from '../welt/welt';

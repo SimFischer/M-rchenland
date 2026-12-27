@@ -1,4 +1,5 @@
 // Was man bei Station 2 sieht: Verstecke, das gespielte Märchen vor dem Haus, die Tore und die Bühne im Stall.
+import { hirtin, riese } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import inhalt from '../inhalte/station2-ziegenhof.yaml';
 import { einstellungen, istFertig, spiel } from '../kern/spielstand';
@@ -7,7 +8,7 @@ import { bauen, drehform, kapsel, kasten, kugel, ring, type Teil } from '../welt
 import type { Figur } from '../welt/figuren';
 import type { Gegend } from '../welt/gegend';
 import { HOF, hofHoehe as h, type Hof } from '../welt/hof';
-import { hirtin, maus, riese, schaf } from '../welt/hoffiguren';
+import { maus, schaf } from '../welt/hoffiguren';
 import { farbMat, u } from '../welt/material';
 import { Tier } from '../welt/tiere';
 import type { Welt } from '../welt/welt';

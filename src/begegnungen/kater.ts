@@ -1,11 +1,11 @@
 // Der Kater in der Mühle: Erst fehlen ihm die Stiefel (Sackrätsel), dann erzählt er sein Märchen. Texte: inhalte/tiermaerchen.yaml
+import { kater, stiefelpaar } from '../welt/tierfiguren';
 import * as THREE from 'three';
 import texte from '../inhalte/tiermaerchen.yaml';
 import { merken, spiel } from '../kern/spielstand';
 import { Aufgabe, el, fett, mitWoerter, sprich, warte } from '../ui/ui';
 import { bauen, drehform, kasten, ring } from '../welt/formen';
 import type { Gegend } from '../welt/gegend';
-import { kater, stiefelpaar } from '../welt/hoffiguren';
 import { farbMat } from '../welt/material';
 import type { Welt } from '../welt/welt';
 import { kenntMaerchen, type Erzaehlort } from './tiermaerchen';

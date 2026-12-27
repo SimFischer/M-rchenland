@@ -1,4 +1,5 @@
 // Der Tiefe Wald hinter dem Ziegenhof: Station 3, Großmutters Haus, die Eule und der Weg tiefer hinein.
+import { waldfee } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import { TIERMAERCHEN } from '../begegnungen/tiermaerchen';
 import begegnungen from '../inhalte/begegnungen.yaml';
@@ -9,7 +10,7 @@ import { Gegend } from '../welt/gegend';
 import { u } from '../welt/material';
 import { tiereLaden } from '../welt/tiere';
 import { WALD, waldBauen, waldGelaende, waldHoehe, WALDWEG, type Wald } from '../welt/wald';
-import { eule, euleSchlaeft, waldfee } from '../welt/waldfiguren';
+import { eule, euleSchlaeft } from '../welt/waldfiguren';
 import { WALDSUCHE } from '../begegnungen/waldsuche';
 import { fundstuecke } from './waldfunde';
 import { waldtiere } from './waldtiere';

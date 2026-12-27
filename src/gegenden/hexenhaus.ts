@@ -10,7 +10,7 @@ import { Gegend } from '../welt/gegend';
 import { BONBON, lebkuchenmann, ZUCKER, zuckerstange } from '../welt/knusperhaus';
 import { farbMat, u } from '../welt/material';
 import { Moebel } from '../welt/moebel';
-import { gretel, haensel, hexe } from '../welt/waldfiguren';
+import { gretel, haensel, hexe } from '../welt/grimmfiguren';
 import type { Welt } from '../welt/welt';
 import { zielBauer, type Bauplan, type Leitung } from './leitung';
 

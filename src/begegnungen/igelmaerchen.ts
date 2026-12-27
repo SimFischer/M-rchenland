@@ -1,9 +1,10 @@
 // Der Igel führt ins Spiel ein und spielt sein Märchen vom Hasen und vom Igel vor. Texte: inhalte/begegnungen.yaml > igel > maerchen
+import { igel } from '../welt/tierfiguren';
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
 import { merken, spiel } from '../kern/spielstand';
 import { Aufgabe, el, schild, sprich, waehlen, warte, weg, wurzel } from '../ui/ui';
-import { hase, igel, type Figur } from '../welt/figuren';
+import { hase, type Figur } from '../welt/figuren';
 import type { Welt } from '../welt/welt';
 
 const d = begegnungen.igel.maerchen, IGEL = 'Igel';

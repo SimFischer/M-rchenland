@@ -5,7 +5,7 @@ import { istFertig, spiel } from '../kern/spielstand';
 import { warte } from '../ui/ui';
 import type { Figur } from '../welt/figuren';
 import type { Gegend } from '../welt/gegend';
-import { rosenprinz, weiseFrau } from '../welt/hofstaat';
+import { rosenprinz, weiseFrau } from '../welt/grimmfiguren';
 import { SH, WORTE, type Schlosshof } from '../welt/schlosshof';
 import type { Welt } from '../welt/welt';
 import { Buehne3D, V } from './buehne3d';
@@ -28,7 +28,7 @@ export class Hecke3D extends Buehne3D implements Buehne {
   private davor() { const s = this.w.spieler; this.hin(this.prinz, 2.5, 12.2, -.5); this.hin(this.frau, -2.6, 12, .5); s.visible = true; s.tempo = 0; s.position.set(-.1, this.h(-.1, 14.6), 14.6); s.rotation.set(0, pi, 0); }
   async ansicht(n: string, panel: boolean) {
     const w = this.w, neu = n !== this.bild; this.nr++; this.bild = n; w.steuerbar = false; w.halt(); w.versatzZiel = panel ? .47 : 0; this.rufeWeg(); this.beiWem = '';
-    if (n === 'hecke') { if (neu) { this.davor(); this.hin(this.prinz, 4.6, 11.6, -.9); this.hin(this.frau, -4.6, 11.6, .9); w.spieler.visible = false; this.sh.torfluegel(0); this.sh.bluehen(0); } await w.kameraFahrt(V(0, 2.75, 17.4), V(0, 2.5, 9), 1.4); return; }
+    if (n === 'hecke') { if (neu) { this.davor(); this.hin(this.prinz, 3.9, 11.6, -.9); this.hin(this.frau, -3.9, 11.6, .9); w.spieler.visible = false; this.sh.torfluegel(0); this.sh.bluehen(0); } await w.kameraFahrt(V(0, 2.75, 17.4), V(0, 2.5, 9), 1.4); return; }
     if (neu) { this.kraenze(false); this.davor(); } if (panel) await w.kameraFahrt(V(-1.4, 2.1, 17.4), V(.4, 1.55, 11), 1.4); else await w.kameraFahrt(V(-2.6, 2.4, 19.6), V(.2, 2.3, 9.5), 1.4);
   }
   redet(wer: string) {

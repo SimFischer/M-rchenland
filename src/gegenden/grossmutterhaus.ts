@@ -7,7 +7,7 @@ import { bauen, drehform, kasten, kegel, kugel, ring, walze, type Teil } from '.
 import { Gegend } from '../welt/gegend';
 import { farbMat, u } from '../welt/material';
 import { Moebel } from '../welt/moebel';
-import { grossmutter } from '../welt/waldfiguren';
+import { grossmutter } from '../welt/grimmfiguren';
 import { zielBauer, type Bauplan, type Leitung } from './leitung';
 
 const BX = 4, BZ = 3.2, H = 3, pi = Math.PI, TISCH = { x: 1.9, z: -.5 };

@@ -1,4 +1,5 @@
 // Das Räuberhaus von innen. Hier halten die Kinder mit den Tieren Wache: die Vertiefung zu Station 5.
+import { raeuber } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import { nachtVorbei, RAEUBERNACHT, type Nachtort } from '../begegnungen/raeubernacht';
 import begegnungen from '../inhalte/begegnungen.yaml';
@@ -8,7 +9,7 @@ import { bauen, drehform, kapsel, kasten, kegel, kugel, ring, walze, type Teil }
 import { Gegend } from '../welt/gegend';
 import { farbMat, u } from '../welt/material';
 import { Moebel } from '../welt/moebel';
-import { esel, hahn, hund, katze, raeuber } from '../welt/musikanten';
+import { esel, hahn, hund, katze } from '../welt/musikanten';
 import { sprich } from '../ui/ui';
 import type { Welt } from '../welt/welt';
 import { zielBauer, type Bauplan, type Leitung } from './leitung';
@@ -46,7 +47,7 @@ class Nachtbuehne extends Buehne3D implements Nachtort {
   readonly tiere: Figur[]; private raeuber: Figur[]; private t: Teile; private kerze: THREE.Group;
   constructor(w: Welt, g: Gegend) {
     super(w, g, 'raeuberhaus'); this.t = g.gruppe.userData.teile; this.tiere = [esel(), hund(), katze(), hahn()].map((f, i) => { g.figur(f, 0, 0, 0, 0, false); f.userData.starr = true; if (i === 0) g.physik.saeule(-3.6, 0, 1.8, .6, 1.4); return f; }); this.raeuber = [0, 1, 2].map(i => { const f = g.figur(raeuber(i), 0, 0, 0, 0, false); f.visible = false; f.userData.starr = true; return f; });
-    this.kerze = new THREE.Group(); this.kerze.add(new THREE.Mesh(bauen([{ g: walze(.03, .035, .2, 9), f: '#fff4d8', p: [0, 0, 0] }, { g: walze(.09, .07, .025, 12), f: '#c9a24a', p: [0, -.1, 0] }]), farbMat())); this.kerze.position.set(.06, -.4, .1); this.raeuber[2].teile.armR.add(this.kerze); this.kerze.visible = false; this.ruhe();
+    this.kerze = new THREE.Group(); this.kerze.add(new THREE.Mesh(bauen([{ g: walze(.03, .035, .2, 9), f: '#fff4d8', p: [0, 0, 0] }, { g: walze(.09, .07, .025, 12), f: '#c9a24a', p: [0, -.1, 0] }]), farbMat())); this.kerze.position.set(0, .16, 0); this.kerze.scale.setScalar(1.6); this.raeuber[2].teile.armR.add(this.kerze); this.kerze.visible = false; this.ruhe();
   }
   protected h() { return 0; }
   /** 1 = Kerzen und Feuer brennen, 0 = tiefe Nacht mit etwas Mondlicht */

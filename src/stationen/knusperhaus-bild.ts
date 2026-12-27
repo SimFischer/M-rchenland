@@ -8,7 +8,7 @@ import { bauen, kugel } from '../welt/formen';
 import type { Gegend } from '../welt/gegend';
 import { KW, type Knusperwald } from '../welt/knusperwald';
 import { farbMat } from '../welt/material';
-import { gretel, haensel, hexe } from '../welt/waldfiguren';
+import { gretel, haensel, hexe } from '../welt/grimmfiguren';
 import type { Welt } from '../welt/welt';
 import { Buehne3D, V } from './buehne3d';
 import type { Buehne } from './station';

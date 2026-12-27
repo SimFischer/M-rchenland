@@ -10,7 +10,7 @@ import { schild, sprich, warte, weg } from '../ui/ui';
 import { bauen, kugel, kegel, walze } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
 import { farbMat, u } from '../welt/material';
-import { schneiderlein } from '../welt/musikanten';
+import { schneiderlein } from '../welt/grimmfiguren';
 import { RHAUS } from '../welt/raeuberhaus';
 import { RAEUBERWEG, raeuberGelaende, raeuberHoehe, raeuberwaldBauen, RW, type Raeuberwald } from '../welt/raeuberwald';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';

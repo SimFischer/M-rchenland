@@ -1,4 +1,6 @@
 // Was man bei Station 1 sieht. Die Aufgaben selbst stehen in brunnen.ts und laufen auch ohne 3D.
+import { frosch } from '../welt/tierfiguren';
+import { heinrich, prinz, prinzessin } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import type { Punkt } from '../ui/ui';
 import type { Buehne } from './station';
@@ -7,7 +9,7 @@ import type { SortBuehne } from '../ui/sortieren';
 import { warte } from '../ui/ui';
 import { bauen, drehform, kugel, ring } from '../welt/formen';
 import { farbMat, malen, u } from '../welt/material';
-import { frosch, heinrich, kutsche, pferd, prinz, prinzessin, type Figur } from '../welt/figuren';
+import { kutsche, pferd, type Figur } from '../welt/figuren';
 import { hoehe } from '../welt/tal';
 import type { Welt } from '../welt/welt';
 

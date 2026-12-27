@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { fallGeloest, TURMZIMMER, type Detektivort } from '../begegnungen/turmzimmer';
 import begegnungen from '../inhalte/begegnungen.yaml';
 import { Buehne3D, V } from '../stationen/buehne3d';
-import { rapunzel } from '../welt/bergfiguren';
+import { rapunzel } from '../welt/grimmfiguren';
 import type { Figur } from '../welt/figuren';
 import { bauen, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from '../welt/formen';
 import { Gegend } from '../welt/gegend';

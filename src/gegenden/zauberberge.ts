@@ -7,7 +7,7 @@ import { BAUTEN } from '../stationen';
 import { besuchen, buehneAnmelden, stationEnde } from '../stationen/ablauf';
 import type { Turm3D } from '../stationen/turm-bild';
 import { fuellen, sprich, warte } from '../ui/ui';
-import { frauHolle, hansImGlueck, zwerg } from '../welt/bergfiguren';
+import { frauHolle, hansImGlueck, zwerg } from '../welt/grimmfiguren';
 import { Gegend } from '../welt/gegend';
 import { u } from '../welt/material';
 import { BERGWEG, bergGelaende, bergHoehe, ZB, zauberbergeBauen, type Zauberberge } from '../welt/zauberberge';

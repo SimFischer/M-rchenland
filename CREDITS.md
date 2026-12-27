@@ -17,6 +17,6 @@
 
 Die Modelle wurden verkleinert, zusammengefasst und neu eingefärbt.
 Mähne, Schweif, Sattel und Horn der Pferde sind dazugebaut.
-Kleider, Bärte, Kronen und Mützen der Märchenfiguren sind dazugebaut.
+Kleider, Bärte, Kronen und Mützen der Märchenfiguren sind dazugebaut. Igel, Kater und Froschkönig sind selbst geformt.
 Bäume, Gras, Gelände, Buch, App-Symbol und Texte wurden für dieses Spiel neu erstellt.
 Die Märchenmotive stammen aus den gemeinfreien Kinder- und Hausmärchen der Brüder Grimm.

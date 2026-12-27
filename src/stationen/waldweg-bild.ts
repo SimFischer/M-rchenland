@@ -1,13 +1,14 @@
 // Was man bei Station 3 sieht: der verkleidete Wolf vor Großmutters Haus, seine Flucht und die beiden Lichtungen.
+import { aschenputtel, gretel, grossmutter, heinrich, hexe, koenigin, rotkaeppchen } from '../welt/grimmfiguren';
 import * as THREE from 'three';
 import inhalt from '../inhalte/station3-waldweg.yaml';
 import { istFertig } from '../kern/spielstand';
 import { warte } from '../ui/ui';
-import { heinrich, type Figur } from '../welt/figuren';
+import { type Figur } from '../welt/figuren';
 import type { Gegend } from '../welt/gegend';
 import { Tier } from '../welt/tiere';
 import { WALD, type Wald } from '../welt/wald';
-import { aschenputtel, gretel, grossmutter, hexe, koenigin, rotkaeppchen, verkleideterWolf, VERKLEIDUNG } from '../welt/waldfiguren';
+import { verkleideterWolf, VERKLEIDUNG } from '../welt/waldfiguren';
 import type { Welt } from '../welt/welt';
 import { Buehne3D, V } from './buehne3d';
 import type { Buehne } from './station';

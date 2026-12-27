@@ -11,11 +11,10 @@ import { sprich, warte } from '../ui/ui';
 import { taube, type Figur } from '../welt/figuren';
 import { bauen, kapsel, kugel, type Teil } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
-import { dornroeschen, koch, koenig, koenigsmutter, kuechenjunge, schlaeft } from '../welt/hofstaat';
+import { dornroeschen, koch, koenig, koenigsmutter, kuechenjunge, schlaeft, sterntaler } from '../welt/grimmfiguren';
 import { farbMat, u } from '../welt/material';
 import { hund } from '../welt/musikanten';
 import { hofGelaende, hofHoehe, HOFWEG, schlosshofBauen, SH, type Schlosshof } from '../welt/schlosshof';
-import { sterntaler } from '../welt/schlossfiguren';
 import { Tier } from '../welt/tiere';
 import type { Welt } from '../welt/welt';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
@@ -42,7 +41,7 @@ class Hof3D extends Buehne3D implements Hofort {
     this.koch = st(koch(), -10.9, -8.3, .95); this.junge = st(kuechenjunge(), -9.35, -11.5, -1.2); const T = SH.thron, s = Math.sin(-.45), c = Math.cos(-.45); const vor = (x: number, z: number): [number, number] => [T.x + x * c + z * s, T.y - x * s + z * c]; this.koenig = st(koenig(), ...vor(-.85, .7), -.45, .3); this.koenigin = st(koenigsmutter(), ...vor(.85, .7), -.45, .3); this.rose = st(dornroeschen(), SH.bett.x, SH.bett.y, .4, 0, false); this.ruhe();
     g.proBild.push(dt => { if (this.wach < 3) return; this.flug += dt; this.tauben.forEach((f, i) => { const a = this.flug * .55 + i * 1.57, r = 7 + i * 1.1; f.userData.flug = 1; const e = Math.min(1, this.flug / 4), v = e * e * (3 - 2 * e), x = 11 + i * .85; f.position.set(x + (Math.sin(a) * r - x) * v, 3.4 + (x - 13) * .15 + (3 + Math.sin(this.flug * .8 + i * 2) * .7) * Math.min(1, this.flug), -5.4 + (-7.6 + Math.cos(a) * r) * v); f.rotation.y = e < 1 ? -1.9 : a + pi / 2; }); });
   }
-  private bettplatz(v: number) { const f = this.rose, b = SH.bett, s = Math.sin(.4), c = Math.cos(.4), auf = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), .5), a = V(b.x + .45 * c, .95, b.y - .45 * s), z = V(b.x + .55 * c + 2.7 * s, 0, b.y - .55 * s + 2.7 * c); f.position.lerpVectors(a, z, v); f.position.y += Math.sin(v * pi) * .5; f.quaternion.copy(LIEGT).slerp(auf, v); f.children[0].visible = v > .95; }
+  private bettplatz(v: number) { const f = this.rose, b = SH.bett, s = Math.sin(.4), c = Math.cos(.4), auf = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), .5), a = V(b.x + .45 * c, .95, b.y - .45 * s), z = V(b.x + .55 * c + 2.7 * s, 0, b.y - .55 * s + 2.7 * c); f.position.lerpVectors(a, z, v); f.position.y += Math.sin(v * pi) * .5; f.quaternion.copy(LIEGT).slerp(auf, v); f.children[0].visible = v > .95; f.userData.liegt = 1 - v; }
   /** Stellt alles so hin, als wären n Gruppen wach. */
   private stand(n: number) {
     this.wach = n; const S = this.sh; for (const h of this.hunde) (h as Tier).haltung = n >= 2 ? '' : 'Death'; if (n < 3) { this.flug = 0; this.tauben.forEach((f, i) => { f.userData.flug = 0; const x = 11 + i * .85; f.position.set(x, 3.4 + (x - 13) * .15, -5.4 - (i % 2) * .5); f.rotation.y = -.7 + i * .3; }); }

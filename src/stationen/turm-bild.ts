@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import inhalt from '../inhalte/station6-turm.yaml';
 import { istFertig, STATIONEN } from '../kern/spielstand';
 import { warte } from '../ui/ui';
-import { koenigssohn, rapunzel } from '../welt/bergfiguren';
+import { koenigssohn, rapunzel } from '../welt/grimmfiguren';
 import type { ModellFigur } from '../welt/modellfigur';
 import type { Figur } from '../welt/figuren';
 import type { Gegend } from '../welt/gegend';

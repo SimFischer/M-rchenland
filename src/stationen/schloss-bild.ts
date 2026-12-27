@@ -1,21 +1,19 @@
 // Was man bei Station 8 sieht: Rumpelstilzchen spinnt Ideen zu Gold, der Webstuhl zeigt das Märchen in Bildern,
 // in drei Kammern wird Stroh zu Gold, und am Ende kommen alle Figuren zum Fest.
+import { frosch, igel, kater } from '../welt/tierfiguren';
 import * as THREE from 'three';
 import inhalt from '../inhalte/station8-schloss.yaml';
 import { einstellungen, istFertig, spiel } from '../kern/spielstand';
 import { schild, warte, weg } from '../ui/ui';
-import { frauHolle, koenigssohn, rapunzel, zwerg } from '../welt/bergfiguren';
-import { frosch, heinrich, igel, prinzessin, type Figur } from '../welt/figuren';
+import { dornroeschen, frauHolle, gretel, grossmutter, haensel, heinrich, koch, koenigssohn, prinzessin, rapunzel, rosenprinz, rotkaeppchen, weiseFrau, zwerg } from '../welt/grimmfiguren';
+import { type Figur } from '../welt/figuren';
 import { wegwerfen, type Gegend } from '../welt/gegend';
-import { dornroeschen, koch, rosenprinz, weiseFrau } from '../welt/hofstaat';
-import { kater } from '../welt/hoffiguren';
 import { hahn, hund, katze } from '../welt/musikanten';
 import { KOENIGIN, RUMPELSTILZCHEN } from '../welt/maerchenfiguren';
 import { ModellFigur } from '../welt/modellfigur';
 import { u } from '../welt/material';
 import { SI, type Saal } from '../welt/schlossinnen';
 import { Tier } from '../welt/tiere';
-import { gretel, grossmutter, haensel, rotkaeppchen } from '../welt/waldfiguren';
 import type { Welt } from '../welt/welt';
 import { Buehne3D, V } from './buehne3d';
 import type { Buehne } from './station';

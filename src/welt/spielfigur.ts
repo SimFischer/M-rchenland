@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { einstellungen } from '../kern/spielstand';
 import { HUETE, rose } from './figuren';
-import { bauen, drehform, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
+import { bauen, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { brauen, gesicht, rockForm } from './maerchenfiguren';
 import { ding, ModellFigur, type Anbau, type Wahl } from './modellfigur';
 import { rosenTeile, ROT } from './rosen';
@@ -28,10 +28,10 @@ const SCHNITT: Record<string, [Schnitt, Schnitt]> = {
 const UMHANG: Record<string, [string, string, string, string]> = { umhang: ['#fbfcff', '#b9c7da', '#dfe8f2', '#dfe8f2'], rot: ['#dc3a38', '#94202a', '#ee6a5c', '#b52a30'], sohn: ['#547cb8', '#2c4678', GOLD, GOLD], koenig: ['#b8403a', '#7d2326', '#fbf6ea', GOLD] };
 
 /** Umriss des Oberkörpers, daraus auch die Lage von Knöpfen und Gürteln. */
-const PROFIL: [P2[], P2[]] = [[[.27, .62], [.255, .7], [.29, .86], [.335, 1.0], [.32, 1.12], [.22, 1.22], [.001, 1.25]], [[.375, .5], [.37, .6], [.365, .8], [.36, .98], [.325, 1.12], [.22, 1.22], [.001, 1.25]]];
-const radius = (j: number, y: number) => { const p = PROFIL[j]; for (let i = 1; i < p.length; i++) if (y <= p[i][1]) { const a = p[i - 1], b = p[i]; return a[0] + (b[0] - a[0]) * Math.max(0, y - a[1]) / (b[1] - a[1]); } return 0; };
+export const PROFIL: [P2[], P2[]] = [[[.27, .62], [.255, .7], [.29, .86], [.335, 1.0], [.32, 1.12], [.22, 1.22], [.001, 1.25]], [[.375, .5], [.37, .6], [.365, .8], [.36, .98], [.325, 1.12], [.22, 1.22], [.001, 1.25]]];
+export const radius = (j: number, y: number) => { const p = PROFIL[j]; for (let i = 1; i < p.length; i++) if (y <= p[i][1]) { const a = p[i - 1], b = p[i]; return a[0] + (b[0] - a[0]) * Math.max(0, y - a[1]) / (b[1] - a[1]); } return 0; };
 /** Offenes Tuch über dem Rücken, unten weiter, mit Falten. Innen und außen sichtbar. */
-function tuch(oben: number, unten: number, eng: number, weit: number, falten = 7): THREE.BufferGeometry[] {
+export function tuch(oben: number, unten: number, eng: number, weit: number, falten = 7): THREE.BufferGeometry[] {
   const g = new THREE.CylinderGeometry(1, 1, 1, 40, 8, true, pi * .5, pi), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const t = .5 - p.getY(i), w = Math.atan2(p.getX(i), p.getZ(i)) , v = w < 0 ? w + pi * 2 : w, r = (eng + (weit - eng) * Math.pow(t, .8)) * (1 + Math.cos((v - pi) * falten * 2) * .05 * t); p.setXYZ(i, Math.sin(v) * r * (1 + .08 * (1 - t)), oben + (unten - oben) * t, Math.cos(v) * r * .82 - .06); }
   g.computeVertexNormals(); const innen = g.clone(); innen.scale(.975, 1, .975); const x = innen.index!; for (let i = 0; i < x.count; i += 3) { const a = x.getX(i); x.setX(i, x.getX(i + 1)); x.setX(i + 1, a); } innen.computeVertexNormals(); return [g, innen];
 }
@@ -95,7 +95,7 @@ function zauberstab(f: ModellFigur) {
   f.bewegung = (p, dt) => { const laeuft = p.tempo > .3 && !einstellungen.ruhig; s.scale.setScalar(.7 + Math.sin(p.zeit * 3) * .1); p.updateWorldMatrix(true, false); w.forEach((x, i) => { alter[i] += dt * .9; if (alter[i] > 1) { alter[i] %= 1; if (laeuft) { l.updateWorldMatrix(true, false); ort[i].set((Math.random() - .5) * .3, .72 + (Math.random() - .5) * .3, (Math.random() - .5) * .3).applyMatrix4(l.matrixWorld); } else ort[i].y = -99; } x.visible = ort[i].y > -9; if (!x.visible) return; ort[i].y -= dt * .35; x.position.copy(p.worldToLocal(v.copy(ort[i]))); x.scale.setScalar(.13 * (1 - alter[i])); }); };
 }
 /** Das Schwert steckt fest in einer Lederscheide am Gürtel. */
-function schwert(f: ModellFigur, j: number) {
+export function schwert(f: ModellFigur, j: number) {
   const g = f.tragen('hips', ding('schwert', {})), h = f.tragen('hips', bauen([{ g: kasten(.15, 1.16, .1), f: '#7a3f28', f2: '#5a2c1c', p: [0, .87, 0] }, { g: kasten(.175, .11, .125), f: GOLD, f2: GOLD2, p: [0, .36, 0] }, { g: kasten(.165, .16, .115), f: GOLD, f2: GOLD2, p: [0, 1.42, 0] }, { g: kugel(.05, 10, 8), f: '#58b0e0', p: [0, .36, .06] }, { g: kasten(.17, .05, .12), f: GOLD2, p: [0, .85, 0] }]));
   for (const x of [g, h]) { x.position.set(j ? .5 : .56, .2, .16); x.rotation.set(pi + 1.02, 0, -.12); x.scale.setScalar(.6); }
 }

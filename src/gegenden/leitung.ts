@@ -1,8 +1,8 @@
 // Was Gegenden vom Spiel brauchen, und was jede Gegend mitbringt.
+import { igel } from '../welt/tierfiguren';
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
 import { schild, sprich, weg } from '../ui/ui';
-import { igel } from '../welt/figuren';
 import type { Gegend, Ziel } from '../welt/gegend';
 import type { Welt } from '../welt/welt';
 import type { Erzaehlort } from '../begegnungen/tiermaerchen';
