@@ -16,7 +16,8 @@ import { ZWERGE, zwergeBesuch } from './begegnungen/zwerge';
 import { hexenhausBesuch, type Hexenort } from './begegnungen/hexenhaus';
 import { GROSSMUTTER, grossmutterBesuch, type Grossmutterort } from './begegnungen/grossmutter';
 import { tierErzaehlt, TIERMAERCHEN, type Erzaehlort } from './begegnungen/tiermaerchen';
-import { anziehen, figurFragen, meinPferd, pferdZeichen, schenken, truheVerbinden } from './buch/truhe';
+import { ZEICHEN } from './ui/zeichen';
+import { anziehen, figurFragen, meinPferd, schenken, truheVerbinden } from './buch/truhe';
 import { GEGENDEN } from './gegenden';
 import type { Leitung } from './gegenden/leitung';
 import { ausDenWolken } from './buch/ankunft';
@@ -56,10 +57,10 @@ setInterval(() => { if (bildrate && welt) { const i = welt.info(); bildrate.text
 
 /** Führt ein Erlebnis aus. Währenddessen kann man nicht laufen, aber jederzeit eine Pause machen. */
 async function erleben(f: () => Promise<void>, danach: () => void) {
-  if (beschaeftigt) return; beschaeftigt = true; neuerAblauf(); nah && weg(nah); nah = null; leiste.replaceChildren(); knopf('⏸', 'rund', () => { allesAbbrechen(); }, leiste).setAttribute('aria-label', 'Pause, zurück in die Welt'); sticks.forEach(s => (s.style.display = 'none')); if (welt) welt.knueppel.x = welt.knueppel.y = welt.umsehen.x = welt.umsehen.y = 0;
+  if (beschaeftigt) return; beschaeftigt = true; neuerAblauf(); nah && weg(nah); nah = null; leiste.replaceChildren(); knopf(ZEICHEN.pause, 'rund', () => { allesAbbrechen(); }, leiste).setAttribute('aria-label', 'Pause, zurück in die Welt'); sticks.forEach(s => (s.style.display = 'none')); if (welt) welt.knueppel.x = welt.knueppel.y = welt.umsehen.x = welt.umsehen.y = 0;
   try { await f(); } catch (e) { if (!(e instanceof Abbruch)) throw e; } finally { neuerAblauf(); setzeBeimSprechen(() => {}); document.querySelectorAll('.aufgabe,.blase').forEach(x => x.remove()); danach(); beschaeftigt = false; leisteBauen(); sticks.forEach(s => (s.style.display = '')); if (welt) welt.naechstes = null; }
 }
-function leisteBauen() { leiste.replaceChildren(); const b = knopf('📖', 'rund', () => menue(), leiste); b.setAttribute('aria-label', 'Buch öffnen'); b.dataset.buch = ''; const w = welt, r = w?.reiten; if (r?.da && w!.gegend && !w!.gegend.innen) { const p = knopf(r.sitzt ? '👣' : pferdZeichen(), 'rund', () => { if (!beschaeftigt && !wechselt) r.knopf(); }, leiste); p.setAttribute('aria-label', r.sitzt ? 'Absteigen' : 'Reittier rufen'); p.dataset.pferd = r.sitzt ? 'ab' : 'auf'; } }
+function leisteBauen() { leiste.replaceChildren(); const b = knopf(ZEICHEN.buch, 'rund', () => menue(), leiste); b.setAttribute('aria-label', 'Buch öffnen'); b.dataset.buch = ''; const w = welt, r = w?.reiten; if (r?.da && w!.gegend && !w!.gegend.innen) { const p = knopf(r.sitzt ? ZEICHEN.spuren : ZEICHEN.hufeisen, 'rund', () => { if (!beschaeftigt && !wechselt) r.knopf(); }, leiste); p.setAttribute('aria-label', r.sitzt ? 'Absteigen' : 'Reittier rufen'); p.dataset.pferd = r.sitzt ? 'ab' : 'auf'; } }
 /** Stellt das Pferd bereit, sobald es freigeschaltet ist. */
 function pferdBereit(eingang = 'weide') { const w = welt; if (!w?.gegend) return; const p = meinPferd(), neu = !w.reiten.da; w.reiten.bringen(p ?? 'braun', !!p); if (p && !w.gegend.innen && !w.reiten.sitzt && (neu || eingang !== 'weide')) { const e = w.gegend.eingaenge[eingang] ?? w.gegend.eingaenge.weide; w.reiten.hinstellen(e.x + (eingang === 'weide' ? 0 : 2.5), e.z + (eingang === 'weide' ? 0 : 2.5), e.blick); } }
 function menue(reiter = 0) { if (beschaeftigt || wechselt) return; if (welt) { welt.steuerbar = false; welt.halt(); welt.bildAn = false; } nah && (nah.style.display = 'none'); buchOeffnen({ stationen: BAUTEN, reisen: id => { const s = BAUTEN.find(s => s.id === id); if (s && welt) void reisen(s.gegend, id); }, neuLaden: () => { sessionStorage.setItem('maerchen.weiter', String(spiel.platz)); location.reload(); }, anwenden }, () => { if (welt) { welt.bildAn = true; welt.steuerbar = true; } nah && (nah.style.display = ''); }, reiter); }
