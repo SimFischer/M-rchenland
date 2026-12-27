@@ -87,7 +87,7 @@ const TIERART: Record<string, { mass: number; schatten: number; hoehe: number; m
 const SCHRITT = 2.45, GALOPP = 11.4; // Laufgeschwindigkeit der Animationen, am Huf gemessen (Modellmaß pro Sekunde)
 
 let kontur: Record<string, THREE.Material> = {};
-const konturStoff = (bunt: boolean) => (kontur[String(bunt)] ??= (() => { const m = malen(new THREE.MeshBasicMaterial({ color: '#33211a', side: THREE.BackSide }), { immerBunt: bunt }), alt = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { alt.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normal * .03;'); }; m.customProgramCacheKey = () => 'tierlinie' + bunt; return m; })());
+export const konturStoff = (bunt: boolean, dick = .03) => (kontur[bunt + '|' + dick] ??= (() => { const m = malen(new THREE.MeshBasicMaterial({ color: '#33211a', side: THREE.BackSide }), { immerBunt: bunt }), alt = m.onBeforeCompile; m.onBeforeCompile = (s, r) => { alt.call(m, s, r); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed += normal * ${dick.toFixed(4)};`); }; m.customProgramCacheKey = () => 'tierlinie' + bunt + dick; return m; })());
 
 const netze = new Map<string, [THREE.BufferGeometry, THREE.BufferGeometry]>();
 /** Färbt das Modell ein, baut Mähne, Sattel und Horn an und legt eine zweite, glatt gerundete Fassung für die Kontur an. */

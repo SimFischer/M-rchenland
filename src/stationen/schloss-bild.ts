@@ -10,7 +10,8 @@ import { wegwerfen, type Gegend } from '../welt/gegend';
 import { dornroeschen, koch, rosenprinz, weiseFrau } from '../welt/hofstaat';
 import { kater } from '../welt/hoffiguren';
 import { hahn, hund, katze } from '../welt/musikanten';
-import { muellerkoenigin, rumpelstilzchen } from '../welt/schlossfiguren';
+import { KOENIGIN, RUMPELSTILZCHEN } from '../welt/maerchenfiguren';
+import { ModellFigur } from '../welt/modellfigur';
 import { u } from '../welt/material';
 import { SI, type Saal } from '../welt/schlossinnen';
 import { Tier } from '../welt/tiere';
@@ -22,7 +23,7 @@ import type { Buehne } from './station';
 const RUF = inhalt.rufe, pi = Math.PI, PODEST = .3;
 export class Schloss3D extends Buehne3D implements Buehne {
   private s: Saal; readonly rumpel: Figur; readonly koenigin: Figur; private beiWem = ''; private gaeste: Figur[] = []; private offen = [0, 0, 0]; private versteckt: Figur[] = [];
-  constructor(w: Welt, g: Gegend) { super(w, g, 'schloss'); this.s = g.gruppe.userData.saal; this.rumpel = g.figur(rumpelstilzchen(), 1.7, -6.2, -.35, PODEST); this.koenigin = g.figur(muellerkoenigin(), 2.9, -5.9, -.5, 0); this.rumpel.userData.starr = this.koenigin.userData.starr = true; this.ruhe(); }
+  constructor(w: Welt, g: Gegend) { super(w, g, 'schloss'); this.s = g.gruppe.userData.saal; this.rumpel = g.figur(new ModellFigur(RUMPELSTILZCHEN), 1.7, -6.2, -.35, PODEST); this.koenigin = g.figur(new ModellFigur(KOENIGIN), 2.9, -5.9, -.5, 0); this.rumpel.userData.starr = this.koenigin.userData.starr = true; this.ruhe(); }
   protected h() { return 0; }
   private golden = () => istFertig(this.id) ? 3 : spiel.stand.kammern;
   private ruhe() { const n = this.golden(); for (let i = 0; i < 3; i++) this.s.gold(i, i < n ? 1 : 0); this.tore(true); this.s.faden.visible = false; this.s.tempo = istFertig(this.id) ? 1.6 : .35; this.s.glanz = [.14, .2, .27, .42][n]; this.s.bild(); this.platz(); for (let i = 0; i < Math.min(2, n); i++) this.inselFuer(i); this.rumpel.jubel = this.koenigin.jubel = 0; }
@@ -58,8 +59,8 @@ export class Schloss3D extends Buehne3D implements Buehne {
   }
   /** Eine Kammer ist geschafft: Ihr Stroh wird zu Gold, und ein Stück Farbe kehrt zurück. */
   async kammerFertig(n: number) {
-    const w = this.w, m = ++this.nr, k = SI.kammern[n - 1]; this.bild = 'kammer'; w.versatzZiel = 0; w.spieler.visible = false; this.s.gold(n - 1, 0); await w.kameraFahrt(V(-3.4, 2.3, k.z + 1.6), V(-10.4, k.h * .42, k.z), 1.5); if (m !== this.nr) return; if (n < 3) this.inselFuer(n - 1); else { const v = u.uWellen.value[2]; v.set(-9, k.z, 0); void w.verlauf(1.6, t => { v.z = 8 * t; }); }
-    for (let i = 0; i < 4; i++) setTimeout(() => { if (m === this.nr) w.funkeln(V(-9.5, .6 + i * k.h * .18, k.z + (i % 2 ? .6 : -.6)), 40, 2.2); }, i * 350); await this.zeit(einstellungen.ruhig ? .6 : 2.2, t => this.s.gold(n - 1, t * t * (3 - 2 * t))); if (m !== this.nr) return; this.ruf(RUF.gold, () => V(-9, k.h * .8, k.z), 2.2); await warte(1.3);
+    const w = this.w, m = ++this.nr, k = SI.kammern[n - 1]; this.bild = 'kammer'; w.versatzZiel = 0; w.spieler.visible = false; this.s.gold(n - 1, 0); await w.kameraFahrt(V(-7.4 + n * .75, 1.5 + n * .22, k.z + .5 + n * .1), V(-10.6, k.h * .37, k.z), 1.5); if (m !== this.nr) return; if (n < 3) this.inselFuer(n - 1); else { const v = u.uWellen.value[2]; v.set(-9, k.z, 0); void w.verlauf(1.6, t => { v.z = 8 * t; }); }
+    for (let i = 0; i < 6; i++) setTimeout(() => { if (m === this.nr) w.funkeln(V(-9.5, .5 + i * k.h * .13, k.z + (i % 2 ? .6 : -.6)), 34, 2.2); }, 300 + i * 600); await this.zeit(einstellungen.ruhig ? .6 : 4.2, t => this.s.gold(n - 1, einstellungen.ruhig ? Math.round(t) : t)); if (m !== this.nr) return; this.ruf(RUF.gold, () => V(-9, k.h * .8, k.z), 2.2); await warte(1.3);
   }
   // ---- Das Schloss wird golden ---------------------------------
   async verwandeln() {

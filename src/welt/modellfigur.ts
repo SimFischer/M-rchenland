@@ -1,0 +1,82 @@
+// Märchenfiguren aus dem KayKit-Baukasten: Körperteile auswählen, umfärben, Kleider und Haare dazubauen. Alles bewegt sich mit demselben Skelett.
+import * as THREE from 'three';
+import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { Figur, stoff } from './figuren';
+import { bauen, gleicheEcken, type Teil } from './formen';
+import { konturStoff } from './tiere';
+
+let geladen: GLTF | null = null, laedt: Promise<void> | null = null;
+export const figurenLaden = (basis: string) => (laedt ??= new GLTFLoader().loadAsync(basis + 'modelle/figuren.glb').then(g => { geladen = g; }, e => { laedt = null; throw e; }));
+
+type Familie = 'haut' | 'lila' | 'grau' | 'braun' | 'gruen' | 'rot' | 'schwarz';
+/** nimm: Name des Körperteils. ohne: Stücke, die wegfallen. glatt: Stücke ohne Umrisslinie. farben: neue Farbe je Farbfamilie oder je Stück („#3“). */
+export interface Wahl { nimm: string; ohne?: number[]; glatt?: number[]; farben?: Partial<Record<Familie, string>> & Record<string, string> }
+/** Selbst Gebautes, fest an einem Knochen. Maße in der Größe des Modells (Kopfmitte etwa 1,65 hoch, Radius 0,5). rock: Der Saum schwingt mit den Beinen. */
+export interface Anbau { an: string; teile: Teil[]; rock?: boolean; ohneKontur?: boolean }
+export interface Bauplan { name: string; teile: Wahl[]; anbau?: Anbau[]; mass?: number; kopf?: number }
+
+const sr = (v: number) => v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055;
+function familie(r: number, g: number, b: number): Familie {
+  const h = Math.max(r, g, b), s = h - Math.min(r, g, b); if (h < .22) return 'schwarz'; if (r > .86 && g > .58 && b > .42) return 'haut'; if (s < .13) return 'grau';
+  if (r === h) return b > g + .06 ? 'rot' : 'braun'; return b === h && r > g - .03 ? 'lila' : 'gruen';
+}
+const HELLIGKEIT: Record<Familie, number> = { haut: .78, lila: .36, grau: .6, braun: .46, gruen: .36, rot: .3, schwarz: .13 };
+const netze = new Map<string, [THREE.BufferGeometry, THREE.BufferGeometry]>();
+function netz(plan: Bauplan, knochen: string[]) {
+  let e = netze.get(plan.name); if (e) return e; const p: number[] = [], nor: number[] = [], c: number[] = [], si: number[] = [], sw: number[] = [], ix: number[] = [], ixK: number[] = [], f = new THREE.Color();
+  for (const w of plan.teile) {
+    const m = geladen!.scene.getObjectByName(w.nimm) as THREE.SkinnedMesh, a = m.geometry.attributes, s = p.length / 3;
+    for (let i = 0; i < a.position.count; i++) {
+      p.push(a.position.getX(i), a.position.getY(i), a.position.getZ(i)); nor.push(a.normal.getX(i), a.normal.getY(i), a.normal.getZ(i)); for (let j = 0; j < 4; j++) { si.push(a.skinIndex.getComponent(i, j)); sw.push(a.skinWeight.getComponent(i, j)); }
+      const l = [0, 1, 2].map(k => (a._farbe.getComponent(i, k) / 255) ** 2) as [number, number, number], [r, g, b] = l.map(sr) as [number, number, number], fam = familie(r, g, b), neu = w.farben?.['#' + a._stueck.getX(i)] ?? w.farben?.[fam];
+      if (neu) { const q = THREE.MathUtils.clamp((.3 * r + .59 * g + .11 * b) / HELLIGKEIT[fam], .72, 1.22); f.set(neu); c.push(...f.toArray().map(v => Math.min(1, v * q * q))); } else c.push(...l);
+    }
+    const g = m.geometry.index!; for (let i = 0; i < g.count; i += 3) if (!w.ohne?.includes(a._stueck.getX(g.getX(i)))) for (let j = 0; j < 3; j++) { ix.push(s + g.getX(i + j)); if (!w.glatt?.includes(a._stueck.getX(g.getX(i)))) ixK.push(s + g.getX(i + j)); }
+  }
+  for (const b of plan.anbau ?? []) {
+    const g = bauen(b.teile), v = g.attributes, s = p.length / 3, n = knochen.indexOf(b.an), L = knochen.indexOf('upperleg.l'), R = knochen.indexOf('upperleg.r');
+    for (let i = 0; i < v.position.count; i++) {
+      const x = v.position.getX(i), y = v.position.getY(i); p.push(x, y, v.position.getZ(i)); nor.push(v.normal.getX(i), v.normal.getY(i), v.normal.getZ(i)); c.push(v.color.getX(i), v.color.getY(i), v.color.getZ(i));
+      if (b.rock) { const t = THREE.MathUtils.smoothstep(.62 - y, 0, .55) * .42, q = THREE.MathUtils.smoothstep(x, -.22, .22); si.push(n, L, R, 0); sw.push(1 - t, t * q, t * (1 - q), 0); } else { si.push(n, 0, 0, 0); sw.push(1, 0, 0, 0); }
+    }
+    for (const i of g.index!.array) { ix.push(s + i); if (!b.ohneKontur) ixK.push(s + i); } g.dispose();
+  }
+  const g = new THREE.BufferGeometry(), at = (l: number[], z: number) => new THREE.Float32BufferAttribute(l, z); g.setIndex(ix); g.setAttribute('position', at(p, 3)); g.setAttribute('normal', at(nor, 3)); g.setAttribute('color', at(c, 3)); g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', at(sw, 4));
+  // Gleiche Orte teilen sich eine gemittelte Normale, dann reißt die Kontur nicht auf.
+  const { nummer } = gleicheEcken(Int32Array.from(p, v => Math.round(v * 1000)), 3), rund = new Float64Array(p.length), gl = new Float32Array(p.length); for (let i = 0; i < nor.length; i++) rund[nummer[i / 3 | 0] * 3 + i % 3] += nor[i];
+  for (let i = 0; i < p.length; i += 3) { const s = nummer[i / 3] * 3, l = Math.hypot(rund[s], rund[s + 1], rund[s + 2]) || 1; for (let j = 0; j < 3; j++) gl[i + j] = rund[s + j] / l; }
+  const o = new THREE.BufferGeometry(); o.setIndex(ixK); for (const q of ['position', 'skinIndex', 'skinWeight']) o.setAttribute(q, g.attributes[q]); o.setAttribute('normal', new THREE.BufferAttribute(gl, 3)); e = [g, o]; netze.set(plan.name, e); return e;
+}
+
+const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), achse = new THREE.Vector3(), kugelHuelle = new THREE.Sphere(new THREE.Vector3(0, 1.2, 0), 1.9);
+export class ModellFigur extends Figur {
+  leib = new THREE.Group(); knochen: Record<string, THREE.Object3D> = {}; /** Feste Haltung, zum Beispiel „Sit_Chair_Idle“ oder „Interact“. */ haltung = '';
+  private mix: THREE.AnimationMixer; private spiele: Record<string, THREE.AnimationAction> = {}; private gewicht: Record<string, number> = {}; private rein = new Map<THREE.Object3D, THREE.Quaternion>(); private wendung = 0; private neigung = 0; readonly mass: number;
+  constructor(plan: Bauplan, bunt = false) {
+    super(bunt, .55); this.mass = plan.mass ?? .7; this.hoehe = 2.25 * this.mass + .1;
+    const k = clone(geladen!.scene.getObjectByName('skelett')!), alle: THREE.Bone[] = [], vorlage = (geladen!.scene.getObjectByName(plan.teile[0].nimm) as THREE.SkinnedMesh).skeleton, namen = vorlage.bones.map(b => b.userData.name ?? b.name);
+    k.traverse(o => { this.knochen[o.userData.name ?? o.name] = o; }); for (const n of namen) alle.push(this.knochen[n] as THREE.Bone); const skelett = new THREE.Skeleton(alle, vorlage.boneInverses), [g, o] = netz(plan, namen);
+    for (const [geo, mat, kontur] of [[g, stoff(bunt), false], [o, konturStoff(bunt, .014), true]] as const) { const m = new THREE.SkinnedMesh(geo, mat); m.bind(skelett, new THREE.Matrix4()); m.boundingSphere = kugelHuelle; m.userData.kontur = kontur; m.castShadow = !kontur; k.add(m); }
+    if (plan.kopf) this.knochen.head.scale.setScalar(plan.kopf); this.leib.scale.setScalar(this.mass); this.leib.add(k); this.add(this.leib); this.mix = new THREE.AnimationMixer(k);
+    for (const c of geladen!.animations) { const a = this.mix.clipAction(c); a.play(); a.weight = this.gewicht[c.name] = c.name === 'Idle_A' ? 1 : 0; a.time = Math.random() * c.duration; this.spiele[c.name] = a; }
+  }
+  aktualisieren(dt: number) {
+    this.zeit += dt; const t = this.tempo / this.mass, S = this.spiele, geht = this.tempo > .1, lauf = THREE.MathUtils.smoothstep(t, 3.4, 5), art = this.haltung || (this.jubel > 0 ? 'Cheering' : '');
+    for (const n in S) { const z = art && !geht ? (n === art ? 1 : 0) : n === 'Walking_A' ? (geht ? 1 - lauf : 0) : n === 'Running_A' ? (geht ? lauf : 0) : !geht && n === 'Idle_A' ? 1 : 0; const w = this.gewicht[n] += (z - this.gewicht[n]) * Math.min(1, dt * 8); S[n].enabled = w > .004; S[n].weight = w; }
+    S.Walking_A.timeScale = THREE.MathUtils.clamp(t / 2.1, .6, 1.9); S.Running_A.timeScale = THREE.MathUtils.clamp(t / 5, .7, 1.5);
+    for (const [b, q] of this.rein) b.quaternion.copy(q); this.mix.update(dt); for (const n of ['head', 'chest', 'upperarm.r', 'lowerarm.r']) { const b = this.knochen[n], q = this.rein.get(b); if (q) q.copy(b.quaternion); else this.rein.set(b, b.quaternion.clone()); }
+    // Blick: Der Kopf wendet sich zum Ziel, der Oberkörper ein wenig mit.
+    let zy = 0, zx = 0; if (this.blickZiel && !geht) { const l = this.worldToLocal(this.blickZiel.clone()), w = Math.atan2(l.x, l.z); if (Math.abs(w) < 2.3) { zy = THREE.MathUtils.clamp(w, -1, 1); zx = THREE.MathUtils.clamp(-Math.atan2(l.y - 1.6 * this.mass, Math.hypot(l.x, l.z)), -.35, .35); } }
+    this.wendung += (zy - this.wendung) * Math.min(1, dt * 4); this.neigung += (zx + (this.redet > 0 ? Math.sin(this.zeit * 7) * .06 : 0) - this.neigung) * Math.min(1, dt * 6);
+    this.dreh('chest', 0, this.wendung * .25); this.dreh('head', this.neigung, this.wendung * .75);
+    // Sprechen: Der rechte Arm erklärt mit.
+    this.rede += ((this.redet > 0 && !art && !geht ? 1 : 0) - this.rede) * Math.min(1, dt * 5); if (this.rede > .01) { this.dreh('upperarm.r', -this.rede * (.75 + Math.sin(this.zeit * 4) * .16), -this.rede * .2); this.dreh('lowerarm.r', -this.rede * (.65 + Math.sin(this.zeit * 5.3) * .2), 0); }
+    this.jubel = Math.max(0, this.jubel - dt); this.redet = Math.max(0, this.redet - dt); this.bewegung?.(this, dt);
+  }
+  private rede = 0;
+  /** Dreht einen Knochen um die Achsen der Figur, egal wie er gerade steht. */
+  private dreh(n: string, x: number, y: number) { const b = this.knochen[n]; if (Math.abs(x) + Math.abs(y) < .004) return; this.updateWorldMatrix(true, false); b.updateWorldMatrix(true, false); b.parent!.getWorldQuaternion(q1).invert(); this.getWorldQuaternion(q3); q1.multiply(q3); for (const [a, w] of [[achse.set(1, 0, 0), x], [achse2.set(0, 1, 0), y]] as const) { a.applyQuaternion(q1); q2.setFromAxisAngle(a, w); b.quaternion.premultiply(q2); } }
+  aufraeumen() { this.mix.stopAllAction(); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.skeleton.dispose(); }); }
+}
+const q3 = new THREE.Quaternion(), achse2 = new THREE.Vector3();

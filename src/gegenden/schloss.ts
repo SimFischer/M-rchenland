@@ -10,13 +10,14 @@ import type { Schloss3D } from '../stationen/schloss-bild';
 import { sprich, warte } from '../ui/ui';
 import { Gegend } from '../welt/gegend';
 import { u } from '../welt/material';
+import { figurenLaden } from '../welt/modellfigur';
 import { saalBauen, SI } from '../welt/schlossinnen';
 import { tiereLaden } from '../welt/tiere';
 import { igelAufstellen, zielBauer, type Bauplan, type Leitung } from './leitung';
 
 const pi = Math.PI;
 async function bauenSaal() {
-  const [s] = await Promise.all([saalBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL)]), g = new Gegend('schloss'), p = g.physik, { x: X, nord: N, sued: S } = SI, mz = (N + S) / 2, t = (S - N) / 2;
+  const [s] = await Promise.all([saalBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL), figurenLaden(import.meta.env.BASE_URL)]), g = new Gegend('schloss'), p = g.physik, { x: X, nord: N, sued: S } = SI, mz = (N + S) / 2, t = (S - N) / 2;
   g.innen = true; g.gruppe = s.gruppe; g.gruppe.userData.saal = s; g.kamera = { abstand: 5.6, neigung: .27 }; g.eingaenge = { tor: { x: 0, z: 6.4, y: 0, blick: pi }, schloss: { x: 0, z: -2.6, y: 0, blick: pi } };
   p.kasten(0, -.1, mz, X + 1, .1, t + 1, { art: 'decke' }); p.kasten(0, 8.9, mz, X + 1, .1, t + 1, { art: 'decke' }); for (const q of [-1, 1]) { p.kasten(q * (X + .25), 4.5, mz, .3, 4.5, t + 1, { art: 'haus' }); p.kasten(q * (X - 1.2), 7.7, mz, 1.6, .15, t, { d: 0, art: 'decke' }); } p.kasten(0, 4.5, N - .25, X + 1, 4.5, .3, { art: 'haus' }); p.kasten(0, 4.5, S + .25, X + 1, 4.5, .3, { art: 'haus' });
   p.kasten(-.5, .1, -7.2, 2.1, .2, 2.1, {}); p.kasten(-4.7, 1.8, -7.4, 2.3, 1.8, .75, { d: .3 }); p.kasten(SI.wiege.x, .5, SI.wiege.z, .6, .6, .4); p.saeule(SI.loch.x, 0, SI.loch.z, 1, .6); p.kasten(SI.truhe.x, .4, SI.truhe.z, .5, .4, .7); p.kasten(SI.regal.x, 1, SI.regal.z, .9, 1.2, .4); p.kasten(SI.regal.x + 1.7, .6, SI.regal.z + .7, .35, .7, .35); p.kasten(SI.tafel.x, .5, SI.tafel.z, 1.5, .55, 2.4); p.saeule(8, 0, .8, .45, 1); p.saeule(7.75, 0, -6.95, .35, .9); p.saeule(-7.9, 0, -5.9, .4, 1); p.saeule(7.9, 0, 10.9, .4, 1);
