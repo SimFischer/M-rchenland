@@ -12,7 +12,7 @@ function mehrText(i: HTMLElement) { const p = el('div', 'mehrtext', '<span>▼</
 /** Jede Stufe steht für ein Merkmal. Erst wählt das Kind eine Textstelle aus, weiter oben tippt es sie selbst im Text an. */
 export async function belege(d: any, { id, b, schritt }: Kontext) {
   await b.ansicht(schritt.ansicht ?? 'zopf', true); const T: any[] = d.stufen, marke = (i: number) => `${id}:stufe${i}`; let start = 0; while (start < T.length && spiel.stand.gesehen.includes(marke(start))) start++; if (start >= T.length) start = 0; void b.stufe?.(start, true);
-  const a = new Aufgabe(d.auftrag), leiste = el('div', 'zopfleiste', '', a.inhalt), stand = el('p', 'stand', '', a.inhalt), kopf = el('div', '', '', a.inhalt), platz = el('div', '', '', a.inhalt), nochmal: any[] = [], mehr = mehrText(a.inhalt), satz = (t: any) => t.text ? `„${t.text[t.richtig - 1]}“` : t.richtig as string;
+  const a = new Aufgabe(d.auftrag), leiste = el('div', 'zopfleiste', '', a.inhalt), stand = el('p', 'stand', '', a.inhalt), kopf = el('div', 'merkmalkopf', '', a.inhalt), platz = el('div', '', '', a.inhalt), nochmal: any[] = [], mehr = mehrText(a.inhalt), satz = (t: any) => t.text ? `„${t.text[t.richtig - 1]}“` : t.richtig as string;
   const leisten = (n: number) => { leiste.innerHTML = T.map((t, i) => `<span class="${i < n ? 'da' : i === n ? 'dran' : ''}" title="${t.merkmal}">${i < n ? '✓' : t.zeichen}</span>`).join(''); };
   const runde = async (t: any, q: any, titel: string, rutscht: boolean) => {
     let fehler = 0; a.inhalt.scrollTop = 0; a.melden('', 'gut'); a.auftrag(q.frage ?? q.auftrag ?? (q.text ? d.auftragText : d.auftrag)); stand.innerHTML = `<b>${titel}</b>`; kopf.innerHTML = `${merkmalHtml(t)}<p class="erklaert">${mitWoerter(q.frage ? '' : t.erklaert)}</p>`; platz.innerHTML = '';
@@ -21,9 +21,9 @@ export async function belege(d: any, { id, b, schritt }: Kontext) {
     else { const w = a.auswahl(q.richtig, q.falsch, q.lob, platz); mehr(); const o = platz.querySelector('.optionen')!; o.classList.add('saetze'); o.querySelectorAll('[data-antwort=falsch]').forEach(k => k.addEventListener('click', daneben)); await w; }
     return fehler + (a.hilfeBenutzt === 3 ? 1 : 0);
   };
-  for (let i = start; i < T.length; i++) { leisten(i); if (await runde(T[i], T[i], fuellen(d.stand, { n: String(i + 1), alle: String(T.length) }), true)) nochmal.push(T[i]); merken.gesehen(marke(i)); leisten(i + 1); await b.stufe?.(i + 1, false); await a.weiter(); }
+  for (let i = start; i < T.length; i++) { leisten(i); if (await runde(T[i], T[i], fuellen(d.stand, { n: String(i + 1), alle: String(T.length) }), true)) nochmal.push(T[i]); merken.gesehen(marke(i)); leisten(i + 1); await a.szene(() => b.stufe?.(i + 1, false), `${merkmalHtml(T[i])} ${satz(T[i])}`); await a.weiter(); }
   for (const t of nochmal.slice(0, 3)) { await runde(t, t.nochmal, d.standNochmal, false); await a.weiter(); }
-  stand.innerHTML = kopf.innerHTML = ''; a.melden('', 'gut'); a.auftrag(d.fertig); a.fuss.querySelector('[data-hilfe]')?.remove(); leiste.remove(); platz.innerHTML = `<div class="beweise">${T.map(t => `<p>${merkmalHtml(t)}<br>${satz(t)}</p>`).join('')}</div>`; el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(d.regel)}`, a.inhalt); a.inhalt.scrollTop = 0; await a.weiter(); a.schliessen();
+  a.seite(); stand.innerHTML = kopf.innerHTML = ''; a.melden('', 'gut'); a.auftrag(d.fertig); a.fuss.querySelector('[data-hilfe]')?.remove(); leiste.remove(); platz.innerHTML = `<div class="beweise">${T.map(t => `<p>${merkmalHtml(t)}<br>${satz(t)}</p>`).join('')}</div>`; el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(d.regel)}`, a.inhalt); a.inhalt.scrollTop = 0; await a.weiter(); a.schliessen();
 }
 
 /** Ein ganzes Märchen untersuchen: Satz antippen, Merkmal dazu wählen. Viele Wege führen zum Ziel. */

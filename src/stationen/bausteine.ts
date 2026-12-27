@@ -2,7 +2,7 @@
 // Alle benutzen dieselbe Pergamentfläche (Aufgabe) mit Hilfen, Rückmeldung und Pause.
 import { merken, spiel } from '../kern/spielstand';
 import { sortieren } from '../ui/sortieren';
-import { Aufgabe, el, fuellen, knopf, mitWoerter, offen, schild, sprich, tippSatz, warte, weg, type Zeile } from '../ui/ui';
+import { Aufgabe, band, el, fuellen, knopf, mitWoerter, offen, schild, sprich, tippSatz, warte, weg, type Zeile } from '../ui/ui';
 import { motivBild } from '../buch/buchbilder';
 import type { Buehne, Schritt } from './station';
 
@@ -49,7 +49,7 @@ const luecken: Baustein = async (d, { id, b, schritt }) => {
     const v = V[i], q = zweit ? v.nochmal : v; b.heben!(i); platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(zweit ? d.wiederholung : fuellen(d.auftragSatz, { verb: v.verb }));
     if (zweit) { satzfeld.innerHTML = `<p class="jetzt">${luecke(q.satz)}</p>`; g.innerHTML = ''; } else text(i, luecke(q.satz)); a.hilfe(d.hilfe.map((h: string) => fuellen(h, { richtig: q.richtig, warum: v.warum })), zeigAntwort(platz));
     const { fehler } = await a.auswahl(q.richtig, q.falsch, v.warum, platz); if (zweit) satzfeld.innerHTML = `<p class="jetzt">${eingesetzt(q.satz, q.richtig)}</p>`; else { merken.gesehen(merk(i)); if (fehler) { nochmal.push(i); merken.schwierig(v.verb); } text(i, eingesetzt(q.satz, q.richtig)); b.farbe?.(3 + fertig().length * .45); }
-    void b.befreit!(i); await a.weiter(); platz.innerHTML = '';
+    await a.szene(() => b.befreit!(i), eingesetzt(q.satz, q.richtig)); await a.weiter(); platz.innerHTML = '';
   };
   while (fertig().length < V.length) {
     text(); a.auftrag(d.auftrag); a.hilfe(d.aussuchen.hilfe); const da = fertig(), uebrig = V.map((_, i) => i).filter(i => !da.includes(i));
@@ -57,7 +57,7 @@ const luecken: Baustein = async (d, { id, b, schritt }) => {
     await runde(i, false);
   }
   for (const i of nochmal) { b.zurueck!(i); await runde(i, true); }
-  platz.innerHTML = ''; text(); a.auftrag(d.nachlesen.auftrag); g.scrollIntoView(); a.hilfe(d.nachlesen.hilfe); await a.weiter(); a.schliessen();
+  platz.innerHTML = ''; a.seite(); text(); a.auftrag(d.nachlesen.auftrag); g.scrollIntoView(); a.hilfe(d.nachlesen.hilfe); await a.weiter(); a.schliessen();
 };
 /** In zwei Gefäße sortieren. */
 const sortierung: Baustein = async (d, { b, schritt }) => { await b.ansicht(schritt.ansicht ?? 'sortieren', true); const a = await sortieren(d, b.sort!, d.hinweis); await a.weiter(); a.schliessen(); };
@@ -75,9 +75,9 @@ const umformen: Baustein = async (d, { b }) => {
   for (let i = 0; i < d.saetze.length; i++) {
     const s = d.saetze[i], h = d.hilfe.map((x: string) => fuellen(x, { verb: s.verb, richtig: s.richtig, warum: s.warum })); g.innerHTML = fertig.map(t => `<p class="alt">${t}</p>`).join(''); platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(d.auftragFinden); await b.geschichte?.(i, false); let zu = false;
     await offen<void>(ok => { const p = tippSatz(s.text, platz, (w, k) => { if (zu) return; if (w === s.verb) { zu = true; k.classList.add('richtig'); ok(); } else { k.classList.add('falsch'); a.melden(w === s.bleibt ? s.bleibtGrund : fuellen(d.falschesWort, { wort: w }), 'hm'); } }); a.hilfe(h, () => p.querySelector(`[data-wortlaut="${s.verb}"]`)?.classList.add('tippHier')); });
-    a.melden('', 'gut'); a.auftrag(d.auftragForm); a.hilfe(h, zeigAntwort(platz)); await a.auswahl(s.richtig, s.falsch, s.warum, platz); const neu = s.text.replace(s.verb, `<span class="eingesetzt">${s.richtig}</span>`); fertig.push(neu); platz.querySelector('.tippsatz')!.innerHTML = neu; await b.geschichte?.(i, true); await a.weiter();
+    a.melden('', 'gut'); a.auftrag(d.auftragForm); a.hilfe(h, zeigAntwort(platz)); await a.auswahl(s.richtig, s.falsch, s.warum, platz); const neu = s.text.replace(s.verb, `<span class="eingesetzt">${s.richtig}</span>`); fertig.push(neu); platz.querySelector('.tippsatz')!.innerHTML = neu; await a.szene(() => b.geschichte?.(i, true), neu); await a.weiter();
   }
-  g.innerHTML = fertig.map(t => `<p>${t}</p>`).join(''); platz.innerHTML = ''; a.auftrag(d.nachlesen.auftrag); a.hilfe(d.nachlesen.hilfe); await a.weiter(); a.schliessen(); b.geschichteEnde?.();
+  a.seite(); g.innerHTML = fertig.map(t => `<p>${t}</p>`).join(''); platz.innerHTML = ''; a.auftrag(d.nachlesen.auftrag); a.hilfe(d.nachlesen.hilfe); await a.weiter(); a.schliessen(); b.geschichteEnde?.();
 };
 /** Fehler in einem Text finden und verbessern. */
 const fehlertext: Baustein = async (z, { b, schritt }) => {
@@ -86,4 +86,8 @@ const fehlertext: Baustein = async (z, { b, schritt }) => {
   for (let n = 0; n < z.fehler.length; n++) { a.hilfe(z.hilfe); if (!dran.length) await offen<void>(ok => { melde = ok; }); const { f, k } = dran.shift()!; a.melden('', 'gut'); k.classList.add('tippHier'); platz.innerHTML = `<p><b>${f.wort}</b> ist falsch. Wie heißt es richtig?</p>`; a.inhalt.scrollTop = 0; a.hilfe(z.hilfeForm.map((h: string) => fuellen(h, { wort: f.wort, richtig: f.richtig })), zeigAntwort(platz)); await a.auswahl(f.richtig, f.falsch, `Richtig: ${f.richtig}.`, platz); k.textContent = f.richtig; k.classList.remove('tippHier'); k.classList.add('richtig'); await warte(.5); platz.innerHTML = ''; beschaeftigt = false; }
   await a.weiter(z.knopf ?? 'Weiter'); a.schliessen();
 };
-export const BAUSTEINE: Record<string, Baustein> = { dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben, steine, umstellen, absatz, redezeichen, belege, detektiv, hecke, aufwecken, weben, rueckfragen, heft, ueberschrift };
+/** Diese Aufgaben lösen Szenen aus. Kann die Bühne die Szene zeigen, liegt die Aufgabe als Bauchbinde unten. */
+const SZENEN: Record<string, keyof Buehne> = { luecken: 'befreit', sortieren: 'sort', umformen: 'geschichte', zuordnen: 'durchTor', ordnen: 'szene', behauptungen: 'entlarvt', steine: 'stein', umstellen: 'szene', redezeichen: 'turm', belege: 'stufe', aufwecken: 'stufe', hecke: 'ersetzt', weben: 'faden' };
+const ZUM_PRUEFEN = /[?&]band/.test(location.search);
+const mitBand = (l: Record<string, Baustein>) => Object.fromEntries(Object.entries(l).map(([art, f]): [string, Baustein] => [art, async (d, k) => { band.an = art in SZENEN && (ZUM_PRUEFEN || !k.b.flach && !!k.b[SZENEN[art]]); try { await f(d, k); } finally { band.an = false; } }]));
+export const BAUSTEINE: Record<string, Baustein> = mitBand({ dialog, lesen, auswahl, luecken, sortieren: sortierung, tippen, umformen, fehlertext, zuordnen, verstecke, ordnen, satzfinden, behauptungen, stellen, umschreiben, steine, umstellen, absatz, redezeichen, belege, detektiv, hecke, aufwecken, weben, rueckfragen, heft, ueberschrift });

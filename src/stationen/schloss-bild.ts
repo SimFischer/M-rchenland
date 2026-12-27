@@ -33,7 +33,7 @@ export class Schloss3D extends Buehne3D implements Buehne {
   private davor() { const s = this.w.spieler; this.platz(); s.visible = true; s.tempo = 0; s.position.set(-.7, 0, -3.8); s.rotation.set(0, 2.75, 0); }
   async ansicht(n: string, panel: boolean) {
     const w = this.w, neu = n !== this.bild; this.nr++; this.bild = n; w.steuerbar = false; w.halt(); w.versatzZiel = panel ? .47 : 0; this.rufeWeg(); this.beiWem = ''; this.s.faden.visible = false; this.tore(); if (neu && n !== 'fest') this.gaesteWeg(); if (neu) this.davor();
-    if (n === 'tore') { w.spieler.visible = false; await w.kameraFahrt(V(3, 3.1, 11.2), V(-9, 1.7, 3.5), 1.8); return; }
+    if (n === 'tore') { w.spieler.visible = false; await w.kameraFahrt(V(1.2, 2.7, 6.6), V(-9, 1.7, 3), 1.8); return; }
     if (n === 'weben') { w.spieler.visible = false; await w.kameraFahrt(V(-3.2, 2.6, 5.6), V(-3.6, 1.95, -7), 1.5); return; }
     if (n === 'fest') { await w.kameraFahrt(V(0, 3.3, 9.6), V(0, 1.5, -5), 1.6); return; }
     if (panel) await w.kameraFahrt(V(-.6, 1.9, -1.6), V(1.7, 1.15, -6), 1.4); else await w.kameraFahrt(V(-1.7, 2.1, -.2), V(1, 1.35, -6), 1.4);

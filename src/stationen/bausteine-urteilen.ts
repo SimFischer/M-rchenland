@@ -18,7 +18,7 @@ export async function behauptungen(d: any, { id, b, schritt }: Kontext) {
     platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(q.stimmt ? d.auftragGrund.ja : d.auftragGrund.nein); a.hilfe(d.hilfeGrund.map((h: string) => fuellen(h, { richtig: q.richtig })), markiere(platz)); const w = a.auswahl(q.richtig, q.falsch, q.lob, platz); platz.querySelector('.optionen')?.classList.add('saetze'); return fehler + (await w).fehler;
   };
   for (let i = 0; i < B.length; i++) {
-    if (war(i)) continue; const fehler = await runde(B[i], fuellen(d.stand, { n: String(i + 1), alle: String(B.length) })); if (fehler && B[i].nochmal) nochmal.push(B[i].nochmal); merken.gesehen(merk(i)); await (B[i].stimmt ? b.wahr?.() : b.entlarvt?.(luegen() - 1)); await a.weiter();
+    if (war(i)) continue; const fehler = await runde(B[i], fuellen(d.stand, { n: String(i + 1), alle: String(B.length) })); if (fehler && B[i].nochmal) nochmal.push(B[i].nochmal); merken.gesehen(merk(i)); await a.szene(() => B[i].stimmt ? b.wahr?.() : b.entlarvt?.(luegen() - 1), `„${mitWoerter(B[i].text)}“ <b>${B[i].stimmt ? d.stimmt : d.gelogen}</b>`); await a.weiter();
   }
   for (const q of nochmal) { await runde(q, d.standNochmal); await a.weiter(); }
   stand.innerHTML = rede.innerHTML = platz.innerHTML = ''; a.auftrag(d.fertig); a.fuss.querySelector('[data-hilfe]')?.remove(); merksatz(a, d.regel); await a.weiter(d.knopf ?? 'Weiter'); a.schliessen();

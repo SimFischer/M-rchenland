@@ -22,6 +22,8 @@ export class Welt {
   private winkel = 0; private neigung = .34; private kNah = new THREE.Vector3();
   private fahrt: { von: THREE.Vector3; vz: THREE.Vector3; pos: THREE.Vector3; ziel: THREE.Vector3; t: number; d: number; fertig: () => void; ueber?: THREE.Vector3 } | null = null;
   private fest: { pos: THREE.Vector3; ziel: THREE.Vector3 } | null = null; private blick = new THREE.Vector3();
+  /** Höhe der Bauchbinde. Das Bild rückt dann nach oben und zeigt etwas mehr. -1: Sie erscheint gleich. */
+  verdecktUnten: () => number = () => 0; private hub = 0;
   private versatz = 0; versatzZiel = 0; private sicht = innerWidth;
   /** Linker Rand der Fläche, die das Bild rechts verdeckt. Dahinter wird nichts gezeichnet. */
   verdecktAb: () => number = () => innerWidth; private anker = new Map<HTMLElement, () => THREE.Vector3 | null>();
@@ -50,7 +52,7 @@ export class Welt {
   private gehalten = new Set<string>();
   schattenBacken() { const g = this.gegend; if (g.innen) return; g.schattenModus?.(true); this.r.shadowMap.needsUpdate = true; this.r.render(this.szene, this.kamera); g.schattenModus?.(false); }
   groesse() { const w = innerWidth, h = innerHeight; this.r.setPixelRatio(Math.min(devicePixelRatio, STUFEN[this.stufe].pr)); this.r.setSize(w, h, false); this.kamera.aspect = w / h; this.kamera.fov = w / h < 1.25 ? 60 : 52; this.versatzSetzen(); }
-  private versatzSetzen() { const w = innerWidth, h = innerHeight; if (this.versatz > .001 || this.sicht < w) this.kamera.setViewOffset(w, h, this.versatz * w / 2, 0, this.sicht, h); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); }
+  private versatzSetzen() { const w = innerWidth, h = innerHeight; this.kamera.zoom = 1 - this.hub * .72; if (this.versatz > .001 || this.hub > .001 || this.sicht < w) this.kamera.setViewOffset(w, h, this.versatz * w / 2, this.hub * h / 2, this.sicht, h); else this.kamera.clearViewOffset(); this.kamera.updateProjectionMatrix(); }
   qualitaet(q: typeof einstellungen.qualitaet) { this.stufeSetzen(q === 'niedrig' ? 1 : q === 'mittel' ? 2 : q === 'hoch' ? 4 : 3); }
   private stufeSetzen(n: number) { this.stufe = n; this.gegend?.dichte?.(STUFEN[n].gras); this.groesse(); }
   setzen(x: number, z: number, blick = 0, y = this.gegend.hoehe(x, z)) { const p = this.spieler.position; p.set(x, y, z); this.gegend.physik.setzen(p); this.spieler.rotation.y = blick; this.winkel = blick + Math.PI; this.halt(); this.blick.set(x, y + 1.4, z); this.kameraFolgeziel(this.kamera.position); this.kameraFrei(this.kamera.position); this.kamera.lookAt(this.blick); }
@@ -116,7 +118,7 @@ export class Welt {
   kameraStellen(pos: THREE.Vector3, ziel: THREE.Vector3) { this.fahrt?.fertig(); this.fahrt = null; this.fest = { pos: pos.clone(), ziel: ziel.clone() }; }
   kameraFolgen() { this.fahrt?.fertig(); this.fahrt = null; this.fest = null; this.versatzZiel = 0; }
   private kameraBewegen(dt: number) {
-    if (Math.abs(this.versatz - this.versatzZiel) > .0005) { this.versatz += (this.versatzZiel - this.versatz) * Math.min(1, dt * 5); this.versatzSetzen(); }
+    const unten = this.verdecktUnten(), vz = unten ? 0 : this.versatzZiel, hz = unten < 0 ? this.hub : unten / innerHeight; if (Math.abs(this.versatz - vz) > .0005 || Math.abs(this.hub - hz) > .0005) { const k = einstellungen.ruhig ? 1 : Math.min(1, dt * 4); this.versatz += (vz - this.versatz) * k; this.hub += (hz - this.hub) * k; this.versatzSetzen(); }
     const f = this.fahrt; if (f) { f.t += dt / f.d; const t = f.ueber ? weich(Math.min(1, f.t) ** .85) : weich(Math.min(1, f.t)); this.kamera.position.lerpVectors(f.von, f.pos, t); if (f.ueber) this.kamera.position.set(0, 0, 0).addScaledVector(f.von, (1 - t) ** 2).addScaledVector(f.ueber, 2 * t * (1 - t)).addScaledVector(f.pos, t * t); this.blick.lerpVectors(f.vz, f.ziel, t); this.kamera.lookAt(this.blick); if (f.t >= 1) { this.fahrt = null; f.fertig(); } return; }
     if (this.fest) { const t = u.uZeit.value, m = einstellungen.ruhig ? 0 : .05; this.kamera.position.set(this.fest.pos.x + Math.sin(t * .4) * m, this.fest.pos.y + Math.sin(t * .55) * m, this.fest.pos.z); this.blick.copy(this.fest.ziel); this.kamera.lookAt(this.blick); return; }
     this.kameraFolgeziel(this.kNah); const a = 1 - Math.exp(-dt * 5); this.kamera.position.lerp(this.kNah, a); this.kameraFrei(this.kamera.position); const p = this.spieler.position; this.blick.lerp(new THREE.Vector3(p.x, p.y + 1.35 + this.reiten.hoch * .75, p.z), 1 - Math.exp(-dt * 8)); this.kamera.lookAt(this.blick); if (this.darf) this.spieler.visible = this.kamera.position.distanceTo(this.blick) > .9;

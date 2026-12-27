@@ -59,7 +59,7 @@ export class Brunnen3D implements Buehne {
   }
   async geschichte(i: number, gelungen: boolean) {
     const w = this.w, h = hoehe(4, 11); this.wagenBauen(); this.geschichteAn = true; const g = this.wagen!; w.spieler.visible = false; w.steuerbar = false; w.versatzZiel = .47;
-    const K = [[V(3.2, h + 3.9, 26), V(3, h + 1.2, 11)], [V(-6.5, h + 2.1, 17.5), V(-1.6, h + 1.15, 11)], [V(9.4, h + 2.2, 15.4), V(6.7, h + 1.7, 11)], [V(6.6, h + 2, 16.2), V(6, h + 1.6, 11)], [V(3.6, h + 2.6, 15), V(5, h + 2.1, 11)], [V(8.4, h + 2.1, 14.7), V(6.6, h + 1.9, 11)]][i];
+    const K = [[V(3.4, h + 3, 21.5), V(3.4, h + 1.2, 11)], [V(-6.5, h + 2.1, 17.5), V(-1.6, h + 1.15, 11)], [V(9.4, h + 2.2, 15.4), V(6.7, h + 1.7, 11)], [V(6.6, h + 2, 16.2), V(6, h + 1.6, 11)], [V(3.6, h + 2.6, 15), V(5, h + 2.1, 11)], [V(8.4, h + 2.1, 14.7), V(6.6, h + 1.9, 11)]][i];
     if (!gelungen) { if (i === 0) { g.visible = true; this.wagenX = 9; g.scale.setScalar(.01); void w.verlauf(.9, t => g.scale.setScalar(Math.max(.01, t * (1 + Math.sin(t * 3.14) * .15)))); } else { g.visible = true; g.scale.setScalar(1); this.wagenX = 5; } await w.kameraFahrt(K[0], K[1], 1.4); return; }
     this.farbe(9 + i * 1.6); const tempo = (v: number) => this.pferde.forEach(p => (p.tempo = v));
     if (i === 0) { tempo(3); await w.verlauf(2.6, t => { this.wagenX = 9 - 4 * (1 - (1 - t) ** 2); (g.userData.raeder as THREE.Object3D[]).forEach(r => (r.rotation.z = -this.wagenX * 2)); }); tempo(0); }

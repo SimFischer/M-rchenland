@@ -48,7 +48,7 @@ export async function redezeichen(d: any, { id, b, schritt }: Kontext) {
     });
     satz.querySelectorAll('button').forEach(k => { k.disabled = true; k.classList.remove('sitzt'); }); satz.classList.remove('bereit'); satz.classList.add('fertig'); vorrat.remove(); hinweis.remove(); a.melden(s.lob, 'gut'); b.redet(s.sprecher); return fehler + (a.hilfeBenutzt === 3 ? 1 : 0);
   };
-  const schwer: any[] = []; for (let i = start; i < S.length; i++) { if (await runde(S[i], fuellen(d.stand, { n: String(i + 1), alle: String(S.length) })) && S[i].nochmal) schwer.push(S[i].nochmal); if (!stern) merken.gesehen(marke(i)); fertig.push(S[i].text); await b.turm?.(i + 1, false); await a.weiter(); }
+  const schwer: any[] = []; for (let i = start; i < S.length; i++) { if (await runde(S[i], fuellen(d.stand, { n: String(i + 1), alle: String(S.length) })) && S[i].nochmal) schwer.push(S[i].nochmal); if (!stern) merken.gesehen(marke(i)); fertig.push(S[i].text); await a.szene(() => b.turm?.(i + 1, false), S[i].text); await a.weiter(); }
   for (const s of schwer.slice(0, 3)) { await runde(s, d.standNochmal); await a.weiter(); }
-  stand.innerHTML = davor.innerHTML = platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(d.fertig); a.fuss.querySelector('[data-hilfe]')?.remove(); rueck.innerHTML = fertig.map(t => `<p>${t.replace(/[„“:,.!?]+/g, '<b class="eingesetzt">$&</b>')}</p>`).join(''); a.inhalt.scrollTop = 0; el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(d.regel)}`, a.inhalt); await a.weiter(); a.schliessen();
+  a.seite(); stand.innerHTML = davor.innerHTML = platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(d.fertig); a.fuss.querySelector('[data-hilfe]')?.remove(); rueck.innerHTML = fertig.map(t => `<p>${t.replace(/[„“:,.!?]+/g, '<b class="eingesetzt">$&</b>')}</p>`).join(''); a.inhalt.scrollTop = 0; el('div', 'meldung hilfe', `<b>Merke dir:</b> ${mitWoerter(d.regel)}`, a.inhalt); await a.weiter(); a.schliessen();
 }

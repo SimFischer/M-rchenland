@@ -16,7 +16,7 @@ export async function zuordnen(d: any, { b, schritt }: Kontext) {
     try {
       await offen<void>(ok => { let zu = false; kennung.forEach((z, i) => { const t = tore[i] = schild(d.ziele[z], 'eimer tor', b.torWo!(i), () => { if (zu) return; if (z === k.ziel) { zu = true; a.melden(k.grund, 'gut'); ok(); } else { fehler++; t.classList.add('falsch'); b.torZu?.(i); a.melden(d.nicht[z], 'hm'); } }); t.dataset.eimer = z === k.ziel ? 'richtig' : 'falsch'; }); });
     } finally { weg(...tore); }
-    await b.durchTor?.(nr, kennung.indexOf(k.ziel)); const hilfeTor = a.hilfeBenutzt === 3;
+    await a.szene(() => b.durchTor?.(nr, kennung.indexOf(k.ziel)), mitWoerter(k.text)); const hilfeTor = a.hilfeBenutzt === 3;
     if (k.beweis) { const q = k.beweis; a.auftrag(q.frage); a.hilfe(d.hilfeBeweis.map((h: string) => fuellen(h, { richtig: q.richtig })), () => platz.querySelector('[data-antwort=richtig]')?.classList.add('tippHier')); const w = a.auswahl(q.richtig, q.falsch, q.lob, platz); platz.querySelector('.optionen')!.classList.add('saetze'); fehler += (await w).fehler; b.karteFertig?.(nr); }
     if ((fehler || hilfeTor) && !neu) l.push({ k, nr, neu: true }); else fertig++; await a.weiter(!l.length && !d.regel && d.knopf || 'Weiter');
   }
@@ -62,9 +62,9 @@ export async function ordnen(d: any, { b, schritt }: Kontext) {
   for (let i = 0; i < S.length; i++) {
     platz.innerHTML = ''; a.melden('', 'gut'); a.auftrag(i ? d.auftragWeiter : d.auftrag); a.inhalt.scrollTop = 0; const spaeter = mischen(S.slice(i + 1)).slice(0, 2);
     if (spaeter.length) { a.hilfe(d.hilfe.map((h: string) => fuellen(h, { satz: S[i].text, lob: S[i].lob })), () => platz.querySelector('[data-antwort=richtig]')?.classList.add('tippHier')); await a.auswahl(S[i].text, spaeter.map(s => ({ form: s.text, grund: s.zufrueh })), S[i].lob, platz); } else a.melden(S[i].lob, 'gut');
-    platz.innerHTML = ''; g.innerHTML = S.slice(0, i + 1).map((s, k) => `<p class="${k === i ? 'jetzt' : 'alt'}">${k + 1}. ${mitWoerter(s.text)}</p>`).reverse().join(''); await b.szene?.(schritt.ansicht === 'stall' ? 10 + i : i); await a.weiter(); g.innerHTML = S.slice(0, i + 1).map((s, k) => `<p class="alt">${k + 1}. ${mitWoerter(s.text)}</p>`).reverse().join('');
+    platz.innerHTML = ''; g.innerHTML = S.slice(0, i + 1).map((s, k) => `<p class="${k === i ? 'jetzt' : 'alt'}">${k + 1}. ${mitWoerter(s.text)}</p>`).reverse().join(''); await a.szene(() => b.szene?.(schritt.ansicht === 'stall' ? 10 + i : i), mitWoerter(S[i].text)); await a.weiter(); g.innerHTML = S.slice(0, i + 1).map((s, k) => `<p class="alt">${k + 1}. ${mitWoerter(s.text)}</p>`).reverse().join('');
   }
-  g.innerHTML = S.map((s, k) => `<p>${k + 1}. ${mitWoerter(s.text)}</p>`).join(''); a.auftrag(d.geschafft); a.hilfe(d.hilfeLesen); await a.weiter(); a.schliessen();
+  a.seite(); g.innerHTML = S.map((s, k) => `<p>${k + 1}. ${mitWoerter(s.text)}</p>`).join(''); a.auftrag(d.geschafft); a.hilfe(d.hilfeLesen); await a.weiter(); a.schliessen();
 }
 
 /** In einer fertigen Geschichte die richtige Stelle antippen, zum Beispiel den Höhepunkt. */

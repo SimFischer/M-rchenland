@@ -5,6 +5,7 @@ import type { Flach } from '../welt/flach';
 import { teppichMalen } from '../buch/wandteppich';
 import type { Buehne } from './station';
 export class FlachBuehne implements Buehne {
+  readonly flach = true;
   constructor(private f: Flach, private id: string) {} private p = (x: number, y: number): Punkt => () => ({ x: x * innerWidth, y: y * innerHeight });
   async ansicht(a: string, panel: boolean) { this.f.eng(panel); if (a !== 'hecke') this.weg(); if (a === 'weben') this.teppich(); } ende() { this.f.eng(false); this.weg(); }
   // Der Wandteppich der Märchenweberei

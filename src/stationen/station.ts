@@ -6,6 +6,8 @@ import type { Welt } from '../welt/welt';
 
 /** Die Bühne zeigt, was in den Aufgaben geschieht. Nur die ersten Punkte sind Pflicht. */
 export interface Buehne {
+  /** Die gemalte Karte zeigt keine Szenen. */
+  readonly flach?: boolean;
   /** Kamera und Kulisse für einen Schritt. panel = rechts liegt das Pergament. */
   ansicht(name: string, panel: boolean): Promise<void>;
   /** Alles zurück in den Zustand zum Herumlaufen. */

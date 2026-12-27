@@ -25,7 +25,7 @@ import { beiAenderung, einstellungen, istFertig, merken, neuBeginnen, platzLesen
 import { BAUTEN } from './stationen';
 import { besuchen, buehneAnmelden, spielen, stationEnde } from './stationen/ablauf';
 import { FlachBuehne } from './stationen/flach-buehne';
-import { Abbruch, allesAbbrechen, el, fuellen, knopf, neuerAblauf, schilderSetzen, setzeBeimSprechen, sprich, weg, wurzel } from './ui/ui';
+import { bandHoehe, Abbruch, allesAbbrechen, el, fuellen, knopf, neuerAblauf, schilderSetzen, setzeBeimSprechen, sprich, weg, wurzel } from './ui/ui';
 import { Flach } from './welt/flach';
 import { u } from './welt/material';
 import { physikLaden } from './welt/physik';
@@ -91,7 +91,7 @@ const POSTEN: Record<string, string> = { brunnen: 'brunnen', waldrand: 'waldweg'
 async function igelSpricht(ort: string) { if (ort === 'start') return igelEinfuehrung(welt); const t = begegnungen.igel, fertig = !!t[ort + 'Fertig'] && istFertig(POSTEN[ort] ?? 'ziegenhof'); await sprich((t[ort + (fertig ? 'Fertig' : '')] as string[]).map(text => ({ wer: t.werIstDa[ort] ?? 'Igel', text }))); if (ort === 'schlosstor') await codeZeigen(); }
 
 function weltVerbinden(w: Welt) {
-  w.verdecktAb = () => document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth;
+  w.verdecktAb = () => bandHoehe() ? innerWidth : document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth; w.verdecktUnten = bandHoehe;
   w.reiten.beiWechsel = () => { if (!beschaeftigt) leisteBauen(); }; beiAenderung(() => { if (!w.reiten.da && meinPferd()) { pferdBereit(); if (!beschaeftigt) leisteBauen(); } });
   w.beiNaehe = z => { weg(nah); nah?.remove(); nah = null; if (z && !beschaeftigt && !wechselt) { nah = knopf(typeof z.text === 'function' ? z.text() : z.text, 'haupt naehe', () => z.aktion(), wurzel); nah.dataset.ziel = z.id; } };
 }

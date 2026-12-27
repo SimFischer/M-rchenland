@@ -26,7 +26,7 @@ document.addEventListener('click', e => { document.querySelector('.erklaerung')?
 const schilder = new Map<HTMLElement, Punkt>();
 export function schild(text: string, klasse: string, wo: Punkt, tun?: () => void) { const b = tun ? knopf(text, 'schild ' + klasse, tun, wurzel) : el('div', 'schild ' + klasse, text, wurzel); schilder.set(b, wo); return b; }
 export function weg(...l: (HTMLElement | null | undefined)[]) { for (const b of l) if (b) { schilder.delete(b); b.remove(); } }
-export function schilderSetzen() { const rechts = document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth; for (const [b, wo] of schilder) { const p = wo(); b.style.visibility = p && p.vorn !== false ? '' : 'hidden'; if (p) { const h = b.offsetWidth / 2 + 4; b.style.transform = `translate(-50%,-50%) translate(${Math.min(rechts - h - (rechts < innerWidth ? 18 : 4), Math.max(h, p.x)).toFixed(1)}px,${Math.min(innerHeight - 30, Math.max(30, p.y)).toFixed(1)}px)`; } } }
+export function schilderSetzen() { const unten = bandHoehe(), rechts = unten ? innerWidth : document.querySelector('.aufgabe')?.getBoundingClientRect().left ?? innerWidth, tief = innerHeight - Math.max(0, unten); for (const [b, wo] of schilder) { const p = wo(); b.style.visibility = p && p.vorn !== false ? '' : 'hidden'; if (p) { const h = b.offsetWidth / 2 + 4; b.style.transform = `translate(-50%,-50%) translate(${Math.min(rechts - h - (rechts < innerWidth ? 18 : 4), Math.max(h, p.x)).toFixed(1)}px,${Math.min(tief - 30, Math.max(30, p.y)).toFixed(1)}px)`; } } }
 export function aufraeumen() { document.querySelectorAll<HTMLElement>('.aufgabe,.blase,.overlay.aufg').forEach(e => e.remove()); document.querySelectorAll<HTMLElement>('.schild').forEach(e => weg(e)); }
 
 export interface Zeile { wer: string; text: string }
@@ -44,15 +44,26 @@ export async function waehlen(titel: string, text: string, knoepfe: [string, str
   try { return await offen<string>(ok => { knoepfe.forEach(([id, t], i) => { const b = knopf(t, i === 0 ? 'haupt' : '', () => ok(id), f); b.dataset.wahl = id; }); }); } finally { o.remove(); }
 }
 
-/** Die Pergamentfläche rechts, mit Auftrag, Inhalt, Rückmeldung und drei Hilfestufen. */
+/** Läuft gerade eine Aufgabe, die eine Märchenszene auslöst? Dann liegt sie als Bauchbinde unten, und das Bild bleibt frei. */
+export const band = { an: false };
+/** Wie viel vom Bild unten verdeckt ist. -1: Die Bauchbinde kommt gleich. 0: keine Bauchbinde. */
+export const bandHoehe = () => { const e = document.querySelector<HTMLElement>('.aufgabe'); return e ? e.classList.contains('band') ? e.offsetHeight + 18 : 0 : band.an ? -1 : 0; };
+
+/** Die Pergamentfläche rechts oder unten, mit Auftrag, Inhalt, Rückmeldung und drei Hilfestufen. */
 export class Aufgabe {
   e: HTMLElement; inhalt: HTMLElement; fuss: HTMLElement; private kopf: HTMLElement; private meldeplatz: HTMLElement; private stufe = 0; private hilfen: string[] = []; private zeigen: () => void = () => {}; private stufen = ['Denkanstoß', 'Regel', 'Lösung']; private hk: HTMLButtonElement; hilfeBenutzt = 0;
   constructor(auftrag: string) {
     document.querySelectorAll('.aufgabe').forEach(x => x.remove()); this.e = el('section', 'aufgabe papier', '', wurzel); const k = el('div', 'kopf', '', this.e); this.kopf = el('p', 'auftrag', '', k);
-    this.inhalt = el('div', 'inhalt', '', this.e); this.meldeplatz = el('div', '', '', this.e); this.meldeplatz.setAttribute('aria-live', 'polite'); this.fuss = el('div', 'fuss', '', this.e);
-    this.hk = knopf('🦔 Hilfe', '', () => this.hilfeZeigen(), this.fuss); this.hk.dataset.hilfe = ''; this.auftrag(auftrag);
+    this.inhalt = el('div', 'inhalt', '', this.e); this.meldeplatz = el('div', 'meldeplatz', '', this.e); this.meldeplatz.setAttribute('aria-live', 'polite'); this.fuss = el('div', 'fuss', '', this.e);
+    this.hk = knopf('🦔 Hilfe', '', () => this.hilfeZeigen(), this.fuss); this.hk.dataset.hilfe = ''; this.auftrag(auftrag); if (band.an) this.e.classList.add('band');
   }
-  auftrag(t: string) { this.kopf.innerHTML = mitWoerter(t); }
+  auftrag(t: string) { this.voll(); this.kopf.innerHTML = mitWoerter(t); }
+  /** Die Bauchbinde macht Platz: Nur eine schmale Zeile bleibt, solange die Szene spielt. Ohne Bauchbinde läuft die Szene einfach ab. */
+  async szene(f: () => Promise<void> | void, text = '') { if (this.e.classList.contains('band')) { this.voll(); this.e.classList.add('schmal'); if (text) this.kopf.parentElement!.insertAdjacentElement('beforebegin', el('p', 'bildtext', text)); } await f(); }
+  /** Die Bauchbinde zeigt wieder Frage und Antworten. */
+  voll() { this.e.classList.remove('schmal'); this.e.querySelector('.bildtext')?.remove(); }
+  /** Zum Nachlesen längerer Texte rückt die Fläche an die Seite. */
+  seite() { this.voll(); this.e.classList.remove('band'); }
   /** letzte: Name der dritten Stufe. Wo es keine Lösung gibt, heißt sie „Beispiel“. */
   hilfe(h: string[], zeigen: () => void = () => {}, letzte = 'Lösung') { this.stufen[2] = letzte; this.hilfen = h; this.zeigen = zeigen; this.stufe = 0; this.hilfeBenutzt = 0; this.hk.disabled = false; this.hk.textContent = '🦔 Hilfe'; }
   private hilfeZeigen() { const i = Math.min(this.stufe, 2); this.melden(this.hilfen[i], 'hilfe', this.stufen[i]); this.stufe = Math.min(3, i + 1); this.hilfeBenutzt = Math.max(this.hilfeBenutzt, i + 1); if (i === 2) this.zeigen(); this.hk.textContent = i < 2 ? '🦔 Noch mehr Hilfe' : `🦔 ${this.stufen[2]} zeigen`; }
