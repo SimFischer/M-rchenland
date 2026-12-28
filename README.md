@@ -42,7 +42,7 @@ Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung a
 ## Bonusspiel „Märchenwettstreit“
 Ein Kartenspiel mit den Figuren des Märchenlandes (`kartenspiel.html`). Der Eingang steht im Schloss an der Festtafel und erscheint, wenn das Schloss gerettet ist. Danach fragt es nach einem Zauberwort, das die Lehrkraft verrät, sobald der Entwurf im Heft steht.
 - Karten, Gegner, Fragen, Texte und das Zauberwort: `src/inhalte/kartenspiel.yaml`. Leeres Zauberwort (`""`) heißt: sofort offen.
-- `src/kartenspiel/regeln.ts`: Regeln und Computergegner ohne Bild. `sammlung.ts`: Karten, Wunderbücher, Sammelspruch aus sieben Wörtern. `figuren.ts`: welche Figur zu welcher Karte gehört. `tisch.ts`: das 3D-Bild. `wunderbuch.ts`: das fliegende Märchenbuch, aus dem je fünf neue Karten steigen. `spiel.ts`: Ablauf und Oberfläche.
+- `src/kartenspiel/regeln.ts`: Regeln und Computergegner ohne Bild. `sammlung.ts`: Karten, Wunderbücher, Sammelspruch aus sieben Wörtern. `figuren.ts`: welche Figur zu welcher Karte gehört. `tisch.ts`: das 3D-Bild. `kulisse.ts`: die Märchenwelt rund um das Buch. `auftritte.ts`: die kurze Szene jeder Karte beim Ausspielen und die Ruhebewegungen. `wunderbuch.ts`: das fliegende Märchenbuch, aus dem je fünf neue Karten steigen. `spiel.ts`: Ablauf und Oberfläche.
 - Mit `kartenspiel.html?probe` startet es ohne Schloss und Zauberwort, dazu gibt es einen Knopf für alle Karten.
 - `npm run pruefen-karten` spielt 2000 Partien durch und prüft Regeln und Sammelspruch.
 - Ohne 3D-Grafik gibt es dieses Spiel nicht.

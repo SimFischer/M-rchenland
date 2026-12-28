@@ -30,7 +30,7 @@ const BAU: Record<string, [() => Figur, number]> = { // Bauplan und Größe auf 
 const vorrat: Record<string, THREE.Group[]> = {}, kiste = new THREE.Box3();
 /** Eine Figur im Tischmaß: Füße auf 0, Blick nach vorn (+z). userData.figur ist die Figur selbst. */
 export function figurHolen(id: string): THREE.Group {
-  const alt = vorrat[id]?.pop(); if (alt) { alt.scale.setScalar(1); alt.rotation.set(0, 0, 0); return alt; }
+  const alt = vorrat[id]?.pop(); if (alt) { alt.scale.setScalar(1); alt.rotation.set(0, 0, 0); alt.position.set(0, 0, 0); alt.visible = true; const q = alt.userData.figur as Figur; q.rotation.set(0, 0, 0); q.position.set(0, 0, 0); q.visible = true; if (q instanceof ModellFigur || q instanceof Tier) q.haltung = ''; return alt; }
   const [bau, hoch] = BAU[id], f = bau(), g = new THREE.Group(); f.aktualisieren(.01); f.updateMatrixWorld(true); kiste.makeEmpty();
   // Größe messen. Bei Figuren mit Skelett gilt die angegebene Höhe, denn dort liegen die Punkte im Ruhemaß.
   let skelett = false; f.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) skelett = true; }); if (!skelett) f.traverse(o => { const m = o as THREE.Mesh; if (m.isMesh && !m.userData.kontur && m.visible) kiste.expandByObject(m); });

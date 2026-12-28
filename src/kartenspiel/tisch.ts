@@ -3,7 +3,11 @@ import * as THREE from 'three';
 import type { Figur } from '../welt/figuren';
 import { u } from '../welt/material';
 import { rundTextur } from '../welt/tal';
+import { buchbild } from '../buch/buchbilder';
+import { stoff } from '../welt/figuren';
 import { figurHolen, figurZurueck, schlaeft } from './figuren';
+import { auftreten, ruhen, ruheNeu, type Ruhe } from './auftritte';
+import { Kulisse, ranken } from './kulisse';
 import { K, KARTEN, SEITEN, type Stufe } from './karten';
 import { verwandelt, type Stand } from './regeln';
 import { GLANZ, lichtStoff, RANG, rad, wellenring, Wunderbuch } from './wunderbuch';
@@ -18,7 +22,7 @@ const blickrichtung = (w: number, dreh: number) => w ? dreh : Math.PI - dreh;
 interface Lose { g: THREE.Group; f: THREE.Group; id: string; rang: number; auf: boolean; liegt: boolean; schein: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>; ort: THREE.Vector3; t: number }
 /** Größe des Lichts unter einer Karte, nach Seltenheit. */
 const SCHEIN = [2.4, 3.6, 4.6, 6];
-interface Karte3 { g: THREE.Group; figur: THREE.Group; id: string; wach: boolean }
+interface Karte3 { g: THREE.Group; figur: THREE.Group; id: string; wach: boolean; w: number; seite: number; /** Ist gerade in ihrer Szene. */ spielt: boolean; ruhe: Ruhe; tot: boolean }
 
 function leinwand(b: number, h: number, malen: (c: CanvasRenderingContext2D) => void) { const f = document.createElement('canvas'); f.width = b; f.height = h; malen(f.getContext('2d')!); const t = new THREE.CanvasTexture(f); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const rund = (c: CanvasRenderingContext2D, x: number, y: number, b: number, h: number, r: number) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + b, y, x + b, y + h, r); c.arcTo(x + b, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + b, y, r); c.closePath(); };
@@ -35,19 +39,16 @@ const kartenRueck = kartenForm.clone().rotateZ(Math.PI);
 
 export class Tisch {
   szene = new THREE.Scene(); kamera = new THREE.PerspectiveCamera(32, 1, .1, 80); ruhig = false; pause = false;
-  private brett = new THREE.Group(); private packs = new THREE.Group(); private karten = new Map<number, Karte3>(); private laeufe: Lauf[] = []; private uhr = performance.now(); private seitenStoff: THREE.MeshBasicMaterial[] = []; private kerzen: THREE.Sprite[] = [];
+  private brett = new THREE.Group(); private packs = new THREE.Group(); private karten = new Map<number, Karte3>(); private laeufe: Lauf[] = []; private uhr = performance.now(); private seitenStoff: THREE.MeshBasicMaterial[] = []; kulisse: Kulisse;
   private punkte: THREE.Points; private teil: { p: THREE.Vector3; v: THREE.Vector3; l: number; g: number }[] = []; private naechster = 0; private wackel = 0; private ort = new THREE.Vector3(); private ziel = new THREE.Vector3(); beiBild: () => void = () => {}; private strahl = new THREE.Raycaster(); private lang = 0; private takte = 0;
   constructor(public r: THREE.WebGLRenderer) {
-    const s = this.szene; s.background = new THREE.Color('#2a1810'); s.add(new THREE.HemisphereLight('#fff2d8', '#8a6a58', 2.3)); const l = new THREE.DirectionalLight('#ffe0ae', 2.3); l.position.set(-5, 9, 6); s.add(l);
+    const s = this.szene; s.add(this.kulisse = new Kulisse(s), new THREE.HemisphereLight('#fff2e4', '#9a8a78', 2.2)); const l = new THREE.DirectionalLight('#ffe0ae', 2.3); l.position.set(-5, 9, 6); s.add(l);
     u.uPapier.value = 0; u.uRand.value = 0; for (const w of u.uWellen.value) w.set(0, 0, 900); // alles bunt
-    const holz = leinwand(1024, 512, c => { c.fillStyle = '#6b4128'; c.fillRect(0, 0, 1024, 512); for (let i = 0; i < 8; i++) { c.fillStyle = ['#74482c', '#65391f', '#7a4e31', '#6d4229'][i % 4]; c.fillRect(0, i * 64, 1024, 62); for (let j = 0; j < 14; j++) { c.strokeStyle = j % 2 ? '#0000001c' : '#ffd9a014'; c.lineWidth = 1 + j % 3; c.beginPath(); const y = i * 64 + 4 + j * 4.3; c.moveTo(0, y); for (let x = 0; x <= 1024; x += 64) c.lineTo(x, y + Math.sin(x * .012 + i * 2 + j) * 3); c.stroke(); } } const v = c.createRadialGradient(512, 256, 120, 512, 256, 620); v.addColorStop(0, '#ffcf8a30'); v.addColorStop(1, '#1a0a06d8'); c.fillStyle = v; c.fillRect(0, 0, 1024, 512); });
-    const platte = new THREE.Mesh(new THREE.PlaneGeometry(52, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: holz })); platte.position.set(0, -.35, -5); s.add(platte);
     // Das aufgeschlagene Buch: Ledereinband und drei Seiten
     const leder = new THREE.Mesh(new THREE.BoxGeometry(WEITE * 3 + .5, .22, TIEF + .6), new THREE.MeshLambertMaterial({ color: '#7a2a25' })); leder.position.y = -.24; const rand = new THREE.Mesh(new THREE.BoxGeometry(WEITE * 3 + .62, .06, TIEF + .72), new THREE.MeshLambertMaterial({ color: '#c9a04c' })); rand.position.y = -.33; this.brett.add(leder, rand);
-    SEITEN.forEach((_, i) => { const t = leinwand(480, 840, c => { const v = c.createRadialGradient(240, 420, 60, 240, 420, 520); v.addColorStop(0, '#fdf4dd'); v.addColorStop(.7, '#f4e2b8'); v.addColorStop(1, '#d3b478'); c.fillStyle = v; c.fillRect(0, 0, 480, 840); c.strokeStyle = '#b98526'; c.lineWidth = 5; rund(c, 14, 14, 452, 812, 18); c.stroke(); c.lineWidth = 2; rund(c, 24, 24, 432, 792, 12); c.stroke(); for (const y of [133, 536]) for (let j = 0; j < 3; j++) { c.setLineDash([8, 7]); c.strokeStyle = '#b9852688'; c.lineWidth = 3; rund(c, 22 + j * 147, y, 142, 180, 14); c.stroke(); } c.setLineDash([]); });
+    SEITEN.forEach((_, i) => { const t = leinwand(480, 840, c => { const v = c.createRadialGradient(240, 420, 60, 240, 420, 520); v.addColorStop(0, '#fdf4dd'); v.addColorStop(.7, '#f4e2b8'); v.addColorStop(1, '#d3b478'); c.fillStyle = v; c.fillRect(0, 0, 480, 840); c.strokeStyle = '#b98526'; c.lineWidth = 5; rund(c, 14, 14, 452, 812, 18); c.stroke(); c.lineWidth = 2; rund(c, 24, 24, 432, 792, 12); c.stroke(); c.save(); rund(c, 34, 330, 412, 190, 16); c.clip(); c.globalAlpha = .62; buchbild(c, ['rotkaeppchen', 'lebkuchenhaus', 'schloss'][i], 34, 320, 412, 212); c.restore(); for (const y of [133, 536]) for (let j = 0; j < 3; j++) { c.setLineDash([8, 7]); c.strokeStyle = '#b9852688'; c.lineWidth = 3; rund(c, 22 + j * 147, y, 142, 180, 14); c.stroke(); } c.setLineDash([]); });
       const m = new THREE.MeshBasicMaterial({ map: t }), p = new THREE.Mesh(new THREE.PlaneGeometry(BREIT, TIEF).rotateX(-Math.PI / 2), m); p.position.set((i - 1) * WEITE, -.12, 0); this.seitenStoff.push(m); this.brett.add(p); });
-    s.add(this.brett, this.packs); this.packs.visible = false;
-    for (const [x, z] of [[-9.6, -4.6], [9.6, -4.6], [-9.8, 1], [9.8, 1]]) { const k = new THREE.Mesh(new THREE.CylinderGeometry(.24, .28, 1.3, 14), new THREE.MeshLambertMaterial({ color: '#fbeecb', emissive: '#6a4a20' })); k.position.set(x, .3, z); const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: rundTextur(), color: '#ffc45e', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); f.position.set(x, 1.25, z); f.scale.setScalar(2.4); s.add(k, f); this.kerzen.push(f); }
+    this.brett.add(new THREE.Mesh(ranken(WEITE * 1.5 + .2, TIEF / 2 + .24), stoff(true))); s.add(this.brett, this.packs); this.packs.visible = false;
     const n = 620, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3).fill(-99), 3)); g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); for (let i = 0; i < n; i++) this.teil.push({ p: new THREE.Vector3(0, -99, 0), v: new THREE.Vector3(), l: 0, g: 0 });
     this.punkte = new THREE.Points(g, new THREE.PointsMaterial({ map: rundTextur(), size: .34, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); this.punkte.frustumCulled = false; s.add(this.punkte);
     r.setAnimationLoop(() => this.bild());
@@ -55,7 +56,7 @@ export class Tisch {
   /** Passt den Bildausschnitt an: unten bleibt Platz für die Handkarten, oben für die Leiste. */
   groesse(oben = 60, unten = 200) {
     const b = innerWidth, h = innerHeight, k = this.kamera; this.r.setSize(b, h, false); k.aspect = b / h; k.clearViewOffset(); const pack = this.packs.visible, x = pack ? 5.35 : WEITE * 1.5 + .25, z = pack ? 2.4 : TIEF / 2 + .3, frei = Math.max(120, h - oben - unten), ecken = [[-x, 0, z], [x, 0, z], [-x, 1.2, -z], [x, 1.2, -z]].map(e => new THREE.Vector3(...e as [number, number, number])); let o = 0, w = 0;
-    for (let d = 8; d < 60; d += .3) { k.position.set(0, d * .67, d * .74); k.lookAt(0, 0, 0); k.updateMatrixWorld(); k.updateProjectionMatrix(); const p = ecken.map(e => e.clone().project(k)); o = Math.max(...p.map(q => q.y)); w = Math.min(...p.map(q => q.y)); if (Math.max(...p.map(q => Math.abs(q.x))) < .985 && (o - w) / 2 * h < frei) break; }
+    for (let d = 8; d < 60; d += .3) { k.position.set(0, d * .625, d * .78); k.lookAt(0, 0, 0); k.updateMatrixWorld(); k.updateProjectionMatrix(); const p = ecken.map(e => e.clone().project(k)); o = Math.max(...p.map(q => q.y)); w = Math.min(...p.map(q => q.y)); if (Math.max(...p.map(q => Math.abs(q.x))) < .985 && (o - w) / 2 * h < frei) break; }
     const mitte = (1 - (o + w) / 2) / 2 * h, soll = oben + frei / 2; k.setViewOffset(b, h, 0, mitte - soll, b, h); this.ort.copy(k.position); k.updateMatrixWorld();
   }
   punkt(x: number, y: number, z: number) { const p = this.ziel.set(x, y, z).project(this.kamera); return { x: (p.x + 1) / 2 * innerWidth, y: (1 - p.y) / 2 * innerHeight }; }
@@ -70,10 +71,16 @@ export class Tisch {
   private kartenBrett(id: string, gold: boolean, rueck: THREE.Texture) { const g = new THREE.Group(); g.add(new THREE.Mesh(kartenForm, new THREE.MeshBasicMaterial({ map: vorderseite(id, gold), transparent: true })), new THREE.Mesh(kartenRueck, new THREE.MeshBasicMaterial({ map: rueck, transparent: true }))); return g; }
   /** Eine Karte fliegt auf ihren Platz, dreht sich um, und die Figur klappt auf wie im Aufklappbuch. */
   async legen(nr: number, id: string, w: number, seite: number, i: number, gold = false) {
-    const z = this.platzVon(w, seite, i), g = this.kartenBrett(id, gold, rueckseite(w ? 'gegner' : K[id].stufe)), f = figurHolen(id), von = new THREE.Vector3(w ? 0 : z.x * .4, w ? 5 : 3.2, w ? -9 : 8); this.brett.add(g); const k: Karte3 = { g, figur: f, id, wach: false }; this.karten.set(nr, k); f.position.y = .03; f.visible = false; g.add(f); f.rotation.y = blickrichtung(w, f.userData.dreh); if (id === 'dornroeschen') schlaeft(f.userData.figur, true);
+    const z = this.platzVon(w, seite, i), g = this.kartenBrett(id, gold, rueckseite(w ? 'gegner' : K[id].stufe)), f = figurHolen(id), von = new THREE.Vector3(w ? 0 : z.x * .4, w ? 5 : 3.2, w ? -9 : 8); this.brett.add(g); const k: Karte3 = { g, figur: f, id, wach: false, w, seite, spielt: true, ruhe: ruheNeu(), tot: false }; this.karten.set(nr, k); f.position.y = .03; f.visible = false; g.add(f); f.rotation.y = blickrichtung(w, f.userData.dreh); if (id === 'dornroeschen') schlaeft(f.userData.figur, true);
     await this.lauf(.55, t => { const q = sanft(t); g.position.lerpVectors(von, z, q); g.position.y += Math.sin(q * Math.PI) * 1.3; g.rotation.z = (1 - q) * Math.PI * (w ? 1 : .35); }); g.rotation.z = 0; g.position.copy(z);
-    this.funken(z, FUNKEN[id] ?? TON[K[id].stufe][1], K[id].stufe === 'legendaer' ? 60 : 24); await this.aufklappen(f, id); if (id === 'riese') this.wackel = .5;
+    this.funken(z, FUNKEN[id] ?? TON[K[id].stufe][1], K[id].stufe === 'legendaer' ? 60 : 24); await this.aufklappen(f, id); if (id === 'riese') this.wackel = .5; k.spielt = false;
   }
+  /** Die Szene einer Karte: Die Kamera rückt heran, alle anderen Figuren schauen zu. Ein Tipp auf den Tisch spult vor. */
+  async auftritt(nr: number) {
+    const k = this.karten.get(nr); if (!k) return; if (this.ruhig) { (k.figur.userData.figur as Figur).jubel = 1; return; } k.spielt = true; const p = k.g.position.clone(), andere = [...this.karten.values()].filter(a => a !== k); for (const a of andere) (a.figur.userData.figur as Figur).blickZiel = p.clone().setY(1); if (k.id !== 'hase' && k.id !== 'igel') this.nah = { p: p.clone().setY(.8), s: .2 };
+    try { await auftreten({ eltern: this.brett, lauf: (d, f) => this.lauf(d, f), funken: (q, f, n, a, w) => this.funken(q, f, n, a, w), ruettel: s => { this.wackel = Math.max(this.wackel, s); }, gegenueber: () => [...this.karten.values()].filter(a => a.w !== k.w && a.seite === k.seite && !a.spielt).map(a => a.figur), tot: () => k.tot }, k.g, k.figur, k.w); } finally { k.spielt = false; this.nah = null; this.eilig = false; for (const a of andere) (a.figur.userData.figur as Figur).blickZiel = null; }
+  }
+  /** Vorspulen, solange eine Szene läuft. */ eilig = false; private nah: { p: THREE.Vector3; s: number } | null = null; private naehe = 0; private nahPunkt = new THREE.Vector3(); get szeneLaeuft() { return [...this.karten.values()].some(k => k.spielt); }
   private async aufklappen(f: THREE.Group, id: string) { f.visible = true; const q = f.userData.figur as Figur; await this.lauf(.75, t => { const e = feder(t); f.rotation.x = -(1 - e) * 1.5; f.scale.set(.6 + .4 * Math.min(1, t * 3), Math.max(.02, e), 1); }); f.scale.setScalar(1); f.rotation.x = 0; if (id !== 'dornroeschen') q.jubel = 1.1; }
   /** Besondere Augenblicke, nachdem die Karte liegt. */
   async wirkung(id: string, w: number, seite: number, nr: number) {
@@ -83,21 +90,21 @@ export class Tisch {
   }
   /** Froschkönig und Dornröschen verwandeln sich, wenn ihre Zeit gekommen ist. */
   async verwandeln(st: Stand) {
-    for (const [w, s] of st.s.entries()) for (const l of s.tisch) for (const g of l) { const k = this.karten.get(g.nr); if (!k || k.wach || !verwandelt(st, g)) continue; k.wach = true; this.funken(k.g.position, FUNKEN[g.id], 70, 'auf', .7);
-      if (g.id === 'frosch') { const alt = k.figur; await this.lauf(.3, t => alt.scale.setScalar(1 - t * .95)); figurZurueck(alt); k.figur = figurHolen('prinz'); k.figur.position.y = .03; k.figur.rotation.y = blickrichtung(w, .15); k.g.add(k.figur); await this.aufklappen(k.figur, 'prinz'); } else { const f = k.figur.userData.figur as Figur; schlaeft(f, false); f.jubel = 1.6; await this.lauf(.8, () => {}); } }
+    for (const [w, s] of st.s.entries()) for (const l of s.tisch) for (const g of l) { const k = this.karten.get(g.nr); if (!k || k.wach || !verwandelt(st, g)) continue; k.wach = k.spielt = true; this.funken(k.g.position, FUNKEN[g.id], 70, 'auf', .7);
+      if (g.id === 'frosch') { const alt = k.figur; await this.lauf(.3, t => alt.scale.setScalar(1 - t * .95)); figurZurueck(alt); k.figur = figurHolen('prinz'); k.figur.position.y = .03; k.figur.rotation.y = blickrichtung(w, .15); k.g.add(k.figur); await this.aufklappen(k.figur, 'prinz'); } else { const f = k.figur.userData.figur as Figur; schlaeft(f, false); f.jubel = 1.6; await this.lauf(.8, () => {}); } k.spielt = this.eilig = false; }
   }
   jubeln(w: number, seiten: number[]) { for (const [, k] of this.karten) { const p = k.g.position, s = Math.round(p.x / WEITE) + 1; if (seiten.includes(s) && (p.z < 0 ? 1 : 0) === w) (k.figur.userData.figur as Figur).jubel = 4; } }
   hervorheben(l: number[] | null) { this.seitenStoff.forEach((m, i) => m.color.set(!l ? '#ffffff' : l.includes(i) ? '#fff8d8' : '#a89a88')); }
-  leeren() { for (const [, k] of this.karten) { figurZurueck(k.figur); k.g.removeFromParent(); for (const m of k.g.children) ((m as THREE.Mesh).material as THREE.Material)?.dispose(); } this.karten.clear(); this.hervorheben(null); }
+  leeren() { this.nah = null; for (const [, k] of this.karten) { k.tot = true; (k.figur.userData.figur as Figur).blickZiel = null; figurZurueck(k.figur); k.g.removeFromParent(); for (const m of k.g.children) ((m as THREE.Mesh).material as THREE.Material)?.dispose(); } this.karten.clear(); this.hervorheben(null); }
   /** Was wurde angetippt? Eine Karte auf dem Tisch oder eine Buchseite. */
   treffer(x: number, y: number): { nr?: number; seite?: number } { const v = new THREE.Vector2(x / innerWidth * 2 - 1, 1 - y / innerHeight * 2); this.strahl.setFromCamera(v, this.kamera); const e = this.strahl.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -.3), new THREE.Vector3()); if (!e || Math.abs(e.z) > TIEF / 2 + .3) return {}; const seite = Math.round(e.x / WEITE) + 1; if (seite < 0 || seite > 2) return {}; for (const [nr, k] of this.karten) if (Math.abs(k.g.position.x - e.x) < .72 && Math.abs(k.g.position.z - e.z) < 1.15) return { nr, seite }; return { seite }; }
   idVon = (nr: number) => this.karten.get(nr)?.id;
 
   // ---------- Wunderbuch ----------
-  private buch: Wunderbuch | null = null; private nacht = new THREE.Mesh(new THREE.PlaneGeometry(60, 50).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#0b0418', transparent: true, opacity: 0, depthWrite: false })); private dunkel = 0; private lose: Lose[] = [];
+  private buch: Wunderbuch | null = null; private dunkel = 0; private lose: Lose[] = [];
   packBuehne(an: boolean) {
-    for (const l of this.lose) { figurZurueck(l.f); l.g.removeFromParent(); l.schein.removeFromParent(); l.schein.material.dispose(); } this.lose = []; this.brett.visible = !an; this.packs.visible = an; this.dunkel = 0; if (!an) return;
-    if (!this.buch) { this.nacht.position.y = -.3; this.packs.add(this.nacht, this.buch = new Wunderbuch()); } this.buch.herbei();
+    for (const l of this.lose) { figurZurueck(l.f); l.g.removeFromParent(); l.schein.removeFromParent(); l.schein.material.dispose(); } this.lose = []; this.brett.visible = !an; this.packs.visible = this.kulisse.kranz.visible = an; this.dunkel = 0; this.kulisse.dunkel(0); if (!an) return;
+    if (!this.buch) this.packs.add(this.buch = new Wunderbuch()); this.buch.herbei();
   }
   /** Ein Lichtring läuft über den Tisch. */
   private welle(p: THREE.Vector3, farbe: string, weit: number, d = .8) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), lichtStoff(wellenring(), farbe)); m.position.set(p.x, -.05, p.z); this.szene.add(m); void this.lauf(d, t => { m.scale.setScalar(.6 + (1 - (1 - t) ** 3) * weit); m.material.opacity = (1 - t) * .95; }).then(() => { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }); }
@@ -139,14 +146,14 @@ export class Tisch {
   }
   /** Verdeckte Karten verraten sich: Seltene schimmern, epische schweben und zittern, legendäre strahlen. */
   private buehneSchritt(dt: number) {
-    this.buch?.schritt(dt); const n = this.nacht.material; n.opacity += (this.dunkel - n.opacity) * Math.min(1, dt * 4);
+    this.buch?.schritt(dt); this.kulisse.dunkel(this.dunkel);
     for (const k of this.lose) { k.t += dt; const r = k.rang, s = k.schein; s.position.set(k.g.position.x, -.1, k.g.position.z); s.rotation.y = k.t * [0, .2, .4, .6][r]; s.material.opacity += ((k.g.visible ? [.16, .55, .85, 1][r] * (k.auf ? .75 : 1) * (1 + Math.sin(k.t * (2 + r)) * .15) : 0) - s.material.opacity) * Math.min(1, dt * 6);
       if (k.liegt && !k.auf) { s.scale.setScalar(SCHEIN[r] * (1 + Math.sin(k.t * 2.2) * .05 * r)); if (!this.ruhig) { k.g.position.y = k.ort.y + (r > 1 ? .16 * (r - 1) + Math.sin(k.t * 2) * .07 * r : 0); k.g.rotation.y = r > 1 ? Math.sin(k.t * 31) * .008 * (Math.sin(k.t * 1.3) > .3 ? r : 0) : 0; if (r > 1 && Math.random() < dt * r * 3) this.funken(k.g.position, GLANZ[RANG[r]], 1, 'auf', .8); } } else if (!k.liegt) s.scale.setScalar(SCHEIN[r] * .7); if (k.auf) (k.f.userData.figur as Figur).aktualisieren(dt); }
   }
   schritt(dt: number) {
-    u.uZeit.value += dt; for (const l of [...this.laeufe]) { l.t += dt; l.f(Math.min(1, l.t / l.d)); if (l.t >= l.d) { this.laeufe.splice(this.laeufe.indexOf(l), 1); l.ok(); } }
-    for (const [, k] of this.karten) if (k.figur.visible) (k.figur.userData.figur as Figur).aktualisieren(dt); if (this.packs.visible) this.buehneSchritt(dt);
+    u.uZeit.value += dt; if (this.eilig && !this.szeneLaeuft) this.eilig = false; const dl = this.eilig ? dt * 5 : dt; for (const l of [...this.laeufe]) { l.t += dl; l.f(Math.min(1, l.t / l.d)); if (l.t >= l.d) { this.laeufe.splice(this.laeufe.indexOf(l), 1); l.ok(); } }
+    for (const [, k] of this.karten) { if (k.figur.visible) (k.figur.userData.figur as Figur).aktualisieren(this.eilig && k.spielt ? dt * 5 : dt); if (!k.spielt && !this.ruhig) ruhen(k.figur, k.ruhe, dt, k.wach); } if (this.packs.visible) this.buehneSchritt(dt);
     const p = this.punkte.geometry.attributes.position as THREE.BufferAttribute; this.teil.forEach((q, i) => { if (q.l <= 0) return; q.l -= dt; q.v.y -= q.g * dt; q.p.addScaledVector(q.v, dt); if (q.l <= 0 || q.p.y < -.2) { q.l = 0; q.p.y = -99; } p.setXYZ(i, q.p.x, q.p.y, q.p.z); }); p.needsUpdate = true;
-    if (!this.ruhig) this.kerzen.forEach((k, i) => k.scale.setScalar(2.4 + Math.sin(u.uZeit.value * 7 + i * 2) * .12 + Math.sin(u.uZeit.value * 13 + i) * .08)); this.wackel = Math.max(0, this.wackel - dt); this.kamera.position.copy(this.ort); if (this.wackel && !this.ruhig) this.kamera.position.y += Math.sin(this.wackel * 60) * this.wackel * .18; this.kamera.updateMatrixWorld(); u.uKam.value.copy(this.kamera.matrixWorld);
+    this.kulisse.schritt(dt, this.ruhig); this.wackel = Math.max(0, this.wackel - dt); if (this.nah) this.nahPunkt.copy(this.nah.p); this.naehe += ((this.nah?.s ?? 0) - this.naehe) * Math.min(1, dt * 3.2); this.kamera.position.copy(this.ort).lerp(this.nahPunkt, this.naehe); if (this.wackel && !this.ruhig) this.kamera.position.y += Math.sin(this.wackel * 60) * this.wackel * .18; this.kamera.updateMatrixWorld(); u.uKam.value.copy(this.kamera.matrixWorld);
   }
 }
