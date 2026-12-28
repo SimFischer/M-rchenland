@@ -28,7 +28,7 @@ function spruchSeite() {
 function start() {
   const tisch = spiel.tisch; leeren(); tisch.buehne('start'); tisch.groesse(0, 0); tisch.r.domElement.onpointerdown = null; const s = el('main', 'startseite', '', spiel.ebene); el('header', 'titel', `<h1>${TEXTE.titel}</h1><p>${TEXTE.einladung}</p>`, s); const l = el('div', 'gegnerliste', '', s);
   const gr = () => { if (s.isConnected) tisch.groesse(0, 0); else removeEventListener('resize', gr); }; addEventListener('resize', gr);
-  if (!PROBE) { const z = knopf(Z.buch + 'Zurück ins Märchenbuch', 'klein zurueck', () => { try { sessionStorage.setItem('maerchen.weiter', String(platz)); } catch { /* dann eben über die Startseite */ } location.href = './index.html'; }, s); s.prepend(z); }
+  if (!PROBE) { const z = knopf(Z.buch + 'Zum Märchenbuch', 'klein zurueck', () => { try { sessionStorage.setItem('maerchen.weiter', String(platz)); } catch { /* dann eben über die Startseite */ } location.href = './index.html'; }, s); s.prepend(z); }
   const voll = stand.deck.length === DECK;
   GEGNER.forEach((g, i) => {
     const auf = offen(i, 0), frisch = auf && i > (stand.enthuellt ?? 0), c = el('section', 'gegner' + (auf ? '' : ' zu') + (frisch ? ' frisch' : ''), '', l), b = el('div', 'bogen', '', c); b.append(ganzeFigur(g.figur)); if (!auf || frisch) b.insertAdjacentHTML('beforeend', DORNEN);

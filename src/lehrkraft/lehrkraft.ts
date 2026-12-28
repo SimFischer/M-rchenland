@@ -2,8 +2,10 @@
 import './lehrkraft.css';
 import info from '../inhalte/stationen.yaml';
 import texte from '../inhalte/lehrkraft.yaml';
+import geschenke from '../inhalte/geschenke.yaml';
 import { BILDER, codeErzeugen, codeLesen, WOERTER, wortNormal, type CodeStand } from '../kern/code';
 import { klasseText, klasseWorte, type Klasse } from '../kern/klasse';
+import { TESTPLATZ, testStandAnlegen } from '../kern/spielstand';
 import { STATIONSLOESUNG, WEGLOESUNG, type Block } from './loesungen';
 
 interface Info { id: string; nummer: number; titel: string; maerchen: string; thema: string }
@@ -19,6 +21,15 @@ const kopf = el('header'); el('h1', texte.titel, kopf); el('p', texte.vorwort, k
 { // Anleitung
   const s = abschnitt('anleitung', texte.anleitung.titel, ''); s.querySelector('p')!.remove();
   for (const k of texte.anleitung.kapitel) { el('h3', k.titel, s); el('ul', k.punkte.map((p: string) => `<li>${fett(p)}</li>`).join(''), s); }
+}
+{ // Selbst ausprobieren: eigener Spielstand, in dem alles frei ist
+  const t = texte.ausprobieren, s = abschnitt('ausprobieren', t.titel, t.text), z = el('div', '', s, 'zeile'), m = el('p', '', s); m.setAttribute('role', 'status');
+  const nebenbei = [...JSON.stringify(geschenke).matchAll(/gesehen:([a-z]+)/g)].map(x => x[1]), los = (ziel: string) => {
+    if (!testStandAnlegen([...new Set(['igel', 'lernen', 'tauben', ...nebenbei])])) { m.className = 'ergebnis hm'; m.textContent = t.speicher; return; }
+    try { sessionStorage.setItem('maerchen.weiter', String(TESTPLATZ)); } catch { /* dann eben über die Startseite */ } location.href = spielAdresse + ziel;
+  };
+  knopf(t.buch, () => los(''), z, 'haupt').dataset.test = 'buch'; knopf(t.wettstreit, () => los(`kartenspiel.html?platz=${TESTPLATZ}`), z).dataset.test = 'wettstreit';
+  el('ul', t.hinweise.map((x: string) => `<li>${fett(x)}</li>`).join(''), s);
 }
 { // Klassenlink
   const t = texte.klassenlink, s = abschnitt('klassenlink', t.titel, t.text), w = el('div', '', s, 'wahl'), orte = STATIONEN.map(x => { const i = haken(ortName(x), true, () => malen(), w); i.dataset.ort = String(x.nummer); return i; });

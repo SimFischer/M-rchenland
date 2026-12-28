@@ -14,6 +14,8 @@ export interface Plan { faeden: Record<string, Faden[]>; antworten: Record<strin
 export interface Stand { figur: Aussehen; fertig: string[]; teil: Record<string, number>; stelle: Record<string, number>; sterne: string[]; seiten: number[]; kammern: number; ueben: Record<string, number>; gesehen: string[]; plan: Plan }
 export interface Einstellungen { ruhig: boolean; knueppel: boolean; bildrate: boolean; qualitaet: 'auto' | 'niedrig' | 'mittel' | 'hoch' }
 export const PLAETZE = [{ zeichen: '👑', name: 'Krone' }, { zeichen: '🐸', name: 'Frosch' }, { zeichen: '⭐', name: 'Stern' }];
+/** Eigener Spielstand der Lehrkraft zum Ausprobieren. Er steht nicht auf der Startseite und berührt die drei Spielstände der Kinder nicht. */
+export const TESTPLATZ = 9;
 
 const leer = (): Stand => ({ figur: { wer: '', hut: 'ohne', kleid: 'bauer' }, fertig: [], teil: {}, stelle: {}, sterne: [], seiten: [], kammern: 0, ueben: {}, gesehen: [], plan: { faeden: {}, antworten: {}, titel: '' } });
 const lesen = <T>(k: string): T | null => { try { return JSON.parse(localStorage.getItem(k) ?? 'null'); } catch { return null; } };
@@ -52,6 +54,11 @@ export const merken = {
   kammern: (n: number) => aendern(s => { s.kammern = Math.max(s.kammern, n); }),
   faden: (feld: string, l: Faden[]) => aendern(s => { s.plan.faeden[feld] = l; }), antwort: (id: string, t: string) => aendern(s => { s.plan.antworten[id] = t; }), titel: (t: string) => aendern(s => { s.plan.titel = t; }), planLeeren: () => aendern(s => { s.plan = leer().plan; }),
   figur: (f: Partial<Aussehen>) => aendern(s => { Object.assign(s.figur, f); }),
+};
+/** Legt den Testspielstand frisch an: alle Orte, alle goldenen Seiten und die genannten Nebenaufgaben. Meldet, ob das Gerät speichern kann. */
+export const testStandAnlegen = (gesehen: string[]) => {
+  try { localStorage.removeItem(`maerchen.karten${TESTPLATZ}`); } catch { /* ohne Speicher */ }
+  return schreiben(`maerchen.stand${TESTPLATZ}`, { ...leer(), figur: { wer: 'maedchen', hut: 'ohne', kleid: 'bauer' }, fertig: reihenfolge.stationen.map((s: StationInfo) => s.id), seiten: Array.from({ length: 12 }, (_, i) => i + 1), kammern: 3, gesehen } satisfies Stand);
 };
 export function neuBeginnen(i: number) { try { localStorage.removeItem(`maerchen.stand${i}`); } catch { /* ohne Speicher */ } if (i === intern.platz) { intern.stand = leer(); melden(); } }
 

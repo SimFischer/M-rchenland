@@ -15,7 +15,7 @@
 
 /* Startseite */
 .startseite { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 24px calc(14px + env(safe-area-inset-bottom)); background: linear-gradient(#2a1650a6, #2a165000 34%); }
-.titel { text-align: center; max-width: 800px; color: #fff3d6; } .titel h1 { font-size: clamp(38px, 6vw, 66px); color: #ffd87a; text-shadow: 0 3px 0 #5a2a12, 0 8px 30px #000; margin: 0 0 .06em; } .titel p { margin: 0; text-wrap: balance; font-size: 18px; line-height: 1.4; text-shadow: 0 1px 3px #1d0f30, 0 0 14px #1d0f30; }
+.titel { text-align: center; max-width: 800px; color: #fff3d6; } .titel h1 { font-size: clamp(38px, 5.1vw, 66px); color: #ffd87a; text-shadow: 0 3px 0 #5a2a12, 0 8px 30px #000; margin: 0 0 .06em; } .titel p { margin: 0; text-wrap: balance; font-size: 18px; line-height: 1.4; text-shadow: 0 1px 3px #1d0f30, 0 0 14px #1d0f30; }
 .zurueck { position: absolute; left: 20px; top: 14px; }  .testen { position: absolute; right: 20px; top: 14px; }
 .gegnerliste { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; width: min(1080px, 100%); margin-top: auto; }
 .gegner { display: grid; justify-items: center; align-content: start; } .gegner h2 { font-size: 25px; margin-top: -22px; z-index: 2; white-space: nowrap; }

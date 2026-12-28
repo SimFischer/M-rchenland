@@ -13,6 +13,7 @@ Tiere und Figuren erzählen ihre Märchen und stellen dazu Fragen (Leseverstehen
 ## Bereich für Lehrkräfte
 Adresse: https://simfischer.github.io/M-rchenland/lehrkraft.html (im Spiel nicht verlinkt, aber ohne Passwort)
 - Kurze Anleitung für den Unterricht.
+- „Alles freigeschaltet testen“: eigener Test-Spielstand (Platz 9) mit allen Orten, Belohnungen und dem Märchenwettstreit. Die drei Spielstände der Kinder bleiben unberührt.
 - Link für die Klasse: Orte ein- und ausschalten, Kurzfassung, alle Orte sofort offen. Der Link sieht so aus: `?klasse=1234568k` (Nummern der Orte, `k` = Kurzfassung, `o` = offen). `?klasse=12345678` stellt alles zurück.
 - Zauberspruch für jeden Spielstand erzeugen und lesen.
 - Alle Lösungen, auch zum Drucken. Sie entstehen aus den Inhaltsdateien und ändern sich mit ihnen.

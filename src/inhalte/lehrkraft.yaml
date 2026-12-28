@@ -31,6 +31,17 @@ anleitung:
         - "Falsche Antworten kosten nichts. Jede Aufgabe hat drei Hilfen, die dritte zeigt die Lösung."
         - "Freie Texte im Schloss bewertet das Spiel nicht. Es zeigt nur, welcher Baustein noch fehlt."
         - "Kinder, denen beim Laufen schwindelig wird, stellen unter Einstellungen „Bewegungen verringern“ an."
+ausprobieren:
+  titel: Selbst ausprobieren
+  text: "Hier startest du mit einem eigenen Test-Spielstand, in dem alles freigeschaltet ist: alle Orte, Tiere, Kleider und Gegenstände, dazu der Märchenwettstreit mit allen Karten und Gegnern."
+  buch: "Alles freigeschaltet testen"
+  wettstreit: "Direkt zum Märchenwettstreit"
+  speicher: "Dieser Browser speichert gerade nichts. Öffne die Seite in einem normalen Tab, nicht in einem privaten."
+  hinweise:
+    - "Die drei Spielstände der Kinder auf diesem Gerät bleiben unverändert."
+    - "Jeder Klick beginnt mit einem frischen Test-Spielstand. Was du vorher beim Testen geändert hast, ist dann weg."
+    - "Den Test beendest du, indem du das Spiel neu lädst oder schließt. Danach erscheint wieder die normale Startseite."
+    - "Willst du das Spiel von Anfang an so sehen wie die Kinder, beginne auf der Startseite ein neues Spiel."
 klassenlink:
   titel: Link für die Klasse
   text: "Wähle aus, welche Orte die Klasse spielen soll. Öffnen die Kinder den Link, merkt sich ihr iPad die Einstellung."

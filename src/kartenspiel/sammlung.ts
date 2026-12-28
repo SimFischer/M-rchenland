@@ -1,13 +1,14 @@
 // Was das iPad sich merkt: Karten, Deck, Wunderbücher, Siege. Je Spielstand des Märchenbuchs eine eigene Sammlung.
 import { WOERTER, wortNormal } from '../kern/code';
-import { platzLesen } from '../kern/spielstand';
+import { platzLesen, TESTPLATZ } from '../kern/spielstand';
 import { ideen } from './deck';
 import { BUECHER, ENDPREIS, GEGNER, K, KARTEN, SELTEN, STARTDECK, ZIEHBAR, type Stufe } from './karten';
 
 /** buecher: Für jedes Wunderbuch die Stufe, auf der es gewonnen wurde (Gegner × 3 + Schwierigkeit). */
 export interface Sammlung { karten: string[]; gold: string[]; deck: string[]; buecher: number[]; siege: number[]; frei: boolean; erklaert: boolean; schwer: Record<string, number>; neu: string[]; /** Bis zu diesem Gegner sind die Dornen schon gewichen. */ enthuellt?: number }
 const frisch = (): Sammlung => ({ karten: [...STARTDECK], gold: [], deck: [...STARTDECK], buecher: [0], siege: GEGNER.map(() => 0), frei: false, erklaert: false, schwer: {}, neu: [] });
-export const platz = Math.min(2, Math.max(0, Number(new URLSearchParams(location.search).get('platz')) || 0));
+const gewaehlt = Number(new URLSearchParams(location.search).get('platz')) || 0;
+export const platz = gewaehlt === TESTPLATZ ? TESTPLATZ : Math.min(2, Math.max(0, gewaehlt));
 /** Die Karte für einen selbst heißt wie die Figur, die das Kind im Märchenbuch spielt. */
 K[ENDPREIS].name = ({ maedchen: 'Die Märchenerzählerin', junge: 'Der Märchenerzähler' } as Record<string, string>)[platzLesen(platz)?.figur?.wer ?? ''] ?? 'Das Märchenkind';
 const FACH = `maerchen.karten${platz}`;
@@ -70,3 +71,5 @@ export function spruchLaden(t: string[]): boolean {
 }
 /** Nur zum Ausprobieren. */
 export function alleKarten() { stand.karten = KARTEN.map(k => k.id); stand.siege = GEGNER.map(() => 3); while (stand.buecher.length < 3) stand.buecher.push(8); deckVorschlag(); }
+// Der Testspielstand der Lehrkraft beginnt mit allem, was es gibt.
+if (platz === TESTPLATZ && platzLesen(platz) && !stand.frei) { stand.frei = true; alleKarten(); }
