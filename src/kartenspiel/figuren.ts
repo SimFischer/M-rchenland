@@ -1,7 +1,8 @@
 // Welche Figur gehört zu welcher Karte? Alle stammen aus dem Märchenland. Nicht gebrauchte Figuren warten im Vorrat.
 import * as THREE from 'three';
 import { platzLesen } from '../kern/spielstand';
-import { Figur, hase, taube } from '../welt/figuren';
+import { Figur, taube } from '../welt/figuren';
+import { hase } from '../welt/tiere';
 import { aschenputtel, dornroeschen, frauHolle, gretel, grossmutter, haensel, hansImGlueck, heinrich, hexe, koch, koenig, koenigin, koenigssohn, prinz, prinzessin, raeuber, rapunzel, riese, rosenprinz, rotkaeppchen, schlaeft, schneiderlein, sterntaler, weiseFrau, zwerg } from '../welt/grimmfiguren';
 import { KOENIGIN, RUMPELSTILZCHEN } from '../welt/maerchenfiguren';
 import { ModellFigur } from '../welt/modellfigur';

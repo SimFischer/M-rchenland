@@ -9,15 +9,17 @@ import type { Raeuberhaus3D } from '../stationen/raeuberhaus-bild';
 import { schild, sprich, warte, weg } from '../ui/ui';
 import { bauen, kugel, kegel, walze } from '../welt/formen';
 import { Gegend } from '../welt/gegend';
+import { tiereLaden } from '../welt/tiere';
 import { farbMat, u } from '../welt/material';
 import { schneiderlein } from '../welt/grimmfiguren';
 import { RHAUS } from '../welt/raeuberhaus';
 import { RAEUBERWEG, raeuberGelaende, raeuberHoehe, raeuberwaldBauen, RW, type Raeuberwald } from '../welt/raeuberwald';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
+import { erzaehlerAufstellen } from './taltiere';
 import { waldtiere } from './waldtiere';
 
 async function bauenWald() {
-  const t = await raeuberwaldBauen(import.meta.env.BASE_URL), g = new Gegend('raeuberwald'), p = g.physik, b = raeuberGelaende(); g.gruppe = t.gruppe; g.hoehe = raeuberHoehe; g.weg = RAEUBERWEG; g.gruppe.userData.wald = t; const h = raeuberHoehe;
+  const [t] = await Promise.all([raeuberwaldBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL)]), g = new Gegend('raeuberwald'), p = g.physik, b = raeuberGelaende(); g.gruppe = t.gruppe; g.hoehe = raeuberHoehe; g.weg = RAEUBERWEG; g.gruppe.userData.wald = t; const h = raeuberHoehe;
   p.boden(b.p, new Uint32Array(b.i)); for (const q of t.hindernisse) p.saeule(q.x, h(q.x, q.z), q.z, q.r); for (const q of t.quader) p.kasten(q.x, h(q.x, q.z) + q.h / 2 - .5, q.z, q.hx, q.h / 2 + .5, q.hz, { d: q.d, art: q.haus ? 'haus' : 'wand' });
   for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * RW.rand, z = Math.sin(w) * RW.rand; p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 4, .5, 8, 9); g.gruppe.userData.sperre = p.kasten(RW.ende.x, 2, RW.ende.y, 1.1, 2.4, 3); p.fertig();
   g.eingaenge = { wald: { x: -17.4, z: 4.6, blick: 1.6 }, raeuberhaus: { x: -1.5, z: 3.7, blick: 2.4 }, haus: { x: RW.haus.x + RHAUS.tx, z: RW.haus.y + 5, blick: -.4 }, weide: { x: -18.4, z: 6.4, blick: 1.7 }, berge: { x: 18.6, z: -.2, blick: -1.4 } };
@@ -54,6 +56,6 @@ function beleben(g: Gegend, l: Leitung) {
   ziel('bremen', RW.schild.x, RW.schild.y, '🪧 Wegweiser lesen', 2.6, .9, 1.5, schau(V(RW.schild.x - .5, 2, RW.schild.y + 3.6), V(RW.schild.x, 1.15, RW.schild.y), () => {}, () => E.bremen, 1.1, true));
   // Nach der Flucht: Der Geldbeutel, den die Räuber verloren haben
   { const { x, y: z } = RW.beutel, m = new THREE.Mesh(bauen([{ g: kugel(.24, 14, 10), f: '#a8583a', f2: '#6f3626', p: [0, .2, 0], s: [1.1, .85, 1] }, { g: kegel(.15, .22, 10), f: '#a8583a', p: [.16, .38, 0], r: [Math.PI, 0, .5] }, ...[0, 1, 2, 3, 4, 5].map(i => ({ g: walze(.075, .075, .025, 10), f: '#ffd45e', f2: '#d99a2e', p: [.4 + i * .11, .03, Math.sin(i * 2.4) * .16] as [number, number, number], r: [0, i, 0] as [number, number, number] }))]), farbMat()); m.position.set(x, h(x, z), z); m.castShadow = true; g.gruppe.add(m); let bald = 1; g.proBild.push(dt => { m.visible = bunt(); if (m.visible && (bald -= dt) < 0) { bald = 1.6; w.funkeln(V(x, .4, z), 4, .8); } }); m.visible = bunt(); ziel('geldbeutel', x, z, '👛 Geldbeutel ansehen', 2.2, .6, .3, schau(V(x - 1.2, 1.6, z + 2), V(x + .3, .1, z), () => {}, () => E.geldbeutel, 1.1, true), bunt); }
-  waldtiere(g, l, [[-9, 9], [8, 8.5], [18, 6], [-15, -2], [9, -9]], bunt); g.proBild.push(() => rw.zauber(bunt())); g.physik.fertig();
+  erzaehlerAufstellen(g, l, 'esel', 9.5, 4.6, 3.03, bunt); waldtiere(g, l, [[-9, 9], [8, 8.5], [18, 6], [-15, -2], [9, -9]], bunt); g.proBild.push(() => rw.zauber(bunt())); g.physik.fertig();
 }
 export const raeuberwald: Bauplan = { bauen: bauenWald, beleben };

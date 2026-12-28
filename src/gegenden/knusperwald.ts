@@ -6,16 +6,18 @@ import { BAUTEN } from '../stationen';
 import { besuchen, buehneAnmelden, stationEnde } from '../stationen/ablauf';
 import type { Knusperhaus3D } from '../stationen/knusperhaus-bild';
 import { Gegend } from '../welt/gegend';
+import { tiereLaden } from '../welt/tiere';
 import { KNUSPERWEG, KW, knusperGelaende, knusperHoehe, knusperwaldBauen, type Knusperwald } from '../welt/knusperwald';
 import { u } from '../welt/material';
 import { ente } from '../welt/waldfiguren';
 import { TIERMAERCHEN } from '../begegnungen/tiermaerchen';
 import { fundstuecke } from './waldfunde';
+import { erzaehlerAufstellen } from './taltiere';
 import { waldtiere } from './waldtiere';
 import { baumZiel, igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
 
 async function bauen() {
-  const t = await knusperwaldBauen(import.meta.env.BASE_URL), g = new Gegend('knusperwald'), p = g.physik, b = knusperGelaende(); g.gruppe = t.gruppe; g.hoehe = knusperHoehe; g.weg = KNUSPERWEG; g.gruppe.userData.wald = t; const h = knusperHoehe;
+  const [t] = await Promise.all([knusperwaldBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL)]), g = new Gegend('knusperwald'), p = g.physik, b = knusperGelaende(); g.gruppe = t.gruppe; g.hoehe = knusperHoehe; g.weg = KNUSPERWEG; g.gruppe.userData.wald = t; const h = knusperHoehe;
   p.boden(b.p, new Uint32Array(b.i)); for (const q of t.hindernisse) p.saeule(q.x, h(q.x, q.z), q.z, q.r); for (const q of t.quader) p.kasten(q.x, h(q.x, q.z) + q.h / 2 - .5, q.z, q.hx, q.h / 2 + .5, q.hz, { d: q.d, art: q.haus ? 'haus' : 'wand' });
   for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * KW.rand, z = Math.sin(w) * KW.rand; p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 6, .5, 8, 9); p.kasten(25.9, 2, -1.5, .5, 8, 7); g.gruppe.userData.sperre = p.kasten(KW.raeuber.x - 1.1, 2, KW.raeuber.y, 3.1, 2.4, .75, { d: 1.5 }); p.fertig();
   g.eingaenge = { wald: { x: -13.2, z: 4, blick: 1.6 }, knusperhaus: { x: -7.4, z: 5, blick: 2.2 }, haus: { x: KW.haus.x - .1, z: KW.haus.y + 5.6, blick: -.3 }, weide: { x: -11.4, z: 5.6, blick: 1.7 }, raeuber: { x: 19.6, z: .2, blick: -1.4 } };
@@ -39,6 +41,6 @@ function beleben(g: Gegend, l: Leitung) {
   const q = g.figur(ente(), KW.teich.x, KW.teich.y, 0, knusperHoehe(KW.teich.x + 2.7, KW.teich.y) - .16, false), y = q.position.y; let a = 0; g.proBild.push(dt => { if (l.beschaeftigt()) return; a += dt * .22; q.position.set(KW.teich.x + Math.cos(a) * 1.3, y, KW.teich.y + Math.sin(a) * 1.1); q.rotation.y = -a; }); const schnabel = new THREE.Vector3(), ruft = l.entdeckung(() => E.ente), sicht = async (panel: boolean) => { w.steuerbar = false; w.halt(); w.versatzZiel = panel ? .47 : 0; const s = q.position; q.rotation.y = -2.3; await w.kameraFahrt(new THREE.Vector3(s.x - 2.9, y + 1.5, s.z - 1.6), new THREE.Vector3(s.x, y + .5, s.z), 1.1); }; g.ziele.push({ id: 'ente', text: TIERMAERCHEN.ente.knopf, radius: 1.3, naehe: 4.4, pos: () => schnabel.copy(q.position).setY(y + .6), aktiv: () => !l.beschaeftigt(), aktion: () => bunt() ? l.erleben(() => l.tier('ente', { sicht, freut: () => { q.jubel = 1.5; w.funkeln(schnabel.clone(), 24, 1.6); } })) : ruft() });
   // Der hohle Baum, der alte Baum, Waldtiere und die verlorenen Dinge
   ziel('hohlbaum', KW.hohl.x + .55, KW.hohl.y - .3, '🌳 Im hohlen Baum umsehen', 1.5, .7, 1.3, l.entdeckung(() => E.hohlbaum)); baumZiel(g, l, 'nachtbaum', KW.nachtbaum, .55, () => E.nachtbaum);
-  waldtiere(g, l, [[-12, 9], [-5, 10], [5, 11], [13, 5], [-4, -12]], bunt); g.proBild.push(() => kw.zauber(bunt())); fundstuecke(g, l); g.physik.fertig();
+  erzaehlerAufstellen(g, l, 'fuchs', 3.9, 2.5, -2.58, bunt); waldtiere(g, l, [[-12, 9], [-5, 10], [5, 11], [13, 5], [-4, -12]], bunt); g.proBild.push(() => kw.zauber(bunt())); fundstuecke(g, l); g.physik.fertig();
 }
 export const knusperwald: Bauplan = { bauen, beleben };

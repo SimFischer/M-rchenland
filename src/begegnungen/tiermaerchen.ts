@@ -4,7 +4,8 @@ import { merken, spiel } from '../kern/spielstand';
 import { Aufgabe, el, fuellen, knopf, mitWoerter, offen, sprich, waehlen } from '../ui/ui';
 
 export const TIERMAERCHEN: Record<string, any> = d.tiere;
-export const kenntMaerchen = (id: string) => spiel.stand.seiten.includes(TIERMAERCHEN[id].seite);
+/** Ohne goldene Seite (Bär) merkt sich nur das Gerät, dass das Märchen gelesen ist. */
+export const kenntMaerchen = (id: string) => TIERMAERCHEN[id].seite ? spiel.stand.seiten.includes(TIERMAERCHEN[id].seite) : spiel.stand.gesehen.includes(id);
 export interface Erzaehlort { sicht(panel: boolean): Promise<void>; freut(): void }
 const absaetze = (s: string[][], roh = false) => s.map(a => `<p>${roh ? a.join(" ") : mitWoerter(a.join(" "))}</p>`).join("");
 /** Das ganze Märchen, zum Beispiel für das Buch. */
@@ -29,5 +30,5 @@ export async function tierErzaehlt(id: string, o: Erzaehlort): Promise<boolean> 
   };
   for (let i = 0; i < alle; i++) await fragen(t.fragen[i], fuellen(d.stand, { n: String(i + 1), alle: String(alle) }));
   while (nochmal.length) await fragen(nochmal.shift(), d.standNochmal);
-  a.schliessen(); await o.sicht(false); merken.seite(t.seite); o.freut(); await sprich({ wer: t.wer, text: t.dank }); await waehlen(`✨ ${t.goldseite.titel}`, t.goldseite.text, [['ok', K.behalten]]); return true;
+  a.schliessen(); await o.sicht(false); if (t.seite) merken.seite(t.seite); else merken.gesehen(id); o.freut(); await sprich({ wer: t.wer, text: t.dank }); await waehlen(`✨ ${t.goldseite.titel}`, t.goldseite.text, [['ok', t.seite ? K.behalten : K.fertig]]); return true;
 }

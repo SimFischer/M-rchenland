@@ -21,7 +21,7 @@ Ausgeschaltete Orte gelten als bunt, der Weg dahinter bleibt frei. Dauerhaft fü
 
 ## Inhalte ändern
 Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung am Anfang der Datei.
-`tiermaerchen.yaml` enthält die Märchen der Tiere, ihre Fragen und das Sackrätsel des Katers. `geschenke.yaml` legt fest, was es wofür gibt: `braucht` nennt einen Ort (`ziegenhof`), eine goldene Seite (`seite:2`) oder mehreres mit `+`.
+`tiermaerchen.yaml` enthält die Märchen der Tiere, ihre Fragen und das Sackrätsel des Katers. `geschenke.yaml` legt fest, was es wofür gibt: `braucht` nennt einen Ort (`ziegenhof`), eine goldene Seite (`seite:2`), etwas Erlebtes (`gesehen:baer`, merkt sich nur das Gerät) oder mehreres mit `+`.
 `zauberwoerter.yaml` nicht umsortieren, sonst gelten alte Zaubersprüche nicht mehr.
 
 ## Aufbau
@@ -33,8 +33,9 @@ Alle Texte und Aufgaben stehen in `src/inhalte/*.yaml`, jeweils mit Erklärung a
 - `src/kern/spielstand.ts`: der einzige Ort, an dem sich der Spielstand ändert (`merken`).
 - `src/kern/klasse.ts`: liest die Einstellungen aus dem Klassenlink. `src/lehrkraft/`: die Seite für Lehrkräfte, ihre Texte stehen in `lehrkraft.yaml`. Eine neue Aufgabenart braucht eine Zeile in `loesungen.ts`.
 - `src/welt/physik.ts` und `wege.ts`: feste Körper mit Rapier und die Wegsuche.
-- `src/welt/tiere.ts` und `reiten.ts`: Tiere mit Skelett, Felle der Pferde, Aufsteigen, Reiten, Rufen. `src/gegenden/taltiere.ts` stellt die Tiere ins Tal.
-- Neues Pferd: Fell in `tiere.ts` (`FELLE`), neues Reittier: Eintrag bei `REITTIER`, jeweils dazu ein Eintrag in `src/inhalte/geschenke.yaml`. Mit `?pferde=alle` in der Adresse sind alle Pferde zur Ansicht frei.
+- `src/welt/tiere.ts` und `reiten.ts`: Tiere mit Skelett, Felle, Sättel und Zaumzeug für alle Reittiere, Aufsteigen, Reiten, Rufen. `src/gegenden/taltiere.ts` stellt die Tiere ins Tal und die erzählenden Tiere an ihre Orte: Pferd und Kuh im Tal, Reh im Tiefen Wald, Fuchs im Knusperwald, Esel im Räuberwald, Bär in den Zauberbergen.
+- `src/welt/spielfigur.ts` und `gepaeck.ts`: Kleider, Rüstungen und alles, was die Figur in der Hand, am Gürtel oder auf dem Rücken trägt.
+- Neues Pferd: Fell in `tiere.ts` (`FELLE`), neues Reittier: Eintrag bei `REITTIER`, jeweils dazu ein Eintrag in `src/inhalte/geschenke.yaml`. Mit `?pferde=alle` in der Adresse sind alle Reittiere, Sättel und Zaumzeuge zur Ansicht frei.
 - `werkzeuge/tiere-packen.mjs` baut `tiere.glb` aus dem Quaternius-Paket.
 - `src/welt/moebel.ts`: Möbel für Innenräume. `stelle(Name, x, y, z, Drehung, Größe)`, am Ende `fertig()`. Feste Körper dazu legt der Ort selbst an.
 - Die Stückliste der Möbel steht in `werkzeuge/modelle-packen.mjs`. Beispiel für den Aufruf: `node werkzeuge/modelle-packen.mjs - - <Ordner Fantasy Props/glTF>`.

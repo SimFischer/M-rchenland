@@ -37,7 +37,7 @@ export async function partie(g: number, grad: number) {
   let schneller: (() => void) | null = null; const pause = (s: number) => new Promise<void>(ok => { const t = setTimeout(() => { schneller = null; ok(); }, (einstellungen.ruhig ? .6 : 1) * s * 1000); schneller = () => { clearTimeout(t); schneller = null; ok(); }; });
   const tipp = (e: PointerEvent) => { if (schneller) return schneller(); if (tisch.szeneLaeuft) { tisch.eilig = true; return; } if (st.ende) return; const t = tisch.treffer(e.clientX, e.clientY); if (gewaehlt && dran && t.seite !== undefined) return setzen(t.seite); if (t.nr !== undefined) { const id = tisch.idVon(t.nr); if (id) { const { k, zu } = kasten('gross'); k.append(karte(id, { kraft: kraefte(st).get(t.nr), merkmale: zeigen })); el('div', 'steck', steckbrief(id, zeigen) + `<p class="spruchlein">${K[id].spruch}</p>`, k); knopf('Zurück', 'haupt', zu, k); } } };
   const leinwand = tisch.r.domElement; leinwand.onpointerdown = tipp;
-  const groesse = () => { tisch.groesse(innerHeight < 640 ? 62 : 150, leiste.offsetHeight + (innerHeight < 640 ? 52 : 86)); lage(); }; const sagen = (t: string) => { ansage.textContent = t; ansage.classList.remove('an'); void ansage.offsetWidth; ansage.classList.add('an'); };
+  const groesse = () => { tisch.groesse(innerHeight < 640 ? 62 : 150, leiste.getBoundingClientRect().height + (innerHeight < 640 ? 52 : 86)); lage(); }; const sagen = (t: string) => { ansage.textContent = t; ansage.classList.remove('an'); void ansage.offsetWidth; ansage.classList.add('an'); };
 
   async function komboFrage(w: number, s: number, m: Merkmal[]) {
     st.s[w].geprueft[s] = true;

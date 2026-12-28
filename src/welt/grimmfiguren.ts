@@ -5,7 +5,7 @@ import { KOCHMUETZE, RAEUBERHUT, rose, ROSENKRANZ, type Figur } from './figuren'
 import { bauen, drehform, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { bartForm, brauen, gesicht, kronenTeile, rockForm } from './maerchenfiguren';
 import { ModellFigur, type Anbau, type Bauplan, type Wahl } from './modellfigur';
-import { PROFIL, radius, schwert, tuch } from './spielfigur';
+import { PROFIL, radius, schwert, tuch, zopfPaar } from './spielfigur';
 import { Zopf } from './zopf';
 
 type P = [number, number, number];
@@ -31,7 +31,7 @@ const vorn = (p: Plan, y: number) => radius(p.mann ? 1 : 0, y) * TIEF * (p.dick 
 /** Glatt zurückgekämmtes Haar mit Scheitel. */
 const kappe = (h: string, h2: string, scheitel = true): Teil[] => [{ g: new THREE.SphereGeometry(.555, 26, 16, 0, pi * 2, 0, pi * .55), f: h, f2: h2, p: [0, 1.71, -.05], r: [-.46, 0, 0] }, ...(scheitel ? [-1, 1] : []).map((s): Teil => ({ g: kugel(.26, 14, 10), f: h, f2: h2, p: [s * .2, 2.03, .24], s: [1.1, .42, .75], r: [.42, 0, -s * .55] }))];
 const dutt = (h: string, h2: string, y = 1.95, z = -.52, r = .2): Teil[] => [{ g: kugel(r, 14, 10), f: h, f2: h2, p: [0, y, z] }, { g: ring(r * .72, r * .28, pi * 2, 18), f: h2, p: [0, y - r * .25, z + r * .45], r: [.5, 0, 0] }];
-const zoepfe = (h: string, h2: string, band: string, lang = 5): Teil[] => [-1, 1].flatMap((x): Teil[] => [...Array.from({ length: lang }, (_, i): Teil => ({ g: kugel(.115 - i * .009, 11, 8), f: i % 2 ? h : h2, f2: h2, p: [x * (.5 + i * .012), 1.3 - i * .125, .1 + i * .022], s: [1, .84, .92] })), { g: ring(.06, .03, pi * 2, 12), f: band, p: [x * .555, 1.315 - lang * .125, .1 + lang * .02], r: [pi / 2, 0, 0] }, { g: kugel(.075, 9, 7), f: h, f2: h2, p: [x * .56, 1.225 - lang * .125, .105 + lang * .02], s: [.8, 1.4, .8] }]);
+const zoepfe = (h: string, h2: string, band: string, lang = 5): Teil[] => zopfPaar(h, h2, band, lang / 5);
 const brille = (f = '#a88b4a'): Teil[] => [...[-1, 1].map((s): Teil => ({ g: ring(.125, .014, pi * 2, 18), f, p: [s * .195, 1.63, .475], r: [0, s * .22, 0] })), { g: ring(.055, .012, pi, 8), f, p: [0, 1.64, .505] }];
 const voll = (f: string, f2: string, lang = 1): Teil => ({ g: bartForm(), f, f2, p: [0, 1.42, .27], s: [1, lang, .62], r: [-.16, 0, 0] });
 const schnauz = (f: string, y = 1.485, z = .485): Teil[] => [-1, 1].map((s): Teil => ({ g: kapsel(.045, .13), f, p: [s * .1, y, z], r: [0, s * .3, pi / 2 - s * .32] }));

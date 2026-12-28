@@ -58,7 +58,7 @@ igel:
   brunnenFertig:
     - "Prima gemacht! Sieh dir an, wie bunt es ist."
     - "Auf der Wiese steht ein Pferd, das niemandem vertraut. Sprich mit ihm! Vielleicht werdet ihr Freunde."
-    - "Hinter der Brücke steht eine Mühle. Auch die Tiere im Tal kennen Märchen. Wer sie findet, wird belohnt."
+    - "Hinter der Brücke steht eine Mühle. Und viele Tiere im Märchenland kennen ein Märchen. Wer ihnen zuhört, wird belohnt."
     - "Hast du schon ins Nest der alten Linde geschaut? Und irgendwo im Tal steht ein Feenring."
   muehle:
     - "Ick bün all hier! Ich bin das jüngste Igelkind und darf heute zum ersten Mal am Weg stehen."
@@ -88,7 +88,7 @@ igel:
     - "An der Wegkreuzung wartet Rotkäppchen. Folge dem Lichtfaden, dann verläufst du dich nicht."
   waldrandFertig:
     - "Prima gemacht! Der Wolf hat ausgelogen."
-    - "Großmutters Haus steht jetzt offen. Und auf dem Baumstumpf am Weg sitzt eine Eule, die ein Märchen kennt."
+    - "Großmutters Haus steht jetzt offen. Auf dem Baumstumpf am Weg sitzt eine Eule, die ein Märchen kennt. Und ein scheues Reh ist auch wieder da."
   waldende:
     - "Ick bün all hier! Papa sagt, ich darf nicht weiter hinein. Geh erst zu Rotkäppchen, es braucht dich."
   waldendeFertig:
@@ -100,7 +100,7 @@ igel:
     - "Auf der Lichtung stehen zwei Geschwister. Sie erzählen seit Stunden dieselbe Geschichte, und jeder Satz fängt gleich an."
   knusperwaldFertig:
     - "Prima gemacht! Der Kieselweg leuchtet wieder."
-    - "Hast du dich schon im Knusperhaus umgesehen? Und die Ente am Teich kennt ein Märchen über ihre Urahnin."
+    - "Hast du dich schon im Knusperhaus umgesehen? Die Ente am Teich kennt ein Märchen über ihre Urahnin, und zwischen den Bäumen wartet ein kluger Fuchs."
   knusperende:
     - "Ick bün all hier! Mama sagt, ich darf nicht weiter hinein. Hilf erst den beiden Geschwistern auf der Lichtung."
   knusperendeFertig:
@@ -111,6 +111,7 @@ igel:
     - "Vier Tiere stehen unter dem hohen Fenster. Sie wissen nicht mehr, wer von ihnen gerade spricht."
   raeuberwaldFertig:
     - "Prima gemacht! Die Räuber sind an mir vorbeigerannt, ohne sich umzudrehen."
+    - "Der alte Esel steht noch draußen. Er trägt dich gern, wenn du ihm zuhörst."
     - "Hast du schon mit den Tieren im Räuberhaus Wache gehalten? Hinter dem Lagerfeuer beginnt außerdem ein schmaler Pfad."
   raeuberende:
     - "Ick bün all hier! Hinter mir liegen die Zauberberge, aber der Weg ist verschüttet. Hilf erst den vier Tieren am Räuberhaus."
@@ -123,6 +124,7 @@ igel:
   zauberbergeFertig:
     - "Prima gemacht! Ich habe dich klettern sehen, bis ganz nach oben."
     - "Warst du schon in Rapunzels Zimmer? Und im Bergwerk der Zwerge gibt es Rätsel über Zahlen."
+    - "Brummt da etwas? Das ist der Bär. Er ist freundlich und erzählt gern."
     - "Frau Holle sucht außerdem immer jemanden, der ihr beim Bettenmachen hilft."
   bergende:
     - "Ick bün all hier! Hinter den Dornen liegt das verwunschene Schloss. Hilf erst Rapunzel, sie weiß mehr darüber."
@@ -160,6 +162,11 @@ igel:
 muehlenruf: "Miau! Wo sind nur meine Stiefel?"
 # Nur auf der gemalten 2D-Karte, solange der Brunnen nicht gerettet ist
 waldGrau: "Rette zuerst den Waldweg. Danach habe ich Zeit für dich."
+tiereWarten:
+  waldweg: "Alles ist so grau. Rette erst den Waldweg, dann fällt mir mein Märchen wieder ein."
+  knusperhaus: "Alles ist so grau. Rette erst das Knusperhaus, dann fällt mir mein Märchen wieder ein."
+  raeuberhaus: "Alles ist so grau. Rette erst das Räuberhaus, dann fällt mir mein Märchen wieder ein."
+  turm: "Alles ist so grau. Rette erst den Turm, dann fällt mir mein Märchen wieder ein."
 tiereGrau: "Alles ist so grau. Rette erst den Brunnen, dann fällt mir mein Märchen wieder ein."
 
 tauben:

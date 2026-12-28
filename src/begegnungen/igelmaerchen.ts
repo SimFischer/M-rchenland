@@ -1,10 +1,12 @@
 // Der Igel führt ins Spiel ein und spielt sein Märchen vom Hasen und vom Igel vor. Texte: inhalte/begegnungen.yaml > igel > maerchen
-import { igel } from '../welt/tierfiguren';
+import { igel, Igelkugel } from '../welt/tierfiguren';
 import * as THREE from 'three';
 import begegnungen from '../inhalte/begegnungen.yaml';
 import { merken, spiel } from '../kern/spielstand';
 import { Aufgabe, el, schild, sprich, waehlen, warte, weg, wurzel } from '../ui/ui';
-import { hase, type Figur } from '../welt/figuren';
+import type { Figur } from '../welt/figuren';
+import { hase } from '../welt/tiere';
+import type { ModellFigur } from '../welt/modellfigur';
 import type { Welt } from '../welt/welt';
 
 const d = begegnungen.igel.maerchen, IGEL = 'Igel';
@@ -19,21 +21,24 @@ class Wettlauf {
   }
   private blickQuer() { return Math.atan2(this.quer.x, this.quer.z); }
   private ruf(f: Figur, t: string) { const s = schild(t, 'ruf', () => this.w.bildschirm(f.position.clone().add(new THREE.Vector3(0, 1.75, 0)))); this.rufe.push(s); setTimeout(() => weg(s), 2600); }
-  private ducken(f: Figur, tief: boolean) { const a = f.scale.y, e = tief ? .4 : 1; return this.w.verlauf(.25, t => { f.scale.y = a + (e - a) * t; }); }
+  private kugel(f: Figur): Igelkugel { return f.userData.kugel ??= new Igelkugel(f as ModellFigur); }
+  /** Rollt sich zur Stachelkugel ein oder wieder auf. */
+  private ducken(f: Figur, tief: boolean, dauer = .6) { const k = this.kugel(f), a = k.anteil, e = tief ? 1 : 0, nr = ++k.lauf; if (tief) f.jubel = 0; return this.w.verlauf(dauer * Math.abs(e - a) || .01, t => { if (nr === k.lauf) k.setzen(a + (e - a) * t); }); }
+  private aufstehen(f: Figur) { const k = this.kugel(f); k.lauf++; k.setzen(0); f.scale.setScalar(1); }
   async anfang() { const p = this.a.position, r = this.lage.r; this.w.steuerbar = false; this.w.halt(); this.a.redet = 3; await this.w.kameraFahrt(new THREE.Vector3(p.x + Math.sin(r) * 3.6, p.y + 1.5, p.z + Math.cos(r) * 3.6), new THREE.Vector3(p.x, p.y + .75, p.z), 1.2); }
   /** Seitlicher Blick auf die ganze Strecke. */
   async strecke(panel: boolean) { const m = this.mitte, q = this.quer, l = panel ? 18.5 : 11.2; this.w.versatzZiel = panel ? .47 : 0; this.w.spieler.visible = false; await this.w.kameraFahrt(new THREE.Vector3(m.x + q.x * l, m.y + 3, m.z + q.z * l), new THREE.Vector3(m.x, m.y + .7, m.z), 1.4); }
   async spott() { const h = this.hase, p = this.a.position; await this.strecke(false); h.visible = true; const x = p.x + this.quer.x * 1.3, z = p.z + this.quer.z * 1.3; h.position.set(x, this.w.gegend.hoehe(x, z), z); h.rotation.y = this.blickQuer() + Math.PI; this.a.rotation.y = this.blickQuer(); h.jubel = 1.4; this.ruf(h, d.rufe.spott); }
   private async rennen(hin: boolean, dauer: number) {
     const w = this.w, h = this.hase, A = this.a.position, q = this.quer, von = h.position.clone(), nach = hin ? new THREE.Vector3(ZIEL.x + q.x * 1.3 + .7, 0, ZIEL.z + q.z * 1.3) : new THREE.Vector3(A.x + q.x * 1.3 - .7, 0, A.z + q.z * 1.3), wer = hin ? this.frau : this.a, anderer = hin ? this.a : this.frau; wer.visible = true;
-    void this.ducken(anderer, true); let da = false; h.rotation.y = Math.atan2(nach.x - von.x, nach.z - von.z); h.tempo = 5;
-    await w.verlauf(dauer, t => { h.position.set(von.x + (nach.x - von.x) * t, 0, von.z + (nach.z - von.z) * t); h.position.y = w.gegend.hoehe(h.position.x, h.position.z) + Math.abs(Math.sin(t * dauer * 9)) * .32; if (t > .72 && !da) { da = true; wer.jubel = 1.6; void this.ducken(wer, false); if (dauer > 1) this.ruf(wer, d.rufe.da); } }); h.tempo = 0;
+    const flott = dauer > 1 ? .6 : .3; void this.ducken(anderer, true, flott); let da = false; h.rotation.y = Math.atan2(nach.x - von.x, nach.z - von.z); h.tempo = 5;
+    await w.verlauf(dauer, t => { h.position.set(von.x + (nach.x - von.x) * t, 0, von.z + (nach.z - von.z) * t); h.position.y = w.gegend.hoehe(h.position.x, h.position.z) + Math.abs(Math.sin(t * dauer * 9)) * .12; if (t > .72 && !da) { da = true; wer.jubel = 1.6; void this.ducken(wer, false, flott); if (dauer > 1) this.ruf(wer, d.rufe.da); } }); h.tempo = 0;
   }
-  async hin() { this.frau.visible = true; this.frau.scale.y = .4; this.frau.rotation.y = this.blickQuer(); await this.rennen(true, 2.1); await warte(.5); }
+  async hin() { this.frau.visible = true; this.kugel(this.frau).setzen(1); this.frau.rotation.y = this.blickQuer(); await this.rennen(true, 2.1); await warte(.5); }
   async zurueck() { await this.rennen(false, 2.1); await warte(.5); }
   async erschoepft() { for (let i = 0; i < 4; i++) await this.rennen(i % 2 === 0, .8); const h = this.hase; this.ruf(h, d.rufe.muede); await this.w.verlauf(.6, t => { h.rotation.z = t * 1.45; }); this.a.jubel = this.frau.jubel = 1.8; }
-  async frage() { this.frau.visible = true; this.a.scale.y = this.frau.scale.y = 1; await this.strecke(true); }
-  ende() { this.rufe.forEach(r => weg(r)); this.a.scale.y = 1; this.a.rotation.y = this.lage.r; this.frau.scale.y = 1; this.frau.visible = this.bleibt || !spiel.stand.gesehen.includes('lernen'); this.hase.visible = false; this.w.spieler.visible = true; this.w.versatzZiel = 0; }
+  async frage() { this.frau.visible = true; this.aufstehen(this.a); this.aufstehen(this.frau); await this.strecke(true); }
+  ende() { this.rufe.forEach(r => weg(r)); this.aufstehen(this.a); this.a.rotation.y = this.lage.r; this.aufstehen(this.frau); this.frau.visible = this.bleibt || !spiel.stand.gesehen.includes('lernen'); this.hase.visible = false; this.w.spieler.visible = true; this.w.versatzZiel = 0; }
 }
 
 /** Die Igelfrau steht am Ziel der Strecke. */

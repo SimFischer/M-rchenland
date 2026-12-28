@@ -1,5 +1,6 @@
 # Kleidertruhe der Spielfigur.
-# art: hut, kleid, licht (in der Hand), seite (am Gürtel, nur Schmuck), pferd (Reittier), sattel oder zaum (nur für Pferde). aussehen: Kennung in welt/figuren.ts (nicht ändern).
+# art: hut, kleid, licht (in der Hand), seite (am Gürtel oder auf dem Rücken), pferd (Reittier), sattel oder zaum (passen auf alle Reittiere).
+# id: Kennung in welt/figuren.ts, spielfigur.ts, gepaeck.ts und tiere.ts (nicht ändern).
 # braucht: start (von Anfang an), eine Station (z. B. brunnen) oder seite:1 (goldene Seite 1). Mit + gelten zwei Bedingungen zugleich.
 # Diese Bedingungen stecken im Zauberspruch und gelten deshalb auf jedem iPad.
 # Ausnahme: gesehen:… (z. B. gesehen:muehlwerk) merkt sich nur das Gerät, auf dem gespielt wurde.
@@ -16,21 +17,17 @@ stuecke:
   - { id: krone, art: hut, name: Krone des Froschkönigs, zeichen: "👑", braucht: brunnen, wie: "Rette den Brunnen." }
   - { id: federhut, art: hut, name: Federhut, zeichen: "🦚", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: hoerner, art: hut, name: Geißleinmütze, zeichen: "🐐", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
-  - { id: glueck, art: hut, name: Glückshut, zeichen: "🍀", braucht: "seite:6", wie: "Beantworte die Fragen der Kuh." }
   - { id: kaeppchen, art: hut, name: Rotes Käppchen, zeichen: "🔴", braucht: waldweg, wie: "Rette den Waldweg." }
   - { id: haube, art: hut, name: Haube der Großmutter, zeichen: "👵", braucht: "seite:8", wie: "Hilf der Großmutter in ihrem Haus." }
   - { id: federkrone, art: hut, name: Krone des Zaunkönigs, zeichen: "🐦", braucht: "seite:9", wie: "Beantworte die Fragen der Eule." }
   - { id: filzhut, art: hut, name: Hänsels Filzhut, zeichen: "🎩", braucht: knusperhaus, wie: "Rette das Knusperhaus." }
   - { id: perlenkrone, art: hut, name: Krone aus Perlen, zeichen: "🦪", braucht: "seite:10", wie: "Hilf Gretel im Knusperhaus." }
-  - { id: erdbeerkranz, art: hut, name: Kranz aus Erdbeeren, zeichen: "🍓", braucht: "seite:11", wie: "Beantworte die Fragen der Ente am Teich." }
-  - { id: muellermuetze, art: hut, name: Müllermütze, zeichen: "🌾", braucht: "gesehen:muehlwerk", wie: "Löse das Rätsel auf dem Dachboden der Mühle." }
   - { id: barett, art: hut, name: Barett der Stadtmusikanten, zeichen: "🎶", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
   - { id: raeuberhut, art: hut, name: Hut des Räuberhauptmanns, zeichen: "🏴", braucht: "gesehen:raeubernacht", wie: "Halte mit den Tieren Wache im Räuberhaus." }
   - { id: bluetenzopf, art: hut, name: Rapunzels Blütenzopf, zeichen: "🌼", braucht: turm, wie: "Rette den Turm." }
-  - { id: detektiv, art: hut, name: Detektivmütze, zeichen: "🔍", braucht: "gesehen:detektiv", wie: "Untersuche das unbekannte Märchen im Turmzimmer." }
   - { id: zwergenmuetze, art: hut, name: Zwergenmütze mit Grubenlampe, zeichen: "⛏️", braucht: "gesehen:zwerge", wie: "Löse die Zahlenrätsel der sieben Zwerge." }
   - { id: rosenkranz, art: hut, name: Dornröschens Rosenkranz, zeichen: "🌹", braucht: hecke, wie: "Rette die Dornenhecke." }
-  - { id: kochmuetze, art: hut, name: Mütze des Schlosskochs, zeichen: "👨‍🍳", braucht: "gesehen:schlosshof", wie: "Wecke alle im Schlosshof." }
+  - { id: helm, art: hut, name: Ritterhelm, zeichen: "⚔️", braucht: hecke, wie: "Rette die Dornenhecke." }
   - { id: bauer, art: kleid, name: Bauernkleider, zeichen: "🧺", braucht: start }
   - { id: umhang, art: kleid, name: Taubenumhang, zeichen: "🕊️", braucht: "seite:1", wie: "Löse das Rätsel der Tauben." }
   - { id: wolle, art: kleid, name: Wolljacke der Geißen, zeichen: "🧶", braucht: ziegenhof, wie: "Rette den Ziegenhof." }
@@ -41,23 +38,38 @@ stuecke:
   - { id: schneider, art: kleid, name: Weste mit Fliegengürtel, zeichen: "🧵", braucht: "gesehen:schneiderlein", wie: "Löse die Wörterrätsel des Schneiderleins." }
   - { id: sohn, art: kleid, name: Umhang des Königssohns, zeichen: "🌟", braucht: turm, wie: "Rette den Turm." }
   - { id: rosen, art: kleid, name: Rosengewand, zeichen: "🥀", braucht: hecke, wie: "Rette die Dornenhecke." }
+  - { id: ritter, art: kleid, name: Ritterrüstung, zeichen: "🛡️", braucht: hecke, wie: "Rette die Dornenhecke." }
   - { id: koenig, art: kleid, name: Königliche Kleider, zeichen: "🏰", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
+  - { id: goldritter, art: kleid, name: Goldene Rüstung, zeichen: "🏆", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   # Reittiere. Das erste Pferd verdient man sich mit dem Märchen des Pferdes. Aussehen: welt/tiere.ts
   - { id: keine, art: licht, name: Leere Hände, zeichen: "–", braucht: start }
-  - { id: laterne, art: licht, name: Glühwürmchenlaterne, zeichen: "🏮", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
+  - { id: goldkugel, art: licht, name: Goldene Kugel, zeichen: "🟡", braucht: brunnen, wie: "Rette den Brunnen." }
+  - { id: goldklumpen, art: licht, name: Goldklumpen von Hans, zeichen: "🪙", braucht: "seite:6", wie: "Beantworte die Fragen der Kuh." }
+  - { id: korb, art: licht, name: Rotkäppchens Korb, zeichen: "🧺", braucht: waldweg, wie: "Rette den Waldweg." }
+  - { id: erdbeeren, art: licht, name: Körbchen mit Erdbeeren, zeichen: "🍓", braucht: "seite:11", wie: "Beantworte die Fragen der Ente am Teich." }
+  - { id: fackel, art: licht, name: Fackel, zeichen: "🔥", braucht: raeuberhaus, wie: "Rette das Räuberhaus." }
+  - { id: lupe, art: licht, name: Lupe, zeichen: "🔍", braucht: "gesehen:detektiv", wie: "Untersuche das unbekannte Märchen im Turmzimmer." }
+  - { id: banner, art: licht, name: Ritterbanner, zeichen: "🚩", braucht: hecke, wie: "Rette die Dornenhecke." }
+  - { id: kochloeffel, art: licht, name: Großer Kochlöffel, zeichen: "🥄", braucht: "gesehen:schlosshof", wie: "Wecke alle im Schlosshof." }
+  - { id: laterne, art: licht, name: "Glühwürmchen\u00ADlaterne", zeichen: "🏮", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
   - { id: zauberstab, art: licht, name: Zauberstab der Waldfee, zeichen: "⭐", braucht: "seite:12", wie: "Finde die sieben verlorenen Dinge für die Waldfee." }
   # Schwerter sind nur Schmuck: Sie stecken fest am Gürtel und lassen sich nicht ziehen.
-  - { id: nichts, art: seite, name: Nichts am Gürtel, zeichen: "–", braucht: start }
+  - { id: nichts, art: seite, name: Nichts dabei, zeichen: "–", braucht: start }
+  - { id: mehlsack, art: seite, name: Mehlsäckchen, zeichen: "🌾", braucht: "gesehen:muehlwerk", wie: "Löse das Rätsel auf dem Dachboden der Mühle." }
+  - { id: spitzhacke, art: seite, name: Spitzhacke der Zwerge, zeichen: "⛏️", braucht: "gesehen:zwerge", wie: "Löse die Zahlenrätsel der sieben Zwerge." }
+  - { id: schluessel, art: seite, name: Schlüsselbund, zeichen: "🗝️", braucht: turm, wie: "Rette den Turm." }
   - { id: schwert, art: seite, name: Schwert des Königssohns, zeichen: "🗡️", braucht: hecke, wie: "Rette die Dornenhecke." }
+  - { id: ritterschild, art: seite, name: Ritterschild, zeichen: "🔰", braucht: hecke, wie: "Rette die Dornenhecke." }
   - { id: holzschwert, art: seite, name: Holzschwert und Holzschild, zeichen: "🛡️", braucht: "gesehen:schlosshof", wie: "Wecke alle im Schlosshof." }
   - { id: braun, art: pferd, name: Braunes Pferd, zeichen: "🐴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes auf der Wiese." }
-  - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
+  - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+turm", wie: "Gewinne zuerst das braune Pferd. Rette dann den Turm." }
   - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
   - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
   - { id: fluegel, art: pferd, name: Flügelpferd, zeichen: "🪽", braucht: "gesehen:labyrinth", wie: "Finde die Mitte des Rosenlabyrinths im Schlossgarten." }
-  - { id: fuchs, art: pferd, name: Riesenfuchs, zeichen: "🦊", braucht: "seite:3", wie: "Beantworte die Fragen des Fuchses." }
-  - { id: hirsch, art: pferd, name: Hirsch, zeichen: "🦌", braucht: "seite:4", wie: "Beantworte die Fragen des Rehs." }
-  - { id: esel, art: pferd, name: Esel, zeichen: "🫏", braucht: "seite:7", wie: "Beantworte die Fragen des Esels." }
+  - { id: fuchs, art: pferd, name: Riesenfuchs, zeichen: "🦊", braucht: "seite:3", wie: "Beantworte die Fragen des Fuchses im Knusperwald." }
+  - { id: hirsch, art: pferd, name: Hirsch, zeichen: "🦌", braucht: "seite:4", wie: "Beantworte die Fragen des Rehs im Tiefen Wald." }
+  - { id: esel, art: pferd, name: Esel, zeichen: "🫏", braucht: "seite:7", wie: "Beantworte die Fragen des Esels im Räuberwald." }
+  - { id: baer, art: pferd, name: Der Bär, zeichen: "🐻", braucht: "gesehen:baer", wie: "Beantworte die Fragen des Bären in den Zauberbergen." }
   - { id: wolf, art: pferd, name: Der Wolf, zeichen: "🐺", braucht: "seite:8", wie: "Hilf der Großmutter in ihrem Haus." }
   - { id: rot, art: sattel, name: Roter Sattel, zeichen: "🔴", braucht: "seite:2", wie: "Beantworte die Fragen des Pferdes." }
   - { id: blau, art: sattel, name: Samtsattel des Grafen, zeichen: "🔵", braucht: "seite:2+seite:5", wie: "Gewinne das Pferd und hilf dem Kater in der Mühle." }
@@ -70,15 +82,15 @@ stuecke:
 schenken:
   brunnen:
     titel: "Ein Geschenk vom Froschkönig"
-    text: "Du hast mein Märchen gerettet. Zum Dank schenke ich dir Gold aus meiner Schatzkammer! Was möchtest du tragen?"
-    wahl: [diadem, krone]
+    text: "Du hast mein Märchen gerettet. Zum Dank schenke ich dir Gold aus meiner Schatzkammer! Die goldene Kugel war einmal in den Brunnen gefallen. Was möchtest du tragen?"
+    wahl: [diadem, krone, goldkugel]
   tauben:
     titel: "Ein Geschenk der Tauben"
     text: "Gurr! Du hast unser Rätsel gelöst. Aus unseren Federn haben wir etwas für dich gemacht. Was möchtest du tragen?"
     wahl: [federhut, umhang]
   ziegenhof:
     titel: "Ein Geschenk der Geißenmutter"
-    text: "Mäh! Aus meiner Wolle habe ich etwas für dich gestrickt. Für ein Pferd liegt Zaumzeug mit Glöckchen in deiner Truhe. Was möchtest du tragen?"
+    text: "Mäh! Aus meiner Wolle habe ich etwas für dich gestrickt. Für dein Reittier liegt Zaumzeug mit Glöckchen in der Truhe. Was möchtest du tragen?"
     wahl: [hoerner, wolle]
   # nur3D: Dieses Geschenk erscheint nur, wenn man durch die 3D-Welt läuft.
   pferd:
@@ -89,7 +101,7 @@ schenken:
   fuchs:
     nur3D: true
     titel: "Ein Geschenk vom Fuchs"
-    text: "Heute Nacht bin ich gewachsen, damit ich dich tragen kann. Du findest mich ab jetzt in deiner Truhe. Möchtest du gleich auf mir reiten?"
+    text: "Seit heute Nacht bin ich riesengroß, damit ich dich tragen kann. Du findest mich ab jetzt in deiner Truhe. Möchtest du gleich auf mir reiten?"
     wahl: [fuchs]
   reh:
     nur3D: true
@@ -101,18 +113,23 @@ schenken:
     titel: "Ein Geschenk vom Esel"
     text: "Der Esel trägt dich gern durchs ganze Märchenland. Möchtest du gleich auf ihm reiten?"
     wahl: [esel]
+  baer:
+    nur3D: true
+    titel: "Ein Geschenk vom Bären"
+    text: "Ich bin groß und stark und habe ein weiches Fell. Du findest mich ab jetzt in deiner Truhe. Möchtest du gleich auf mir reiten?"
+    wahl: [baer]
   kater:
     titel: "Ein Geschenk des Katers"
-    text: "Hier sind ein Rock und ein Paar Stiefel, wie der Kater sie trägt. Für dein Pferd liegt ein Samtsattel in der Truhe. Möchtest du dich umziehen?"
+    text: "Hier sind ein Rock und ein Paar Stiefel, wie der Kater sie trägt. Für dein Reittier liegt ein Samtsattel in der Truhe. Möchtest du dich umziehen?"
     wahl: [kater]
   kuh:
     titel: "Ein Geschenk von Hans"
-    text: "Dieser Hut hat Hans immer Glück gebracht. Für dein Pferd liegt goldenes Zaumzeug in der Truhe. Möchtest du den Hut aufsetzen?"
-    wahl: [glueck]
+    text: "Diesen Goldklumpen hat Hans gegen ein Pferd getauscht. Er will ihn nicht zurück! Für dein Reittier liegt goldenes Zaumzeug in der Truhe. Möchtest du den Goldklumpen tragen?"
+    wahl: [goldklumpen]
   waldweg:
     titel: "Ein Geschenk von Rotkäppchen"
-    text: "Meine Großmutter hat noch mehr roten Samt! Daraus hat sie etwas für dich genäht. Was möchtest du tragen?"
-    wahl: [kaeppchen, rot]
+    text: "Meine Großmutter hat noch mehr roten Samt! Daraus hat sie etwas für dich genäht. Einen Korb mit Kuchen habe ich auch für dich gepackt. Was möchtest du tragen?"
+    wahl: [kaeppchen, rot, korb]
   grossmutter:
     nur3D: true
     titel: "Der Wolf macht es wieder gut"
@@ -124,32 +141,32 @@ schenken:
     wahl: [filzhut, wald]
   hexenhaus:
     titel: "Aus der Truhe der Hexe"
-    text: "Hier ist deine Krone aus Perlen. Für dein Pferd liegt ein Sattel aus Lebkuchen in der Truhe. Bitte nicht anknabbern! Möchtest du die Krone aufsetzen?"
+    text: "Hier ist deine Krone aus Perlen. Für dein Reittier liegt ein Sattel aus Lebkuchen in der Truhe. Bitte nicht anknabbern! Möchtest du die Krone aufsetzen?"
     wahl: [perlenkrone]
   raeuberhaus:
     titel: "Ein Geschenk der Stadtmusikanten"
-    text: "Wer so gut zuhört, gehört zu uns! Hier sind ein Barett und Musikantenkleider mit einer Laute. Was möchtest du tragen?"
-    wahl: [barett, musikant]
+    text: "Wer so gut zuhört, gehört zu uns! Hier sind ein Barett, Musikantenkleider mit einer Laute und eine Fackel für dunkle Wege. Was möchtest du tragen?"
+    wahl: [barett, musikant, fackel]
   raeubernacht:
     titel: "Der Hut des Räuberhauptmanns"
     text: "Der Hauptmann kommt nicht zurück, um seinen Hut zu holen. Möchtest du ihn aufsetzen?"
     wahl: [raeuberhut]
   turm:
     titel: "Ein Geschenk von Rapunzel"
-    text: "Aus meinen Haaren habe ich dir einen Kranz mit Blüten geflochten. Der Königssohn schenkt dir seinen Umhang mit den goldenen Sternen. Was möchtest du tragen?"
-    wahl: [bluetenzopf, sohn]
+    text: "Aus meinen Haaren habe ich dir einen Kranz mit Blüten geflochten. Der Königssohn schenkt dir seinen Umhang und die Schlüssel zu seinem Stall. Dort steht ein schwarzes Pferd! Was möchtest du tragen?"
+    wahl: [bluetenzopf, sohn, schluessel]
   hecke:
-    titel: "Ein Geschenk der weisen Frau"
-    text: "Aus den Rosen der Hecke habe ich einen Kranz und ein Gewand gezaubert. Der Königssohn schenkt dir sein Schwert, denn die Hecke hat sich ohne einen einzigen Hieb geöffnet. Was möchtest du tragen?"
-    wahl: [rosenkranz, rosen, schwert]
+    titel: "Geschenke an der Dornenhecke"
+    text: "Aus den Rosen habe ich ein Gewand und einen Kranz gezaubert. Der Königssohn schenkt dir eine Ritterrüstung mit Helm, dazu Schwert, Schild und Banner. Alles liegt in deiner Truhe. Was möchtest du zuerst tragen?"
+    wahl: [rosen, ritter, helm]
   schloss:
     titel: "Ein Geschenk von Rumpelstilzchen"
-    text: "Aus dem Gold deiner Ideen habe ich dir Königskleider gesponnen. Im Stall steht außerdem ein Einhorn, und in der Truhe liegt ein Königssattel. Möchtest du die Kleider anziehen?"
-    wahl: [koenig]
+    text: "Aus dem Gold deiner Ideen habe ich dir Königskleider und eine goldene Rüstung gesponnen. Im Stall steht außerdem ein Einhorn, und in der Truhe liegt ein Königssattel. Was möchtest du tragen?"
+    wahl: [koenig, goldritter]
   schlosshof:
     titel: "Ein Geschenk des Schlosskochs"
-    text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge legt sein Holzschwert und seinen Holzschild dazu. Was möchtest du tragen?"
-    wahl: [kochmuetze, holzschwert]
+    text: "Mit diesem Löffel habe ich hundert Jahre lang im Schlaf gerührt, nun bekommst du ihn. Der Küchenjunge legt sein Holzschwert und seinen Holzschild dazu. Was möchtest du tragen?"
+    wahl: [kochloeffel, holzschwert]
   labyrinth:
     titel: "Das Flügelpferd gehört zu dir"
     text: "Reite los und werde richtig schnell. Dann breitet es seine Flügel aus und hebt mit dir ab! Möchtest du es gleich mitnehmen?"
@@ -157,12 +174,12 @@ schenken:
     nur3D: true
   detektiv:
     titel: "Für Märchendetektive"
-    text: "Wer so genau liest, braucht die richtige Mütze. Ich habe sie an meinen langen Abenden genäht. Möchtest du sie aufsetzen?"
-    wahl: [detektiv]
+    text: "Wer so genau liest, braucht eine gute Lupe. Durch diese habe ich an langen Abenden in meinen Büchern gelesen. Möchtest du sie mitnehmen?"
+    wahl: [lupe]
   zwerge:
     titel: "Ein Geschenk der sieben Zwerge"
-    text: "Mit dieser Mütze findest du auch im Dunkeln jede Märchenzahl. Möchtest du sie aufsetzen?"
-    wahl: [zwergenmuetze]
+    text: "Mit dieser Mütze findest du auch im Dunkeln jede Märchenzahl. Und mit der Spitzhacke holst du Edelsteine aus dem Berg. Was möchtest du tragen?"
+    wahl: [zwergenmuetze, spitzhacke]
   schneiderlein:
     titel: "Ein Geschenk vom Schneiderlein"
     text: "Schnipp, schnapp! Ich habe dir eine Weste genäht. Auf dem Gürtel sitzen sieben Fliegen, genau wie bei mir. Möchtest du sie anziehen?"
@@ -173,12 +190,12 @@ schenken:
     wahl: [federkrone]
   ente:
     titel: "Ein Geschenk der Ente"
-    text: "Die Erdbeeren in diesem Kranz bleiben immer frisch, sogar mitten im Winter. Möchtest du ihn aufsetzen?"
-    wahl: [erdbeerkranz]
+    text: "Diese Erdbeeren bleiben immer frisch, sogar mitten im Winter. Möchtest du das Körbchen in die Hand nehmen?"
+    wahl: [erdbeeren]
   mahlwerk:
     titel: "Ein Geschenk aus der Mühle"
-    text: "Diese Mütze trug der alte Müller, wenn er das feinste Mehl mahlte. Eine Ähre und Kornblumen stecken daran. Möchtest du sie aufsetzen?"
-    wahl: [muellermuetze]
+    text: "In diesem Säckchen steckt das feinste Mehl, das der alte Müller je gemahlen hat. Eine Ähre schmückt den Knoten. Möchtest du es an den Gürtel hängen?"
+    wahl: [mehlsack]
   waldfee:
     titel: "Ein Geschenk der Waldfee"
     text: "In dieser Laterne wohnen Glühwürmchen. Außerdem schenke ich dir einen Zauberstab, der beim Gehen Funken streut. Was möchtest du in der Hand tragen?"

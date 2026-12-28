@@ -13,6 +13,7 @@ import { WALD, waldBauen, waldGelaende, waldHoehe, WALDWEG, type Wald } from '..
 import { eule, euleSchlaeft } from '../welt/waldfiguren';
 import { WALDSUCHE } from '../begegnungen/waldsuche';
 import { fundstuecke } from './waldfunde';
+import { erzaehlerAufstellen } from './taltiere';
 import { waldtiere } from './waldtiere';
 import { baumZiel, igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
 
@@ -43,6 +44,6 @@ function beleben(g: Gegend, l: Leitung) {
   const fx = WALD.fee.x, fz = WALD.fee.y; for (const [id, x, z, text, n, r, y] of [['pilzhaus', fx - 3, fz + 2.2, '🍄 Am Pilzhaus lauschen', 2, 1, .8], ['bach', WALD.bruecke.x + 2.6, WALD.bruecke.y + 1.4, '💧 Dem Bach zuhören', 1.7, .8, .2]] as [string, number, number, string, number, number, number][]) ziel(id, x, z, text, n, r, y, l.entdeckung(() => E[id])); baumZiel(g, l, 'altbaum', WALD.altbaum, 2.75, () => bunt() ? E.altbaum : E.altbaumGrau);
   const fee = g.figur(waldfee(), fx + .4, fz + .4, Math.PI), boden = fee.position.y, gesicht = new THREE.Vector3(fee.position.x, boden + 1.1, fee.position.z); g.proBild.push(() => { fee.visible = bunt(); if (fee.visible) { const s = w.spieler.position, d = Math.hypot(s.x - fee.position.x, s.z - fee.position.z), r = (d < 7 ? Math.atan2(s.x - fee.position.x, s.z - fee.position.z) : Math.PI) - fee.rotation.y; fee.rotation.y += Math.atan2(Math.sin(r), Math.cos(r)) * .06; } fee.position.y = boden + .16 + Math.sin(u.uZeit.value * 1.7) * .06; });
   const feenblick = async (panel: boolean) => { w.steuerbar = false; w.halt(); w.versatzZiel = panel ? .47 : 0; const s = w.spieler.position, a = Math.atan2(s.x - gesicht.x, s.z - gesicht.z), f = [a - .95, a + .95].sort((x, y) => Math.cos(y - Math.PI) - Math.cos(x - Math.PI))[0]; await w.kameraFahrt(new THREE.Vector3(gesicht.x + Math.sin(f) * 3, gesicht.y + .35, gesicht.z + Math.cos(f) * 3), gesicht, 1.1); }; g.ziele.push({ id: 'waldfee', text: WALDSUCHE.knopf, radius: 1.2, naehe: 3, pos: () => gesicht, aktiv: () => !l.beschaeftigt() && bunt(), aktion: () => l.erleben(() => l.waldfee({ sicht: feenblick, freut: () => { fee.jubel = 1.5; w.funkeln(gesicht.clone(), 30, 2); } })) });
-  waldtiere(g, l, [[-20, 9.5], [-5, 11], [7, 10], [2, 19], [-7, -4], [18, 0]], bunt); fundstuecke(g, l); g.physik.fertig();
+  erzaehlerAufstellen(g, l, 'reh', 8.8, 6, -2.29, bunt); waldtiere(g, l, [[-20, 9.5], [-5, 11], [7, 10], [2, 19], [-7, -4], [18, 0]], bunt); fundstuecke(g, l); g.physik.fertig();
 }
 export const wald: Bauplan = { bauen, beleben };

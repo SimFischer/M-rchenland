@@ -1,7 +1,7 @@
 # Tiere am Wegrand erzählen ihr Märchen. Danach kommen Fragen zum Leseverstehen, zum Schluss ein Geschenk.
 # Die Märchen sind eigene Kurzfassungen nach den Brüdern Grimm („Der gestiefelte Kater“ nach der Grimm-Ausgabe von 1812).
 # text: Seiten > Absätze > Sätze (jeder Satz ein eigener Text, damit man ihn als Beleg antippen kann).
-# seite: Nummer der goldenen Seite (2 bis 12), steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird.
+# seite: Nummer der goldenen Seite (2 bis 12), steckt im Zauberspruch. Nicht mehr ändern, wenn das Spiel benutzt wird. Ohne „seite“ gibt es nur das Geschenk.
 # fragen: „falsch“ mit Begründung = Auswahlfrage. „belegSeite“ und „richtig: [Nummern]“ = Satz im Text antippen.
 # nochmal: ähnliche Frage, die nur kommt, wenn die erste falsch war.
 knoepfe: { ja: "Ja, erzähl!", nein: "Später", blaettern: "Umblättern", fragen: "Zu den Fragen", fertig: "Danke!", nachlesen: "📖 Nachlesen", zurueck: "Zurück zur Frage", behalten: "Ins Buch legen" }
@@ -355,7 +355,7 @@ tiere:
     knopf: "🫏 Mit dem Esel sprechen"
     seite: 7
     titel: "Die Bremer Stadtmusikanten"
-    gruss: ["Iah! Auf meinem Rücken stand schon ein Hund, darauf eine Katze und ganz oben ein Hahn. Zusammen waren wir das schönste Gespenst der Welt!"]
+    gruss: ["Iah! Ich bin der Esel aus dem Räuberhaus, nur viele Jahre älter.", "Auf meinem Rücken stand schon ein Hund, darauf eine Katze und ganz oben ein Hahn. Zusammen waren wir das schönste Gespenst der Welt!"]
     angebot: "Der Esel erzählt dir sein Märchen. Danach stellt er dir drei Fragen. Möchtest du es hören?"
     text:
       - - - "Viele Jahre lang hatte ein Esel schwere Säcke zur Mühle getragen."
@@ -644,4 +644,81 @@ tiere:
     goldseite:
       titel: "Die Probe im Märchen"
       text: "Im Märchen wird oft geprüft, wie jemand mit Fremden umgeht. Wer grüßt, teilt und hilft, wird beschenkt. Wer unhöflich ist, bekommt das Gegenteil: Kröten statt Gold."
-    dank: "Schnatter, du liest wirklich genau! Dafür bekommst du einen Kranz aus Erdbeeren, wie sie hinter dem Häuschen wuchsen."
+    dank: "Schnatter, du liest wirklich genau! Dafür bekommst du ein Körbchen voller Erdbeeren, wie sie hinter dem Häuschen wuchsen."
+
+  # Der Bär schenkt keine goldene Seite, denn alle zwölf sind vergeben. Darum fehlt hier „seite“. Das Gerät merkt sich, dass das Märchen gelesen ist.
+  baer:
+    wer: Bär
+    knopf: "🐻 Mit dem Bären sprechen"
+    titel: "Schneeweißchen und Rosenrot"
+    gruss: ["Brumm! Hab keine Angst vor mir. Zwei Mädchen hatten zuerst auch welche, und dann wurden wir die besten Freunde."]
+    angebot: "Der Bär erzählt dir sein Märchen. Danach stellt er dir drei Fragen. Möchtest du es hören?"
+    text:
+      - - - "Eine arme Witwe hatte zwei Töchter: Schneeweißchen war still und sanft, Rosenrot sprang lieber über die Wiesen."
+          - "Die Schwestern hatten einander so lieb, dass sie alles miteinander teilten."
+        - - "An einem eisigen Winterabend klopfte es an der Tür."
+          - "Draußen stand ein großer Bär."
+          - "Die Mädchen schrien auf und versteckten sich."
+          - "Doch der Bär brummte: „Ich tue euch nichts. Ich bin halb erfroren und möchte mich nur ein wenig wärmen.“"
+          - "Da ließ die Mutter ihn ans Feuer, und die Schwestern klopften ihm den Schnee aus dem Fell."
+      - - - "Von nun an kam der Bär jeden Abend, und bald tobten die Mädchen mit ihm durch die Stube."
+          - "Im Frühling aber sagte er: „Jetzt muss ich in den Wald und meine Schätze vor einem bösen Zwerg hüten.“"
+          - "An der Tür blieb er mit dem Fell am Haken hängen, und ein Stückchen riss auf."
+          - "Da war es Schneeweißchen, als hätte sie Gold darunter schimmern sehen."
+        - - "Bald darauf trafen die Schwestern im Wald den Zwerg, dessen langer Bart in einem Baumstamm klemmte."
+          - "Schneeweißchen schnitt das Ende des Bartes ab und befreite ihn."
+          - "„Du hast meinen schönen Bart verdorben!“, schimpfte der Zwerg, packte einen Sack voll Gold und verschwand."
+          - "Noch zweimal retteten die Schwestern ihn aus großer Not, und noch zweimal bekamen sie nur böse Worte."
+      - - - "Eines Abends überraschten sie den Zwerg, als er auf der Heide funkelnde Edelsteine ausschüttete."
+          - "Da trottete brummend der Bär aus dem Wald."
+          - "„Verschone mich!“, jammerte der Zwerg. „Friss lieber die beiden Mädchen!“"
+          - "Der Bär aber gab ihm einen einzigen Schlag mit der Tatze, und der Zwerg rührte sich nicht mehr."
+        - - "Erschrocken liefen die Schwestern davon."
+          - "„Schneeweißchen und Rosenrot, wartet auf mich!“, rief der Bär."
+          - "Da erkannten sie seine Stimme und blieben stehen."
+          - "Im selben Augenblick fiel das Bärenfell von ihm ab, und vor ihnen stand ein Königssohn, ganz in Gold gekleidet."
+          - "Der Zwerg hatte ihm seine Schätze gestohlen und ihn in einen Bären verwandelt."
+    fragen:
+      - frage: "Was verriet der goldene Schimmer unter dem Fell?"
+        stelle: "Was kommt am Ende der dritten Seite unter dem Bärenfell zum Vorschein?"
+        richtig: "Im Bären steckte ein Königssohn."
+        falsch:
+          - { form: "Der Bär trug seine Schätze bei sich.", grund: "Seine Schätze hatte ihm der Zwerg gestohlen. Lies nach, was am Ende unter dem Fell zum Vorschein kommt." }
+          - { form: "Das Fell des Bären war aus Gold.", grund: "Es schimmerte nicht das Fell, sondern etwas darunter. Lies am Ende der dritten Seite nach." }
+        lob: "Genau! Das Märchen gibt dir schon früh einen Hinweis, den man erst am Ende versteht."
+        nochmal:
+          frage: "Warum ging der Bär im Frühling fort?"
+          stelle: "Was sagt der Bär auf der zweiten Seite, bevor er geht?"
+          richtig: "Er wollte seine Schätze beschützen."
+          falsch:
+            - { form: "Er war mit den Schwestern zerstritten.", grund: "Davon steht nichts im Text. Sie spielten sogar jeden Abend miteinander." }
+            - { form: "Er hatte sich am Haken wehgetan.", grund: "Am Haken blieb er erst hängen, als er schon gehen wollte." }
+          lob: "Richtig. Im Frühling musste er auf den Zwerg aufpassen."
+      - frage: "Was erfährst du über den Zwerg, als die Schwestern ihm helfen?"
+        stelle: "Worüber schimpft der Zwerg auf der zweiten Seite, obwohl er wieder frei ist?"
+        richtig: "Er ist undankbar und denkt nur an sich."
+        falsch:
+          - { form: "Er schämt sich, weil er Hilfe braucht.", grund: "Von Scham steht nichts im Text. Achte darauf, worüber er schimpft." }
+          - { form: "Er hat Angst, dass sie sein Gold nehmen.", grund: "Davon steht nichts im Text. Er ärgert sich über seinen Bart." }
+        lob: "Sehr gut erschlossen. Das steht nicht wörtlich da, aber seine Worte verraten es."
+        nochmal:
+          frage: "Warum liefen die Schwestern vor dem Bären davon, obwohl er ihr Freund war?"
+          stelle: "Wann bleiben die beiden auf der dritten Seite stehen?"
+          richtig: "Sie hatten ihn noch nicht erkannt."
+          falsch:
+            - { form: "Sie hatten sich mit ihm gestritten.", grund: "Davon steht nichts im Text. Achte darauf, was geschieht, als er ruft." }
+            - { form: "Sie wollten dem Zwerg Hilfe holen.", grund: "Davon steht nichts im Text. Sie liefen vor Schreck davon." }
+          lob: "Richtig. Erst an der Stimme merkten sie, wer da vor ihnen stand."
+      - frage: "Tippe einen Satz an, der belegt: Der Zwerg wollte sich auf Kosten der Schwestern retten."
+        belegSeite: 3
+        richtig: [3]
+        lob: "Genau. Er bietet dem Bären ausgerechnet die Mädchen an, die ihm dreimal geholfen haben."
+        nochmal:
+          frage: "Tippe einen Satz an, der belegt: Die Familie half dem Bären trotz ihrer Angst."
+          belegSeite: 1
+          richtig: [7]
+          lob: "Richtig. Erst fürchteten sie sich, dann ließen sie ihn ans Feuer."
+    goldseite:
+      titel: "Der verwandelte Mensch"
+      text: "Im Märchen steckt in einem Tier manchmal ein verzauberter Mensch: im Frosch, im Reh, im Fuchs und auch im Bären. Wer freundlich zu ihm ist, hilft mit, den Zauber zu brechen."
+    dank: "Brumm, du liest so genau, wie Schneeweißchen hinschaut! Klettere auf meinen Rücken. Ich trage dich über alle Berge."

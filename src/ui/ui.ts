@@ -1,5 +1,6 @@
 import './stil.css';
 import './zierde.css';
+import './gross.css';
 import { bandFarbe, ZEICHEN } from './zeichen';
 import woerter from '../inhalte/worterklaerungen.yaml';
 
@@ -49,7 +50,7 @@ export async function waehlen(titel: string, text: string, knoepfe: [string, str
 /** Läuft gerade eine Aufgabe, die eine Märchenszene auslöst? Dann liegt sie als Bauchbinde unten, und das Bild bleibt frei. */
 export const band = { an: false };
 /** Wie viel vom Bild unten verdeckt ist. -1: Die Bauchbinde kommt gleich. 0: keine Bauchbinde. */
-export const bandHoehe = () => { const e = document.querySelector<HTMLElement>('.aufgabe'); return e ? e.classList.contains('band') ? e.offsetHeight + 18 : 0 : band.an ? -1 : 0; };
+export const bandHoehe = () => { const e = document.querySelector<HTMLElement>('.aufgabe'); return e ? e.classList.contains('band') ? e.getBoundingClientRect().height + 18 : 0 : band.an ? -1 : 0; };
 
 /** Die Pergamentfläche rechts oder unten, mit Auftrag, Inhalt, Rückmeldung und drei Hilfestufen. */
 export class Aufgabe {

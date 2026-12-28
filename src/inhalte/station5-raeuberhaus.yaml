@@ -11,7 +11,7 @@ ablauf:
     - { art: absatz, inhalt: verben, ansicht: turm }
 
 ankommen:
-  - { wer: Esel, text: "Iah! Kennst du den Esel im Tal? Das bin ich, viele Jahre später. Hier geschieht mein Märchen gerade erst." }
+  - { wer: Esel, text: "Iah! Gut, dass du kommst. Hier geschieht mein Märchen gerade erst." }
   - { wer: Katze, text: "Und zwar jede Nacht aufs Neue, denn wir kommen nicht weiter. Lies, was bisher geschah!" }
 maerchen:
   auftrag: "Das Märchen: Die Bremer Stadtmusikanten"

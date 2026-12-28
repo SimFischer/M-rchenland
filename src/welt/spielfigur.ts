@@ -2,8 +2,10 @@
 // Schwert und Holzschwert sind nur Schmuck. Sie werden getragen, niemals gezogen.
 import * as THREE from 'three';
 import { einstellungen } from '../kern/spielstand';
-import { HUETE, rose } from './figuren';
+import { feder, HUETE, rose } from './figuren';
+import { geflochten } from './flechte';
 import { bauen, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
+import { ANDERSEITE, INDERHAND } from './gepaeck';
 import { brauen, gesicht, rockForm } from './maerchenfiguren';
 import { ding, ModellFigur, type Anbau, type Wahl } from './modellfigur';
 import { rosenTeile, ROT } from './rosen';
@@ -43,13 +45,18 @@ const umhangBauen = (art: string, weit: number): Anbau[] => {
   return [{ an: 'chest', rock: true, teile: [{ g: aussen, f, f2 }, { g: innen, f: f2, f2 }] }, { an: 'chest', rock: true, ohneKontur: true, teile: [...(art === 'sohn' || art === 'koenig' ? [{ g: s, f: saum }] : []), ...schmuck] }, { an: 'chest', teile: [{ g: ring(.23, art === 'koenig' ? .085 : .055, pi * 2, 24), f: kragen, p: [0, 1.22, 0], r: [pi / 2 - .1, 0, 0] }, { g: kugel(.055, 12, 9), f: GOLD, f2: GOLD2, p: [0, 1.17, .27] }] }];
 };
 
+/** Ritterrüstungen: Metall, Leder und Farbe der Schleife am Kragen. */ const RUESTUNG: Record<string, [string, string, string]> = { ritter: ['#b9c3d0', '#7a4a2c', '#c8443c'], goldritter: ['#f2bd45', '#8c2f34', '#3b5fa3'] };
 const HAARE = [['#8f4c28', '#6b3719'], ['#7d4a2b', '#5d3820']];
-function zoepfe(band: string): Teil[] { const [h, h2] = HAARE[0]; return [-1, 1].flatMap((x): Teil[] => [...Array.from({ length: 5 }, (_, i): Teil => ({ g: kugel(.115 - i * .011, 12, 9), f: i % 2 ? h : '#a35c34', f2: h2, p: [x * (.5 + i * .012), 1.3 - i * .125, .1 + i * .022], s: [1, .84, .92] })), { g: ring(.06, .03, pi * 2, 14), f: band, p: [x * .555, .69, .2], r: [pi / 2, 0, 0] }, { g: kugel(.075, 10, 8), f: '#a35c34', f2: h2, p: [x * .56, .6, .205], s: [.8, 1.4, .8] }]); }
+/** Zwei echte geflochtene Zöpfe. */
+export function zopfPaar(h: string, h2: string, band: string, lang = 1): Teil[] { return [-1, 1].flatMap((x): Teil[] => { const y = 1.36 - .72 * lang; return [{ g: geflochten([[.44, 1.5, .02], [.52, 1.32, .08], [.545, 1.36 - .36 * lang, .14], [.56, y, .19]].map(([a, b, c]) => new THREE.Vector3(x * a, b, c)), { windungen: 3.2 * lang, dick: .125, oben: [x, 0, .3] }), f: h, f2: h2 }, { g: ring(.06, .028, pi * 2, 14), f: band, p: [x * .56, y - .01, .19], r: [pi / 2, 0, 0] }, { g: kegel(.075, .19, 10), f: h, f2: h2, p: [x * .562, y - .1, .195], r: [pi, 0, 0] }]; }); }
 /** Diese Hüte sitzen anders als die übrigen: Größe, höher, weiter nach vorn. */
-const HUTLAGE: Record<string, [number, number, number]> = { krone: [1.72, -.2, 0], perlenkrone: [1.72, -.07, 0], federkrone: [1.7, -.09, 0], diadem: [1.66, .03, 0], rosenkranz: [1.66, .02, 0], bluetenzopf: [1.66, .02, 0], erdbeerkranz: [1.66, .02, 0], detektiv: [1.74, .06, 0], hoerner: [1.76, .06, 0] };
+const HUTLAGE: Record<string, [number, number, number]> = { krone: [1.72, -.2, 0], perlenkrone: [1.72, -.07, 0], federkrone: [1.7, -.09, 0], strohhut: [1.72, -.1, 0] };
+/** Reifen und Kränze liegen auf dem Haar auf: r = Radius am Kopf, n = Neigung nach hinten; danach Radius, Höhe, Tiefe und Neigung des Reifens selbst. */
+const REIFEN: Record<string, [number, number, number, number, number, number]> = { diadem: [.475, .5, .325, .2, -.02, .3], rosenkranz: [.5, .42, .32, .19, -.03, .2], bluetenzopf: [.51, .42, .325, .19, -.03, .2] };
+function reifLage([r, n, r0, y0, z0, n0]: number[]) { const s = r / r0, w = n - n0, d = Math.sqrt(.53 * .53 - r * r), y = y0 * s, z = z0 * s; return { s, r: [-w, 0, 0] as P3, p: [0, 1.7 + d * Math.cos(n) - (y * Math.cos(w) + z * Math.sin(w)), -.05 - d * Math.sin(n) - (z * Math.cos(w) - y * Math.sin(w))] as P3 }; }
 /** Kleidung zusammensetzen. */
 function anbauten(a: Kleidung, j: number): Anbau[] {
-  const art = SCHNITT[a.kleid] ? a.kleid : 'bauer', c = SCHNITT[art][j], M = !j, taille = j ? .58 : .69, rT = radius(j, taille), vorn = (y: number) => radius(j, y) * TIEF, l: Anbau[] = [], oben: Teil[] = [], fein: Teil[] = [], mitte: Teil[] = [];
+  if (RUESTUNG[a.kleid]) return kopfteile(a, j); const art = SCHNITT[a.kleid] ? a.kleid : 'bauer', c = SCHNITT[art][j], M = !j, taille = j ? .58 : .69, rT = radius(j, taille), vorn = (y: number) => radius(j, y) * TIEF, l: Anbau[] = [], oben: Teil[] = [], fein: Teil[] = [], mitte: Teil[] = [];
   const profil = PROFIL[j].map(p => new THREE.Vector2(...p));
   if (art === 'musikant') for (let i = 0; i < 12; i++) { const f = i % 2 ? ['#4a80bf', '#2a4d7c'] : ['#f7d06a', '#cf9a35']; oben.push({ g: new THREE.LatheGeometry(profil, 3, i * pi / 6, pi / 6), f: f[0], f2: f[1], s: [1, 1, TIEF] }); } else oben.push({ g: new THREE.LatheGeometry(profil, 24), f: c.o, f2: c.o2, s: [1, 1, TIEF] });
   oben.push(...[-1, 1].map((s): Teil => ({ g: kugel(j ? .135 : .15, 14, 10), f: c.a, p: [s * .32, 1.12, 0], s: [1.05, .95, 1] })));
@@ -66,18 +73,33 @@ function anbauten(a: Kleidung, j: number): Anbau[] {
   else if (art === 'schneider') { mitte.push({ g: walze(rT + .035, rT + .045, .17, 26), f: '#f7dfa0', f2: '#d8b45a', p: [0, taille + .01, 0], s: [1, 1, TIEF] }); for (let i = 0; i < 7; i++) { const w = (i - 3) * .27, R = rT + .05; fein.push({ g: kugel(.03, 8, 6), f: '#2a2028', p: [Math.sin(w) * R, taille + .01, Math.cos(w) * R * TIEF] }, ...[-1, 1].map((s): Teil => ({ g: kugel(.024, 6, 4), f: '#ffffff', p: [Math.sin(w + s * .07) * (R + .008), taille + .042, Math.cos(w + s * .07) * (R + .008) * TIEF], s: [1, .8, .5] }))); } fein.push(kragen('#f2c84a', .035), ...[-1, 1].map((s): Teil => ({ g: kasten(.07, .3, .018), f: '#f2c84a', p: [s * .14, 1.02, vorn(1.02) - .008], r: [-.1, s * .3, s * .05] }))); knoepfe('#f2c84a', 1.0, 2); mitte.push({ g: walze(.02, .005, .85, 8), f: '#eef1f6', f2: '#9aa2ae', p: [-rT - .09, .56, 0], r: [.45, 0, .2] }, { g: ring(.035, .011, pi * 2, 12), f: '#eef1f6', p: [-rT - .175, .934, .18], r: [.45, 0, .2] }); }
   else if (art === 'rosen') { oben.push(kragen('#fff6ee', .06)); const n = M ? 12 : 9, R = M ? .62 : rT + .05, y = M ? .22 : taille; l.push({ an: 'hips', rock: M, ohneKontur: true, teile: Array.from({ length: n }, (_, i): Teil[] => { const w = i / n * pi * 2, q = R * (M ? 1 + Math.cos(w * 11) * .05 : 1); return rose(Math.sin(w) * q, y, Math.cos(w) * q * (M ? .95 : TIEF), i % 2 ? '#fff0ea' : '#e2475f', 1.25); }).flat() }); fein.push(...rosenTeile([0, 1.02, vorn(1.02) + .01], [0, .15, 1], .09, ROT)); }
   else if (art === 'koenig') { knoepfe(GOLD, 1.0, 3); for (const s of [-1, 1]) fein.push({ g: kapsel(.014, .3), f: GOLD, p: [s * .13, .94, vorn(.94) - .005], r: [.02, 0, s * .16] }); }
-  l.push({ an: 'chest', teile: oben }, { an: 'spine', teile: mitte }, { an: 'chest', ohneKontur: true, teile: fein }); if (UMHANG[a.kleid]) l.push(...umhangBauen(a.kleid, j ? .62 : .8));
-  // Kopf: Brauen, Wangen, Zöpfe und Hut
-  l.push({ an: 'head', ohneKontur: true, teile: [...brauen(HAARE[j][1]), ...gesicht()] }); if (M) l.push({ an: 'head', teile: zoepfe(a.kleid === 'koenig' ? GOLD : '#e2584c') });
-  const hut = HUETE[a.hut] ?? []; if (hut.length) { const [s, y, z] = HUTLAGE[a.hut] ?? [1.78, -.06, 0]; l.push({ an: 'head', teile: hut, lage: { p: [0, 1.66 + y, -.02 + z] as P3, s } }); }
+  l.push({ an: 'chest', teile: oben }, { an: 'spine', teile: mitte }, { an: 'chest', ohneKontur: true, teile: fein }); if (UMHANG[a.kleid]) l.push(...umhangBauen(a.kleid, j ? .62 : .8)); l.push(...kopfteile(a, j)); return l;
+}
+const HELMFEDER: P3[] = [[0, 2.31, -.24], [0, 2.47, -.34], [0, 2.51, -.58], [0, 2.38, -.83], [0, 2.12, -.97], [0, 1.84, -.96]];
+/** Ritterhelm: Haube mit Nackenschutz und hochgeklapptem Visier. Das Gesicht bleibt frei. */
+function ritterhelm(gold: boolean): Teil[] {
+  const f = gold ? '#f7c650' : '#cdd5e0', f2 = gold ? '#c98a26' : '#8d98a8', rand = gold ? '#b8343a' : GOLD, rand2 = gold ? '#7f2230' : GOLD2;
+  /** Stück einer Kugelschale rund um den Kopf. a = halbe Breite in Bogenmaß, o und u = Abstand vom Scheitel. */
+  const schale = (r: number, mitte: number, a: number, o: number, u: number) => new THREE.SphereGeometry(r, 26, 10, pi / 2 + mitte - a, a * 2, o, u - o), K: P3 = [0, 1.7, -.05], schraeg: P3 = [-.4, 0, 0];
+  return [{ g: new THREE.SphereGeometry(.605, 30, 18, 0, pi * 2, 0, pi * .5), f, f2, p: K, r: schraeg }, { g: ring(.605, .032, pi * 2, 34), f: rand, f2: rand2, p: K, r: [pi / 2 - .4, 0, 0] },
+    { g: schale(.6, pi, 1.15, pi * .42, pi * .66), f, f2, p: K, r: schraeg, s: [1.02, 1, 1.02] },
+    { g: schale(.65, 0, 1.02, pi * .25, pi * .42), f, f2, p: K, r: schraeg }, ...[.25, .42].map((t): Teil => ({ g: ring(.65 * Math.sin(pi * t), .02, 2.04, 20), f: rand, f2: rand2, p: [0, 1.7 + Math.cos(.4) * .65 * Math.cos(pi * t), -.05 - Math.sin(.4) * .65 * Math.cos(pi * t)], r: [pi / 2 - .4, 0, pi / 2 - 1.02] })),
+    ...[-1, 1].map((x): Teil => ({ g: walze(.085, .085, .07, 16), f: rand, f2: rand2, p: [x * .6, 1.74, .02], r: [0, 0, pi / 2] })),
+    { g: walze(.045, .07, .16, 12), f: rand, f2: rand2, p: [0, 2.31, -.24], r: [-.35, 0, 0] }, { g: feder(HELMFEDER, .16), f: gold ? '#fffaf0' : '#5f8fd0', f2: gold ? '#d8c8ac' : '#2c4a86' }, { g: feder(HELMFEDER, .16, true), f: gold ? '#e8d9bd' : '#cfe0f6', p: [0, 0, 0] }];
+}
+/** Kopf: Brauen, Wangen, Zöpfe und Hut. */
+function kopfteile(a: Kleidung, j: number): Anbau[] {
+  const M = !j, l: Anbau[] = []; l.push({ an: 'head', ohneKontur: true, teile: [...brauen(HAARE[j][1]), ...gesicht()] }); if (M) l.push({ an: 'head', teile: zopfPaar('#a35c34', HAARE[0][1], a.kleid === 'koenig' || a.kleid === 'goldritter' ? GOLD : '#e2584c') });
+  if (a.hut === 'helm') l.push({ an: 'head', teile: ritterhelm(a.kleid === 'goldritter') });
+  const hut = HUETE[a.hut] ?? []; if (hut.length) { const [s, y, z] = HUTLAGE[a.hut] ?? [1.78, -.06, 0]; l.push({ an: 'head', ohneKontur: a.hut === 'rosenkranz', teile: hut, lage: REIFEN[a.hut] ? reifLage(REIFEN[a.hut]) : { p: [0, 1.66 + y, -.02 + z] as P3, s } }); }
   return l;
 }
 /** Die Figur bleibt immer farbig. */
 export function spielfigur(a: Kleidung = { wer: 'maedchen', hut: 'ohne', kleid: 'bauer' }): ModellFigur {
   const j = a.wer === 'junge' ? 1 : 0, c = (SCHNITT[a.kleid] ?? SCHNITT.bauer)[j], [h] = HAARE[j], stiefel = a.kleid === 'kater' ? '#8e3a22' : a.kleid === 'koenig' ? '#6a4030' : '#7a4a2c';
-  const hut = a.hut === 'ohne' ? undefined : .5, kopf: Wahl = j ? { nimm: 'mann', kappe: hut, ohne: [2, 3, 4, 7, 8], glatt: [9, 10, 11], farben: { braun: h, '#1': h } } : { nimm: 'frauZopf', kappe: hut, ohne: [3, 4], glatt: [7, 8, 9], farben: { '#0': h, '#1': h, schwarz: '#231815' } };
-  const f = new ModellFigur({ name: '', mass: .72, teile: [kopf, ...['L', 'R'].map((s): Wahl => ({ nimm: 'robe' + s, farben: { lila: c.a, grau: a.kleid === 'koenig' || a.kleid === 'kater' ? GOLD : '#fffaf0' } })), ...['L', 'R'].map((s): Wahl => ({ nimm: 'stiefel' + s, farben: { braun: stiefel } }))], anbau: anbauten(a, j) }, true);
-  if (a.licht === 'laterne') laterne(f); else if (a.licht === 'zauberstab') zauberstab(f); if (a.seite === 'schwert') schwert(f, j); else if (a.seite === 'holzschwert') holzschwert(f, a.kleid, j); return f;
+  const helm = a.hut === 'helm', metall = RUESTUNG[a.kleid], hut = !helm && !HUETE[a.hut]?.length ? undefined : .5, kopf: Wahl = j ? { nimm: 'mann', kappe: hut, ohne: [2, 3, 4, 7, 8], glatt: [9, 10, 11], farben: { braun: h, '#1': h } } : { nimm: 'frauZopf', kappe: hut, ohne: [3, 4], glatt: [7, 8, 9], farben: { '#0': h, '#1': h, schwarz: '#231815' } };
+  const f = new ModellFigur({ name: '', mass: .72, teile: [kopf, ...(metall ? ['ruestung', 'ruestungL', 'ruestungR', 'ruestungBeinL', 'ruestungBeinR'].map((nimm): Wahl => ({ nimm, farben: { grau: metall[0], schwarz: metall[0], braun: metall[1], rot: metall[2] } })) : [...['L', 'R'].map((s): Wahl => ({ nimm: 'robe' + s, farben: { lila: c.a, grau: a.kleid === 'koenig' || a.kleid === 'kater' ? GOLD : '#fffaf0' } })), ...['L', 'R'].map((s): Wahl => ({ nimm: 'stiefel' + s, farben: { braun: stiefel } }))])], anbau: anbauten(a, j) }, true);
+  if (a.licht === 'laterne') laterne(f); else if (a.licht === 'zauberstab') zauberstab(f); else INDERHAND[a.licht ?? '']?.(f); if (a.seite === 'schwert') schwert(f, j); else if (a.seite === 'holzschwert') holzschwert(f, a.kleid, j); else ANDERSEITE[a.seite ?? '']?.(f, metall ? 1 : j, !!UMHANG[a.kleid], a.kleid === 'musikant'); return f;
 }
 
 // ---- Was die Figur bei sich trägt ----

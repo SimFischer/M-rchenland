@@ -9,13 +9,15 @@ import type { Turm3D } from '../stationen/turm-bild';
 import { fuellen, sprich, warte } from '../ui/ui';
 import { frauHolle, hansImGlueck, zwerg } from '../welt/grimmfiguren';
 import { Gegend } from '../welt/gegend';
+import { tiereLaden } from '../welt/tiere';
 import { u } from '../welt/material';
 import { BERGWEG, bergGelaende, bergHoehe, ZB, zauberbergeBauen, type Zauberberge } from '../welt/zauberberge';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
+import { erzaehlerAufstellen } from './taltiere';
 import { waldtiere } from './waldtiere';
 
 async function bauenBerge() {
-  const t = await zauberbergeBauen(import.meta.env.BASE_URL), g = new Gegend('zauberberge'), p = g.physik, b = bergGelaende(), h = bergHoehe; g.gruppe = t.gruppe; g.hoehe = h; g.weg = BERGWEG; g.gruppe.userData.berge = t;
+  const [t] = await Promise.all([zauberbergeBauen(import.meta.env.BASE_URL), tiereLaden(import.meta.env.BASE_URL)]), g = new Gegend('zauberberge'), p = g.physik, b = bergGelaende(), h = bergHoehe; g.gruppe = t.gruppe; g.hoehe = h; g.weg = BERGWEG; g.gruppe.userData.berge = t;
   p.boden(b.p, new Uint32Array(b.i)); for (const q of t.hindernisse) p.saeule(q.x, h(q.x, q.z), q.z, q.r); for (const q of t.quader) p.kasten(q.x, h(q.x, q.z) + q.h / 2 - .5, q.z, q.hx, q.h / 2 + .5, q.hz, { d: q.d, art: q.haus ? 'haus' : 'wand' });
   for (let i = 0; i < 40; i++) { const w = i / 40 * Math.PI * 2, x = Math.cos(w) * ZB.rand, z = Math.sin(w) * ZB.rand; if (z > -20) p.kasten(x, h(x, z), z, .5, 12, 2.4, { d: -w }); } p.kasten(-24.4, 2, 9, .5, 8, 9); p.kasten(24.6, 2, 0, .5, 8, 9); g.gruppe.userData.dornenkoerper = p.kasten(ZB.ende.x + .3, h(ZB.ende.x, ZB.ende.y) + 1.5, ZB.ende.y, 1.2, 2, 2.4); p.fertig();
   g.kamera = { abstand: 5.4, neigung: .1 }; g.eingaenge = { raeuber: { x: -18.4, z: 9.4, blick: 2.05 }, turm: { x: 4.7, z: 1.3, blick: 2.6 }, zopf: { x: 2.4, z: -.6, blick: .3 }, weide: { x: -17.6, z: 7.2, blick: 1.7 }, schloss: { x: 19.6, z: .8, blick: -1.6 } };
@@ -57,6 +59,6 @@ function beleben(g: Gegend, l: Leitung) {
   const offen = STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id)); zb.dornen.visible = !offen; g.physik.schalten(g.gruppe.userData.dornenkoerper, !offen); ziel('zumSchloss', ZB.ende.x - .6, ZB.ende.y, '🌹 Zum Schloss hinter der Hecke', 3, 1.8, 1.4, () => l.reisen('schlosshof', 'berge'), () => STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id)));
   g.proBild.push(() => { if (zb.dornen.visible && !l.beschaeftigt() && STATIONEN.every(s => s.nummer > 6 || !s.an || istFertig(s.id))) { zb.dornen.visible = false; g.physik.schalten(g.gruppe.userData.dornenkoerper, false); g.wege.leeren(); w.funkeln(V(ZB.ende.x, 1.6, ZB.ende.y), 60, 3); } });
   ziel('dornen', ZB.ende.x - 1.2, ZB.ende.y, '🥀 Die Dornenhecke ansehen', 2.8, 1.6, 1.4, schau(V(ZB.ende.x - 7.6, 2.7, ZB.ende.y + 2.6), V(ZB.ende.x, 1.4, ZB.ende.y), () => {}, () => bunt() ? E.dornenBunt : E.dornen, 1.2, true), () => zb.dornen.visible);
-  waldtiere(g, l, [[-6, 10], [9, 8.5], [18, 6], [-16, 2], [15, -5]], bunt); g.proBild.push(() => zb.zauber(bunt())); g.physik.fertig();
+  erzaehlerAufstellen(g, l, 'baer', -.3, 4.6, -2.71, bunt); waldtiere(g, l, [[-6, 10], [9, 8.5], [18, 6], [-16, 2], [15, -5]], bunt); g.proBild.push(() => zb.zauber(bunt())); g.physik.fertig();
 }
 export const zauberberge: Bauplan = { bauen: bauenBerge, beleben };

@@ -13,7 +13,7 @@ type Familie = 'haut' | 'lila' | 'grau' | 'braun' | 'gruen' | 'rot' | 'schwarz';
 /** nimm: Name des Körperteils. ohne: Stücke, die wegfallen. glatt: Stücke ohne Umrisslinie. farben: neue Farbe je Farbfamilie oder je Stück („#3“). */
 export interface Wahl { nimm: string; ohne?: number[]; glatt?: number[]; /** Haare flach drücken, damit ein Hut darüber passt: größter Abstand von der Kopfmitte. */ kappe?: number; farben?: Partial<Record<Familie, string>> & Record<string, string> }
 /** Selbst Gebautes, fest an einem Knochen. Maße in der Größe des Modells (Kopfmitte etwa 1,65 hoch, Radius 0,5). rock: Der Saum schwingt mit den Beinen. */
-export interface Anbau { an: string; teile: Teil[]; rock?: boolean; ohneKontur?: boolean; /** Verschiebt und vergrößert alles auf einmal. */ lage?: { p: [number, number, number]; s: number } }
+export interface Anbau { an: string; teile: Teil[]; rock?: boolean; ohneKontur?: boolean; /** Verschiebt und vergrößert alles auf einmal. */ lage?: { p: [number, number, number]; s: number; r?: [number, number, number] } }
 /** name: Gleiche Namen teilen sich ein Netz. Leer = eigenes Netz, das beim Aufräumen verschwindet. */
 export interface Bauplan { name: string; teile: Wahl[]; anbau?: Anbau[]; mass?: number; kopf?: number; /** Farbe der Augenlider, sonst die Hautfarbe. */ lid?: string }
 
@@ -43,7 +43,7 @@ function netz(plan: Bauplan, knochen: string[]) {
     const g = m.geometry.index!; for (let i = 0; i < g.count; i += 3) if (!w.ohne?.includes(a._stueck.getX(g.getX(i)))) for (let j = 0; j < 3; j++) { ix.push(s + g.getX(i + j)); if (!w.glatt?.includes(a._stueck.getX(g.getX(i)))) ixK.push(s + g.getX(i + j)); }
   }
   for (const b of plan.anbau ?? []) {
-    if (!b.teile.length) continue; const g = bauen(b.teile); if (b.lage) { g.scale(b.lage.s, b.lage.s, b.lage.s); g.translate(...b.lage.p); } const v = g.attributes, s = p.length / 3, n = knochen.indexOf(b.an), L = knochen.indexOf('upperleg.l'), R = knochen.indexOf('upperleg.r');
+    if (!b.teile.length) continue; const g = bauen(b.teile); if (b.lage) { g.scale(b.lage.s, b.lage.s, b.lage.s); if (b.lage.r) g.rotateX(b.lage.r[0]).rotateY(b.lage.r[1]).rotateZ(b.lage.r[2]); g.translate(...b.lage.p); } const v = g.attributes, s = p.length / 3, n = knochen.indexOf(b.an), L = knochen.indexOf('upperleg.l'), R = knochen.indexOf('upperleg.r');
     for (let i = 0; i < v.position.count; i++) {
       const x = v.position.getX(i), y = v.position.getY(i); p.push(x, y, v.position.getZ(i)); nor.push(v.normal.getX(i), v.normal.getY(i), v.normal.getZ(i)); c.push(v.color.getX(i), v.color.getY(i), v.color.getZ(i));
       if (b.rock) { const t = THREE.MathUtils.smoothstep(.62 - y, 0, .55) * .42, q = THREE.MathUtils.smoothstep(x, -.22, .22); si.push(n, L, R, 0); sw.push(1 - t, t * q, t * (1 - q), 0); } else { si.push(n, 0, 0, 0); sw.push(1, 0, 0, 0); }

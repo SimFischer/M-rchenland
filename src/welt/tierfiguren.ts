@@ -1,8 +1,9 @@
 // Igel, Kater und Froschkönig im Stil der Märchenfiguren. Igel und Kater nutzen Skelett, Augen und Bewegungen aus dem Figurenbaukasten.
 import * as THREE from 'three';
-import { Figur } from './figuren';
+import { Figur, stoff } from './figuren';
 import { bauen, drehform, kapsel, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { ModellFigur, type Bauplan, type Wahl } from './modellfigur';
+import { konturStoff } from './tiere';
 
 type P = [number, number, number];
 const pi = Math.PI, GOLD = '#ffcf4a', GOLD2 = '#c98a1e';
@@ -34,6 +35,21 @@ export function igel(): Figur {
     { an: 'head', teile: stachelkleid(185, [0, 1.7, -.1], [.49, .49, .49], [0, .22, -.22], .27, n => n.z > (n.y > .5 ? .56 : .3) || n.y < -.42 || (n.z > 0 && n.y < .1)) },
     { an: 'head', ohneKontur: true, teile: [...augen(), ...wangen('#f29a86', 1.47), { g: kugel(.02, 8, 6), f: '#ffffff', p: [.025, 1.56, .745] }, { g: new THREE.TorusGeometry(.085, .013, 6, 14, pi * .8), f: '#8a3f30', p: [0, 1.385, .455], r: [.25, 0, pi * 1.1] }, ...[-1, 1].map((s): Teil => ({ g: kapsel(.02, .09), f: '#7a5233', p: [s * .2, 1.815, .43], r: [-.12, s * .4, pi / 2 - s * .12] }))] }] };
   return new ModellFigur(igelPlan, true);
+}
+let kugelNetz: [THREE.BufferGeometry, THREE.BufferGeometry] | null = null;
+/** Ein Igel rollt sich zur Stachelkugel ein: Er beugt sich vor, macht sich klein und dreht sich ein. Ab und zu lugen Augen und Nase heraus. */
+export class Igelkugel extends THREE.Group {
+  private rolle = new THREE.Group(); private guck = new THREE.Group(); private zeit = 0; /** 0 = steht, 1 = ganz eingerollt. */ anteil = 0; /** Laufende Bewegung, damit eine neue die alte ablöst. */ lauf = 0;
+  constructor(private f: ModellFigur) {
+    super(); kugelNetz ??= [bauen([{ g: kugel(.36, 22, 16), f: '#6b4529', f2: '#4f321f' }, ...stachelkleid(210, [0, 0, 0], [.34, .34, .34], [0, .12, -.12], .19, n => n.z > .86)]), bauen([{ g: kugel(.2, 16, 12), f: '#fbe8c2', f2: '#efd4a0', s: [1, .85, .7] }, { g: kegel(.075, .17, 12), f: '#f7ddb0', p: [0, -.03, .17], r: [pi / 2, 0, 0] }, { g: kugel(.04, 10, 8), f: '#2b1a14', p: [0, -.03, .26] }, ...[-1, 1].flatMap((s): Teil[] => [{ g: kugel(.036, 10, 8), f: '#231815', p: [s * .085, .055, .125], s: [1, 1.25, .7] }, { g: kugel(.012, 6, 5), f: '#ffffff', p: [s * .085 + .012, .072, .15] }])])];
+    for (const [g, z] of [[kugelNetz[0], this.rolle], [kugelNetz[1], this.guck]] as const) { const m = new THREE.Mesh(g, stoff(true)), k = new THREE.Mesh(g, konturStoff(true, .008)); m.castShadow = true; k.userData.kontur = true; z.add(m, k); }
+    this.rolle.add(this.guck); this.add(this.rolle); this.visible = false; f.add(this); f.bewegung = (_, dt) => this.wackeln(dt);
+  }
+  setzen(t: number) {
+    const st = THREE.MathUtils.smoothstep; this.anteil = t; const f = this.f, klein = st(t, .1, .6); f.buckel = 1.25 * st(t, 0, .5); f.leib.scale.setScalar(f.mass * (1 - .5 * klein)); f.leib.position.y = .1 * klein; f.leib.visible = t < .58; f.augenZu = t > .15; this.visible = t > .42;
+    this.scale.setScalar(.62 + .38 * st(t, .42, .8)); this.position.y = .4 * this.scale.x + Math.sin(st(t, .45, 1) * pi) * .16; this.rolle.rotation.x = (1 - st(t, .42, 1)) * -pi * 1.6; if (t < 1) this.guck.position.z = .1;
+  }
+  private wackeln(dt: number) { if (this.anteil < 1) return; this.zeit += dt; const u = this.zeit % 2.4, raus = THREE.MathUtils.smoothstep(u, .7, .95) * (1 - THREE.MathUtils.smoothstep(u, 1.8, 2)); this.guck.position.z = .1 + .2 * raus; this.rolle.rotation.z = u < .5 ? Math.sin(u * 38) * .07 : Math.sin(u * 9) * .05 * raus; }
 }
 
 /** Schaft und Schuh getrennt, denn der Schuh folgt dem Fuß. */

@@ -1,0 +1,15 @@
+/* Große Bildschirme am PC: Schrift und Knöpfe wachsen mit.
+   Das Spiel ist für das iPad gestaltet. Auch das größte iPad (1366 × 1024) bleibt unter diesen Grenzen, dort ändert sich also nichts. */
+@media (min-width: 1500px) and (min-height: 800px) { :root { --gross: 1.15; } }
+@media (min-width: 1850px) and (min-height: 880px) { :root { --gross: 1.3; } }
+@media (min-width: 2400px) and (min-height: 1180px) { :root { --gross: 1.7; } }
+@media (min-width: 3400px) and (min-height: 1750px) { :root { --gross: 2.45; } }
+@media (min-width: 1500px) and (min-height: 800px) {
+  .aufgabe, .blase, .overlay:not(.kartenland) > *, .naehe, .start, .tafel, .untertitel, .erklaerung, #ui > .leiste, .stick, .suchleiste > *, .zoomleiste, .kartenhinweis, .lupe, .ortskarte, .kartenland .reiter, .startseite, .laden { zoom: var(--gross); }
+  /* Diese Schilder setzt das Spiel auf den Bildpunkt genau. Darum wächst hier nur die Schrift. */
+  .schild { font-size: calc(20px * var(--gross)); padding: calc(5px * var(--gross)) calc(15px * var(--gross)); border-radius: calc(24px * var(--gross)); } .schild.ruf { font-size: calc(22px * var(--gross)); } .schild.gross { font-size: calc(23px * var(--gross)); } .schild.versteck { font-size: calc(18px * var(--gross)); } .schild.ranke { font-size: calc(21px * var(--gross)); }
+  .schild.eimer { width: calc(210px * var(--gross)); } .schild.tor { width: auto; min-width: calc(132px * var(--gross)); max-width: calc(190px * var(--gross)); }
+  .kartenort { font-size: calc(17px * var(--gross)); } .kartenort i { width: calc(32px * var(--gross)); height: calc(32px * var(--gross)); }
+  /* Höhen, die sich nach dem Bildschirm richten, sind schon groß genug. */
+  .maerchenbild canvas { height: calc(24vh / var(--gross)); }
+}
