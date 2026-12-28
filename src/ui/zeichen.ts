@@ -1,5 +1,5 @@
 // Gezeichnete Zeichen für die Knöpfe. Sie sehen auf jedem Gerät gleich aus, anders als Emojis.
-const bild = (inhalt: string) => `<svg class="zei" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#4a2b17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
+export const bild = (inhalt: string) => `<svg class="zei" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#4a2b17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${inhalt}</svg>`;
 const sohle = (x: number, y: number, d: number) => `<g transform="translate(${x} ${y}) rotate(${d})"><path d="M0-9c4 0 5.5 4 4.6 8-.4 2-.9 3-.9 4h-7.4c0-1-.5-2-.9-4C-5.5-5-4-9 0-9z" fill="#8a4b2a"/><path d="M-3.4 6h6.8c.4 3-1 5-3.4 5s-3.8-2-3.4-5z" fill="#8a4b2a"/></g>`;
 export const ZEICHEN = {
   buch: bild('<path d="M24 13C19 8 11 8 5 10v27c6-2 14-2 19 3 5-5 13-5 19-3V10c-6-2-14-2-19 3z" fill="#fff6df"/><path d="M24 13v27"/><path d="M10 17c3-.7 6-.5 9 1M10 23c3-.7 6-.5 9 1M29 18c3-1.5 6-1.7 9-1M29 24c3-1.5 6-1.7 9-1" stroke="#b98526" stroke-width="2"/><path d="M33 9v-3h5v13l-2.5-2.5L33 19z" fill="#a53a34" stroke-width="1.8"/>'),

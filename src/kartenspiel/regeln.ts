@@ -3,12 +3,12 @@ import { K, SEITEN, type Merkmal } from './karten';
 
 export const RUNDEN = 6, PLAETZE = 3, HAND = 4, KOMBO = 3, FRAGEBONUS = 3;
 export interface Gelegt { nr: number; id: string; runde: number; plus: number; doppel?: boolean }
-export interface Seite { hand: { nr: number; id: string }[]; deck: { nr: number; id: string }[]; tisch: Gelegt[][]; kombo: number[]; geprueft: boolean[]; naechste: number }
+export interface Seite { hand: { nr: number; id: string }[]; deck: { nr: number; id: string }[]; tisch: Gelegt[][]; kombo: number[]; geprueft: boolean[]; /** Welche Märchenfrage hier schon gestellt wurde: 0 keine, 1 leicht, 2 schwer. */ wissen: number[]; naechste: number }
 export interface Stand { runde: number; dran: 0 | 1; s: [Seite, Seite]; ende: boolean; nr: number }
 const mischen = <T>(l: T[], z: () => number) => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 export function neu(deck0: string[], deck1: string[], z: () => number = Math.random): Stand {
-  let nr = 0; const seite = (d: string[]): Seite => { const deck = mischen(d, z).map(id => ({ nr: ++nr, id })); return { hand: deck.splice(0, HAND), deck, tisch: SEITEN.map(() => []), kombo: SEITEN.map(() => 0), geprueft: SEITEN.map(() => false), naechste: 0 }; };
+  let nr = 0; const seite = (d: string[]): Seite => { const deck = mischen(d, z).map(id => ({ nr: ++nr, id })); return { hand: deck.splice(0, HAND), deck, tisch: SEITEN.map(() => []), kombo: SEITEN.map(() => 0), geprueft: SEITEN.map(() => false), wissen: SEITEN.map(() => 0), naechste: 0 }; };
   return { runde: 1, dran: 0, s: [seite(deck0), seite(deck1)], ende: false, nr: 1000 };
 }
 /** So viele Runden liegt die Karte schon. */
@@ -92,6 +92,13 @@ export function legen(st: Stand, nr: number, seite: number): { gelegt: Gelegt; z
 }
 /** Merkmale, die alle drei Karten einer vollen Buchseite teilen. Leer, wenn es keine Kombo gibt oder sie schon geprüft ist. */
 export function komboMerkmale(st: Stand, w: number, seite: number): Merkmal[] { const l = st.s[w].tisch[seite]; if (l.length < PLAETZE || st.s[w].geprueft[seite]) return []; return K[l[0].id].merkmale.filter(x => l.every(g => K[g.id].merkmale.includes(x))); }
+/** Wo wartet noch eine Märchenfrage? Bei zwei Figuren aus demselben Märchen auf einer Seite eine leichte, bei dreien eine schwere. */
+export function bundFrage(st: Stand, w: number): { seite: number; maerchen: string; stufe: 1 | 2 } | null {
+  for (const [seite, l] of st.s[w].tisch.entries()) for (const m of new Set(l.map(g => K[g.id].maerchen))) { const n = new Set(l.filter(g => K[g.id].maerchen === m).map(g => g.id)).size, stufe = n - 1; if (stufe > st.s[w].wissen[seite]) return { seite, maerchen: m, stufe: stufe as 1 | 2 }; } return null;
+}
+/** Richtig beantwortet: Jede Karte aus diesem Märchen auf der Seite wird um 1 stärker. */
+export function bundLohn(st: Stand, w: number, f: { seite: number; maerchen: string; stufe: number }, gut: boolean) { st.s[w].wissen[f.seite] = f.stufe; if (gut) for (const g of st.s[w].tisch[f.seite]) if (K[g.id].maerchen === f.maerchen) g.plus++; }
+/** So gut kennt der Computer sein Märchen: Lehrling, Geselle, Meister. */ export const WISSEN = [0, .5, .8]; /** So gut legt er seine Karten, je Gegner und Schwierigkeit. */ export const KOENNEN = [[.3, .6, .85], [.45, .75, .95], [.6, .9, 1]];
 /** Nächster Zug. Nach dem Computer beginnt eine neue Runde. */
 export function weiter(st: Stand) {
   if (st.dran === 0) { st.dran = 1; return; }
@@ -99,7 +106,7 @@ export function weiter(st: Stand) {
 }
 export const kannLegen = (st: Stand) => { const s = st.s[st.dran]; return s.hand.length > 0 && s.tisch.some(l => l.length < PLAETZE); };
 
-const kopie = (st: Stand): Stand => ({ ...st, s: st.s.map(s => ({ ...s, hand: [...s.hand], deck: [...s.deck], tisch: s.tisch.map(l => [...l]), kombo: [...s.kombo], geprueft: [...s.geprueft] })) as [Seite, Seite] });
+const kopie = (st: Stand): Stand => ({ ...st, s: st.s.map(s => ({ ...s, hand: [...s.hand], deck: [...s.deck], tisch: s.tisch.map(l => [...l]), kombo: [...s.kombo], geprueft: [...s.geprueft], wissen: [...s.wissen] })) as [Seite, Seite] });
 /** Der Computer (oder ein Probespieler) sucht einen Zug. koennen 0 bis 1: Je kleiner, desto mehr rät er. Er sieht die Hand des Kindes nicht. */
 export function computerZug(st: Stand, koennen: number, z: () => number = Math.random): { nr: number; seite: number } | null {
   const w = st.dran; let beste: { nr: number; seite: number } | null = null, hoch = -1e9;

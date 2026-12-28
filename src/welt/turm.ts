@@ -1,5 +1,6 @@
 // Rapunzels Turm: ohne Tür und ohne Treppe, oben ein Fenster mit Vorsprung. Dazu der Zopf mit seinen neun Stufen.
 import * as THREE from 'three';
+import { geflochten, haarStoff } from './flechte';
 import { bauen, drehform, kasten, kegel, kugel, ring, walze, type Teil } from './formen';
 import { farbMat } from './material';
 
@@ -21,9 +22,9 @@ export function turmBauen(): Turm {
   const m = new THREE.Mesh(bauen(l), farbMat({ durchsicht: false })); m.castShadow = m.receiveShadow = true; G.add(m);
   const fenster = farbMat({}, { emissive: '#ffb85a', emissiveIntensity: .35 }) as THREE.MeshLambertMaterial, bogen = new THREE.Shape(); bogen.moveTo(-.84, 0); bogen.lineTo(-.84, 1.3); bogen.absarc(0, 1.3, .84, pi, 0, true); bogen.lineTo(.84, 0); G.add(new THREE.Mesh(bauen([{ g: new THREE.ShapeGeometry(bogen, 14), f: '#8a5a3c', f2: '#5a3a30', p: [0, S, 2.31] }]), fenster));
   // Der Zopf: drei Strähnen, dazu neun Bänder. Ein gehaltenes Band leuchtet golden.
-  const zopf = new THREE.Group(), z: Teil[] = []; zopf.position.set(0, S + .02, TURM.zopf); for (let i = 0; i < 46; i++) { const a = i * .9, k = i > 42 ? .8 - (i - 42) * .13 : 1; z.push({ g: kugel(.15, 9, 7), f: ['#ffdc78', '#f3c04e', '#e7ad3e'][i % 3], f2: '#c98a2e', p: [Math.sin(a) * .13, -i * .155, Math.cos(a) * .045], s: [1.15 * k, .85, .8 * k], r: [0, 0, Math.sin(a) * .6] }); }
-  const zm = new THREE.Mesh(bauen(z), farbMat()); zm.castShadow = true; zopf.add(zm); G.add(zopf); const matt = farbMat({}), gold = farbMat({ immerBunt: true }, { emissive: '#ffb93a', emissiveIntensity: .55 }), bandG = bauen([{ g: ring(.23, .055, pi * 2, 18), f: '#e25a5a', f2: '#a8332f', r: [pi / 2, 0, 0], s: [1, 1, 1.3] }, ...[-1, 1].map((s): Teil => ({ g: kugel(.13, 9, 7), f: '#f07a6a', f2: '#b53a38', p: [s * .17, .02, .22], s: [1.25, .75, .4], r: [0, 0, s * .35] })), { g: kugel(.06, 8, 6), f: '#ffe08a', p: [0, .01, .27] }]);
+  const zopf = new THREE.Group(); zopf.position.set(0, S + .02, TURM.zopf);
+  const zm = new THREE.Mesh(geflochten([0, 1, 2, 3, 4].map(i => new THREE.Vector3(0, -i * 1.76, 0)), { windungen: 11, dick: .25, quaste: true, oben: [0, 0, 1] }), haarStoff(false)); zm.castShadow = true; zopf.add(zm); G.add(zopf); const matt = farbMat({}), gold = farbMat({ immerBunt: true }, { emissive: '#ffb93a', emissiveIntensity: .55 }), bandG = bauen([{ g: ring(.23, .055, pi * 2, 18), f: '#e25a5a', f2: '#a8332f', r: [pi / 2, 0, 0], s: [1, 1, 1.3] }, ...[-1, 1].map((s): Teil => ({ g: kugel(.13, 9, 7), f: '#f07a6a', f2: '#b53a38', p: [s * .17, .02, .22], s: [1.25, .75, .4], r: [0, 0, s * .35] })), { g: kugel(.06, 8, 6), f: '#ffe08a', p: [0, .01, .27] }]);
   const baender = Array.from({ length: 9 }, (_, i) => { const b = new THREE.Mesh(bandG, matt); b.position.y = TURM.stufe(i + 1) - S + .05; zopf.add(b); return b; });
-  const kopfstueck = new THREE.Mesh(bauen(Array.from({ length: 15 }, (_, i): Teil => { const t = i / 14, p: P3 = [-.2 + t * .2, S + 1.3 - Math.sin(t * pi / 2) * 1.2, 2.45 + t * t * .67]; return { g: kugel(.13, 9, 7), f: ['#ffdc78', '#f3c04e', '#e7ad3e'][i % 3], f2: '#c98a2e', p: [p[0] + Math.sin(i * .9) * .06, p[1], p[2]], s: [1.1, .9, .85] }; })), farbMat()); G.add(kopfstueck);
+  const kopfstueck = new THREE.Mesh(geflochten(([[.62, .16, 2.78], [.4, .17, 2.8], [.15, .17, 2.9], [.02, .14, 3.04], [0, .02, 3.12], [0, -.1, 3.12]] as P3[]).map(([x, y, z]) => new THREE.Vector3(x, S + y, z)), { windungen: 2, dick: .25, oben: [0, 1, 0] }), haarStoff(false)); G.add(kopfstueck);
   return { gruppe: G, zopf, fenster, laenge(v) { zopf.scale.y = Math.max(.03, v); zopf.visible = v > .02; }, halten(n) { baender.forEach((b, i) => { b.material = i < n ? gold : matt; b.scale.setScalar(i < n ? 1.12 : 1); }); }, schwingen(t) { zopf.rotation.z = Math.sin(t * .9) * .008; } };
 }

@@ -16,27 +16,28 @@ texte:
   spruchFalsch: "Dieser Spruch passt nicht. Prüfe jedes Wort und die Reihenfolge."
   sieg: "Gewonnen!"
   niederlage: "Diesmal nimmt die Geschichte eine andere Wendung."
-  trost: "Auch fürs Mitspielen gibt es ein Wunderbuch. Probiere ein anderes Deck aus."
+  trost: "Auch fürs Mitspielen bekommst du ein Wunderbuch."
   regeln:
-    - "Du und dein Gegenüber legt abwechselnd Karten, jeder **sechs**. Auf jede Buchseite passen drei Karten von dir."
+    - "Du und dein Gegenüber legt abwechselnd Karten, jeder genau **sechs**. Auf deine drei Seiten würden neun passen. **Drei Plätze bleiben also immer frei**: Überlege, welche zwei Seiten du gewinnen willst."
     - "Jede Karte hat **Märchenkraft** und eine eigene Regel. Tippe eine Karte an, um sie zu lesen, und dann auf die Seite, auf die sie soll."
     - "Am Ende zählt jede Seite einzeln. Wer dort mehr Märchenkraft hat, gewinnt die Seite. Wer **zwei Seiten** gewinnt, ist Sieger. Bei Gleichstand gehört die Seite dir."
-    - "**Märchen-Bund:** Liegen Figuren aus demselben Märchen auf einer Seite, bekommt jede +1 für jede andere Figur aus ihrem Märchen. Rotkäppchen und der verkleidete Wolf passen also zusammen."
+    - "**Märchen-Bund:** Liegen Figuren aus demselben Märchen auf einer Seite, bekommt jede +1 für jede andere Figur aus ihrem Märchen. Dazu bekommst du eine **Märchenfrage**. Weißt du die Antwort, bekommt jede dieser Karten noch 1 Kraft dazu."
     - "**Merkmal-Kombo:** Haben drei deiner Karten auf einer Seite dasselbe Märchenmerkmal, bekommst du eine Frage. Erkennst du das Merkmal, gibt es 3 Kraft dazu."
     - "**Zauberfrage:** Einmal pro Spiel kannst du eine Frage beantworten. Ist sie richtig, bekommt deine nächste Karte 3 Kraft dazu."
+    - "**Wunderbücher:** Nach jeder Partie bekommst du ein Buch mit drei Karten. Je stärker dein Gegenüber, desto seltener die Karten."
 
 merkmale:
-  tier: { name: Sprechende Tiere, zeichen: "🐾" }
-  zauber: { name: Zauberei, zeichen: "✨" }
-  zahl: { name: Märchenzahlen, zeichen: "🔢" }
-  gut: { name: Das Gute, zeichen: "☀️" }
-  boese: { name: Das Böse, zeichen: "🌙" }
+  tier: { name: Sprechende Tiere }
+  zauber: { name: Zauberei }
+  zahl: { name: Märchenzahlen }
+  gut: { name: Das Gute }
+  boese: { name: Das Böse }
 
 seltenheiten:
-  gewoehnlich: { name: Gewöhnlich, zeichen: "●", gewicht: 60 }
-  selten: { name: Selten, zeichen: "◆", gewicht: 28 }
-  episch: { name: Episch, zeichen: "★", gewicht: 10 }
-  legendaer: { name: Legendär, zeichen: "♛", gewicht: 4 }
+  gewoehnlich: { name: Gewöhnlich }
+  selten: { name: Selten }
+  episch: { name: Episch }
+  legendaer: { name: Legendär }
 
 seiten: [Einleitung, Hauptteil, Schluss]
 
@@ -72,7 +73,7 @@ blaetter:
   - { id: riese, name: Riese, maerchen: Das tapfere Schneiderlein, kraft: 9, stufe: episch, merkmale: [boese], regel: "Macht sich breit: Deine anderen Karten auf dieser Seite bekommen −1.", spruch: "Stark ist er. Schlau ist er nicht." }
   - { id: igel, name: Igel, maerchen: Der Hase und der Igel, kraft: 4, stufe: legendaer, merkmale: [tier, gut], regel: "„Ick bün all hier!“ Seine Frau erscheint mit 4 Kraft auf der nächsten freien Seite.", spruch: "Er gewinnt jedes Rennen, ohne zu laufen." }
   - { id: rumpelstilzchen, name: Rumpelstilzchen, maerchen: Rumpelstilzchen, kraft: 4, stufe: legendaer, merkmale: [zauber, zahl, boese], regel: "Spinnt Stroh zu Gold: Die aufgedruckte Kraft deiner anderen Karten auf dieser Seite zählt doppelt.", spruch: "„Ach, wie gut, dass niemand weiß …“" }
-  - { id: du, name: Du selbst, maerchen: Dein eigenes Märchen, kraft: 5, stufe: legendaer, merkmale: [tier, zauber, zahl, gut, boese], regel: "Passt zu jeder Merkmal-Kombo. +1 für jedes andere Märchen, aus dem deine Karten auf dieser Seite stammen.", spruch: "Diese Geschichte schreibst du." }
+  - { id: du, name: Das Märchenkind, maerchen: Dein eigenes Märchen, kraft: 7, stufe: legendaer, merkmale: [tier, zauber, zahl, gut, boese], regel: "Kennt alle Märchen: Passt zu jeder Merkmal-Kombo. +1 für jedes andere Märchen, aus dem deine Karten auf dieser Seite stammen.", spruch: "Diese Geschichte schreibst du." }
   # Neu: noch mehr Figuren aus den Märchen der Unterrichtseinheit. Neue Karten immer unten anfügen.
   - { id: prinzessin, name: Die Königstochter, maerchen: Der Froschkönig, kraft: 3, stufe: gewoehnlich, merkmale: [gut], regel: "+2, wenn dein Froschkönig auf dem Tisch liegt, egal auf welcher Seite.", spruch: "Ihre goldene Kugel fiel in den Brunnen." }
   - { id: ente, name: Die weiße Ente, maerchen: Hänsel und Gretel, kraft: 2, stufe: gewoehnlich, merkmale: [tier, gut], regel: "Hilft euch über das Wasser: Deine nächste Karte bekommt +2.", spruch: "Sie trägt die Kinder nacheinander hinüber." }
@@ -92,29 +93,48 @@ gegner:
   - id: wolf
     figur: wolf
     name: Der verkleidete Wolf
+    kurz: Wolf
+    hilfe: [{ id: hund, text: "Lege den Hund dorthin, wo der Wolf schon viele Karten hat." }, { id: geisslein, text: "Dem jüngsten Geißlein kann niemand etwas anhaben." }, { id: schneiderlein, text: "Das Schneiderlein wird stark, wo drei Karten gegenüberliegen." }]
     sagt: "„Komm nur näher, mein Kind. Ich spiele ganz ehrlich!“"
     tipp: "Er und Rotkäppchen stammen aus demselben Märchen. Zusammen sind sie stärker."
     deck: [wolf, rotkaeppchen, hase, raeuber, hahn, esel, hund, katze, haensel, taube]
-    meister: [wolf, rotkaeppchen, grossmutter, kreidewolf, geissenmutter, geisslein, riese, koenigin, igel, hase]
+    meister: [wolf, rotkaeppchen, grossmutter, kreidewolf, geissenmutter, geisslein, hase, raeuber, jaeger, koenig]
   - id: hexe
     figur: hexe
     name: Die Hexe
+    kurz: Hexe
+    hilfe: [{ id: jaeger, text: "Der Jäger beschützt deine Karten vor der Hexe." }, { id: geisslein, text: "Das jüngste Geißlein versteckt sich. Die Hexe kann es nicht schwächen." }, { id: gretel, text: "Lege Gretel gegenüber einer bösen Figur. Dann bekommt sie +2." }]
     sagt: "„Knusper, knusper, knäuschen, wer spielt an meinem Häuschen?“"
     tipp: "Sie schwächt deine stärkste Karte. Der Jäger beschützt davor."
-    deck: [hexe, haensel, gretel, raeuber, ente, hase, wolf, frosch, koenig, hase]
+    deck: [hexe, haensel, gretel, raeuber, ente, wolf, frosch, koenig, hase, kreidewolf]
     meister: [hexe, haensel, gretel, koenigin, sterntaler, rapunzel, koenigssohn, riese, schneiderlein, holle]
   - id: rumpelstilzchen
     figur: rumpelstilzchen
     name: Rumpelstilzchen
+    kurz: Rumpel
+    hilfe: [{ id: hexe, text: "Die Hexe schwächt seine stärkste Karte um 3." }, { id: koenigin, text: "Die böse Königin ist immer stärker als seine stärkste Karte." }, { id: weisefrau, text: "Die weise Frau macht deine schwächste Karte stark." }]
     sagt: "„Heute back ich, morgen brau ich, übermorgen gewinn ich dir alle Seiten ab!“"
     tipp: "Er verdoppelt starke Karten. Lass ihm keine Seite allein."
-    deck: [rumpelstilzchen, koenig, zwerg, heinrich, schneiderlein, raeuber, hexe, riese, geisslein, frosch]
-    meister: [rumpelstilzchen, muellerstochter, koenig, dornroeschen, rosenprinz, weisefrau, riese, pyramide, hexe, rapunzel]
+    deck: [rumpelstilzchen, koenig, muellerstochter, koenigssohn, schneiderlein, raeuber, hexe, riese, geisslein, kreidewolf]
+    meister: [rumpelstilzchen, muellerstochter, koenig, siebengeisslein, igel, weisefrau, riese, pyramide, koenigin, hexe]
+
+# Wie leicht findet man welche Karten? Eine Zeile je Stufe, vom Wolf als Lehrling bis Rumpelstilzchen als Meister.
+# Wer verliert, bekommt das Buch der Stufe davor. „sicher“: Mindestens eine dieser Karten ist dabei, solange noch eine fehlt.
+wunderbuecher:
+  - { gewoehnlich: 80, selten: 20 }
+  - { gewoehnlich: 55, selten: 45 }
+  - { gewoehnlich: 40, selten: 44, episch: 16 }
+  - { gewoehnlich: 35, selten: 40, episch: 25 }
+  - { gewoehnlich: 25, selten: 38, episch: 37 }
+  - { gewoehnlich: 20, selten: 34, episch: 34, legendaer: 12 }
+  - { gewoehnlich: 16, selten: 30, episch: 38, legendaer: 16 }
+  - { gewoehnlich: 10, selten: 24, episch: 40, legendaer: 26 }
+  - { gewoehnlich: 10, selten: 20, episch: 40, legendaer: 30, sicher: legendaer }
 
 schwierigkeit:
   - { name: Lehrling, text: "Die Merkmale stehen auf deinen Karten." }
   - { name: Geselle, text: "Die Merkmale sind verdeckt. Du musst sie wissen." }
-  - { name: Meister, text: "Merkmale verdeckt, und dein Gegenüber hat sein bestes Deck." }
+  - { name: Meister, text: "Die Merkmale sind verdeckt, und dein Gegenüber hat sein bestes Deck." }
 
 # Zauberfragen. Falsch beantwortete Fragen kommen später wieder.
 fragen:
@@ -148,3 +168,93 @@ fragen:
   - { thema: Märchen kennen, frage: "Welche zwei Figuren gehören in dasselbe Märchen?", richtig: "der treue Heinrich und die Königstochter", lob: "Beide kommen im Froschkönig vor.", falsch: [{ form: "das tapfere Schneiderlein und Dornröschen", grund: "Dornröschen gehört zu den weisen Frauen und zum Prinzen." }, { form: "Rotkäppchen und die weiße Ente", grund: "Die Ente hilft Hänsel und Gretel über das Wasser." }] }
   - { thema: Märchen kennen, frage: "Womit vertreiben die Bremer Stadtmusikanten die Räuber?", richtig: "mit furchtbarem Lärm", lob: "Alle vier machen gleichzeitig Musik.", falsch: [{ form: "mit einem Zauberspruch", grund: "Zaubern können sie nicht. Sie schreien alle zugleich." }, { form: "mit schweren Steinen", grund: "Steine bekommt der Wolf bei den sieben Geißlein." }] }
   - { thema: Märchen kennen, frage: "Was schenkt die letzte weise Frau dem Dornröschen?", richtig: "Schlaf statt Tod", lob: "Sie kann den Fluch nicht aufheben, aber mildern.", falsch: [{ form: "eine goldene Kugel", grund: "Die goldene Kugel gehört der Königstochter im Froschkönig." }, { form: "eine rote Kappe", grund: "Die rote Kappe schenkt die Großmutter ihrem Rotkäppchen." }] }
+
+# Märchenfragen: Sie kommen, wenn Karten aus demselben Märchen auf einer Seite liegen.
+# „leicht“ bei zwei Karten, „schwer“ bei drei. Alle Antworten folgen der Fassung der Brüder Grimm.
+maerchenfragen:
+  "Die Bremer Stadtmusikanten":
+    leicht:
+      - { frage: "Warum läuft der Esel von seinem Herrn weg?", richtig: "Sein Herr will ihn loswerden.", lob: "Er ist alt und kann die schweren Säcke nicht mehr tragen.", falsch: [{ form: "Er hat sich mit dem Hund gestritten.", grund: "Den Hund trifft er erst unterwegs." }, { form: "Er will einen Schatz suchen.", grund: "Er will in Bremen Musik machen." }] }
+      - { frage: "Wer steht ganz oben, als die vier vor dem Räuberhaus Musik machen?", richtig: "der Hahn", lob: "Esel, Hund, Katze, Hahn: So stehen sie übereinander.", falsch: [{ form: "die Katze", grund: "Die Katze steht auf dem Hund, und auf ihr sitzt der Hahn." }, { form: "der Hund", grund: "Der Hund steht gleich über dem Esel." }] }
+      - { frage: "Was hält der Räuber im dunklen Haus für glühende Kohlen?", richtig: "die Augen der Katze", lob: "Er will daran ein Schwefelhölzchen anzünden. Da springt sie ihm ins Gesicht.", falsch: [{ form: "die Augen des Hahns", grund: "Der Hahn sitzt oben auf dem Balken." }, { form: "goldene Münzen", grund: "Er sucht Feuer und sieht in Wahrheit die Katzenaugen." }] }
+    schwer:
+      - { frage: "Wo leben die vier Tiere am Ende?", richtig: "im Haus der Räuber", lob: "Dort gefällt es ihnen so gut, dass sie bleiben. In Bremen kommen sie nie an.", falsch: [{ form: "in der Stadt Bremen", grund: "Nach Bremen wollten sie nur. Sie bleiben unterwegs im Räuberhaus." }, { form: "wieder bei ihren Herren", grund: "Dorthin können sie nicht zurück, dort drohte ihnen der Tod." }] }
+      - { frage: "Der Räuber erzählt von einem Richter, der gerufen hat. Wer war das wirklich?", richtig: "der Hahn auf dem Dach", lob: "Sein Kikeriki klang für den Räuber wie ein Urteil.", falsch: [{ form: "der Esel auf dem Mist", grund: "Den Esel hält er für ein schwarzes Ungetüm mit einer Holzkeule." }, { form: "der Hund an der Tür", grund: "Den Hund hält er für einen Mann mit einem Messer." }] }
+  "Hänsel und Gretel":
+    leicht:
+      - { frage: "Was streut Hänsel beim ersten Mal auf den Weg?", richtig: "weiße Kieselsteine", lob: "Sie glänzen im Mondschein und zeigen den Heimweg.", falsch: [{ form: "Brotkrumen", grund: "Die nimmt er erst beim zweiten Mal, und die Vögel fressen sie auf." }, { form: "goldene Münzen", grund: "Geld hat die arme Familie nicht." }] }
+      - { frage: "Womit täuscht Hänsel die Hexe, wenn sie seinen Finger fühlen will?", richtig: "mit einem Knöchlein", lob: "Die Hexe sieht schlecht und wundert sich, dass er nicht dick wird.", falsch: [{ form: "mit einem Lebkuchen", grund: "Er hält ihr einen kleinen Knochen hin." }, { form: "mit einem Kieselstein", grund: "Die Kieselsteine hat er auf den Weg gestreut." }] }
+      - { frage: "Wer besiegt die Hexe?", richtig: "Gretel", lob: "Sie schiebt die Hexe in den Backofen.", falsch: [{ form: "Hänsel", grund: "Hänsel ist eingesperrt. Gretel rettet ihn." }, { form: "der Vater", grund: "Der Vater ist zu Hause. Gretel ist die Mutige." }] }
+    schwer:
+      - { frage: "Warum schickt man die Kinder in den Wald?", richtig: "Die Familie hat kaum noch Brot.", lob: "Es herrscht große Not, und alle hungern.", falsch: [{ form: "Sie sollen dort eine Hexe fangen.", grund: "Von der Hexe weiß noch niemand." }, { form: "Sie waren faul und frech.", grund: "Davon steht nichts im Märchen. Die Familie hat nichts zu essen." }] }
+      - { frage: "Warum trägt die weiße Ente die Kinder einzeln über das Wasser?", richtig: "Zusammen sind sie zu schwer.", lob: "Darauf achtet die kluge Gretel.", falsch: [{ form: "Hänsel hat Angst vor dem Wasser.", grund: "Es geht um das Gewicht, nicht um Angst." }, { form: "Die Ente gehört der Hexe.", grund: "Die Ente hilft den Kindern freiwillig." }] }
+  "Aschenputtel":
+    leicht:
+      - { frage: "Wer hilft Aschenputtel, die Linsen aus der Asche zu lesen?", richtig: "die Tauben", lob: "„Die guten ins Töpfchen, die schlechten ins Kröpfchen.“", falsch: [{ form: "die Stiefschwestern", grund: "Die Stiefschwestern machen ihr das Leben schwer." }, { form: "sieben Zwerge", grund: "Die sieben Zwerge gehören zu Schneewittchen." }] }
+      - { frage: "Woran erkennt der Königssohn die richtige Braut?", richtig: "Ihr passt der goldene Schuh.", lob: "Den Stiefschwestern ist er zu klein.", falsch: [{ form: "Sie kennt seinen geheimen Namen.", grund: "Einen Namen errät man bei Rumpelstilzchen." }, { form: "Sie hat die längsten Haare.", grund: "Das lange Haar gehört Rapunzel." }] }
+      - { frage: "Woher bekommt Aschenputtel in der Fassung der Brüder Grimm ihr Kleid?", richtig: "vom Baum am Grab der Mutter", lob: "Ein weißer Vogel wirft es ihr herab.", falsch: [{ form: "von einer Fee mit Zauberstab", grund: "Die Fee kommt in einer anderen Fassung vor, nicht bei den Brüdern Grimm." }, { form: "vom Königssohn", grund: "Der Königssohn sieht sie erst auf dem Fest." }] }
+    schwer: []
+  "Schneewittchen":
+    leicht:
+      - { frage: "Wen befragt die böse Königin immer wieder?", richtig: "ihren Spiegel", lob: "„Spieglein, Spieglein an der Wand …“", falsch: [{ form: "eine weise Frau", grund: "Die weisen Frauen gehören zu Dornröschen." }, { form: "den ältesten Zwerg", grund: "Die Zwerge beschützen Schneewittchen vor der Königin." }] }
+      - { frage: "Womit vergiftet die Königin Schneewittchen beim letzten Mal?", richtig: "mit einem Apfel", lob: "Nur die rote Hälfte ist vergiftet.", falsch: [{ form: "mit einem Lebkuchen", grund: "Lebkuchen gibt es am Haus der Hexe." }, { form: "mit einer Spindel", grund: "An der Spindel sticht sich Dornröschen." }] }
+      - { frage: "Was macht der Jäger, der Schneewittchen töten soll?", richtig: "Er lässt sie laufen.", lob: "Er hat Mitleid mit ihr.", falsch: [{ form: "Er versteckt sie im Schloss.", grund: "Sie flieht allein in den Wald und findet das Haus der Zwerge." }, { form: "Er schneidet einem Wolf den Bauch auf.", grund: "Das macht der Jäger bei Rotkäppchen." }] }
+    schwer: []
+  "Rotkäppchen":
+    leicht:
+      - { frage: "Was bringt Rotkäppchen der Großmutter?", richtig: "Kuchen und Wein", lob: "Die Großmutter ist krank und soll sich daran stärken.", falsch: [{ form: "Äpfel und Nüsse", grund: "Im Korb sind Kuchen und Wein." }, { form: "eine goldene Kugel", grund: "Die goldene Kugel gehört in den Froschkönig." }] }
+      - { frage: "Wozu überredet der Wolf das Rotkäppchen?", richtig: "Es soll Blumen pflücken.", lob: "So gewinnt er Zeit und läuft voraus zur Großmutter.", falsch: [{ form: "Es soll nach Hause gehen.", grund: "Er will, dass es im Wald bleibt und trödelt." }, { form: "Es soll ihm den Kuchen geben.", grund: "Den Kuchen will er nicht. Er will beide fressen." }] }
+      - { frage: "Was macht den Jäger vor dem Haus stutzig?", richtig: "ein lautes Schnarchen", lob: "Er denkt: „Wie die alte Frau schnarcht!“", falsch: [{ form: "ein heller Lichtschein", grund: "Er hört etwas, er sieht nichts." }, { form: "ein trauriges Lied", grund: "Gesungen wird im Turm von Rapunzel." }] }
+    schwer:
+      - { frage: "Warum schießt der Jäger nicht sofort auf den Wolf?", richtig: "Die Großmutter könnte im Bauch sein.", lob: "Vielleicht hat der Wolf sie gefressen, und sie lebt noch. Darum nimmt er eine Schere.", falsch: [{ form: "Er hat sein Gewehr vergessen.", grund: "Er will gerade zielen. Dann fällt ihm die Großmutter ein." }, { form: "Der Wolf verspricht, sich zu bessern.", grund: "Der Wolf schläft und spricht gar nicht." }] }
+      - { frage: "Was hat die Mutter dem Rotkäppchen gesagt?", richtig: "Es soll nicht vom Weg abgehen.", lob: "Weil es nicht darauf hört, kommt alles so schlimm. Darin steckt die Lehre.", falsch: [{ form: "Es soll im Wald übernachten.", grund: "Es soll geradewegs zur Großmutter gehen." }, { form: "Es soll einen Jäger mitnehmen.", grund: "Es geht allein. Der Jäger kommt erst später zufällig vorbei." }] }
+  "Der Froschkönig":
+    leicht:
+      - { frage: "Was fällt der Königstochter in den Brunnen?", richtig: "ihre goldene Kugel", lob: "Sie ist ihr liebstes Spielwerk.", falsch: [{ form: "ihr goldener Schuh", grund: "Den goldenen Schuh verliert Aschenputtel." }, { form: "ihr Ring", grund: "Einen Ring verschenkt die Müllerstochter an Rumpelstilzchen." }] }
+      - { frage: "Was muss die Königstochter dem Frosch versprechen?", richtig: "Er darf von ihrem Teller essen.", lob: "Er möchte ihr Freund sein. Sie verspricht es, will es aber nicht halten.", falsch: [{ form: "Sie schenkt ihm das halbe Königreich.", grund: "Kleider, Perlen und Krone will der Frosch nicht. Er möchte ihr Freund sein." }, { form: "Sie errät seinen Namen.", grund: "Einen Namen muss man bei Rumpelstilzchen erraten." }] }
+      - { frage: "Wer sorgt dafür, dass sie ihr Versprechen hält?", richtig: "ihr Vater, der König", lob: "„Was du versprochen hast, das musst du auch halten.“", falsch: [{ form: "der treue Heinrich", grund: "Heinrich ist der Diener des Prinzen und kommt erst am Schluss." }, { form: "ihre Schwestern", grund: "Die Schwestern greifen nicht ein." }] }
+    schwer:
+      - { frage: "Warum trägt der treue Heinrich drei eiserne Bänder um sein Herz?", richtig: "Es soll vor Kummer nicht zerspringen.", lob: "Sein Herr war in einen Frosch verwandelt.", falsch: [{ form: "Sie schützen ihn vor Schwertern im Kampf.", grund: "Es geht um Kummer, nicht um einen Kampf." }, { form: "Eine Hexe hat ihn gefesselt.", grund: "Die Hexe hat den Prinzen verzaubert, nicht Heinrich." }] }
+      - { frage: "Wodurch verwandelt sich der Frosch bei den Brüdern Grimm?", richtig: "Er wird an die Wand geworfen.", lob: "Die Königstochter ist zornig und wirft ihn. Der Kuss kommt erst in anderen Fassungen vor.", falsch: [{ form: "Er bekommt einen Kuss.", grund: "So erzählen es andere Fassungen. Bei Grimm wirft sie ihn an die Wand." }, { form: "Er trinkt aus dem tiefen Brunnen.", grund: "Der Brunnen verwandelt ihn nicht." }] }
+  "Der Hase und der Igel":
+    leicht:
+      - { frage: "Wie gewinnt der Igel das Wettrennen?", richtig: "Seine Frau wartet am Ziel.", lob: "Beide sehen gleich aus, und der Hase merkt nichts.", falsch: [{ form: "Er reitet auf einem Hund mit.", grund: "Er läuft gar nicht. Seine Frau hilft ihm." }, { form: "Er trägt Zauberstiefel.", grund: "Stiefel trägt der gestiefelte Kater." }] }
+      - { frage: "Warum ärgert sich der Igel über den Hasen?", richtig: "Der Hase verspottet seine Beine.", lob: "Er lacht über die krummen Igelbeine. Darum fordert ihn der Igel heraus.", falsch: [{ form: "Der Hase hat seine Rüben gefressen.", grund: "Der Hase verspottet seine Beine." }, { form: "Der Hase hat ihn beim Rennen besiegt.", grund: "Der Hase gewinnt kein einziges Mal." }] }
+      - { frage: "Was ruft der Igel jedes Mal, wenn der Hase ankommt?", richtig: "„Ick bün all hier!“", lob: "Das ist Plattdeutsch und heißt: Ich bin schon da!", falsch: [{ form: "„Heute back ich, morgen brau ich!“", grund: "Das singt Rumpelstilzchen am Feuer." }, { form: "„Sieben auf einen Streich!“", grund: "Das steht auf dem Gürtel des tapferen Schneiderleins." }] }
+    schwer: []
+  "Der Wolf und die sieben Geißlein":
+    leicht:
+      - { frage: "Wo versteckt sich das jüngste Geißlein?", richtig: "im Kasten der Wanduhr", lob: "Dort findet der Wolf es nicht.", falsch: [{ form: "unter dem Tisch", grund: "Dort versteckt sich ein anderes Geißlein, und der Wolf findet es." }, { form: "im Backofen", grund: "Auch im Ofen sucht der Wolf und findet ein Geißlein." }] }
+      - { frage: "Was macht der Wolf, damit seine Pfote weiß aussieht?", richtig: "Er nimmt Teig und Mehl.", lob: "Dafür geht er zum Bäcker und zum Müller.", falsch: [{ form: "Er frisst Kreide.", grund: "Kreide frisst er für eine feine Stimme." }, { form: "Er zieht Handschuhe an.", grund: "Handschuhe hat der Wolf nicht. Er nimmt Teig und Mehl." }] }
+      - { frage: "Wohin geht die alte Geiß am Anfang?", richtig: "in den Wald, um Futter zu holen", lob: "Vorher warnt sie ihre Kinder vor dem Wolf.", falsch: [{ form: "zum Brunnen, um Wasser zu holen", grund: "Am Brunnen endet die Geschichte des Wolfs." }, { form: "zum Müller, um Mehl zu kaufen", grund: "Zum Müller geht der Wolf." }] }
+    schwer:
+      - { frage: "Woran erkennen die Geißlein den Wolf zuerst?", richtig: "an seiner rauen Stimme", lob: "Danach frisst er Kreide. Dann verrät ihn die schwarze Pfote.", falsch: [{ form: "an seinen großen Ohren", grund: "Über die Ohren wundert sich Rotkäppchen." }, { form: "an seinem Schnarchen", grund: "Er schnarcht erst später auf der Wiese." }] }
+      - { frage: "Was geschieht mit den sechs gefressenen Geißlein?", richtig: "Sie springen lebendig aus seinem Bauch.", lob: "Die Mutter schneidet ihn auf und füllt ihn mit Steinen.", falsch: [{ form: "Sie werden in Steine verwandelt.", grund: "Die Steine kommen in den Bauch, damit der Wolf nichts merkt." }, { form: "Der Wolf lässt sie nach einem Tag frei.", grund: "Der Wolf schläft. Die Mutter befreit sie." }] }
+  "Das tapfere Schneiderlein":
+    leicht:
+      - { frage: "Wen hat das Schneiderlein mit einem Streich erschlagen?", richtig: "sieben Fliegen", lob: "Sie saßen auf seinem Brot mit Mus.", falsch: [{ form: "sieben Riesen", grund: "Das glauben die anderen nur. Es waren Fliegen." }, { form: "sieben Räuber", grund: "Es waren Fliegen auf seinem Musbrot." }] }
+      - { frage: "Was drückt das Schneiderlein aus, als der Riese Wasser aus einem Stein presst?", richtig: "einen weichen Käse", lob: "Der Riese hält den Käse für einen Stein.", falsch: [{ form: "einen nassen Schwamm", grund: "Er hat einen Käse in der Tasche." }, { form: "einen saftigen Apfel", grund: "Es ist ein Käse." }] }
+      - { frage: "Was steht auf dem Gürtel des Schneiderleins?", richtig: "„Sieben auf einen Streich!“", lob: "Alle denken an sieben Männer. So hält man es für einen Helden.", falsch: [{ form: "„Etwas Besseres als den Tod!“", grund: "Das sagt der Esel bei den Bremer Stadtmusikanten." }, { form: "„Tischlein, deck dich!“", grund: "Das gehört in ein anderes Märchen." }] }
+    schwer: []
+  "Dornröschen":
+    leicht:
+      - { frage: "Woran sticht sich Dornröschen?", richtig: "an einer Spindel", lob: "Danach fällt das ganze Schloss in Schlaf.", falsch: [{ form: "an einer Rose", grund: "Die Dornenhecke wächst erst, als alle schlafen." }, { form: "an einer Nadel im Apfel", grund: "Der vergiftete Apfel gehört zu Schneewittchen." }] }
+      - { frage: "Wer schläft zusammen mit Dornröschen ein?", richtig: "das ganze Schloss", lob: "Sogar der Koch und die Fliegen an der Wand schlafen.", falsch: [{ form: "nur der König", grund: "Alle schlafen ein, auch die Tiere." }, { form: "niemand sonst", grund: "Alle im Schloss schlafen mit." }] }
+      - { frage: "Was wächst rund um das schlafende Schloss?", richtig: "eine hohe Dornenhecke", lob: "Nach ihr ist Dornröschen benannt.", falsch: [{ form: "ein Wald aus Bohnen", grund: "Es ist eine Hecke aus Dornen." }, { form: "ein Berg aus Glas", grund: "Es ist eine Hecke aus Dornen." }] }
+    schwer:
+      - { frage: "Warum lädt der König eine der weisen Frauen nicht ein?", richtig: "Ihm fehlt ein goldener Teller.", lob: "Er hat zwölf Teller, aber es gibt dreizehn weise Frauen. Darum rächt sich die dreizehnte.", falsch: [{ form: "Er hat große Angst vor ihr.", grund: "Es fehlt ihm einfach ein goldener Teller." }, { form: "Sie wohnt zu weit weg.", grund: "Es geht um die Teller: zwölf für dreizehn Frauen." }] }
+      - { frage: "Warum kommt der Königssohn ohne Kampf durch die Hecke?", richtig: "Die hundert Jahre sind vorbei.", lob: "Die Dornen werden zu Blumen und lassen ihn durch.", falsch: [{ form: "Er hat ein Zauberschwert.", grund: "Er braucht kein Schwert. Die Hecke öffnet sich von selbst." }, { form: "Eine gute Fee trägt ihn hinüber.", grund: "Die Hecke öffnet sich, weil die Zeit um ist." }] }
+  "Rapunzel":
+    leicht:
+      - { frage: "Woher hat Rapunzel ihren Namen?", richtig: "von einer Salatpflanze", lob: "Sie wuchs im Garten der Zauberin. Rapunzels Mutter wollte unbedingt davon essen.", falsch: [{ form: "von einem hohen Turm", grund: "In den Turm kommt sie erst mit zwölf Jahren." }, { form: "von einer goldenen Blume", grund: "Rapunzeln sind Pflanzen, die man als Salat isst." }] }
+      - { frage: "Wie kommt man in Rapunzels Turm?", richtig: "an ihrem Zopf hinauf", lob: "Der Turm hat weder Tür noch Treppe.", falsch: [{ form: "über eine geheime Treppe", grund: "Eine Treppe gibt es nicht." }, { form: "mit einem Zauberspruch", grund: "Man ruft sie, und dann klettert man am Haar hinauf." }] }
+      - { frage: "Was macht die Zauberin, als sie vom Königssohn erfährt?", richtig: "Sie schneidet Rapunzels Haar ab.", lob: "Dann bringt sie Rapunzel in eine einsame Gegend.", falsch: [{ form: "Sie lädt ihn zum Essen ein.", grund: "Sie ist zornig." }, { form: "Sie verwandelt ihn in einen Frosch.", grund: "Ein verwandelter Prinz kommt im Froschkönig vor." }] }
+    schwer: []
+  "Rumpelstilzchen":
+    leicht:
+      - { frage: "Was behauptet der Müller über seine Tochter?", richtig: "Sie kann Stroh zu Gold spinnen.", lob: "Das ist gelogen und bringt sie in große Gefahr.", falsch: [{ form: "Sie kann mit Tieren sprechen.", grund: "Er prahlt damit, dass sie Stroh zu Gold spinnt." }, { form: "Sie ist eine Königstochter.", grund: "Sie ist die Tochter eines Müllers und wird erst später Königin." }] }
+      - { frage: "Was muss die Königin herausfinden, um ihr Kind zu behalten?", richtig: "den Namen des Männchens", lob: "Sie hat drei Tage Zeit.", falsch: [{ form: "das Versteck des Goldes", grund: "Es geht um den Namen." }, { form: "den Weg aus dem Wald", grund: "Es geht um den Namen." }] }
+      - { frage: "Wie erfährt die Königin den richtigen Namen?", richtig: "Ein Bote belauscht es.", lob: "Das Männchen tanzt ums Feuer und singt: „Ach, wie gut, dass niemand weiß …“", falsch: [{ form: "Der Spiegel verrät ihn.", grund: "Der Spiegel gehört der Königin bei Schneewittchen." }, { form: "Der Müller kennt ihn schon.", grund: "Ein Bote hört ihn im Wald." }] }
+    schwer:
+      - { frage: "Was gibt die Müllerstochter dem Männchen in der ersten Nacht?", richtig: "ihr Halsband", lob: "In der zweiten Nacht gibt sie den Ring, in der dritten verspricht sie ihr Kind.", falsch: [{ form: "ihren Ring", grund: "Den Ring gibt sie in der zweiten Nacht." }, { form: "ihr erstes Kind", grund: "Das verspricht sie erst in der dritten Nacht." }] }
+      - { frage: "Warum verspricht sie dem Männchen in der dritten Nacht ihr Kind?", richtig: "Sie hat nichts anderes mehr.", lob: "Halsband und Ring hat sie schon hergegeben.", falsch: [{ form: "Sie mag keine Kinder.", grund: "Später freut sie sich sehr über ihr Kind und will es behalten." }, { form: "Der König befiehlt es ihr.", grund: "Der König weiß von dem Männchen nichts." }] }

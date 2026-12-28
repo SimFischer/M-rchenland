@@ -39,7 +39,7 @@ async function bauenZimmer() {
 }
 class Zimmer extends Buehne3D implements Detektivort {
   readonly rapunzel: Figur; private wand: { karten: THREE.Mesh[]; faeden: THREE.Mesh[] };
-  constructor(w: Welt, g: Gegend) { super(w, g, 'turm'); this.wand = g.gruppe.userData.wand; this.rapunzel = g.figur(rapunzel(), 1.3, -2.7, .1, 0); this.rapunzel.userData.starr = true; this.ruhe(); }
+  constructor(w: Welt, g: Gegend) { super(w, g, 'turm'); this.wand = g.gruppe.userData.wand; this.rapunzel = g.figur(rapunzel(), 1.3, -2.7, .1, 0); this.rapunzel.userData.starr = true; this.rapunzel.userData.zopf.vorn = -1; this.ruhe(); }
   protected h() { return 0; }
   private zeigen(n: number) { this.wand.karten.forEach((m, i) => { m.visible = i < n; m.scale.setScalar(1); }); this.wand.faeden.forEach((m, i) => { m.visible = i < n - 1; }); }
   ruhe() { this.zeigen(fallGeloest() ? 5 : 0); this.hin(this.rapunzel, 1.95, -2.75, -.35, 0); }

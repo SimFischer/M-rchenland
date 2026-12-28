@@ -6,6 +6,7 @@ import { bauen, drehform, kapsel, kasten, kegel, kugel, ring, walze, type Teil }
 import { bartForm, brauen, gesicht, kronenTeile, rockForm } from './maerchenfiguren';
 import { ModellFigur, type Anbau, type Bauplan, type Wahl } from './modellfigur';
 import { PROFIL, radius, schwert, tuch } from './spielfigur';
+import { Zopf } from './zopf';
 
 type P = [number, number, number];
 const pi = Math.PI, GOLD = '#ffcf4a', GOLD2 = '#c98a1e', TIEF = .88, WEISS = '#fffaf0';
@@ -108,8 +109,10 @@ export function waldfee(): ModellFigur {
 }
 
 // ---- Die Zauberberge ----
-export const rapunzel = bau('rapunzel', () => { const H = '#ffd66e', H2 = '#d99c34'; return { mass: .72, kopf: 'scheitel', haar: H, haar2: '#b98028', o: '#5f9668', o2: '#3f6e4c', r: '#9cc47e', r2: '#5f8f5e', a: WEISS, s: '#f3d27a', g: '#f3d27a', saum: .04, weit: .64, kragen: [WEISS, .055], schnuerung: '#ffe9a8',
-  amKopf: [...Array.from({ length: 11 }, (_, i): Teil => ({ g: kugel(.17 - i * .005, 11, 8), f: i % 2 ? '#f3c04e' : H, f2: H2, p: [Math.sin(i * .9) * .04, 1.5 - i * .135, -.5 - Math.sin(i * .4) * .1], s: [1.1, .85, .85] })), { g: ring(.1, .035, pi * 2, 14), f: '#e58aa5', p: [0, .06, -.42], r: [pi / 2, 0, 0] }, ...bluete(-.33, 2.02, .36, '#e58aa5', 1.1), ...bluete(-.05, 2.14, .32, '#ffffff', 1.1), ...bluete(.27, 2.06, .37, '#8fb0f0', 1.1)] }; });
+const rapunzelOhneZopf = bau('rapunzel', () => { const H = '#ffd66e'; return { mass: .72, kopf: 'scheitel', haar: H, haar2: '#b98028', o: '#5f9668', o2: '#3f6e4c', r: '#9cc47e', r2: '#5f8f5e', a: WEISS, s: '#f3d27a', g: '#f3d27a', saum: .04, weit: .64, kragen: [WEISS, .055], schnuerung: '#ffe9a8',
+  amKopf: [...bluete(-.33, 2.02, .36, '#e58aa5', 1.1), ...bluete(-.05, 2.14, .32, '#ffffff', 1.1), ...bluete(.27, 2.06, .37, '#8fb0f0', 1.1)] }; });
+/** Ihr Zopf reicht bis auf den Boden und liegt dort in Schlaufen. weit = 0 legt ihn eng um den Rock, damit er auf eine Karte passt. */
+export function rapunzel(weit = 1): ModellFigur { const f = rapunzelOhneZopf(), z = new Zopf(f, weit, false); f.userData.zopf = z; f.bewegung = (_, dt) => z.legen(dt); return f; }
 export const koenigssohn = bau('koenigssohn', () => ({ mass: .78, mann: true, kopf: 'kurz', haar: '#a8672f', haar2: '#7a4a22', o: '#5f8ac4', o2: '#3c5f94', r: '#547cb8', r2: '#335283', a: '#6a94cc', s: GOLD, g: '#5a3620', stiefel: '#5a3826', hutlage: [1.5, -.01, 0], schnalle: true, kragen: [WEISS], knoepfe: GOLD, mantel: ['#e0b850', '#a87a2c', WEISS, '#c8332f'], hut: [{ g: ring(.298, .024, pi * 2, 26), f: GOLD, p: [0, .2, -.02], r: [pi / 2 - .16, 0, 0] }, { g: new THREE.OctahedronGeometry(.052, 0), f: '#4fae8a', p: [0, .245, .275], s: [.8, 1.1, .5] }] }));
 const MUETZEN = ['#4f8a86', '#c8443c', '#d99a2e', '#7f5a9c', '#5f8f4a', '#5b7fb5', '#c8607d'], KITTEL = ['#9a6a3e', '#6f7f5a', '#5b6f95', '#7f8f4a', '#a8583a', '#6f5a86', '#4f7f78'], BAERTE = ['#fffaf0', '#e9e2d4', '#b8753a', '#e3d3b0', '#8a5f3c', '#efe9de', '#c99350'];
 /** Die sieben Zwerge. 0 ist der Älteste, zum Sprechen. */

@@ -44,6 +44,8 @@ Ein Kartenspiel mit den Figuren des Märchenlandes (`kartenspiel.html`). Der Ein
 - Karten, Gegner, Fragen, Texte und das Zauberwort: `src/inhalte/kartenspiel.yaml`. Leeres Zauberwort (`""`) heißt: sofort offen.
 - `src/kartenspiel/regeln.ts`: Regeln und Computergegner ohne Bild. `sammlung.ts`: Karten, Wunderbücher, Sammelspruch aus sieben Wörtern. `figuren.ts`: welche Figur zu welcher Karte gehört. `tisch.ts`: das 3D-Bild. `kulisse.ts`: die Märchenwelt rund um das Buch. `auftritte.ts`: die kurze Szene jeder Karte beim Ausspielen und die Ruhebewegungen. `wunderbuch.ts`: das fliegende Märchenbuch, aus dem je fünf neue Karten steigen. `spiel.ts`: Ablauf und Oberfläche.
 - Mit `kartenspiel.html?probe` startet es ohne Schloss und Zauberwort, dazu gibt es einen Knopf für alle Karten.
+- `oberflaeche.ts`, `album.ts`, `partie.ts`, `buecher.ts`, `fest.ts`: die einzelnen Seiten. `deck.ts`: Hilfen beim Deckbau. `zeichen.ts`: alle gezeichneten Symbole.
+- Welche Karten ein Sieg bringen kann, steht unter `wunderbuecher`, die Fragen zum Märchen-Bund unter `maerchenfragen`. `node werkzeuge/balance.mjs 100` rechnet nach, wie lange Kinder zum Sammeln brauchen.
 - `npm run pruefen-karten` spielt 2000 Partien durch und prüft Regeln und Sammelspruch.
 - Ohne 3D-Grafik gibt es dieses Spiel nicht.
 
