@@ -213,6 +213,7 @@ nachher:
   - { wer: Hahn, text: "Kikeriki! Sie rennen, als wäre ein Gespenst hinter ihnen her." }
   - { wer: Hund, text: "Im Haus stehen noch Brot, Käse und Kuchen. Heute wird niemand von uns hungrig einschlafen!" }
   - { wer: Katze, text: "Freut euch nicht zu früh. Räuber geben selten beim ersten Mal auf. Besuch uns im Haus, dann halten wir zusammen Wache!" }
+  - { wer: Esel, text: "Du wunderst dich über Bremen? Die Stadt gibt es wirklich, das ist im Märchen eine Ausnahme. Wir sind dort aber nie angekommen: Unser Märchen spielt in einem Wald ohne Namen." }
 
 seite:
   titel: "Wörtliche Rede"

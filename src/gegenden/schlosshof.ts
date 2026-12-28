@@ -10,15 +10,19 @@ import type { Hecke3D } from '../stationen/hecke-bild';
 import { sprich, warte } from '../ui/ui';
 import { taube, type Figur } from '../welt/figuren';
 import { bauen, kapsel, kugel, type Teil } from '../welt/formen';
+import { LABYRINTH } from '../begegnungen/labyrinth';
 import { Gegend } from '../welt/gegend';
 import { dornroeschen, koch, koenig, koenigsmutter, kuechenjunge, schlaeft, sterntaler } from '../welt/grimmfiguren';
 import { farbMat, u } from '../welt/material';
 import { hund } from '../welt/musikanten';
 import { hofGelaende, hofHoehe, HOFWEG, schlosshofBauen, SH, type Schlosshof } from '../welt/schlosshof';
 import { Tier } from '../welt/tiere';
+import { rosenbogen } from '../welt/talzauber';
 import type { Welt } from '../welt/welt';
 import { igelAufstellen, pferdZiel, zielBauer, type Bauplan, type Leitung } from './leitung';
 
+/** Hier führt ein Rosenbogen durch die rechte Hofmauer in den Schlossgarten. */
+const GARTEN = -23.4;
 const pi = Math.PI, LIEGT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), .4).multiply(new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0))));
 async function bauenHof() {
   const t = await schlosshofBauen(import.meta.env.BASE_URL), g = new Gegend('schlosshof'), p = g.physik, b = hofGelaende(), h = hofHoehe; g.gruppe = t.gruppe; g.hoehe = h; g.weg = HOFWEG; g.gruppe.userData.sh = t;
@@ -26,7 +30,7 @@ async function bauenHof() {
   // Unsichtbare Grenzen: links und rechts vom Weg, hinter dem Eingang und zwischen Hecke und Mauer
   for (const q of HOFWEG) if (q.y > 9 && q.y < 61) for (const s of [-1, 1]) p.kasten(q.x + s * 15, h(q.x + s * 15, q.y), q.y, .5, 12, .8); p.kasten(-10, 4, 60, 17, 8, .5); for (const s of [-1, 1]) p.kasten(s * 14.6, 3, 5, .5, 6, 4.5);
   const k = p.kasten(0, 2, SH.hecke + .3, 2.8, 3, 1.7), koerper = { an: true, schalten(an: boolean) { if (an !== this.an) { this.an = an; p.schalten(k, an); g.wege.leeren(); } } }; g.gruppe.userData.heckenkoerper = koerper; p.fertig();
-  g.kamera = { abstand: 5.8, neigung: .24 }; g.eingaenge = { berge: { x: -9.4, z: 51.6, blick: 2.75 }, hecke: { x: -.6, z: 15.4, blick: pi }, hof: { x: 0, z: -2, blick: pi }, schlosstuer: { x: 0, z: -26.4, blick: 0 }, weide: { x: -7.4, z: 54.6, blick: pi } };
+  g.kamera = { abstand: 5.8, neigung: .24 }; g.eingaenge = { berge: { x: -9.4, z: 51.6, blick: 2.75 }, hecke: { x: -.6, z: 15.4, blick: pi }, hof: { x: 0, z: -2, blick: pi }, schlosstuer: { x: 0, z: -26.4, blick: 0 }, garten: { x: 12.6, z: GARTEN, blick: -pi / 2 }, weide: { x: -7.4, z: 54.6, blick: pi } };
   g.aktualisieren = (c, dt) => t.aktualisieren(c, dt); g.dichte = n => t.dichte(n); g.farbe = v => { (t.himmel.material as THREE.ShaderMaterial).uniforms.uFarbe.value = v; }; return g;
 }
 /** Wer im Schlosshof schläft, in der Reihenfolge des Erwachens. Die Zahlen sind Kamera und Blickpunkt. */
@@ -91,6 +95,9 @@ function beleben(g: Gegend, l: Leitung) {
   ziel('schlosstuer', 0, SH.schloss + 2.8, '👑 Ins Schloss gehen', 3, 1.6, 2, () => { if (spiel.stand.gesehen.includes('schluesselloch')) return l.reisen('schloss', 'tor'); merken.gesehen('schluesselloch'); durchsSchluesselloch(); }, bunt);
   // In der Sternennacht vor dem Schloss: das Sterntaler-Mädchen
   { const st = g.figur(sterntaler(), -3.5, -23.2, .5), p = V(-3.5, 0, -23.2); st.userData.starr = true; ziel('sterntaler', -3.5, -23.2, '🌠 Mit dem Sterntaler-Mädchen sprechen', 3, 1.2, 1.1, () => l.erleben(async () => { w.steuerbar = false; w.halt(); st.redet = 4; w.spieler.visible = false; await w.kameraFahrt(V(-1.9, 1.6, -20.1), V(-3.4, 1.3, -23.2), 1.2); for (let i = 0; i < 9; i++) setTimeout(() => w.funkeln(p.clone().add(V((i % 3 - 1) * .8, 3.4 - i * .25, .3)), 16, .9), i * 160); st.jubel = 1.6; await sprich(E.sterntaler, 'Aha!'); }), bunt); }
+  // Der Rosenbogen zum Labyrinth. Dahinter sieht man die Hecken.
+  { const x = SH.breit - .62, b = new THREE.Mesh(rosenbogen(), farbMat()); b.position.set(x - .3, 0, GARTEN); b.rotation.y = -pi / 2; b.scale.setScalar(.92); b.castShadow = true; g.gruppe.add(b); const t: Teil[] = [{ g: new THREE.BoxGeometry(.1, 3.3, 3), f: '#f3dcae', f2: '#e4c48e', p: [0, 1.65, 0] }, ...[-1, 1].flatMap(s => [0, 1, 2].map((i): Teil => ({ g: new THREE.IcosahedronGeometry(.62 - i * .12, 1), f: ['#79ab4f', '#6a9c4a', '#5c8c46'][i], f2: '#3c6a3a', p: [-.08, .5 + i * .72, s * (1.25 - i * .12)], s: [.25, 1, 1] }))), { g: new THREE.BoxGeometry(.06, .9, 1.7), f: '#5c8c46', f2: '#3c6a3a', p: [-.08, .9, 0] }]; const m = new THREE.Mesh(bauen(t), farbMat()); m.position.set(x, 0, GARTEN); g.gruppe.add(m); }
+  ziel('labyrinth', SH.breit - 1.6, GARTEN, LABYRINTH.tor, 3, 1.6, 1.6, () => l.reisen('labyrinth', 'tor'), bunt, 0);
   g.proBild.push(() => sh.zauber(bunt())); g.physik.fertig();
 }
 export const schlosshof: Bauplan = { bauen: bauenHof, beleben };

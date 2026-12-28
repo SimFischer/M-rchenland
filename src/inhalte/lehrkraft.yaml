@@ -10,12 +10,17 @@ anleitung:
         - "Ruckelt es, stelle dort die Bildqualität auf „niedrig“. Normalerweise passt das Spiel sie selbst an."
         - "Lass die iPads das Spiel möglichst nacheinander oder schon am Vortag zum ersten Mal laden, denn jedes lädt einmal rund 11 MB. Danach läuft es auch ohne Internet."
         - "Private Tabs vergessen den Spielstand beim Schließen. Die Kinder sollen das Spiel in einem normalen Tab öffnen."
-    - titel: Drei Stunden
+    - titel: Vier Stunden
       punkte:
-        - "**Stunde 1:** Buch öffnen, Orte 1 bis 3. **Stunde 2:** Orte 4 bis 7. **Stunde 3:** Schloss mit Schreibplan, danach schreiben die Kinder auf Papier."
+        - "**Stunde 1:** Buch öffnen, Orte 1 und 2. **Stunde 2:** Orte 3 bis 5. **Stunde 3:** Orte 6 und 7, dazu freiwillige Orte. **Stunde 4:** Schloss mit Schreibplan, danach schreiben die Kinder auf Papier."
         - "Das ist nur eine Orientierung. Jedes Kind spielt in seinem Tempo weiter."
         - "Am Ende jeder Stunde schreibt jedes Kind seinen **Zauberspruch** ins Heft: 📖 → Zauberspruch. Mit den vier Wörtern geht es auf jedem iPad weiter."
         - "Im Schloss übertragen die Kinder ihren Schreibplan nach jeder Kammer ins Heft. Eigene Ideen stecken nicht im Zauberspruch."
+    - titel: Für schnelle Kinder
+      punkte:
+        - "**Rosenlabyrinth im Schlossgarten:** Es ist freiwillig und öffnet sich, wenn die Dornenhecke gerettet ist. An sechs Gabelungen führt die richtige Antwort weiter. Am Ziel wartet ein geflügeltes Pferd."
+        - "**Der große Irrgarten:** Das Bonusspiel mit Stoppuhr hat drei Größen, und Wege und Fragen wechseln jedes Mal. Beim Lesen steht die Uhr. Jedes Kind spielt gegen seine eigene Bestzeit, eine Rangliste gibt es nicht."
+        - "**Märchenwettstreit:** Das Kartenspiel steht im geretteten Schloss an der Festtafel. Es fragt nach einem Zauberwort, das du verrätst, sobald der Entwurf im Heft steht."
     - titel: Wenn sich Klassen iPads teilen
       punkte:
         - "Es gibt drei Spielstände: Krone, Frosch und Stern. Vergib je Klasse ein Zeichen."
@@ -44,7 +49,7 @@ klassenlink:
 zauberspruch:
   titel: Zauberspruch für ein Kind
   text: "Hat ein Kind seinen Spruch verloren oder gefehlt? Kreuze an, was es geschafft haben soll. Unten stehen die vier Wörter."
-  vorgaben: [["Neu anfangen", 0], ["Nach Stunde 1", 3], ["Nach Stunde 2", 7]]
+  vorgaben: [["Neu anfangen", 0], ["Nach Stunde 1", 2], ["Nach Stunde 2", 5], ["Nach Stunde 3", 7]]
   kammern: Fertige Kammern im Schloss
   kammerstand: ["keine", "1. Kammer", "1. und 2. Kammer", "ganzes Schloss"]
   seiten: Goldene Seiten (freiwillig)

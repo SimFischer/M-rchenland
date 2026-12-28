@@ -167,17 +167,17 @@ zopf: &zopf
         - "Eines Tages aber fiel die Kugel ins Wasser und versank."
         - "Ein Frosch versprach zu helfen, wenn er ihr Freund sein dürfe."
         - "Am Ende stand ein Königssohn vor ihr, und sie feierten Hochzeit."
-      richtig: 3
+      richtig: 4
       gruende:
         - "Das ist der Anfang der Einleitung. Sie stellt die Hauptfigur vor."
         - "Achte auf „immer“: Hier steht, was die Königstochter gewöhnlich tut. Das gehört noch zur Einleitung."
+        - "Hier taucht das Problem auf. Dieses auslösende Moment gehört noch zur Einleitung. Wo beginnt der Weg zur Lösung?"
         - null
-        - "Hier ist der Hauptteil schon in vollem Gang. Was musste vorher geschehen, damit der Frosch helfen kann?"
         - "„Am Ende“ verrät es: Das ist der Schluss."
-      tipp: "Die Einleitung erzählt, wie es immer war. Wo geschieht zum ersten Mal etwas Besonderes?"
-      regel: "Der Hauptteil beginnt meist mit dem Problem. Oft hilft ein Signal wie „eines Tages“, „da“ oder „plötzlich“."
-      lob: "„Eines Tages aber“: Genau an dieser Naht beginnt der Hauptteil."
-      nochmal: { frage: "Mit welchem Satz beginnt hier der Schluss?", richtig: "„So kehrten Hänsel und Gretel heim, und alle Sorgen hatten ein Ende.“", falsch: [ { form: "„Hänsel und Gretel waren die Kinder eines Holzhackers.“", grund: "Hier werden die Figuren vorgestellt. Das gehört in die Einleitung." }, { form: "„Eines Morgens führte man die Kinder tief in den Wald hinein, bis zu einem Feuer.“", grund: "Hier beginnt das Problem und damit der Hauptteil." } ], tipp: "Im Schluss ist das Problem gelöst.", lob: "Das Problem ist gelöst, und die Geschichte klingt aus. So erkennt man den Schluss." }
+      tipp: "Suche zuerst das Problem. Mit ihm endet die Einleitung. Was geschieht direkt danach?"
+      regel: "Die Einleitung endet mit dem Problem, dem auslösenden Moment. Der Hauptteil erzählt, wie die Hauptfigur damit kämpft."
+      lob: "Die Kugel ist verloren, das Problem ist da. Mit dem Versprechen des Froschs beginnt der Hauptteil."
+      nochmal: { frage: "Mit welchem Satz beginnt hier der Schluss?", richtig: "„So kehrten Hänsel und Gretel heim, und alle Sorgen hatten ein Ende.“", falsch: [ { form: "„Hänsel und Gretel waren die Kinder eines Holzhackers.“", grund: "Hier werden die Figuren vorgestellt. Das gehört in die Einleitung." }, { form: "„Eines Morgens führte man die Kinder tief in den Wald hinein, bis zu einem Feuer.“", grund: "Hier sind die Kinder mitten in der Gefahr. Das gehört in den Hauptteil." } ], tipp: "Im Schluss ist das Problem gelöst.", lob: "Das Problem ist gelöst, und die Geschichte klingt aus. So erkennt man den Schluss." }
     - merkmal: "Gutes Ende, oft mit einer Lehre"
       zeichen: "🌟"
       erklaert: "Das Gute wird belohnt, und oft kann man etwas daraus lernen."
@@ -194,7 +194,7 @@ zopf: &zopf
         - "Das Ende ist nah, aber wir wissen noch nicht, ob es gut wird."
         - null
       tipp: "Wo wird jemand belohnt, und wo erfährst du auch, warum?"
-      regel: "Die Lehre sagt, was man aus dem Märchen mitnehmen kann. Beispiel: „Was man verspricht, das muss man auch halten.“"
+      regel: "Die Lehre sagt, was man aus dem Märchen mitnehmen kann. Man nennt sie auch **Moral**. Beispiel: „Was man verspricht, das muss man auch halten.“"
       lob: "Hier findest du beides: das gute Ende und die Lehre, die darin steckt."
       nochmal: { richtig: "„Das geteilte Brot brachte ihr Glück, denn Güte kehrt zurück.“", falsch: [ { form: "„Sie teilte ihr Brot in zwei Stücke und gab eines davon dem Alten.“", grund: "Das ist eine gute Tat, aber noch nicht das Ende." }, { form: "„Hungrig saß sie am Wegrand und wartete auf den Morgen.“", grund: "Hier ist die Not noch groß." } ], tipp: "Welcher Satz sagt, was man lernen kann?", lob: "Das Glück ist das gute Ende, und „Güte kehrt zurück“ ist die Lehre." }
 
@@ -227,7 +227,7 @@ seite:
   titel: "Märchenmerkmale belegen"
   merkregel:
     - "**Drei Schritte:** Merkmal nennen, Textstelle zeigen, Begründung geben."
-    - "**Anfang und Ende:** „Es war einmal“, ein gutes Ende, oft mit einer Lehre."
+    - "**Anfang und Ende:** „Es war einmal“, ein gutes Ende, oft mit einer Lehre. Ein anderes Wort dafür ist **Moral**."
     - "**Zeit, Ort, Figuren:** alles unbestimmt, die Figuren oft ohne Namen."
     - "**Handlung:** ein Problem, der Kampf zwischen Gut und Böse, klar gegliedert in Einleitung, Hauptteil und Schluss."
     - "**Zauber:** eine fantastische Welt und Märchenzahlen wie drei, sieben und zwölf."

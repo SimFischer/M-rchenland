@@ -4,6 +4,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { Figur, stoff } from './figuren';
 import { bauen, gleicheEcken, kegel, kugel, ring, walze, type Teil } from './formen';
+import { Fluegel as Schwingen } from './fluegel';
 import { malen } from './material';
 
 type P3 = [number, number, number];
@@ -61,6 +62,7 @@ export const FELLE: Record<string, { farben: Record<string, string>; anbau: Anba
   schwarz: { farben: { Main: '#34323c', Main_Dark: '#24232b', Main_Light: '#46434f', Hair: '#16151b', Muzzle: '#201e25', Hooves: '#5a5560' }, anbau: [...LOCKEN('#211f29', '#121117')] },
   schimmel: { farben: { Main: '#efeae0', Main_Dark: '#cfc7bd', Main_Light: '#fbf8f2', Hair: '#c9bfae', Muzzle: '#b59d90', Hooves: '#7d6f60' }, anbau: [...LOCKEN('#ddd3c2', '#bfb3a0')] },
   einhorn: { farben: { Main: '#fbf9ff', Main_Dark: '#dcd6ea', Main_Light: '#ffffff', Hair: '#e2bd6a', Muzzle: '#dcb9bd', Hooves: '#d9ab45' }, anbau: [...LOCKEN('#f0d288', '#d6a94e'), ...HORN] },
+  fluegel: { farben: { Main: '#fffafc', Main_Dark: '#eed9e4', Main_Light: '#ffffff', Hair: '#f0a9c4', Muzzle: '#e6b9c4', Hooves: '#e4b64c' }, anbau: [...LOCKEN('#f7b9d0', '#dc86ab')] },
   fuchs: { farben: {}, anbau: [POLSTER(2.36, .5, '#355c7d', '#e4b64c')] },
   wolf: { farben: { Main: '#5b585d', Main_Light: '#98928a', Nose: '#1d1a1c', Eyes_Black: '#d8a62c' }, anbau: [POLSTER(2.36, .5, '#a8332f', '#f4f1e6')] },
   esel: { farben: {}, anbau: [POLSTER(2.88, .65, '#5f7d4a', '#e4b64c')] },
@@ -114,10 +116,12 @@ export class Tier extends Figur {
     const vorlage = geladen!.scene.getObjectByName(modell)!, k = clone(vorlage); k.traverse(o => { if ((o as THREE.Bone).isBone) this.knochen[o.name.replace(/_\d+$/, '')] = o; }); let m!: THREE.SkinnedMesh; k.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) m = o as THREE.SkinnedMesh; });
     const [g, o] = netz(modell, fell, m); if (d.kopf) this.knochen.Head?.scale.setScalar(d.kopf); m.geometry = g; m.material = stoff(bunt); m.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 2.4, .5), 4.2); const l = new THREE.SkinnedMesh(o, konturStoff(bunt)); l.bind(m.skeleton, m.bindMatrix); l.boundingSphere = m.boundingSphere; l.userData.kontur = true; l.position.copy(m.position); l.quaternion.copy(m.quaternion); l.scale.copy(m.scale); m.parent!.add(l);
     this.leib.scale.setScalar(this.mass); this.leib.add(k); this.add(this.leib); this.mix = new THREE.AnimationMixer(k);
-    for (const c of geladen!.animations) if (c.name.startsWith(modell + ':')) { const n = c.name.slice(modell.length + 1), a = this.mix.clipAction(c); a.play(); a.weight = n === 'Idle' ? 1 : 0; a.time = Math.random() * c.duration; if (n === 'Death') { a.time = c.duration - .01; a.timeScale = 0; } this.spiele[n] = a; this.gewicht[n] = a.weight; }
+    for (const c of geladen!.animations) if (c.name.startsWith(modell + ':')) { const n = c.name.slice(modell.length + 1), a = this.mix.clipAction(c); a.play(); a.weight = n === 'Idle' ? 1 : 0; a.time = Math.random() * c.duration; if (n === 'Death') { a.time = c.duration - .01; a.timeScale = 0; } this.spiele[n] = a; this.gewicht[n] = a.weight; } this.schwingen();
   }
+  /** Nur das Flügelpferd hat Flügel. flug: 0 = am Boden, 1 = in der Luft. */ fluegel: (Schwingen & { flug: number }) | null = null;
+  private schwingen() { const soll = this.fell.startsWith('fluegel'); if (soll === !!this.fluegel) return; this.fluegel?.removeFromParent(); this.fluegel = soll ? Object.assign(new Schwingen(this.bunt, this.knochen.Torso2), { flug: 0 }) : null; if (this.fluegel) { this.leib.add(this.fluegel); this.fluegel.aktualisieren(1, 0, 0); } }
   /** Anderes Fell, gleiche Haltung. */
-  umfaerben(fell: string) { if (fell === this.fell) return; this.fell = fell; const vorlage = geladen!.scene.getObjectByName(this.modell)!; let v!: THREE.SkinnedMesh; vorlage.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) v = o as THREE.SkinnedMesh; }); const [g, k] = netz(this.modell, fell, v); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.userData.kontur ? k : g; }); }
+  umfaerben(fell: string) { if (fell === this.fell) return; this.fell = fell; this.schwingen(); const vorlage = geladen!.scene.getObjectByName(this.modell)!; let v!: THREE.SkinnedMesh; vorlage.traverse(o => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) v = o as THREE.SkinnedMesh; }); const [g, k] = netz(this.modell, fell, v); this.leib.traverse(o => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) m.geometry = m.userData.kontur ? k : g; }); }
   aktualisieren(dt: number) {
     this.zeit += dt; const t = this.tempo, S = this.spiele, geht = t > .25, gal = S.Gallop ? THREE.MathUtils.smoothstep(t, SCHRITT * this.mass * 2, SCHRITT * this.mass * 3.4) : 0;
     if (geht) { this.ruhig = 'Idle'; this.stehtNoch = 4; } else if ((this.stehtNoch -= dt) < 0) { const l = ['Idle', S.Idle_2 && 'Idle_2', this.grast && S.Eating && 'Eating'].filter((x): x is string => !!x); this.ruhig = this.ruhig === 'Idle' ? l[1 + Math.floor(Math.random() * (l.length - 1))] ?? 'Idle' : 'Idle'; this.stehtNoch = S[this.ruhig].getClip().duration * (this.ruhig === 'Eating' ? 2 : 1.5); }
@@ -132,6 +136,7 @@ export class Tier extends Figur {
     // Sprechen: der Kopf nickt. Jubeln: Bocksprünge.
     if (this.redet > 0) { this.redet -= dt; const k = this.knochen.Head; if (k) k.rotateX(Math.sin(this.zeit * 9) * .13); }
     if (this.jubel > 0) { this.jubel -= dt; this.leib.position.y = this.jubel > 0 ? Math.abs(Math.sin(this.zeit * 7)) * .32 : 0; }
+    if (this.fluegel) { const f = this.fluegel, froh = this.jubel > 0; f.aktualisieren(dt, froh || f.flug > .08 ? 1 : geht ? .3 + .3 * gal : .16, froh ? 1.7 : f.flug > .08 ? 1.25 : .8); }
     this.bewegung?.(this, dt);
   }
   private wendung = 0; private rein = new Map<THREE.Object3D, THREE.Quaternion>();

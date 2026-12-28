@@ -261,9 +261,9 @@ entdeckungen:
   # Erst ruft das Kind, danach antwortet der Felsen immer kürzer.
   echorufe: ["Wer ist da?", "Wer ist da?", "… ist da?", "… da?"]
   echofelsen: { wer: Echofelsen, text: "Ich gebe jede Rede wörtlich wieder. Wer von uns beiden angefangen hat, weiß bei mir aber niemand. Mir fehlt der Begleitsatz!" }
-  beutehoehle: { wer: Beutehöhle, text: "Hier verstecken die Räuber ihre Beute: eine goldene Kugel, eine Krone, eine Spindel und einen gläsernen Schuh. Weißt du, in welche Märchen sie gehören?" }
+  beutehoehle: { wer: Beutehöhle, text: "Hier verstecken die Räuber ihre Beute: eine goldene Kugel, eine Krone, eine Spindel und einen goldenen Schuh. Weißt du, in welche Märchen sie gehören?" }
   ausguck: { wer: Ausguck, text: "Von hier oben hat der Hahn das Licht entdeckt. Da drüben leuchtet das Fenster des Räuberhauses, ganz allein im dunklen Wald." }
-  bremen: { wer: Wegweiser, text: "Nach Bremen: noch sehr, sehr weit. Zum Räuberhaus: viel zu nah. Darunter hat jemand eingeritzt: „Wer hier liest, ist selbst neugierig.“" }
+  bremen: { wer: Wegweiser, text: "Nach Bremen: noch sehr, sehr weit. Darunter hat jemand eingeritzt: „Moment mal! Märchenorte haben doch keinen Namen?“ Stimmt, Bremen ist eine Ausnahme. Es ist aber nur das Ziel der Tiere. Das Märchen spielt in einem Wald, der keinen Namen hat." }
   geldbeutel: { wer: Geldbeutel, text: "Den haben die Räuber auf der Flucht verloren. Auf dem Leder steht der Name einer Müllerin. Das Schneiderlein wird ihn ihr zurückbringen." }
   # In den Zauberbergen
   edelsteine: { wer: Wagen voller Edelsteine, text: "Die Zwerge haben genau nachgezählt: sieben rote, sieben blaue und zwölf grüne Steine. Einer hat danebengeschrieben: „Drei fehlen. Wer war das?“" }

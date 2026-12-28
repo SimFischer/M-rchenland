@@ -12,3 +12,17 @@ zauberspruch: "Schreibe deinen Zauberspruch ins Heft."
 zauberspruchErklaerung: "Mit diesen vier Wörtern kannst du auf jedem iPad weiterspielen."
 spruchFalsch: "Dieser Zauberspruch wirkt noch nicht. Prüfe jedes Wort und auch die Reihenfolge."
 wortUnbekannt: "Das Wort „{wort}“ kenne ich nicht. Hast du dich verschrieben?"
+
+# Die begehbare Karte im Buch
+karte:
+  hinweis: "Tippe auf die Karte, dann läufst du los. Gerettete Orte leuchten in Farbe."
+  alle: "Du hast das ganze Märchenland gerettet. Lauf herum, wohin du willst!"
+  gerettet: "✓ Gerettet"
+  naechster: "Dieser Ort braucht dich als Nächstes."
+  grau: "Hier ist noch alles grau."
+  reisen: "Hierhin reisen"
+  zu: "Schließen"
+  nah: "🔍 Näher heran"
+  weit: "🗺️ Ganzes Land"
+  labyrinth: "Das Rosenlabyrinth"
+  labyrinthText: "Ein Irrgarten im Schlossgarten. Wer ihn schafft, findet in der Mitte ein Geheimnis."

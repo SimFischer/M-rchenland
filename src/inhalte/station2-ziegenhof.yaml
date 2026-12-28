@@ -80,16 +80,17 @@ verstehen:
   einleitung: "Auf dem Hof stehen drei Tore. Jedes gehört zu einem Teil des Märchens."
   auftrag: "Zu welchem Tor gehört diese Aufgabe? Tippe auf das Tor."
   nicht:
-    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und das Problem taucht auf. Der Kampf damit kommt erst danach."
     hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
     schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
   ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
   hilfe:
     - "Stell dir ein Märchen vor, das du gut kennst. Wo steht so etwas: am Anfang, in der Mitte oder am Ende?"
-    - "Die Einleitung stellt die Hauptfigur vor. Im Hauptteil wird es spannend. Im Schluss wird das Problem gelöst."
+    - "Die Einleitung stellt die Hauptfigur vor und endet mit dem Problem. Im Hauptteil kämpft sie damit, und es wird spannend. Im Schluss ist das Problem gelöst."
     - "Richtig ist das Tor „{ziel}“. {grund}"
   karten:
     - { text: "Wir lernen die Hauptfigur kennen und erfahren, wo sie lebt.", ziel: einleitung, grund: "Am Anfang müssen wir wissen, um wen es geht." }
+    - { text: "Etwas geschieht, das alles ins Rollen bringt: Das Problem taucht auf.", ziel: einleitung, grund: "Das ist das **auslösende Moment**. Mit ihm endet die Einleitung." }
     - { text: "Die Hauptfigur gerät in Gefahr oder muss Prüfungen bestehen.", ziel: hauptteil, grund: "Gefahren und Prüfungen machen die Mitte des Märchens spannend." }
     - { text: "Das Problem ist gelöst, und meistens geht alles gut aus.", ziel: schluss, grund: "Ist das Problem gelöst, geht das Märchen zu Ende." }
     - { text: "Hier steht oft: „Es war einmal …“", ziel: einleitung, grund: "Mit diesen Worten beginnen viele Märchen." }
@@ -157,18 +158,18 @@ tore:
   einleitung: "Jedes Geißlein trägt seinen Satz. Führe es durch das richtige Tor."
   auftrag: "Durch welches Tor gehört dieses Geißlein?"
   nicht:
-    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und das Problem taucht auf. Der Kampf damit kommt erst danach."
     hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
     schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
   derReiheNach: true
   ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
   hilfe:
-    - "Wird die Geschichte gerade vorbereitet, ist sie mitten in der Gefahr oder löst sich das Problem?"
-    - "Zur Einleitung gehört, wie alles beginnt. Zum Hauptteil gehören alle Versuche des Wolfs. Zum Schluss gehört die Rettung."
+    - "Taucht das Problem gerade erst auf, kämpft jemand damit oder ist es schon gelöst?"
+    - "Zur Einleitung gehört, wie alles beginnt, auch das Problem. Zum Hauptteil gehören alle Versuche des Wolfs. Zum Schluss gehört die Rettung."
     - "Richtig ist das Tor „{ziel}“. {grund}"
   karten:
-    - { text: "Die Geißenmutter ging in den Wald und warnte ihre Kinder vor dem Wolf.", ziel: einleitung, grund: "Wir lernen die Figuren kennen und ahnen schon die Gefahr." }
-    - { text: "Der Wolf klopfte, doch die Geißlein erkannten ihn an seiner rauen Stimme.", ziel: hauptteil, grund: "Der erste Versuch des Wolfs: Jetzt beginnt die Gefahr." }
+    - { text: "Die Geißenmutter ging in den Wald und warnte ihre Kinder vor dem Wolf.", ziel: einleitung, grund: "Wir lernen die Figuren kennen, und das Problem ist da: Die Geißlein sind allein, und der Wolf ist in der Nähe." }
+    - { text: "Der Wolf klopfte, doch die Geißlein erkannten ihn an seiner rauen Stimme.", ziel: hauptteil, grund: "Der erste Versuch des Wolfs: Jetzt müssen die Geißlein mit der Gefahr fertigwerden." }
     - { text: "Er machte seine Stimme mit Kreide fein, aber die Geißlein sahen seine schwarze Pfote.", ziel: hauptteil, grund: "Der zweite Versuch: Es wird spannender." }
     - { text: "Mit einer weißen Pfote täuschte er sie, und sie öffneten die Tür.", ziel: hauptteil, grund: "Der dritte Versuch gelingt. Die Gefahr ist jetzt ganz nah." }
     - { text: "Der Wolf verschlang sechs Geißlein, nur das jüngste blieb im Uhrenkasten verborgen.", ziel: hauptteil, grund: "Das ist der Höhepunkt. Er gehört noch zum Hauptteil." }
@@ -276,7 +277,7 @@ zusatz:
   einleitung: "Fünf Sätze aus anderen Märchen haben sich auf den Hof verirrt."
   auftrag: "Aus welchem Teil eines Märchens stammt dieser Satz?"
   nicht:
-    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und noch ist nichts Schlimmes geschehen."
+    einleitung: "Nicht die Einleitung: Dort lernst du die Figuren kennen, und das Problem taucht auf. Der Kampf damit kommt erst danach."
     hauptteil: "Nicht der Hauptteil: Dort ist die Hauptfigur in Gefahr oder muss Prüfungen bestehen."
     schluss: "Nicht der Schluss: Dort ist das Problem gelöst."
   ziele: { einleitung: Einleitung, hauptteil: Hauptteil, schluss: Schluss }
@@ -305,7 +306,7 @@ nachher:
 seite:
   titel: "Aufbau und Märchenzahlen"
   merkregel:
-    - "**Einleitung:** Wer ist die Hauptfigur? Wo lebt sie? Wie beginnt alles?"
-    - "**Hauptteil:** Die Hauptfigur hat ein Problem und besteht Gefahren oder Prüfungen. Am **Höhepunkt** ist es am spannendsten."
+    - "**Einleitung:** Wer ist die Hauptfigur? Wo lebt sie? Am Ende taucht das **Problem** auf, das alles auslöst."
+    - "**Hauptteil:** Die Hauptfigur kämpft mit dem Problem und besteht Gefahren oder Prüfungen. Am **Höhepunkt** ist es am spannendsten."
     - "**Schluss:** Das Problem ist gelöst, und meistens geht alles gut aus."
     - "**Märchenzahlen** sind zum Beispiel drei, sieben, zwölf und hundert."

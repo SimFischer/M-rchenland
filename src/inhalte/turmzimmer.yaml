@@ -34,18 +34,18 @@ detektiv:
     fantastisch: { name: "Fantastische Welt", zeichen: "✨", nicht: "Was in diesem Satz geschieht, wäre auch in Wirklichkeit möglich.", tipp: "Was könnte in unserer Welt niemals geschehen?" }
     problem: { name: "Problem oder Konflikt", zeichen: "⚡", nicht: "In diesem Satz entsteht kein neues Problem.", tipp: "Was geht im Dorf schief?" }
     kampf: { name: "Kampf zwischen Gut und Böse", zeichen: "⚖️", nicht: "Zu einem Kampf gehören zwei Seiten. In diesem Satz stehen sie sich nicht gegenüber.", tipp: "In welchem Satz treffen die gute und die böse Figur aufeinander?" }
-    struktur: { name: "Klare Struktur", zeichen: "🧱", nicht: "Die Struktur beweist du mit einer Nahtstelle: Wo beginnt der Hauptteil, und wo beginnt der Schluss?", tipp: "Suche den Satz, mit dem der Hauptteil oder der Schluss beginnt." }
+    struktur: { name: "Klare Struktur", zeichen: "🧱", nicht: "Die Struktur beweist du mit einer Nahtstelle: Wo beginnt der Hauptteil, und wo beginnt der Schluss? Das Problem gehört noch zur Einleitung.", tipp: "Suche den Satz, mit dem der Hauptteil oder der Schluss beginnt." }
     ende: { name: "Gutes Ende, oft mit einer Lehre", zeichen: "🌟", nicht: "Hier ist die Geschichte noch nicht gut ausgegangen.", tipp: "Wie geht es aus, und was kann man daraus lernen?" }
   # Was ein Satz beweist, mit Begründung. Mehrere Merkmale sind möglich.
   saetze:
     - text: "Vor langer Zeit hütete eine Magd die Gänse am Rand eines großen Waldes."
       beweist: { anfang: "„Vor langer Zeit“ ist ein typischer Märchenanfang.", zeitort: "Wann genau? Welcher Wald? Beides bleibt offen.", figuren: "Eine Gänsemagd ist eine typische Figur, und ihren Namen erfahren wir nicht." }
     - text: "Eines Morgens war der Dorfbrunnen verschlossen."
-      beweist: { struktur: "Mit „Eines Morgens“ endet die Einleitung, und der Hauptteil beginnt.", problem: "Ein verschlossener Brunnen heißt: Das Dorf hat kein Wasser mehr.", zeitort: "Irgendein Morgen in irgendeinem Dorf: Zeit und Ort bleiben unbestimmt." }
+      beweist: { problem: "Ein verschlossener Brunnen heißt: Das Dorf hat kein Wasser mehr.", zeitort: "Irgendein Morgen in irgendeinem Dorf: Zeit und Ort bleiben unbestimmt." }
     - text: "Eine gierige Zauberin hatte einen Stein darauf gewälzt, und Menschen und Tiere litten bitteren Durst."
       beweist: { problem: "Alle leiden Durst. Das ist die Not, die gelöst werden muss.", figuren: "Die Zauberin ist eine typische böse Figur und hat keinen Namen." }
     - text: "Drei Nächte lang suchte die Gänsemagd im Wald nach Hilfe."
-      beweist: { zahlen: "Drei Nächte: Die Drei ist die häufigste Märchenzahl.", figuren: "Auch hier heißt sie nur „die Gänsemagd“, also nach ihrer Arbeit.", zeitort: "Welcher Wald ist das? Es bleibt unbestimmt." }
+      beweist: { struktur: "Das Problem ist da, und nun sucht die Magd eine Lösung: Hier beginnt der Hauptteil.", zahlen: "Drei Nächte: Die Drei ist die häufigste Märchenzahl.", figuren: "Auch hier heißt sie nur „die Gänsemagd“, also nach ihrer Arbeit.", zeitort: "Welcher Wald ist das? Es bleibt unbestimmt." }
     - text: "In der dritten Nacht raunte eine alte Eiche: „Teile dein letztes Brot!“"
       beweist: { fantastisch: "Ein Baum, der spricht: Das gibt es nur in einer fantastischen Welt.", zahlen: "Erst in der dritten Nacht geschieht das Wunder. Wieder die Drei!" }
     - text: "Da gab die Magd es einem hungrigen Igel, und er schenkte ihr dafür eine silberne Nuss."

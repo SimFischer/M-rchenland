@@ -54,6 +54,7 @@ stuecke:
   - { id: schwarz, art: pferd, name: Schwarzes Pferd, zeichen: "🐎", braucht: "seite:2+seite:1", wie: "Gewinne zuerst das braune Pferd. Löse dann das Rätsel der Tauben." }
   - { id: schimmel, art: pferd, name: Weißes Pferd, zeichen: "🐎", braucht: "seite:2+ziegenhof", wie: "Gewinne zuerst das braune Pferd. Rette dann den Ziegenhof." }
   - { id: einhorn, art: pferd, name: Einhorn, zeichen: "🦄", braucht: schloss, wie: "Webe im Schloss dein eigenes Märchen." }
+  - { id: fluegel, art: pferd, name: Flügelpferd, zeichen: "🪽", braucht: "gesehen:labyrinth", wie: "Finde die Mitte des Rosenlabyrinths im Schlossgarten." }
   - { id: fuchs, art: pferd, name: Riesenfuchs, zeichen: "🦊", braucht: "seite:3", wie: "Beantworte die Fragen des Fuchses." }
   - { id: hirsch, art: pferd, name: Hirsch, zeichen: "🦌", braucht: "seite:4", wie: "Beantworte die Fragen des Rehs." }
   - { id: esel, art: pferd, name: Esel, zeichen: "🫏", braucht: "seite:7", wie: "Beantworte die Fragen des Esels." }
@@ -149,6 +150,11 @@ schenken:
     titel: "Ein Geschenk des Schlosskochs"
     text: "Hundert Jahre habe ich diese Mütze getragen, nun bekommst du sie. Der Küchenjunge legt sein Holzschwert und seinen Holzschild dazu. Was möchtest du tragen?"
     wahl: [kochmuetze, holzschwert]
+  labyrinth:
+    titel: "Das Flügelpferd gehört zu dir"
+    text: "Reite los und werde richtig schnell. Dann breitet es seine Flügel aus und hebt mit dir ab! Möchtest du es gleich mitnehmen?"
+    wahl: [fluegel]
+    nur3D: true
   detektiv:
     titel: "Für Märchendetektive"
     text: "Wer so genau liest, braucht die richtige Mütze. Ich habe sie an meinen langen Abenden genäht. Möchtest du sie aufsetzen?"

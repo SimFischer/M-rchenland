@@ -1,4 +1,4 @@
-// Was das iPad sich merkt: Karten, Deck, Päckchen, Siege. Je Spielstand des Märchenbuchs eine eigene Sammlung.
+// Was das iPad sich merkt: Karten, Deck, Wunderbücher, Siege. Je Spielstand des Märchenbuchs eine eigene Sammlung.
 import { WOERTER, wortNormal } from '../kern/code';
 import { DECK, GEGNER, K, KARTEN, SELTEN, STARTDECK, ZIEHBAR, type Stufe } from './karten';
 
@@ -13,10 +13,12 @@ export const hat = (id: string) => stand.karten.includes(id);
 /** Grad 1 bis 3 ist offen, wenn der vorige geschafft ist. Ein Gegner öffnet sich, sobald der vorige einmal besiegt ist. */
 export const offen = (g: number, grad: number) => (g === 0 || stand.siege[g - 1] > 0) && stand.siege[g] >= grad;
 
-/** Drei Karten. Solange etwas fehlt, ist jede neu. Danach werden Karten golden. */
+/** So viele Karten fliegen aus einem Wunderbuch. */
+export const PRO_BUCH = 5;
+/** Schlägt ein Wunderbuch auf. Solange etwas fehlt, ist jede neu. Danach werden Karten golden. */
 export function packOeffnen(z: () => number = Math.random): { id: string; gold: boolean }[] {
   if (stand.packs < 1) return []; stand.packs--; const l: { id: string; gold: boolean }[] = [];
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < PRO_BUCH; i++) {
     const fehlt = ZIEHBAR.filter(k => !hat(k.id)), gold = !fehlt.length, topf = gold ? KARTEN.filter(k => !stand.gold.includes(k.id)) : fehlt; if (!topf.length) break;
     // Erst entscheidet die Seltenheit, dann das Los.
     const da = (Object.keys(SELTEN) as Stufe[]).filter(s => topf.some(k => k.stufe === s)); let r = z() * da.reduce((n, s) => n + SELTEN[s].gewicht, 0), stufe = da[0]; for (const s of da) { stufe = s; if ((r -= SELTEN[s].gewicht) < 0) break; }
@@ -33,7 +35,7 @@ export function deckVorschlag() {
   while (l.length < DECK && rest.length) { rest.sort((a, b) => wert(b, l) - wert(a, l)); l.push(rest.shift()!); } stand.deck = l; sichern();
 }
 
-// ---------- Sammelspruch aus sieben Märchenwörtern: 33 Karten, 3 × 2 Bit Siege, 2 Bit Päckchen. Das siebte Wort prüft. ----------
+// ---------- Sammelspruch aus sieben Märchenwörtern: 33 Karten, 3 × 2 Bit Siege, 2 Bit Wunderbücher. Das siebte Wort prüft. ----------
 const mal = (a: number, b: number) => { let r = 0; for (; b; b >>= 1) { if (b & 1) r ^= a; a <<= 1; if (a & 128) a ^= 0x83; } return r; };
 const pruef = (w: number[]) => w.reduce((n, x, i) => n ^ mal(i + 2, x), 29), MASKE = [0b1010110, 0b0110011, 0b1001101, 0b0101010, 0b1100101, 0b0011011], N = ZIEHBAR.length, WORTE = 6;
 export function spruch(s: Sammlung = stand): string[] {

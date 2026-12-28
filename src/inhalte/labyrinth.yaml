@@ -1,0 +1,68 @@
+# Das Rosenlabyrinth im Schlossgarten und das Bonusspiel „Der große Irrgarten“.
+# An jeder Gabelung stellt eine Märchenfigur eine Frage. Jeder Weg ist eine Antwort. Falsche Wege sind kurze Sackgassen, dort erklärt ein Tier den Fehler.
+# wer: Kennung der Figur (Liste in src/begegnungen/labyrinth.ts). richtig und falsch stehen auf den Wegschildern, darum kurz halten. Es müssen immer genau zwei falsche Wege sein.
+titel: "Das Rosenlabyrinth"
+tor: "🌹 Ins Rosenlabyrinth gehen"
+zurueck: "🏰 Zurück in den Schlosshof"
+nochmal: "🌹 Die Frage noch einmal hören"
+bonus: "⏱️ Zum großen Irrgarten"
+waehlen: "Ich suche meinen Weg"
+umkehren: "Ich gehe zurück"
+anfang:
+  - { wer: Rosenprinz, text: "Willkommen im Rosenlabyrinth! An sechs Gabelungen wartet jemand mit einer Frage auf dich. Jeder Weg ist eine Antwort." }
+  - { wer: Rosenprinz, text: "Nimm dir so viel Zeit, wie du willst. Ein falscher Weg endet nach wenigen Schritten, dort hilft dir ein Tier weiter. In der Mitte wartet ein Geheimnis auf dich." }
+sackgasse: ["Hier geht es leider nicht weiter.", "Oh, eine Sackgasse!", "Dieser Weg endet hier bei mir.", "Halt, hier stehen nur Rosen."]
+hauptspiel:
+  - { wer: rotkaeppchen, thema: Zeit und Ort, frage: "Ich ging durch einen Wald. Warum erfährst du in meinem Märchen nie, wie er heißt?", richtig: "Ort und Zeit bleiben unbestimmt", lob: "Genau. Ein Märchen könnte überall und zu jeder Zeit spielen.", falsch: [{ form: "Der Name steht im letzten Satz", grund: "Auch im letzten Satz steht kein Name. Im Märchen bleiben Ort und Zeit unbestimmt." }, { form: "Der Wald ist zu klein", grund: "Die Größe spielt keine Rolle. Im Märchen bleiben Ort und Zeit absichtlich unbestimmt." }] }
+  - { wer: zwerg, thema: Märchenzahlen, frage: "Wir sind sieben, und das ist kein Zufall! In welcher Reihe stehen nur typische Märchenzahlen?", richtig: "drei, sieben, zwölf", lob: "Drei Wünsche, sieben Zwerge, zwölf Brüder: Diese Zahlen kommen in Märchen oft vor.", falsch: [{ form: "vier, acht, zehn", grund: "Diese Zahlen sind im Märchen selten. Typisch sind drei, sieben, zwölf und hundert." }, { form: "fünf, sechs, neun", grund: "Diese Zahlen sind im Märchen selten. Typisch sind drei, sieben, zwölf und hundert." }] }
+  - { wer: gretel, thema: Satzanfänge, frage: "Die Hexe beugt sich zum Ofen, gleich passiert es! Welcher Satzanfang macht die Stelle spannend?", richtig: "In diesem Augenblick", lob: "Jetzt halten alle den Atem an. So klingt ein Höhepunkt.", falsch: [{ form: "Und dann", grund: "„Und dann“ sagt nur, dass es weitergeht. Spannender ist „In diesem Augenblick“." }, { form: "Außerdem", grund: "„Außerdem“ zählt nur etwas auf. Spannender ist „In diesem Augenblick“." }] }
+  - { wer: aschenputtel, thema: Präteritum, frage: "Alle fuhren zum Ball, nur ich nicht. Wie heißt „Aschenputtel ist allein“ im Präteritum?", richtig: "Aschenputtel war allein", lob: "Sein, war: Im Märchen erzählt man im Präteritum.", falsch: [{ form: "Aschenputtel ist allein gewesen", grund: "Das ist Perfekt. So sprechen wir oft im Alltag. Das Präteritum heißt „war“." }, { form: "Aschenputtel wird allein sein", grund: "Das ist Futur, also die Zukunft. Das Präteritum heißt „war“." }] }
+  - { wer: rapunzel, thema: Wörtliche Rede, frage: "Der Königssohn rief: „Lass dein Haar herunter!“ Der Begleitsatz steht vorn. Welches Zeichen kommt nach „rief“?", richtig: "ein Doppelpunkt", lob: "Steht der Begleitsatz vorn, folgt ein Doppelpunkt. Dann beginnt die wörtliche Rede.", falsch: [{ form: "ein Komma", grund: "Ein Komma steht, wenn der Begleitsatz hinten kommt. Steht er vorn, folgt ein Doppelpunkt." }, { form: "ein Punkt", grund: "Mit einem Punkt wäre der Satz schon zu Ende. Nach dem Begleitsatz vorn folgt ein Doppelpunkt." }] }
+  - { wer: koenigssohn, thema: Aufbau, frage: "In welchem Teil des Märchens bekommt die Hauptfigur ihr Problem?", richtig: "am Ende der Einleitung", lob: "Die Einleitung stellt die Figuren vor und endet mit dem Problem. Damit kommt alles ins Rollen.", falsch: [{ form: "auf dem Höhepunkt", grund: "Auf dem Höhepunkt ist das Problem am größten. Begonnen hat es schon am Ende der Einleitung." }, { form: "im Schluss", grund: "Im Schluss ist das Problem gelöst. Begonnen hat es am Ende der Einleitung." }] }
+ziel:
+  - { wer: Rosenprinz, text: "Du hast die Mitte gefunden! Seit hundert Jahren war niemand mehr hier." }
+  - { wer: Rosenprinz, text: "Siehst du das Flügelpferd? Es hat sich hier vor dem Zauber versteckt. Es folgt nur Menschen, die sich mit Märchen auskennen. Also dir!" }
+zielWieder:
+  - { wer: Rosenprinz, text: "Schön, dass du wieder da bist! Möchtest du es schwerer haben? Im großen Irrgarten läuft eine Stoppuhr, und die Wege sind jedes Mal anders." }
+flachFrage: "Jeder Weg ist eine Antwort. Welchen Weg nimmst du?"
+# ---------- Bonusspiel ----------
+irrgarten:
+  titel: "Der große Irrgarten"
+  text: "Finde den Weg zur goldenen Rose! An jeder Gabelung gibt es eine Frage, jeder Weg ist eine Antwort. Wege und Fragen sind jedes Mal anders. **Beim Lesen steht die Uhr still.**"
+  groessen:
+    - { id: klein, name: Rosengarten, gabeln: 5, breit: 11, hoch: 10 }
+    - { id: mittel, name: Schlosspark, gabeln: 9, breit: 14, hoch: 13 }
+    - { id: gross, name: Königlicher Irrgarten, gabeln: 14, breit: 17, hoch: 17 }
+  gabeln: "{n} Gabelungen"
+  bestzeit: "🏆 Bestzeit: {zeit}"
+  ohneZeit: "Noch keine Bestzeit"
+  los: "Los geht’s!"
+  bereit: "Die Uhr läuft, sobald du losgehst."
+  geschafft: "Geschafft!"
+  rekord: "🏆 Neue Bestzeit!"
+  deineZeit: "Deine Zeit: **{zeit}**"
+  alteZeit: "Deine Bestzeit: {zeit}"
+  fehlerlos: "⭐ Kein einziger falscher Weg!"
+  fehlerEins: "Du bist einmal falsch abgebogen."
+  fehler: "Du bist {n}-mal falsch abgebogen."
+  ueben: "Das kannst du dir noch einmal ansehen:"
+  neu: "Neuer Irrgarten"
+  auswahl: "Andere Größe"
+  buch: "📖 Zurück ins Märchenbuch"
+  aufhoeren: "Aufhören"
+  weiterlaufen: "Weiterlaufen"
+  aufhoerenFrage: "Möchtest du diesen Irrgarten verlassen? Diese Zeit zählt dann nicht."
+# Diese Fragen kommen nur im Bonusspiel vor. Dazu kommen die Fragen von oben und die aus kartenspiel.yaml.
+fragen:
+  - { wer: frauHolle, thema: Merkmale, frage: "Goldmarie wird belohnt, Pechmarie bestraft. Welches Merkmal zeigt das?", richtig: "Gut gegen Böse", lob: "Das Gute wird belohnt, das Böse bestraft.", falsch: [{ form: "Märchenzahlen", grund: "Eine besondere Zahl kommt hier nicht vor. Es geht um Gut und Böse." }, { form: "unbestimmter Ort", grund: "Hier geht es nicht um den Ort, sondern um Gut und Böse." }] }
+  - { wer: hansImGlueck, thema: Präteritum, frage: "Ich trage einen Goldklumpen. Wie heißt „er trägt“ im Präteritum?", richtig: "er trug", lob: "Tragen, trug, getragen.", falsch: [{ form: "er hat getragen", grund: "Das ist Perfekt. Das Präteritum heißt „er trug“." }, { form: "er tragte", grund: "Tragen ist ein starkes Verb, es bekommt kein -te. Das Präteritum heißt „er trug“." }] }
+  - { wer: hexe, thema: Präteritum, frage: "Knusper, knusper! Wie heißt „sie frisst“ im Präteritum?", richtig: "sie fraß", lob: "Fressen, fraß, gefressen.", falsch: [{ form: "sie fresste", grund: "Fressen ist ein starkes Verb. Das Präteritum heißt „sie fraß“." }, { form: "sie hat gefressen", grund: "Das ist Perfekt. Das Präteritum heißt „sie fraß“." }] }
+  - { wer: haensel, thema: Präteritum, frage: "Wie heißt „Wir haben Hunger“ im Präteritum?", richtig: "Wir hatten Hunger", lob: "Haben, hatte, gehabt.", falsch: [{ form: "Wir haben Hunger gehabt", grund: "Das ist Perfekt. Das Präteritum heißt „Wir hatten Hunger“." }, { form: "Wir werden Hunger haben", grund: "Das ist Futur. Das Präteritum heißt „Wir hatten Hunger“." }] }
+  - { wer: prinzessin, thema: Präteritum, frage: "Meine goldene Kugel fällt in den Brunnen. Welcher Satz steht im Präteritum?", richtig: "Die Kugel fiel hinein", lob: "Fallen, fiel, gefallen.", falsch: [{ form: "Die Kugel fällt hinein", grund: "Das ist Präsens. Das Präteritum heißt „Die Kugel fiel hinein“." }, { form: "Die Kugel ist hineingefallen", grund: "Das ist Perfekt. Das Präteritum heißt „Die Kugel fiel hinein“." }] }
+  - { wer: schneiderlein, thema: Wörtliche Rede, frage: "Ich habe den Riesen besiegt und gebe mächtig an. Welches Redeverb passt?", richtig: "prahlte", lob: "Prahlen heißt angeben. Das passt zu ihm.", falsch: [{ form: "seufzte", grund: "Wer seufzt, ist traurig oder müde. Zum Angeben passt „prahlte“." }, { form: "flüsterte", grund: "Wer angibt, flüstert nicht. Es passt „prahlte“." }] }
+  - { wer: grossmutter, thema: Wörtliche Rede, frage: "„Komm herein“, rief die Großmutter. Wo steht hier das Komma?", richtig: "nach dem Anführungszeichen", lob: "Erst schließt das Anführungszeichen, dann folgt das Komma.", falsch: [{ form: "vor dem Anführungszeichen", grund: "Das Komma gehört nicht mehr zur wörtlichen Rede. Es steht nach dem schließenden Anführungszeichen." }, { form: "nach „rief“", grund: "Das Komma trennt die Rede vom Begleitsatz. Es steht gleich nach dem schließenden Anführungszeichen." }] }
+  - { wer: waldfee, thema: Merkmale, frage: "Bei den Bremer Stadtmusikanten steht ein Städtename. Was stimmt trotzdem?", richtig: "Die Tiere kommen nie in Bremen an", lob: "Bremen ist nur ihr Ziel. Wald und Räuberhaus bleiben namenlos.", falsch: [{ form: "Es ist deshalb kein Märchen", grund: "Es ist ein Märchen mit einer Ausnahme. Die Tiere kommen aber nie in Bremen an." }, { form: "Bremen ist ein erfundener Name", grund: "Bremen gibt es wirklich. Die Tiere kommen aber nie dort an." }] }
+  - { wer: koenigin, thema: Märchensprache, frage: "„Spieglein, Spieglein an der Wand“: Warum merkt man sich das so leicht?", richtig: "Es ist ein Reim, der wiederkehrt", lob: "Sprüche und Reime, die sich wiederholen, sind typisch für Märchen.", falsch: [{ form: "Es steht nur in der Überschrift", grund: "Der Spruch steht mitten im Märchen, und zwar mehrmals. Er reimt sich." }, { form: "Es ist ganz modern", grund: "„Spieglein“ klingt alt. Man merkt es sich, weil es sich reimt und wiederholt." }] }
+  - { wer: weiseFrau, thema: Aufbau, frage: "Dornröschen sticht sich an der Spindel. Was braucht dein eigener Hauptteil, damit er spannend ist?", richtig: "Prüfungen und Höhepunkt", lob: "Die Spannung steigt von Prüfung zu Prüfung bis zum Höhepunkt.", falsch: [{ form: "den Anfang „Es war einmal“", grund: "„Es war einmal“ gehört in die Einleitung. Der Hauptteil braucht Prüfungen und einen Höhepunkt." }, { form: "nur die Lehre", grund: "Die Lehre steht meist am Schluss. Der Hauptteil braucht Prüfungen und einen Höhepunkt." }] }
+  - { wer: sterntaler, thema: Merkmale, frage: "Ich gab alles her und bekam Goldtaler. Welche Lehre steckt darin?", richtig: "Wer gibt, wird belohnt", lob: "Lehre und Moral bedeuten dasselbe: Das kann man aus dem Märchen lernen.", falsch: [{ form: "Taler fallen oft vom Himmel", grund: "Das geschieht nur im Märchen. Die Lehre sagt, was du für dein Leben lernst: Wer gibt, wird belohnt." }, { form: "Nachts soll man schlafen", grund: "Darum geht es hier nicht. Das Mädchen teilt alles und wird dafür belohnt." }] }
+  - { wer: kater, thema: Märchen kennen, frage: "Was verlangte ich als Erstes von meinem Herrn?", richtig: "ein Paar Stiefel", lob: "Und mit den Stiefeln begann sein Glück.", falsch: [{ form: "ein Schloss", grund: "Das Schloss kam erst am Ende. Zuerst wollte der Kater ein Paar Stiefel." }, { form: "eine goldene Kugel", grund: "Die Kugel gehört zum Froschkönig. Der Kater wollte ein Paar Stiefel." }] }

@@ -49,8 +49,10 @@ export class Reiten {
   /** Reittempo: anreiten, vor dem Ziel und in Kurven langsamer werden, ausrollen. */
   tempo(will: number, rest: number, kurve: number, dt: number) { const z = Math.min(will * RITT, 1.4 + rest * 1.7) * Math.max(.3, Math.cos(Math.min(1.3, kurve))); this.v += THREE.MathUtils.clamp(z - this.v, -15 * dt, 6.5 * dt); return this.v < .12 ? 0 : this.v; }
   get rollt() { return this.v > .4; } anhalten() { this.v = 0; }
+  /** Mit Flügeln hebt es im vollen Galopp vom Boden ab. */ private flug = 0; private staub = 0;
   schritt(dt: number) {
-    const w = this.w, G = w.gegend, p = this.pferd, s = w.spieler; this.hoch += ((this.sitzt ? 1.05 : 0) - this.hoch) * Math.min(1, dt * 4); if (!p) return;
+    const w = this.w, G = w.gegend, p = this.pferd, s = w.spieler; const fliegt = this.sitzt && !!p?.fluegel && s.tempo > RITT * .72; this.flug += ((fliegt ? 1.25 : 0) - this.flug) * Math.min(1, dt * (fliegt ? 1.6 : 2.6)); this.hoch += ((this.sitzt ? 1.05 : 0) + this.flug * .7 - this.hoch) * Math.min(1, dt * 4); if (!p) return; if (p.fluegel) p.fluegel.flug = this.flug / 1.25;
+    if (this.flug > .6 && (this.staub -= dt) < 0) { this.staub = .16; w.funkeln(v1.set(s.position.x - Math.sin(s.rotation.y) * 1.1, s.position.y + this.flug + .5, s.position.z - Math.cos(s.rotation.y) * 1.1), 3, .7); }
     if (!this.sitzt) {
       p.visible = this.da && !G.innen && !w.szeneLaeuft; if (!p.visible) return; const l = this.lauf;
       if (l) { l.zeit += dt; const q = l.weg[0], x = q ? q.x - p.position.x : 0, z = q ? q.z - p.position.z : 0, d = Math.hypot(x, z), nah = p.position.distanceTo(s.position); if (!q || nah < 1.9 || l.zeit > 6) { this.lauf = null; p.tempo = 0; w.steuerbar = true; this.aufsteigen(); return; }
@@ -65,7 +67,7 @@ export class Reiten {
   /** Vorder- und Hinterhufe stehen am Hang verschieden hoch: Der Körper kippt mit. */
   private kippen(p: Tier, r: number, o: THREE.Vector3, dt: number) {
     const f = this.w.gegend.physik, x = Math.sin(r), z = Math.cos(r), m = p.mass, RUECK = this.form.rueck, vorn = this.form.vorn * m + RUECK, hint = this.form.hint * m + RUECK, a = f.bodenUnter(o.x + x * vorn, o.y + 1.2, o.z + z * vorn, 3) ?? o.y, b = f.bodenUnter(o.x + x * hint, o.y + 1.2, o.z + z * hint, 3) ?? o.y; const n = THREE.MathUtils.clamp(-Math.atan2(a - b, vorn - hint), -.6, .6); this.kippt += (n - this.kippt) * Math.min(1, dt * 9);
-    p.leib.rotation.x = this.kippt; const mitte = (a + b) / 2 - o.y, zm = (vorn + hint) / 2; p.leib.position.set(0, mitte + Math.sin(this.kippt) * (zm - RUECK) , RUECK); p.children[0].position.z = RUECK;
+    p.leib.rotation.x = this.kippt; const mitte = (a + b) / 2 - o.y, zm = (vorn + hint) / 2; p.leib.position.set(0, mitte + Math.sin(this.kippt) * (zm - RUECK) + (this.sitzt ? this.flug : 0), RUECK); p.children[0].position.z = RUECK;
   }
 }
 const achseY = new THREE.Vector3(0, 1, 0);

@@ -2,6 +2,7 @@
 import begegnungen from '../inhalte/begegnungen.yaml';
 import grossmutter from '../inhalte/grossmutter.yaml';
 import hexenhaus from '../inhalte/hexenhaus.yaml';
+import labyrinth from '../inhalte/labyrinth.yaml';
 import mahlwerk from '../inhalte/mahlwerk.yaml';
 import raeuberhaus from '../inhalte/raeuberhaus.yaml';
 import schlosshof from '../inhalte/schlosshof.yaml';
@@ -65,6 +66,7 @@ const s = tiermaerchen.sackraetsel;
 export const WEGLOESUNG: [string, Block[]][] = [
   ['Großmutters Haus: Bericht oder Märchen?', ablauf(grossmutter)], ['Im Knusperhaus: Gretels List', ablauf(hexenhaus)], ['Im Räuberhaus: Wer spricht?', ablauf(raeuberhaus)],
   ['Rapunzels Turmzimmer: Die silberne Nuss', [block('detektiv', turmzimmer.detektiv, turmzimmer)]], ['Schlosshof: Alle aufwecken', [block('aufwecken', schlosshof.aufwecken, schlosshof)]],
+  ['Rosenlabyrinth im Schlossgarten', [{ titel: 'Welcher Weg ist richtig?', zeilen: labyrinth.hauptspiel.map(frage) }]], ['Bonusspiel „Der große Irrgarten“', [{ titel: 'Zusätzliche Fragen (dazu kommen die Fragen aus dem Labyrinth und dem Märchenwettstreit)', zeilen: labyrinth.fragen.map(frage) }]],
   ['Der Igel: Der Hase und der Igel', [{ titel: 'Frage', zeilen: [frage(begegnungen.igel.maerchen.frage)] }]],
   ['Aschenputtels Tauben: Verben', [block('sortieren', begegnungen.tauben, begegnungen), { titel: 'Taubenrätsel', zeilen: [frage(begegnungen.tauben.raetsel)] }]],
   ['Müllerrätsel in der Mühle', mahlwerk.runden.map((r: any): Block => ({ titel: r.titel, zeilen: r.schritte.map((x: any, i: number): Zeile => [`${i + 1}.`, x.text]) }))],

@@ -15,7 +15,7 @@ export function wegwerfen(o: THREE.Object3D) {
 }
 export class Gegend {
   gruppe = new THREE.Group(); figuren: Figur[] = []; ziele: Ziel[] = []; proBild: ((dt: number) => void)[] = []; physik = new Physik(); wege: Wege; aufraeumer: (() => void)[] = [];
-  innen = false; kamera = { abstand: 6.4, neigung: .34 }; private stehen: { f: Figur; k: Koerper; an: boolean }[] = [];
+  innen = false; /** Zu eng für Reittiere. */ ohneReiten = false; kamera = { abstand: 6.4, neigung: .34 }; private stehen: { f: Figur; k: Koerper; an: boolean }[] = [];
   /** Bodenhöhe zum Aufstellen von Dingen. */
   hoehe: (x: number, z: number) => number = (x, z) => this.physik.bodenUnter(x, 40, z, 80) ?? 0;
   aktualisieren?(k: THREE.Camera, dt: number, ruhe: boolean): void; schattenModus?(an: boolean): void; dichte?(n: number): void; farbe?(v: number): void;

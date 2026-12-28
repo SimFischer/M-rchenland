@@ -89,7 +89,7 @@ hecke:
         - wort: "Spindel"
           passt: true
           bedeutung: "Eine Spindel ist ein spitzer Holzstab. Beim Spinnen wickelt sich der Faden darauf."
-          nochmal: { frage: "Woran sticht sich Dornröschen, bevor es einschläft?", richtig: "an der Spindel, auf die man den Faden wickelt", falsch: [ { form: "an der Nadel einer alten Nähmaschine im Turm", grund: "Nähmaschinen gab es damals noch nicht. Die alte Frau im Turm spinnt einen Faden." }, { form: "an einem Dorn der Hecke, die um das Schloss wuchs", grund: "Die Hecke wächst erst, nachdem Dornröschen eingeschlafen ist." } ], tipp: "Was tut die alte Frau oben im Turm?", lob: "Die Spindel gehört zu Dornröschen wie der gläserne Schuh zu Aschenputtel." }
+          nochmal: { frage: "Woran sticht sich Dornröschen, bevor es einschläft?", richtig: "an der Spindel, auf die man den Faden wickelt", falsch: [ { form: "an der Nadel einer alten Nähmaschine im Turm", grund: "Nähmaschinen gab es damals noch nicht. Die alte Frau im Turm spinnt einen Faden." }, { form: "an einem Dorn der Hecke, die um das Schloss wuchs", grund: "Die Hecke wächst erst, nachdem Dornröschen eingeschlafen ist." } ], tipp: "Was tut die alte Frau oben im Turm?", lob: "Die Spindel gehört zu Dornröschen wie der goldene Schuh zu Aschenputtel." }
         - wort: "Am 12. Mai 2019"
           art: zeit
           warum: "Tag, Monat und Jahr sind genau angegeben. So steht es in einem Kalender."

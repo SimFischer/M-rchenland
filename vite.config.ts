@@ -13,7 +13,7 @@ const inhalte = (): Plugin => ({
 
 export default defineConfig({
   base: '/M-rchenland/',
-  build: { target: 'es2020', chunkSizeWarningLimit: 1500, rollupOptions: { input: ['index.html', 'lehrkraft.html', 'kartenspiel.html'] } },
+  build: { target: 'es2020', chunkSizeWarningLimit: 1500, rollupOptions: { input: ['index.html', 'lehrkraft.html', 'kartenspiel.html', 'labyrinth.html'] } },
   plugins: [inhalte(), VitePWA({
     registerType: 'autoUpdate',
     manifest: {
@@ -23,6 +23,6 @@ export default defineConfig({
     },
     workbox: { globPatterns: ['**/*.{js,css,html,glb,woff2,png,webp,svg}'], maximumFileSizeToCacheInBytes: 12_000_000,
       // Sonst bekäme „kartenspiel.html?platz=1“ aus dem Offline-Speicher die Startseite des Märchenbuchs.
-      ignoreURLParametersMatching: [/^utm_/, /^platz$/, /^probe$/, /^pruefung$/], navigateFallbackDenylist: [/kartenspiel\.html/, /lehrkraft\.html/] },
+      ignoreURLParametersMatching: [/^utm_/, /^platz$/, /^probe$/, /^pruefung$/], navigateFallbackDenylist: [/kartenspiel\.html/, /labyrinth\.html/, /lehrkraft\.html/] },
   })],
 });

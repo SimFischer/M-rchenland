@@ -94,12 +94,12 @@ kammern:
     - "Richtig ist „{ziel}“. {grund}"
   karten:
     - { text: "Ein armer Müller hat eine kluge Tochter.", ziel: einleitung, grund: "Hier lernen wir die Figuren und ihr Leben kennen." }
-    - { text: "Der Müller prahlt vor dem König: „Meine Tochter kann Stroh zu Gold spinnen!“", ziel: einleitung, grund: "Aus dieser Lüge entsteht das Problem. Damit endet die Einleitung." }
+    - { text: "Der Müller prahlt vor dem König: „Meine Tochter kann Stroh zu Gold spinnen!“", ziel: einleitung, grund: "Aus dieser Lüge entsteht das Problem. Mit diesem auslösenden Moment endet die Einleitung." }
     - { text: "Drei Nächte lang spinnt das Männchen, und jedes Mal verlangt es mehr dafür.", ziel: hauptteil, grund: "Dreimal geschieht das Gleiche, und jedes Mal wird es schlimmer. So wächst die Spannung." }
     - { text: "Zwei Tage lang rät die Königin vergeblich.", ziel: hauptteil, grund: "Sie versucht, das Problem zu lösen, und scheitert noch." }
     - { text: "Nur ein Tag bleibt noch, da kommt der Bote mit einer Nachricht zurück.", ziel: hauptteil, grund: "Kurz vor dem Höhepunkt gibt es wieder Hoffnung. Gelöst ist das Problem aber noch nicht." }
     - { text: "Das Kind bleibt bei seiner Mutter, und das Männchen geht leer aus.", ziel: schluss, grund: "Das Problem ist gelöst. Wir erfahren, was aus Gut und Böse wird." }
-    - { text: "Die Königin gibt nie wieder ein leichtsinniges Versprechen.", ziel: schluss, grund: "Das ist die Lehre. Sie steht meist ganz am Ende." }
+    - { text: "Die Königin gibt nie wieder ein leichtsinniges Versprechen.", ziel: schluss, grund: "Das ist die Lehre, auch Moral genannt. Sie steht meist ganz am Ende." }
   regel: "Ein **Schreibplan** folgt demselben Weg: erst Figuren, Ort und Problem, dann die Versuche bis zum Höhepunkt, zuletzt Lösung und Lehre."
 
 vorKammer1:
@@ -384,7 +384,7 @@ kammer3:
     - id: lehre
       name: Lehre
       frage: "Welche **Lehre** bleibt?"
-      warum: "Das können alle aus deinem Märchen mitnehmen."
+      warum: "Das können alle aus deinem Märchen mitnehmen. Man sagt dazu auch **Moral**."
       hilfe:
         - "Was weiß deine Hauptfigur am Ende, das sie am Anfang noch nicht wusste?"
         - "Die Lehre muss zu dem passen, was wirklich geschehen ist. Sie darf auch unausgesprochen bleiben."
