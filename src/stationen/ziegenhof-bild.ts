@@ -10,6 +10,7 @@ import type { Gegend } from '../welt/gegend';
 import { HOF, hofHoehe as h, type Hof } from '../welt/hof';
 import { maus, schaf } from '../welt/hoffiguren';
 import { farbMat, u } from '../welt/material';
+import type { ModellFigur } from '../welt/modellfigur';
 import { Tier } from '../welt/tiere';
 import type { Welt } from '../welt/welt';
 import type { Buehne } from './station';
@@ -28,7 +29,7 @@ const davor = (i: number): [number, number] => { const [x, z] = HOF.verstecke[i]
 
 export class Ziegenhof3D implements Buehne {
   private hof: Hof; mutter: Tier; kinder: Tier[] = []; wolf: Tier; private pfoten: THREE.Mesh[] = []; private blatt: THREE.Mesh; private glocke: THREE.Mesh;
-  private hirtin: Figur; private riese: Figur; private maus: Figur; private schafe: Figur[]; private rufe: HTMLElement[] = []; private wackelt = -1; private steine: THREE.Mesh[] = []; private nr = 0; private tobt = false; private offen: number[] = []; private bild = '';
+  private hirtin: Figur; private riese: Figur; private maus: Figur; private schafe: Figur[]; private rufe: HTMLElement[] = []; private wackelt = -1; private steine: THREE.Mesh[] = []; private traeger: Figur | null = null; private nr = 0; private tobt = false; private offen: number[] = []; private bild = '';
   constructor(private w: Welt, private g: Gegend) {
     this.hof = g.gruppe.userData.hof; const m = HOF.mutter; this.mutter = g.figur(new Tier('geiss', false, 'geissenmutter'), m.x, m.y, .25) as Tier; this.mutter.grast = false;
     for (let i = 0; i < 7; i++) this.kinder.push(g.figur(new Tier('geisslein', false, 'geisslein' + i), 0, 0, 0, undefined, false) as Tier);
@@ -43,6 +44,8 @@ export class Ziegenhof3D implements Buehne {
   private punkt(f: () => THREE.Vector3): Punkt { return () => this.w.bildschirm(f()); }
   private gefundene() { return istFertig('ziegenhof') && !(spiel.stand.teil.ziegenhof === 1) ? ORTE.map((_, i) => i) : ORTE.map((_, i) => i).filter(i => spiel.stand.gesehen.includes('ziegenhof:versteck' + i)); }
   private hin(f: Figur, x: number, z: number, blick = 0, y = h(x, z)) { f.visible = true; f.tempo = 0; f.position.set(x, y, z); f.rotation.set(0, blick, 0); f.scale.setScalar(f === this.riese ? 1.55 : 1); if (f instanceof Tier) { f.haltung = ''; f.grast = false; f.leib.scale.setScalar(f.mass); f.leib.position.y = 0; } }
+  /** Hier hängt das Glöckchen: knapp unter der rechten Hand. */
+  private amArm(f: Figur) { return (f as ModellFigur).knochen['handslot.r'].getWorldPosition(V(0, 0, 0)).add(V(0, f === this.riese ? -.56 : -.36, 0)); }
   /** Bewegung für eine gewisse Zeit. Hört auf, sobald eine andere Szene beginnt. */
   private zeit(d: number, f: (t: number) => void) { const n = this.nr; return this.w.verlauf(d, t => { if (n === this.nr) f(t); }); }
   private async geh(f: Figur, x: number, z: number, v = 2, y?: number) { const a = f.position.clone(), e = V(x, 0, z), l = Math.hypot(x - a.x, z - a.z), b = Math.atan2(x - a.x, z - a.z), n = this.nr; if (l < .05) return; const r0 = f.rotation.y, dr = Math.atan2(Math.sin(b - r0), Math.cos(b - r0)); await this.zeit(l / v, t => { f.tempo = t < 1 ? v : 0; f.position.set(a.x + (e.x - a.x) * t, 0, a.z + (e.z - a.z) * t); f.position.y = y ?? h(f.position.x, f.position.z); f.rotation.y = r0 + dr * Math.min(1, t * l / v * 4); }); if (n === this.nr) f.tempo = 0; }
@@ -51,7 +54,7 @@ export class Ziegenhof3D implements Buehne {
   /** Wo die Kinder stehen, wenn gerade nichts geschieht. */
   private ruheplaetze() {
     const da = this.gefundene(); this.hin(this.mutter, HOF.mutter.x, HOF.mutter.y, .25); KIND.forEach((k, i) => { if (k < 0) return; const t = this.kinder[k]; if (da.includes(i)) { const a = -1.25 + k * .42; this.hin(t, HOF.mutter.x + Math.sin(a) * 2.1 + .2, HOF.mutter.y - .5 - Math.cos(a) * 1.25, .2 - a * .5); } else this.verstecken(i); });
-    for (const f of [this.wolf, this.hirtin, this.riese, this.maus, ...this.schafe]) f.visible = false; for (const d of [...this.pfoten, ...this.steine, this.blatt, this.glocke]) d.visible = false; this.hof.tuer.rotation.y = 0; this.wackelt = -1; for (const o of [...this.hof.verstecke, ...this.hof.tore]) o.rotation.z = 0;
+    for (const f of [this.wolf, this.hirtin, this.riese, this.maus, ...this.schafe]) f.visible = false; for (const d of [...this.pfoten, ...this.steine, this.blatt, this.glocke]) d.visible = false; this.hof.tuer.rotation.y = 0; this.wackelt = -1; this.traeger = null; for (const o of [...this.hof.verstecke, ...this.hof.tore]) o.rotation.z = 0;
   }
   private verstecken(i: number) { const [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i]; this.hin(this.kinder[KIND[i]], x + a, z + b, 0, h(x, z) + y - (this.bild === 'suchen' && !LUGT[i][1] ? DUCK : 0)); }
   private takt(dt: number) {
@@ -65,7 +68,7 @@ export class Ziegenhof3D implements Buehne {
       const i = this.nah, [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i], f = this.kinder[KIND[i]], r = this.raus, w = NAH[i] + this.dreh, [seite, hoch] = LUGT[i]; f.rotation.y = w;
       if (hoch) f.position.set(x + a, h(x, z) + y + hoch * r, z + b); else f.position.set(x + Math.cos(w) * seite * r - Math.sin(w) * HINTER[i], h(x, z) - DUCK * Math.max(0, 1 - r / .5) ** 2, z - Math.sin(w) * seite * r - Math.cos(w) * HINTER[i]);
     }
-    if (this.tobt) this.toben(dt);
+    if (this.tobt) this.toben(dt); if (this.traeger && this.glocke.visible) this.glocke.position.copy(this.amArm(this.traeger));
   }
   // ---- Kamera und Aufstellung ---------------------------------
   async ansicht(n: string, panel: boolean) {
@@ -132,14 +135,14 @@ export class Ziegenhof3D implements Buehne {
     drin(); await w.kameraFahrt(V(.3, 4.3, 8.4), V(.2, .9, 0), 1.2); this.hin(F, -2.6, 1.6, 1.8); F.leib.scale.x = F.mass * 1.6; this.ruf(RUF.durst, () => F.position.clone().add(V(0, 1.9, 0)), 1.8); await this.geh(F, -1.2, .8, 1.2); const a = F.position.clone(); await this.zeit(.8, t => { F.position.lerpVectors(a, V(0, -1.2, 0), t).y += Math.sin(t * Math.PI) * 2.6; F.rotation.set(t * 1.7, 1.8, 0); F.scale.setScalar(1 - t * .55); }); F.visible = false; w.funkeln(V(0, 1, 0), 60, 3.4); this.ruf(RUF.platsch, () => V(0, 2.9, 0)); K.forEach((f, k) => { const q = -2.2 + k * .73; this.hin(f, Math.sin(q) * 2.4, Math.cos(q) * 2.1 - .1, q + Math.PI); f.jubel = 2.4; }); this.hin(this.mutter, -3.1, -1.6, 1); this.mutter.jubel = 1.6; await warte(1.2);
   }
   private async stall(i: number) {
-    const w = this.w, H = this.hirtin, R = this.riese, S = this.schafe, G = this.glocke, Z = SZ + 1.9, /** Der Riese passt nicht unters Dach. Er steht davor. */ RZ = SZ + 4, y = h(SX, Z) + .05, glocke = (p: THREE.Vector3) => { G.visible = true; G.position.copy(p); }, amArm = (f: Figur) => f.localToWorld(f === R ? V(-.5, .72, .5) : V(-.27, .62, .22)); this.maus.visible = false; R.visible = false; S.forEach(f => { f.visible = i !== 3 && i !== 4; }); const herde = () => S.forEach((f, k) => this.hin(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, -1.1, h(SX + .3 + k * .85, Z)));
-    if (i === 0) { this.hin(H, SX - 1, Z, .4); H.jubel = 1.2; glocke(amArm(H)); S.forEach((f, k) => this.hin(f, SX + 2.6 + k * .5, Z + 1 - k * .7, -1.2)); await Promise.all(S.map((f, k) => this.geh(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, 1.7))); return w.funkeln(G.position, 14, 1.2); }
-    if (i === 1) { herde(); this.hin(H, SX - 2.2, Z - 1.4, 1.2); this.hin(R, SX + 3, RZ, -1.3); const a = V(SX - .9, y + .55, RZ - .3), n = this.nr; glocke(a); await this.geh(R, SX, RZ, 1.7); await this.zeit(.5, t => { G.position.lerpVectors(a, amArm(R), t); }); if (n === this.nr) await Promise.all([this.geh(R, SX + 2.7, RZ, 1.6), this.zeit(1.7, () => { G.position.copy(amArm(R)); })]); R.rotation.y = -.3; return; }
+    const w = this.w, H = this.hirtin, R = this.riese, S = this.schafe, G = this.glocke, Z = SZ + 1.9, /** Der Riese passt nicht unters Dach. Er steht davor. */ RZ = SZ + 4, y = h(SX, Z) + .05, haelt = (f: Figur) => { this.traeger = f; G.visible = true; G.position.copy(this.amArm(f)); }; this.traeger = null; this.maus.visible = false; R.visible = false; S.forEach(f => { f.visible = i !== 3 && i !== 4; }); const herde = () => S.forEach((f, k) => this.hin(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, -1.1, h(SX + .3 + k * .85, Z)));
+    if (i === 0) { this.hin(H, SX - 1, Z, .4); H.jubel = 1.2; haelt(H); S.forEach((f, k) => this.hin(f, SX + 2.6 + k * .5, Z + 1 - k * .7, -1.2)); await Promise.all(S.map((f, k) => this.geh(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, 1.7))); return w.funkeln(G.position, 14, 1.2); }
+    if (i === 1) { herde(); this.hin(H, SX - 2.2, Z - 1.4, 1.2); this.hin(R, SX + 3, RZ, -1.3); const a = V(SX - .9, y + .55, RZ - .3), n = this.nr; G.visible = true; G.position.copy(a); await this.geh(R, SX, RZ, 1.7); await this.zeit(.5, t => { G.position.lerpVectors(a, this.amArm(R), t); }); if (n !== this.nr) return; haelt(R); await this.geh(R, SX + 2.7, RZ, 1.6); if (n !== this.nr) return; R.rotation.y = -.3; return; }
     if (i === 2) { G.visible = false; herde(); this.hin(H, SX - 2.2, Z - .4, .6); await Promise.all([...S.map((f, k) => this.geh(f, SX + 2.7 + k * .3, Z + 2.6 - k * .9, 3)), this.geh(H, SX, Z + .3, 1.5)]); S.forEach(f => { f.visible = false; }); H.redet = 1; return; }
-    this.hin(H, SX - 1.1, Z + .3, .9); this.hin(R, SX + 1.5, RZ, -.7); glocke(amArm(R));
+    this.hin(H, SX - 1.1, Z + .3, .9); this.hin(R, SX + 1.5, RZ, -.7); haelt(R);
     if (i === 3) { R.redet = 2; this.ruf(RUF.raetsel, () => V(SX + 1.4, 4, RZ)); await warte(1); H.jubel = 1; return; }
     if (i === 4) { R.redet = 2.5; const M = this.maus; this.hin(M, SX - 2.5, Z + 1, 1.6); await this.geh(M, SX - 1.6, Z + .9, 1.4); M.redet = 2; w.funkeln(V(SX - 1.5, .7, Z + .9), 14, 1); return; }
-    R.position.x = SX + 2.5; R.rotation.y = -1; const a = amArm(R), e = amArm(H); H.jubel = 0; await this.zeit(.7, t => { G.position.lerpVectors(a, e, t).y += Math.sin(t * Math.PI) * .7; }); H.jubel = 2.4; w.funkeln(e, 40, 2.4); this.hin(this.maus, SX - 1.9, Z + 1.1, .6); S.forEach((f, k) => this.hin(f, SX - 2.7 + k * .5, Z + 2.6 - k * .4, 1.3)); await Promise.all(S.map((f, k) => this.geh(f, SX - .3 + k * .75, Z + 1.1 - (k % 2) * .5, 2)));
+    R.position.x = SX + 2.5; R.rotation.y = -1; const a = this.amArm(R), n = this.nr; this.traeger = null; H.jubel = 0; await this.zeit(.7, t => { G.position.lerpVectors(a, this.amArm(H), t).y += Math.sin(t * Math.PI) * .7; }); if (n !== this.nr) return; haelt(H); const e = this.amArm(H); H.jubel = 2.4; w.funkeln(e, 40, 2.4); this.hin(this.maus, SX - 1.9, Z + 1.1, .6); S.forEach((f, k) => this.hin(f, SX - 2.7 + k * .5, Z + 2.6 - k * .4, 1.3)); await Promise.all(S.map((f, k) => this.geh(f, SX - .3 + k * .75, Z + 1.1 - (k % 2) * .5, 2)));
   }
   // ---- Verwandlung und danach ---------------------------------
   async verwandeln() {

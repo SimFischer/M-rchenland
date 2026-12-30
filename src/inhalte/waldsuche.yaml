@@ -97,7 +97,7 @@ dinge:
     richtig: Aschenputtel
     falsch:
       - { form: Die zertanzten Schuhe, grund: "Dort sind jeden Morgen zwölf Paar Schuhe durchgetanzt. Niemand muss dort in der Asche arbeiten oder einen Schuh anprobieren." }
-      - { form: Der gestiefelte Kater, grund: "Der Kater trägt seine eigenen Stiefel und hilft damit einem Müllerssohn. Eine Schuhprobe und Täubchen gibt es nicht." }
+      - { form: Der gestiefelte Kater, grund: "Der Kater trägt seine eigenen Stiefel und hilft damit einem Müllersohn. Eine Schuhprobe und Täubchen gibt es nicht." }
       - { form: Die Wichtelmänner, grund: "Dort nähen zwei kleine Männer nachts Schuhe für einen armen Schuster. Schwestern kommen darin nicht vor." }
     lob: "Der Königssohn ließ die Treppe mit Pech bestreichen, damit Aschenputtel ihm nicht wieder entwischte."
   - id: taler

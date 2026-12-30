@@ -265,6 +265,7 @@ lichtung:
 zusatz:
   art: behauptungen
   ansicht: wolfOhne
+  lobAnsicht: wolfOhne
   sprecher: Wolf
   knopf: "⭐ Stern nehmen"
   angebot: "Der Wolf gibt nicht auf! Er hat sich vier neue Behauptungen ausgedacht. Sie sind knifflig, und die Aufgabe ist freiwillig."

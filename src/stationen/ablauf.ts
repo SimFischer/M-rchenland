@@ -25,7 +25,7 @@ export async function spielen(s: Station) {
 }
 export async function zusatz(s: Station, fragen = true) {
   const z = s.inhalt.zusatz; if (!z || !VERTIEFUNGEN || fragen && await waehlen('Goldene Zusatzaufgabe', z.angebot, [['ja', 'Ja, gern!'], ['nein', 'Nein, danke']]) !== 'ja') return; const b = buehnen.get(s.id)!; setzeBeimSprechen(w => b.redet(w));
-  await schrittSpielen(s, { art: z.art ?? 'fehlertext', inhalt: 'zusatz', ansicht: z.ansicht }, true); merken.stern(s.id); await b.ansicht('erzaehlen', false); await sprich(z.lob);
+  await schrittSpielen(s, { art: z.art ?? 'fehlertext', inhalt: 'zusatz', ansicht: z.ansicht }, true); merken.stern(s.id); await b.ansicht(z.lobAnsicht ?? 'erzaehlen', false); await sprich(z.lob);
 }
 /** Das große Finale: Alle kommen zusammen, dann bleibt eine leere Seite für das eigene Märchen. */
 async function feiern(s: Station) {
