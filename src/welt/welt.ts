@@ -78,11 +78,13 @@ export class Welt {
   }
   private tippen(x: number, y: number) {
     this.strahl.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -y / innerHeight * 2 + 1), this.kamera);
-    const z = this.gegend.ziele.filter(z => z.aktiv() && this.strahl.ray.distanceToPoint(z.pos()) < z.radius && z.pos().distanceTo(this.kamera.position) < 45)[0];
+    const z = this.gegend.ziele.filter(z => z.aktiv() && (!this.gegend.innen || this.stockwerk(z.pos().y)) && this.strahl.ray.distanceToPoint(z.pos()) < z.radius && z.pos().distanceTo(this.kamera.position) < 45)[0];
     if (z) { const p = z.pos(); if (this.beiZiel(z)) return z.aktion(); this.geheZu(p.x, p.z, this.gegend.physik.bodenUnter(p.x, p.y + .3, p.z, 4) ?? p.y, z.naehe * .7); this.wartendesZiel = z; return; }
     const b = this.boden(x, y); if (b) this.geheZu(b.x, b.z, b.y);
   }
-  private beiZiel(z: Ziel, f = 1) { const p = z.pos(), s = this.spieler.position; return Math.hypot(p.x - s.x, p.z - s.z) < z.naehe * f && Math.abs(p.y - s.y) < 2.6; }
+  private beiZiel(z: Ziel, f = 1) { const p = z.pos(), s = this.spieler.position; return Math.hypot(p.x - s.x, p.z - s.z) < z.naehe * f && this.stockwerk(p.y); }
+  /** In Häusern zählt nur das eigene Stockwerk. Sonst melden sich oben auch die Ziele unter dem Fußboden. */
+  private stockwerk(y: number) { const d = y - this.spieler.position.y; return d < 2.6 && d > (this.gegend.innen ? -1.2 : -2.6); }
   /** Sucht einen Weg um alle Hindernisse herum. nah = so nah genügt. */
   geheZu(x: number, z: number, y = this.gegend.hoehe(x, z), nah = 0) {
     const g = this.gegend; this.wartendesZiel = null; this.stecken = 0; this.versuche = 0; this.laufWeg = []; this.marke.position.set(x, y + .08, z); this.marke.visible = true; this.suche = g.wege.suchen(this.spieler.position.clone(), new THREE.Vector3(x, y, z), nah); this.weitersuchen();

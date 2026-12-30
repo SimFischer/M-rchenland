@@ -27,7 +27,7 @@ export class Tauben {
     const w = this.w, p = this.pos; return {
       punkt: n => n === 'kugel' ? this.pk(() => this.korn.position.clone().add(V(0, .42, 0)), .26, .3) : n === 'vokal' ? this.pk(() => V(p.x - 1.15, p.y - .1, p.z + 1.05), .14, .68) : this.pk(() => V(p.x + 1.15, p.y - .1, p.z + 1.05), .39, .68),
       erscheinen: () => { if (w) { this.korn.visible = true; this.korn.position.set(p.x, p.y + 2.05, p.z + .3); } },
-      werfen: async e => { if (!w) return; const a = this.korn.position.clone(), z = V(p.x + (e === 'vokal' ? -1.05 : 1.05), p.y + (e === 'vokal' ? .7 : .95), p.z + (e === 'vokal' ? .1 : .5)); await w.verlauf(.55, t => { this.korn.position.lerpVectors(a, z, t).y += Math.sin(t * 3.14) * .7; }); w.funkeln(z, 16, 1.4); this.korn.visible = false; if (e === 'te') this.kropfG += .25; },
+      werfen: async e => { if (!w) return; const a = this.korn.position.clone(), z = V(p.x + (e === 'vokal' ? -1.05 : 1.05), p.y + (e === 'vokal' ? .7 : .95), p.z + (e === 'vokal' ? .1 : .5)); await w.verlauf(.55, t => { this.korn.position.lerpVectors(a, z, t).y += Math.sin(t * 3.14) * .7; }); w.funkeln(z, 16, 1.4); this.korn.visible = false; if (e === 'te') this.kropfG += .15; },
       schuetteln: () => { const x = p.x; if (w) void w.verlauf(.5, t => { this.korn.position.x = x + Math.sin(t * 25) * .14 * (1 - t); }); },
     };
   }

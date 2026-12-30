@@ -13,7 +13,7 @@ ablauf:
     - { art: auswahl, inhalt: verstehen }
   - - { art: luecken, inhalt: ueben }
     - { art: dialog, inhalt: ueben.fertig }
-  - - { art: sortieren, inhalt: sortieren }
+  - []   # Hier wurden früher Verben sortiert. Das machen jetzt nur noch Aschenputtels Tauben. Der leere Abschnitt bleibt, damit alte Spielstände passen.
   - - { art: dialog, inhalt: falle.einleitung, ansicht: falle }
     - { art: tippen, inhalt: falle }
   - - { art: dialog, inhalt: vertiefung.einleitung, vertiefung: true }
@@ -211,29 +211,6 @@ ueben:
           - { form: heirieten, grund: "„heiraten“ verändert seinen Vokal nicht. Es bekommt -te." }
   wiederholung: "Diese Kugel ist zurück in den Brunnen gefallen. Versuche es mit einem neuen Satz!"
   fertig: { wer: Prinzessin, text: "Alle Kugeln leuchten! Jetzt steht mein Märchen wieder in der richtigen Zeit." }
-
-sortieren:
-  auftrag: "Bilde im Kopf das Präteritum. Was passiert mit dem Stammvokal? Tippe auf den passenden Eimer."
-  eimer:
-    vokal: "ändert den Stammvokal"
-    te: "behält den Stammvokal"
-  hinweis: "„hat → hatte“ fehlt hier mit Absicht. Es ist eine Sonderform."
-  hilfe:
-    - "Bilde einen Satz mit „Gestern“. Hörst du denselben Stammvokal wie in der Grundform?"
-    - "singen → sang: Aus i wird a, der Stammvokal ändert sich. lachen → lachte: Das a bleibt a."
-    - "Das Präteritum von „{verb}“ heißt „{form}“. Das Verb gehört in den Eimer „{eimer}“."
-  # Grundform, Präteritum, Eimer (vokal oder te), Begründung
-  verben:
-    - [spielen, spielte, te, "Das ie bleibt in beiden Formen gleich."]
-    - [fallen, fiel, vokal, "Aus a wird ie."]
-    - [kommen, kam, vokal, "Aus o wird a."]
-    - [sagen, sagte, te, "Das a bleibt in beiden Formen gleich."]
-    - [versprechen, versprach, vokal, "Aus e wird a."]
-    - [laufen, lief, vokal, "Aus au wird ie."]
-    - [klopfen, klopfte, te, "Das o bleibt in beiden Formen gleich."]
-    - [nehmen, nahm, vokal, "Aus e wird a."]
-    - [werfen, warf, vokal, "Aus e wird a."]
-    - [heiraten, heiratete, te, "Der Stamm heißt in beiden Formen „heirat“. Kein Vokal ändert sich."]
 
 falle:
   einleitung: { wer: Frosch, werDanach: Prinz, text: "Vorsicht, eine Falle! Nicht jedes Verb muss ins Präteritum. Was jemand gerade sagt, darf im Präsens bleiben." }

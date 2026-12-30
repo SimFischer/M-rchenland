@@ -191,6 +191,10 @@ tauben:
     - [weinen, weinte, te, "Das ei bleibt in beiden Formen gleich."]
     - [helfen, half, vokal, "Aus e wird a."]
     - [fragen, fragte, te, "Das a bleibt in beiden Formen gleich."]
+    - [springen, sprang, vokal, "Aus i wird a."]
+    - [hören, hörte, te, "Das ö bleibt in beiden Formen gleich."]
+    - [schreiben, schrieb, vokal, "Aus ei wird ie."]
+    - [suchen, suchte, te, "Das u bleibt in beiden Formen gleich."]
   raetselAngebot: "Gurr! Und nun ein Rätsel für eine goldene Buchseite. Möchtest du?"
   raetsel:
     frage: "Im Präteritum ändere ich meinen Stammvokal und bekomme trotzdem die Endung -te. Welches Verb bin ich?"

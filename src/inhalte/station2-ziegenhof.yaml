@@ -102,13 +102,13 @@ verstehen:
 suchen:
   # nah: Texte für die 3D-Welt. Dort schaut man jedes Versteck aus der Nähe an. runde = Reihenfolge des Rundgangs.
   nah:
-    auftrag: "Wo stecken die sieben Geißlein? Geh von Versteck zu Versteck und beobachte genau: Bewegt sich etwas?"
+    auftrag: "Wo stecken die sieben Geißlein? Geh von Versteck zu Versteck und beobachte genau: Wo lugt eines hervor?"
     drehen: "Wische, um dich umzuschauen."
     weiter: "Weitersuchen"
     runde: [Fass, Heuwagen, Holzstoß, Bank, Strohballen, Wäschekorb, Hühnerstall, Busch, Brunnen]
     hilfe:
-      - "Warte an jedem Versteck einen Augenblick. Kein Geißlein kann lange stillhalten."
-      - "Drehe die Kamera mit dem Finger, und hole das Versteck mit ＋ näher heran. Mit den Pfeilen gehst du zum nächsten."
+      - "Rascheln allein verrät noch nichts. Warte ruhig, bis kurz ein Kopf zu sehen ist."
+      - "Die Geißlein sind scheu: Bewegst du die Kamera, ducken sie sich. Halte still und schau auf die Ränder des Verstecks."
       - "Beim Versteck „{ort}“ lugt ein Geißlein hervor. Suche dort!"
   auftrag: "Wo stecken die sieben Geißlein? Schau genau hin und tippe auf ein Versteck."
   stand: "{n} von 7 Geißlein gefunden"
@@ -124,7 +124,7 @@ suchen:
     - { name: Brunnen, satz: 7, fund: "Hinter dem Brunnen duckt sich ein Geißlein. Gefunden!" }
     - { name: Bank, satz: 2, fund: "Unter der Bank schaut ein Schwänzchen hervor. Gefunden!" }
     - { name: Hühnerstall, leer: "Gack, gack! Hier sitzt nur ein Huhn und brütet." }
-    - { name: Wäschekorb, leer: "Hier liegen nur Socken. Es sind sieben Paar." }
+    - { name: Wäschekorb, leer: "Der Wind hat geraschelt. Hier liegen nur Socken, sieben Paar." }
     - { name: Strohballen, satz: 5, fund: "Das jüngste Geißlein! Es kann sich am besten verstecken." }
   fertigAuftrag: "Alle sieben sind da! Lies ihre Sätze. Noch stehen sie durcheinander."
   fertig:

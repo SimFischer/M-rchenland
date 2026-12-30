@@ -21,6 +21,8 @@ const pfote = (f: string, f2: string) => bauen([{ g: kapsel(.12, .5), f, f2, p: 
 
 /** NAH = Blickrichtung der Kamera auf das Versteck, WEIT = Abstand. LUGT = wie weit das Geißlein im Bild neben der Mitte hervorschaut und wie hoch. */
 const NAH = [.6, .65, -.6, .7, .5, -.7, .3, 0, -.3], WEIT = [5, 5, 5, 6, 5.2, 4.8, 4.8, 4.6, 5], LUGT: [number, number][] = [[-1.08, 0], [0, .5], [1.12, 0], [1.4, 0], [1.12, 0], [-.95, 0], [0, 0], [0, 0], [-.98, 0]];
+/** Abstand des Geißleins hinter der Mitte des Verstecks, und wie tief es sich duckt. */
+const HINTER = [1.05, 0, 1.05, 1.5, 1.35, .62, 0, 0, .95], DUCK = 1;
 /** Platz vor dem Versteck, gut im Blick der Kamera. */
 const davor = (i: number): [number, number] => { const [x, z] = HOF.verstecke[i], a = NAH[i], v = i === 1 ? 1.75 : i === 3 ? 1.9 : 1.5; return [x + Math.sin(a) * v + Math.cos(a) * .35, z + Math.cos(a) * v - Math.sin(a) * .35]; };
 
@@ -51,11 +53,17 @@ export class Ziegenhof3D implements Buehne {
     const da = this.gefundene(); this.hin(this.mutter, HOF.mutter.x, HOF.mutter.y, .25); KIND.forEach((k, i) => { if (k < 0) return; const t = this.kinder[k]; if (da.includes(i)) { const a = -1.25 + k * .42; this.hin(t, HOF.mutter.x + Math.sin(a) * 2.1 + .2, HOF.mutter.y - .5 - Math.cos(a) * 1.25, .2 - a * .5); } else this.verstecken(i); });
     for (const f of [this.wolf, this.hirtin, this.riese, this.maus, ...this.schafe]) f.visible = false; for (const d of [...this.pfoten, ...this.steine, this.blatt, this.glocke]) d.visible = false; this.hof.tuer.rotation.y = 0; this.wackelt = -1; for (const o of [...this.hof.verstecke, ...this.hof.tore]) o.rotation.z = 0;
   }
-  private verstecken(i: number) { const [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i]; this.hin(this.kinder[KIND[i]], x + a, z + b, 0, h(x, z) + y); }
+  private verstecken(i: number) { const [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i]; this.hin(this.kinder[KIND[i]], x + a, z + b, 0, h(x, z) + y - (this.bild === 'suchen' && !LUGT[i][1] ? DUCK : 0)); }
   private takt(dt: number) {
     const t = u.uZeit.value; if (this.wackelt >= 0) this.hof.verstecke[this.wackelt].rotation.z = Math.sin(t * 22) * .03; if (this.blatt.visible) this.blatt.rotation.y = Math.sin(t * 2) * .25; if (this.wolf.haltung) this.wolf.leib.scale.y = this.wolf.mass * (1 + Math.sin(t * 1.6) * .03);
-    if (this.nah >= 0 && this.wackelt < 0 && this.offen.includes(this.nah) && KIND[this.nah] >= 0) { // Es hält nicht still: Alle paar Sekunden lugt das Geißlein hervor.
-      const i = this.nah, [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i], f = this.kinder[KIND[i]], p = (t - this.seit) % 4.2, r = einstellungen.ruhig ? .8 : THREE.MathUtils.smoothstep(p, .5, 1.1) * (1 - THREE.MathUtils.smoothstep(p, 2.7, 3.2)); const n = NAH[i], raus = LUGT[i][0] ? (LUGT[i][0] + b * Math.sin(n)) / Math.cos(n) - a : 0; f.position.set(x + a + raus * r, h(x, z) + y + LUGT[i][1] * r, z + b); f.rotation.y = NAH[i] * .8; this.hof.verstecke[i].rotation.z = einstellungen.ruhig ? 0 : Math.sin(t * 20) * .012 * r;
+    if (this.nah >= 0 && this.wackelt < 0 && this.offen.includes(this.nah)) { // Jedes Versteck raschelt ab und zu, auch ein leeres. Nur ein Geißlein lugt danach kurz hervor.
+      if (t > this.lugt + 1.25) this.lauern(3.2, 3.5); this.raus += ((einstellungen.ruhig || t > this.lugt && t < this.lugt + 1.25 ? this.weite : 0) - this.raus) * Math.min(1, dt * 9);
+      this.hof.verstecke[this.nah].rotation.z = !einstellungen.ruhig && t > this.lugt - .9 && t < this.lugt - .3 ? Math.sin(t * 24) * .014 : 0;
+    }
+    if (this.nah >= 0 && this.wackelt < 0 && this.offen.includes(this.nah) && KIND[this.nah] >= 0) {
+      // Es bleibt immer auf der Seite, die man gerade nicht sieht, und duckt sich tief, bis es hervorlugt.
+      const i = this.nah, [x, z] = HOF.verstecke[i], [a, y, b] = SITZ[i], f = this.kinder[KIND[i]], r = this.raus, w = NAH[i] + this.dreh, [seite, hoch] = LUGT[i]; f.rotation.y = w;
+      if (hoch) f.position.set(x + a, h(x, z) + y + hoch * r, z + b); else f.position.set(x + Math.cos(w) * seite * r - Math.sin(w) * HINTER[i], h(x, z) - DUCK * Math.max(0, 1 - r / .5) ** 2, z - Math.sin(w) * seite * r - Math.cos(w) * HINTER[i]);
     }
     if (this.tobt) this.toben(dt);
   }
@@ -76,20 +84,25 @@ export class Ziegenhof3D implements Buehne {
   // ---- Verstecke ----------------------------------------------
   versteckWo(i: number) { const [x, z] = HOF.verstecke[i]; return this.punkt(() => V(x, h(x, z) + .15, z + .95)); }
   verstecke(offen: number[]) { this.offen = offen; KIND.forEach((k, i) => { if (k >= 0 && offen.includes(i) && this.bild === 'suchen') this.verstecken(i); else if (k >= 0 && this.kinder[k].tempo === 0) { const [x, z] = davor(i); this.hin(this.kinder[k], x, z, NAH[i]); } }); }
-  private nah = -1; private seit = 0; private dreh = 0; private hoch = .4; private fern = 4.6;
+  private nah = -1; private dreh = 0; private hoch = .4; private fern = 4.6;
+  /** Wann das Geißlein das nächste Mal hervorlugt, wie weit es sich traut und wie weit es gerade draußen ist. */
+  private lugt = 0; private weite = .6; private raus = 0;
+  private lauern(mindestens: number, dazu: number) { this.lugt = u.uZeit.value + mindestens + Math.random() * dazu; this.weite = .7 + Math.random() * .2; }
+  /** Bewegt sich die Kamera, duckt sich das Geißlein sofort wieder. */
+  private erschrecken() { if (this.lugt < u.uZeit.value + 1.6) this.lauern(1.6, 1.6); }
   private nahKamera(): [THREE.Vector3, THREE.Vector3] {
     const [x, z] = HOF.verstecke[this.nah], y = h(x, z), a = NAH[this.nah] + this.dreh, q = Math.cos(this.hoch) * this.fern, pos = V(x + Math.sin(a) * q, y + .65 + Math.sin(this.hoch) * this.fern, z + Math.cos(a) * q);
     this.hof.verstecke.forEach((o, i) => { const [u1, v1] = HOF.verstecke[i]; o.visible = i === this.nah || Math.hypot(u1 - pos.x, v1 - pos.z) > 2.1; }); return [pos, V(x, y + .65, z)];
   }
-  async versteckNah(i: number) { if (this.nah === i) return; this.nah = i; this.dreh = 0; this.hoch = .4; this.fern = WEIT[i]; this.seit = u.uZeit.value + .4; const [x, z] = HOF.verstecke[i]; this.insel(1, x, z, 3.6); await this.w.kameraFahrt(...this.nahKamera(), 1); }
-  versteckZoom(f: number) { if (this.nah < 0) return; this.fern = THREE.MathUtils.clamp(this.fern * f, 2.6, 7); this.w.kameraStellen(...this.nahKamera()); }
+  async versteckNah(i: number) { if (this.nah === i) return; this.nah = i; this.dreh = 0; this.hoch = .4; this.fern = WEIT[i]; this.raus = 0; this.lauern(2.6, 2.6); const [x, z] = HOF.verstecke[i]; this.insel(1, x, z, 3.6); await this.w.kameraFahrt(...this.nahKamera(), 1); }
+  versteckZoom(f: number) { if (this.nah < 0) return; this.erschrecken(); this.fern = THREE.MathUtils.clamp(this.fern * f, 4, 7); this.w.kameraStellen(...this.nahKamera()); }
   /** Beim Suchen: Ein Finger dreht die Kamera, zwei Finger oder das Mausrad holen sie näher. */
   private drehbar() {
     const f = this.w.flaeche, finger = new Map<number, { x: number; y: number }>(), abstand = () => { const [a, b] = [...finger.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
     f.addEventListener('pointerdown', e => { if (this.nah >= 0 && finger.size < 2) finger.set(e.pointerId, { x: e.clientX, y: e.clientY }); });
     addEventListener('pointermove', e => {
       const p = finger.get(e.pointerId); if (!p) return; if (this.nah < 0) { finger.clear(); return; } const alt = finger.size === 2 ? abstand() : 0, dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
-      if (alt) return this.versteckZoom(alt / Math.max(20, abstand())); this.dreh = THREE.MathUtils.clamp(this.dreh - dx * .006, -1.3, 1.3); this.hoch = THREE.MathUtils.clamp(this.hoch + dy * .004, .12, 1.1); this.w.kameraStellen(...this.nahKamera());
+      if (alt) return this.versteckZoom(alt / Math.max(20, abstand())); this.erschrecken(); this.dreh = THREE.MathUtils.clamp(this.dreh - dx * .006, -.55, .55); this.hoch = THREE.MathUtils.clamp(this.hoch + dy * .004, .12, .6); this.w.kameraStellen(...this.nahKamera());
     });
     for (const n of ['pointerup', 'pointercancel'] as const) addEventListener(n, e => { finger.delete(e.pointerId); });
     f.addEventListener('wheel', e => { if (this.nah < 0) return; e.preventDefault(); this.versteckZoom(e.deltaY > 0 ? 1.1 : .9); }, { passive: false });
@@ -119,14 +132,14 @@ export class Ziegenhof3D implements Buehne {
     drin(); await w.kameraFahrt(V(.3, 4.3, 8.4), V(.2, .9, 0), 1.2); this.hin(F, -2.6, 1.6, 1.8); F.leib.scale.x = F.mass * 1.6; this.ruf(RUF.durst, () => F.position.clone().add(V(0, 1.9, 0)), 1.8); await this.geh(F, -1.2, .8, 1.2); const a = F.position.clone(); await this.zeit(.8, t => { F.position.lerpVectors(a, V(0, -1.2, 0), t).y += Math.sin(t * Math.PI) * 2.6; F.rotation.set(t * 1.7, 1.8, 0); F.scale.setScalar(1 - t * .55); }); F.visible = false; w.funkeln(V(0, 1, 0), 60, 3.4); this.ruf(RUF.platsch, () => V(0, 2.9, 0)); K.forEach((f, k) => { const q = -2.2 + k * .73; this.hin(f, Math.sin(q) * 2.4, Math.cos(q) * 2.1 - .1, q + Math.PI); f.jubel = 2.4; }); this.hin(this.mutter, -3.1, -1.6, 1); this.mutter.jubel = 1.6; await warte(1.2);
   }
   private async stall(i: number) {
-    const w = this.w, H = this.hirtin, R = this.riese, S = this.schafe, G = this.glocke, Z = SZ + 1.9, y = h(SX, Z) + .05, glocke = (p: THREE.Vector3) => { G.visible = true; G.position.copy(p); }, amArm = (f: Figur, s = 1) => f.localToWorld(V(-.27 / s, .62, .22)); this.maus.visible = false; R.visible = false; S.forEach(f => { f.visible = i !== 3 && i !== 4; }); const herde = () => S.forEach((f, k) => this.hin(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, -1.1, h(SX + .3 + k * .85, Z)));
+    const w = this.w, H = this.hirtin, R = this.riese, S = this.schafe, G = this.glocke, Z = SZ + 1.9, /** Der Riese passt nicht unters Dach. Er steht davor. */ RZ = SZ + 4, y = h(SX, Z) + .05, glocke = (p: THREE.Vector3) => { G.visible = true; G.position.copy(p); }, amArm = (f: Figur) => f.localToWorld(f === R ? V(-.5, .72, .5) : V(-.27, .62, .22)); this.maus.visible = false; R.visible = false; S.forEach(f => { f.visible = i !== 3 && i !== 4; }); const herde = () => S.forEach((f, k) => this.hin(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, -1.1, h(SX + .3 + k * .85, Z)));
     if (i === 0) { this.hin(H, SX - 1, Z, .4); H.jubel = 1.2; glocke(amArm(H)); S.forEach((f, k) => this.hin(f, SX + 2.6 + k * .5, Z + 1 - k * .7, -1.2)); await Promise.all(S.map((f, k) => this.geh(f, SX + .3 + k * .85, Z + .5 - (k % 2) * .8, 1.7))); return w.funkeln(G.position, 14, 1.2); }
-    if (i === 1) { herde(); this.hin(H, SX - 2.2, Z - 1.4, 1.2); this.hin(R, SX + 2.4, Z + .6, -1.3); const a = V(SX - 1, y + .55, Z), n = this.nr; glocke(a); await this.geh(R, SX - .2, Z + .3, 1.5); await this.zeit(.5, t => { G.position.lerpVectors(a, amArm(R), t); }); if (n === this.nr) await Promise.all([this.geh(R, SX + 2.6, Z - .2, 1.6), this.zeit(1.7, () => { G.position.copy(amArm(R)); })]); R.rotation.y = -.3; return; }
+    if (i === 1) { herde(); this.hin(H, SX - 2.2, Z - 1.4, 1.2); this.hin(R, SX + 3, RZ, -1.3); const a = V(SX - .9, y + .55, RZ - .3), n = this.nr; glocke(a); await this.geh(R, SX, RZ, 1.7); await this.zeit(.5, t => { G.position.lerpVectors(a, amArm(R), t); }); if (n === this.nr) await Promise.all([this.geh(R, SX + 2.7, RZ, 1.6), this.zeit(1.7, () => { G.position.copy(amArm(R)); })]); R.rotation.y = -.3; return; }
     if (i === 2) { G.visible = false; herde(); this.hin(H, SX - 2.2, Z - .4, .6); await Promise.all([...S.map((f, k) => this.geh(f, SX + 2.7 + k * .3, Z + 2.6 - k * .9, 3)), this.geh(H, SX, Z + .3, 1.5)]); S.forEach(f => { f.visible = false; }); H.redet = 1; return; }
-    this.hin(H, SX - 1.1, Z + .3, .9); this.hin(R, SX + 1.2, Z - .3, -.7); glocke(amArm(R));
-    if (i === 3) { R.redet = 2; this.ruf(RUF.raetsel, () => V(SX + 1.1, 3.6, Z)); await warte(1); H.jubel = 1; return; }
-    if (i === 4) { R.jubel = 2.5; const M = this.maus; this.hin(M, SX - 2.5, Z + 1, 1.6); await this.geh(M, SX - 1.6, Z + .9, 1.4); M.redet = 2; w.funkeln(V(SX - 1.5, .7, Z + .9), 14, 1); return; }
-    R.position.x = SX + 2.1; R.rotation.y = -1; const a = amArm(R), e = amArm(H); H.jubel = 0; await this.zeit(.7, t => { G.position.lerpVectors(a, e, t).y += Math.sin(t * Math.PI) * .7; }); H.jubel = 2.4; w.funkeln(e, 40, 2.4); this.hin(this.maus, SX - 1.9, Z + 1.1, .6); S.forEach((f, k) => this.hin(f, SX - 2.7 + k * .5, Z + 2.6 - k * .4, 1.3)); await Promise.all(S.map((f, k) => this.geh(f, SX - .3 + k * .75, Z + 1.1 - (k % 2) * .5, 2)));
+    this.hin(H, SX - 1.1, Z + .3, .9); this.hin(R, SX + 1.5, RZ, -.7); glocke(amArm(R));
+    if (i === 3) { R.redet = 2; this.ruf(RUF.raetsel, () => V(SX + 1.4, 4, RZ)); await warte(1); H.jubel = 1; return; }
+    if (i === 4) { R.redet = 2.5; const M = this.maus; this.hin(M, SX - 2.5, Z + 1, 1.6); await this.geh(M, SX - 1.6, Z + .9, 1.4); M.redet = 2; w.funkeln(V(SX - 1.5, .7, Z + .9), 14, 1); return; }
+    R.position.x = SX + 2.5; R.rotation.y = -1; const a = amArm(R), e = amArm(H); H.jubel = 0; await this.zeit(.7, t => { G.position.lerpVectors(a, e, t).y += Math.sin(t * Math.PI) * .7; }); H.jubel = 2.4; w.funkeln(e, 40, 2.4); this.hin(this.maus, SX - 1.9, Z + 1.1, .6); S.forEach((f, k) => this.hin(f, SX - 2.7 + k * .5, Z + 2.6 - k * .4, 1.3)); await Promise.all(S.map((f, k) => this.geh(f, SX - .3 + k * .75, Z + 1.1 - (k % 2) * .5, 2)));
   }
   // ---- Verwandlung und danach ---------------------------------
   async verwandeln() {
